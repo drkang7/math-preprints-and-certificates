@@ -1,0 +1,31 @@
+{
+ "meta": {
+  "n_candidates": 2,
+  "n_rename": 0,
+  "n_cohesion": 0,
+  "n_colon": 2,
+  "n_iso3": 0,
+  "truncated": false
+ },
+ "rename": [],
+ "cohesion": [],
+ "colon": [
+  {
+   "type": "colon",
+   "file": "before-prose.txt",
+   "line": 123,
+   "colon_before": "] by [formula] , in that order",
+   "colon_after": " [display] One obtains each entry by summing the indicator o",
+   "sentence": "The following two matrices give [formula] for [formula] and for either nonzero [formula] . The row and column index the "
+  },
+  {
+   "type": "colon",
+   "file": "before-prose.txt",
+   "line": 123,
+   "colon_before": "its only full projective lines",
+   "colon_after": " a line joining a point of the first to a point of the secon",
+   "sentence": "The following two matrices give [formula] for [formula] and for either nonzero [formula] . The row and column index the "
+  }
+ ],
+ "iso3": []
+}

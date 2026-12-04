@@ -1,0 +1,219 @@
+\section{The next extremum, after removal of modulus three}\label{sec:second-extremum}
+
+\begin{theorem}\label{thm:second-extremum}
+Assume Dirichlet GRH. With the notation of Theorem~\ref{thm:effective-all},
+\[
+ \max_{\substack{q\ge4,\ b\bmod q\\b\ {\rm admissible}}}
+       \frac{r(q,b)g_*(q,b)}{q(\log q)^2}
+ =\frac5{(\log4)^2}.
+\]
+The unique maximizing class is $b=2\pmod4$. For all $q\ge5$ and all
+admissible $b$ the ratio is at most $7/3$.
+\end{theorem}
+
+\begin{proof}
+Take first $q\ge10^{16}$ and write $L=\log q$, $\kappa=7/6$,
+$x=\kappa q L^2/r$, $c=1/4$, $d=1/2+c=3/4$, $\sigma=1+c=5/4$.
+The arithmetic conclusions of Lemma~\ref{lem:eff-parameters} concerning
+$q/\phi$, $m$, $r$ and $2^{\omega(q)}q/\phi$ are independent of $\kappa$.
+Their proof also gives $q^{9/10}\le x\le(7/3)qL^2\le q^2$ with the
+current value of $\kappa$, since $r\le5q^{1/20}$ and $L>36$.
+Use the weight
+\[
+ w(t)=t^{1/4}\log(1/t)\quad(0<t\le1),\qquad w(t)=0\quad(t>1).
+\]
+It has $W(s)=1/(s+c)^2$, $W(1)=16/25$ and $0\le w\le4/e<2$.
+
+For $\chi\bmod q$ induced by $\chi^*$ of conductor $f$, let
+$D_*(s)=-L'(s,\chi^*)/L(s,\chi^*)$ and put
+$V_\chi=\Re (L'/L)(\sigma,\chi)$ for the character modulo the full
+modulus. The Euler series, absolute to the right of one, gives
+\begin{equation}\label{eq:second-euler}
+ |V_\chi|\le-\zeta'(5/4)/\zeta(5/4)<17/4,
+ \qquad \frac1\phi\sum_{\chi\bmod q}V_\chi
+ =-\sum_{n\equiv1\ (q)}\frac{\Lambda(n)}{n^{5/4}}\le0.
+\end{equation}
+For the numerical inequality, $f_0(t)=(\log t)t^{-5/4}$ has maximum
+$4/(5e)<1/2$ on $[1,\infty)$ and decreases on $[3,\infty)$.
+Thus $-\zeta'(5/4)\le f_0(2)+f_0(3)+\int_3^\infty f_0(t)dt<17$,
+using $\int_1^\infty f_0(t)dt=16$. The integral test gives
+$\zeta(5/4)>\int_1^\infty t^{-5/4}dt=4$. Orthogonality and absolute
+convergence give the average identity in \eqref{eq:second-euler}.
+
+For $p\mid q$ with $p\nmid f$ set $z_p=\chi^*(p)$, so $|z_p|=1$.
+For any $A>1$ and $|z|=1$ we have
+\[
+ \Re\left(-\frac z{A-z}\right)\le\frac1{A+1}<\frac12.
+\]
+Indeed the left side is $(1-Au)/(A^2-2Au+1)$ with $u=\Re z$,
+a decreasing function of $u\in[-1,1]$. The Euler factors at these
+primes give
+\[
+ \Re\frac{L'}L(\sigma,\chi^*)
+ =V_\chi-\sum_{p\mid q,\ p\nmid f}(\log p)\Re\frac{z_p}{p^\sigma-z_p}.
+\]
+Since $\sum_{p\mid q,\ p\nmid f}\log p\le\log(q/f)$, it follows that
+\begin{equation}\label{eq:second-absorb}
+ \tfrac12\log f+\Re(L'/L)(\sigma,\chi^*)\le \tfrac12 L+V_\chi.
+\end{equation}
+This inequality also applies when 2 divides $q$ exactly once.
+
+Write $H_\chi=\sum_\rho |W(\rho)|$, using the primitive nontrivial zeros
+and zeta for $f=1$. At $\rho=1/2+i\gamma$ we have
+$|W(\rho)|=(d^2+\gamma^2)^{-1}=d^{-1}\Re(\sigma-\rho)^{-1}$.
+The Hadamard identity \eqref{eq:eff-zeroweight}, with $\sigma=5/4$,
+and \eqref{eq:second-absorb} yield
+\begin{equation}\label{eq:second-one-sided}
+ 0\le H_\chi\le d^{-1}(L/2-2/5+V_\chi).
+\end{equation}
+For the gamma term at either parity $a$,
+\[
+ \psi((5/4+a)/2)\le\psi(9/8)
+ =-\gamma_0+\sum_{n\ge1}\frac{1/8}{n(n+1/8)}<-1/4,
+\]
+by $\gamma_0>1/2$ and $\sum_{n\ge1}n^{-2}<2$. Hence the two
+archimedean terms combined are below $-5/8$, using $\log\pi>1$.
+For $f=1$ the zeta completion gives the bound
+$dH_\chi\le1/\sigma+1/(\sigma-1)<5$. Its gamma term is negative,
+and so is its Euler derivative. For $L>36$, the right side of
+\eqref{eq:second-one-sided} after multiplication by $d$ is at least
+$L/2-2/5-17/4>5$, as required for the principal character.
+
+We give an explicit bound on every term outside the zero sum.
+The contour in Lemma~\ref{lem:eff-character} is valid for the new
+weight, which is continuous at one and still has quadratic decay on
+vertical lines. The double pole at $-c$ contributes exactly
+\[
+   x^{-c}\{D_*'(-c)+D_*(-c)\log x\}.
+\]
+The nontrivial zeros contribute $-\sum_\rho x^\rho W(\rho)$.
+The ordinary pole contributes $\delta_\chi xW(1)$. At every
+nonpositive integer $k$, $|W(k)|\le16$, so the sum of the absolute
+contributions from trivial zeros is at most $16/(1-1/x)\le32$.
+For $s=-1/4$ the logarithmic derivative functional equation used in
+Lemma~\ref{lem:eff-character} gives $|D_*(s)|\le L+20$. To see this,
+the gamma arguments are $-1/8,3/8,5/8,9/8$. The recurrence for
+$\psi$ and $|\psi|\le1$ on $[1,2]$ bound $|\psi|$ by 9 on
+$[1/8,2]$ and by 11 at $-1/8$. The Euler derivative at $5/4$ is
+bounded by $17/4$.
+Differentiating the same identity bounds $|D_*'(-c)|$ by 200.
+Indeed $|\psi'(v)|<66$ for $v\in[1/8,2]$ because
+$\psi'(v)=\sum_{n\ge0}(n+v)^{-2}\le v^{-2}+\zeta(2)$.
+At $-1/8$ use $\psi'(-1/8)=\psi'(7/8)+64<68$. Each gamma derivative
+has coefficient $1/4$ in absolute value. The absolute derivative of the
+Euler series at $5/4$ is majorized by
+\[
+ \sum_{n\ge2}\frac{(\log n)^2}{n^{5/4}}
+ \le \int_1^\infty (\log t+\log2)^2t^{-5/4}\,dt
+ =128+32\log2+4(\log2)^2<153.
+\]
+For the integral comparison apply $n\le2t$ and $n\ge t$ on
+$[n-1,n]$ for $n\ge2$.
+Since $w<2$, inducing to modulus $q$ costs at most
+$2\omega(q)\log x<8L^2$. The total absolute remainder, divided by
+$\sqrt x L$, is at most
+\[
+ \frac{8L^2+32+(200+(L+20)\log x)x^{-1/4}}{\sqrt{x}L}
+ \le\frac{10L}{\sqrt{x}}\le 10Lq^{-9/20}<1/1000.
+\]
+Here $x^{1/4}\ge2$, $\log x\le2L$, $L>36$, and $Le^{-9L/20}$ decreases
+on this range. At $q=10^{16}$, $L<37$ and $q^{9/20}>10^7$.
+
+Put
+\[
+ T_\chi=\sum_n\Lambda(n)\chi(n)w(n/x)-\delta_\chi xW(1).
+\]
+The pointwise estimates give $|T_\chi|<(5/6)\sqrt{x}L$, since
+$((1/2)+(17/4-2/5)/36)/d+1/1000<5/6$.
+Squaring \eqref{eq:second-one-sided} and averaging, the linear term in
+$V_\chi$ is nonpositive by \eqref{eq:second-euler} and $L/2-2/5>0$.
+For $y=1/L$ we obtain
+\[
+ \frac1{\phi L^2}\sum_\chi H_\chi^2
+ \le F(y):=d^{-2}\big((1/2-2y/5)^2+(17y/4)^2\big).
+\]
+The quadratic is convex, so on $[0,1/36]$ its maximum is at an
+endpoint. Both $F(0)$ and $F(1/36)$ are strictly less than
+$(337/500)^2$. The triangle inequality in the Euclidean norm of the
+character vector, followed by the uniform bound for the remainder,
+gives
+\begin{equation}\label{eq:second-mean}
+ \frac1\phi\sum_{\chi\bmod q}|T_\chi|^2
+ < (337/500+1/1000)^2 xL^2=(27/40)^2 xL^2.
+\end{equation}
+
+Use $S_a,\mu=xW(1)/\phi$ with this weight. The identity
+\eqref{eq:eff-variance} has the upper bound in \eqref{eq:second-mean}.
+Inclusion--exclusion over $q_0$ as in the proof of
+Theorem~\ref{thm:effective-all}, now using the pointwise $5/6$ bound,
+gives
+\[
+ \frac{|\sum_{a\in U}S_a-m\mu|}{m\mu}
+ \le \frac{5/6}{(16/25)\sqrt\kappa}\frac{2^{\omega(q)}q/\phi}{\sqrt{qr}}
+ <\frac{(5/6)(27/10000)(10/7)}{(16/25)(16/15)}<1/200.
+\]
+Here $q^{1/4}\ge10000$ and $\sqrt{7/6}>16/15$.
+If no two distinct odd primes at most $x$ have sum congruent to $b$
+modulo $q$, reflection
+in $b$ and omission of classes containing 2 or a proper prime power
+show that $e=m^{-1}\#\{a\in U:S_a=0\}$ satisfies
+\[
+ e\ge\frac12-\frac{2+2\sqrt{x}}m>99/200.
+\]
+In fact the subtracted quantity is at most
+$170Lq^{-2/5}+100q^{-9/10}$, bounded by
+$170(37)/2500000+100/10^{14}<1/200$ as $q\ge10^{16}$.
+The Cauchy argument with $t=(m\mu)^{-1}\sum_{a\in U}S_a>199/200$
+then gives
+\[
+ \frac{\sum_{a\in U}|S_a-\mu|^2}{m\mu^2}
+ \ge 1-2t+\frac{t^2}{1-e}
+ \ge 1-2(199/200)+\frac{(199/200)^2}{101/200}
+ =19603/20200>24/25.
+\]
+Because $(24/25)\kappa(16/25)^2>(27/40)^2$, this contradicts
+\eqref{eq:second-mean}. Thus $g_*(q,b)\le2x=(7/3)qL^2/r$ in the
+entire analytic range.
+
+For the remaining moduli use the composite-half CRT construction of
+Theorem~\ref{thm:effective-all}. The primorial through $p$ exceeds
+$10^4,10^6,10^{16}$ for $p=13,19,43$, respectively. In these three
+ranges the products of $p'/(p'-1)$ over primes $p'<p$ are below
+$5,6,8$, respectively. Hence the constructed integer $n$ and the
+local factor satisfy the bounds below. They apply for odd $q$ as well,
+since $4(q+1)$ is smaller than each listed upper bound for $n$.
+\[
+\begin{array}{c|c|c|c}
+ q\text{ range} & n\le & r< & \log q>\\ \hline
+ [256,10^4) &13(q+2)&5&16/3\\
+ {}[10^4,10^6)&19(q+2)&6&9\\
+ {}[10^6,10^{16})&43(q+2)&8&27/2
+\end{array}
+\]
+The largest bound is below $4\cdot10^{18}$. Each constructed integer
+therefore has a Goldbach representation by \cite{OHPbounded}, and its
+composite half ensures distinctness. In each row, division by $q$,
+multiplication by the bound for $r$, and division by the square of the
+listed lower bound for $\log q$ gives a number below $7/3$. For the
+first row the corresponding upper bound is $65(258/256)/(16/3)^2$,
+for the second it is $114(10002/10000)/81$, and for the third it is
+$344(1000002/1000000)/(27/2)^2$.
+
+For $5\le q<256$ the accompanying standard-library verifier enumerates
+all 24505 admissible classes by trial sieving. It finds the least sum
+of two distinct odd primes in each class using sums up to 520. Write
+$k=\lfloor\log_2q\rfloor$. The rational lower bound
+\[
+ \log q\ge\frac{2k}{3}+2\frac{q-2^k}{q+2^k}
+\]
+follows by keeping the first term in the positive series for $\log2$
+and for $\log(q/2^k)$. With this replacement in the denominator, the
+largest normalized value is $675/338<7/3$, from $(q,b)=(6,0)$ with
+least sum 12. Finally, at modulus four the only admissible classes
+are $b=0,2$, both with $r=2$. Their least sums are 8 and 10,
+respectively. Thus the larger normalized value is $5/(\log4)^2$.
+It exceeds $7/3$ since $\log4<7/5$. The two nonzero classes modulo
+three have ratios $5/(2(\log3)^2)$ and $2/(\log3)^2$, respectively.
+Both lie below the modulus-four extremum since $\log4<7/5<\sqrt2$
+and $\log3>1$.
+\end{proof}

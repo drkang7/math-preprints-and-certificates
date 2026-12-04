@@ -1,0 +1,128 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{alpha-squared}
+{Alpha Squared Labs}, \emph{A 0.345 exponent for the binary {Goldbach}
+  exceptional set}, 2026, Source release, revision bc611043.
+  \href{https://github.com/alpha-squared-labs/Lean-Goldbach/tree/bc611043fda1cc648fd1e07f9392467403303d8f}{Pinned
+  Lean development}.
+
+\bibitem{acpp}
+Ingo Alth{\"o}fer, Dijia Chen, Alberto Perelli, and J{\'a}nos Pintz, \emph{The
+  exceptional set of {Goldbach} numbers among polynomial values}, 2026,
+  \href{https://arxiv.org/abs/2611.09386}{arXiv:2611.09386}.
+
+\bibitem{aquila}
+Wren Aquila, \emph{Four powers of two in the {Linnik--Goldbach} problem under
+  {GRH}}, 2026, Lemma 2.1. \href{https://hexagonmath.org/2612.00021v1}{Hexagon,
+  1 December 2026}.
+
+\bibitem{davenport}
+Harold Davenport, \emph{Multiplicative number theory}, third ed., Graduate
+  Texts in Mathematics, vol.~74, Springer, 2000, Revised by Hugh L. Montgomery.
+  \href{https://link.springer.com/book/9780387950976}{ISBN 978-0-387-95097-6}.
+
+\bibitem{droll}
+Andrew~D. Droll, \emph{{Goldbach}'s conjecture holds for all but
+  \(\mathrm{O}(x^{0.129})\) even numbers up to \(x\)}, 2026,
+  \href{https://hexagonmath.org/2611.01394v1}{Hexagon, version 1}.
+
+\bibitem{droll-detail-thin}
+\bysame, \emph{{Goldbach}'s conjecture holds for all but \(o(x^{0.129})\) even
+  numbers up to \(x\): detailed proofs}, 2026, Companion, 29 November 2026,
+  Section 5, Theorem 5.3.
+  \href{https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/c4d6a49c122f7540282d9234887f505c7c3e7476/papers/goldbach-exceptional-set-detailed-proofs.tex}{Pinned
+  source}.
+
+\bibitem{goldston-yildirim-segments}
+D.~A. Goldston and C.~Y. Y{\i}ld{\i}r{\i}m, \emph{Primes in short segments of
+  arithmetic progressions}, Canad. J. Math. \textbf{50} (1998), no.~3,
+  563--580,
+  \href{https://doi.org/10.4153/CJM-1998-031-9}{doi:10.4153/CJM-1998-031-9}.
+
+\bibitem{goldston-short}
+Daniel~A. Goldston, \emph{Linnik's theorem on {Goldbach} numbers in short
+  intervals}, Glasgow Math. J. \textbf{32} (1990), no.~3, 285--297,
+  \href{https://doi.org/10.1017/S001708950000937X}{doi:10.1017/S001708950000937X}.
+
+\bibitem{hardy-littlewood}
+G.~H. Hardy and J.~E. Littlewood, \emph{Some problems of {Partitio numerorum}
+  ({V}): a further contribution to the study of {Goldbach}'s problem}, Proc.
+  London Math. Soc. (2) \textbf{22} (1924), no.~1, 46--56,
+  \href{https://doi.org/10.1112/plms/s2-22.1.46}{doi:10.1112/plms/s2-22.1.46}.
+
+\bibitem{hughes-wooley-thin}
+Kevin Hughes and Trevor~D. Wooley, \emph{Discrete restriction for \((x,x^3)\)
+  and related topics}, Int. Math. Res. Not. IMRN (2022), no.~20, 15612--15631,
+  \href{https://doi.org/10.1093/imrn/rnab113}{doi:10.1093/imrn/rnab113},
+  \href{https://arxiv.org/abs/1911.12262}{arXiv:1911.12262}.
+
+\bibitem{iwaniec-kowalski}
+Henryk Iwaniec and Emmanuel Kowalski, \emph{Analytic number theory}, American
+  Mathematical Society Colloquium Publications, vol.~53, American Mathematical
+  Society, Providence, RI, 2004,
+  \href{https://doi.org/10.1090/coll/053}{doi:10.1090/coll/053}.
+
+\bibitem{lang-zacc}
+Alessandro Languasco and Alessandro Zaccagnini, \emph{Sums of many primes}, J.
+  Number Theory \textbf{132} (2012), no.~6, 1265--1283,
+  \href{https://doi.org/10.1016/j.jnt.2011.11.004}{doi:10.1016/j.jnt.2011.11.004},
+  \href{https://arxiv.org/abs/1101.3489}{arXiv:1101.3489}.
+
+\bibitem{registry}
+{Left to Solve contributors}, \emph{Short-divisor and long-divisor hypotheses
+  for strong {Goldbach}}, 2026, Reduction R2, third hypothesis,
+  \url{https://lefttosolve.com/p/GoldbachConjecture.goldbach.R2.H3}.
+
+\bibitem{montgomery-vaughan}
+Hugh~L. Montgomery and Robert~C. Vaughan, \emph{Multiplicative number theory
+  {I}. classical theory}, Cambridge Studies in Advanced Mathematics, vol.~97,
+  Cambridge University Press, 2006,
+  \href{https://doi.org/10.1017/CBO9780511618314}{doi:10.1017/CBO9780511618314}.
+
+\bibitem{prachar1984}
+Karl Prachar, \emph{Bemerkungen {\"u}ber {Primzahlen} in kurzen {Reihen}}, Acta
+  Arith. \textbf{44} (1984), no.~2, 175--180,
+  \href{https://doi.org/10.4064/aa-44-2-175-180}{doi:10.4064/aa-44-2-175-180}.
+
+\bibitem{rh-replay}
+Michael Rubinstein, \emph{An independent check of the {Lean} proof of {RH} and
+  {GRH}}, 2026, \url{https://mrubinst.github.io/grh-lean-verification/}.
+
+\bibitem{saffari-vaughan}
+Bahman Saffari and R.~C. Vaughan, \emph{On the fractional parts of \({x/n}\)
+  and related sequences. {II}}, Ann. Inst. Fourier (Grenoble) \textbf{27}
+  (1977), no.~2, 1--30,
+  \href{https://doi.org/10.5802/aif.649}{doi:10.5802/aif.649}.
+
+\bibitem{schoenfeld}
+Lowell Schoenfeld, \emph{Sharper bounds for the {Chebyshev} functions
+  \(\theta(x)\) and \(\psi(x)\). {II}}, Math. Comp. \textbf{30} (1976),
+  no.~134, 337--360,
+  \href{https://doi.org/10.1090/S0025-5718-1976-0457374-X}{doi:10.1090/S0025-5718-1976-0457374-X}.
+
+\bibitem{sound}
+K.~Soundararajan, \emph{Partial sums of the {M\"obius} function}, J. Reine
+  Angew. Math. \textbf{631} (2009), 141--152,
+  \href{https://doi.org/10.1515/CRELLE.2009.044}{doi:10.1515/CRELLE.2009.044},
+  \href{https://arxiv.org/abs/0705.0723}{arXiv:0705.0723}.
+
+\bibitem{vaughan-method}
+R.~C. Vaughan, \emph{The {Hardy}--{Littlewood} method}, second ed., Cambridge
+  Tracts in Mathematics, vol. 125, Cambridge University Press, 1997,
+  \href{https://doi.org/10.1017/CBO9780511470929}{doi:10.1017/CBO9780511470929}.
+
+\bibitem{wooley-thin}
+Trevor~D. Wooley, \emph{Nested efficient congruencing and relatives of
+  {Vinogradov}'s mean value theorem}, Proc. Lond. Math. Soc. (3) \textbf{118}
+  (2019), no.~4, 942--1016,
+  \href{https://doi.org/10.1112/plms.12204}{doi:10.1112/plms.12204},
+  \href{https://arxiv.org/abs/1708.01220}{arXiv:1708.01220}.
+
+\end{thebibliography}

@@ -1,0 +1,203 @@
+\section{Changing the odd prime divisors of the conductor}\label{sec:stability}
+
+Let \([v]_+=\max(v,0)\). We study the deficit
+\[
+ \Delta_n(X)=[B(X)-F_n(X)]_+ .
+\]
+At fixed \(X\), changing a prime divisor of \(n\) can move \(F_n(X)\)
+in either direction. Small prime divisors have a uniform sign for
+large \(X\).
+
+\begin{lemma}\label{lem:small-free}
+Fix \(L>0\). For all sufficiently large \(X\), uniformly for even
+\(n\le X^L\), the following statements hold.
+If some odd prime \(p\mid n\) satisfies \(p\le\sqrt X\), then
+\(F_n(X)>B(X)\). If there is no such prime, then
+\begin{equation}\label{eq:prime-deficit}
+ B(X)-F_n(X)=
+ \sum_{\substack{p\mid n\\\sqrt X<p\le X}}
+   \frac{(\log p)A(X/p)-B(X/p)}{p-1}.
+\end{equation}
+The sum has at most \(\lceil2L\rceil\) terms.
+\end{lemma}
+\begin{proof}
+Let \(h_n(1)=1\). Define \(h_n\) multiplicatively on positive
+integers, with \(h_n(p^j)=(p-1)^{-j}\) for \(j\ge1\) if \(p\)
+is an odd prime divisor of \(n\), and \(h_n(p^j)=0\) at every
+other prime. Then \(a_n=a*h_n\). At a newly excluded prime the
+cofactor series is \(1+z/(p-1)+z^2/(p-1)^2+\cdots\) and the
+original local polynomial is \(1-z/(p-1)\), whose product is
+one. The remaining local coefficients stay those of \(a\).
+Expanding \(-\log(d)\) on a divisor pair gives
+\begin{equation}\label{eq:positive-conv}
+ F_n(X)=\sum_{t\le X}h_n(t)
+       \{B(X/t)-(\log t) A(X/t)\}.
+\end{equation}
+Set \(\alpha=3/5\). For \(p\ge3\) the ratio
+\(p^\alpha/(p-1)\) decreases with \(p\), by differentiating its
+logarithm, and \(3^\alpha/2<1\) since \(3^3<2^5\).
+Writing the logarithm of an Euler product, we obtain
+\[
+ \log\sum_t h_n(t)t^\alpha
+ \le C\sum_{\substack{p\mid n\\p>2}}p^{-2/5}
+ \le C'\bigl(1+\omega(n)\bigr)^{3/5}.
+\]
+In the first inequality use
+\(-\log(1-v)\le v/(1-3^\alpha/2)\) for
+\(0\le v\le3^\alpha/2\), and \(p/(p-1)\le3/2\).
+In the second, the \(j\)-th distinct prime is at least \(j+1\),
+and \(\sum_{j\le k}j^{-2/5}\le1+(5/3)k^{3/5}\).
+Since \(\omega(n)\le L\log X/\log2\), this moment is
+\(\exp(O_L((\log X)^{3/5}))\).
+
+For \(t\le X^{19/20}\), put \(y=X/t\ge X^{1/20}\).
+Lemma~\ref{lem:base-est} gives \(B(y)\ge3S_0/4\) and
+\((\log X)|A(y)|\le S_0/4\) throughout this range once \(X\)
+is sufficiently large. The braces in \eqref{eq:positive-conv}
+are consequently at least \(S_0/2\). On \(X^{19/20}<t\le X\)
+they are bounded in absolute value by \(C(1+\log X)\), since
+\(A\) and \(B\) are bounded. The total absolute contribution
+of these indices is at most
+\[
+ C(1+\log X)X^{-57/100}
+       \exp\!\big(O_L((\log X)^{3/5})\big)
+       =o_L(X^{-1/2}).
+\]
+Here the \(o\)-bound is uniform in \(n\), since the ratio to
+\(X^{-1/2}\) has logarithm at most
+\(-7\log X/100+O_L((\log X)^{3/5}+\log\log X)\).
+The term \(t=1\) equals \(B(X)\). If \(p\mid n\) is odd and
+\(p\le\sqrt X\), the additional positive term \(t=p\) is at
+least \(S_0/(2(p-1))\ge S_0/(2\sqrt X)\), which exceeds all
+possible negative contributions for large \(X\).
+
+In the remaining case a positive \(h_n(t)\) with \(1<t\le X\)
+can occur only when \(t\) is a single odd prime divisor of \(n\):
+a product of two such primes, counted even with repetition,
+exceeds \(X\). This proves \eqref{eq:prime-deficit}. If there
+are \(j\) primes in the sum, their product is greater than
+\(X^{j/2}\) and divides \(n\), so \(j\le\lceil2L\rceil\).
+\end{proof}
+
+\begin{proposition}\label{prop:uniform-stab}
+For fixed \(L>0\) and \(\varepsilon>0\),
+\(\Delta_n(X)\ll_{L,\varepsilon}X^{-1+\varepsilon}\) uniformly
+for positive even \(n\le X^L\) and \(X\ge2\).
+If \(0<b<1-\Theta\), then
+\[
+   X\Delta_n(X)\ll_{L,b}(\log(2X))^{1/b}.
+\]
+\end{proposition}
+\begin{proof}
+It suffices to consider large \(X\), by increasing the constants
+on bounded intervals. Lemma~\ref{lem:small-free} reduces a
+positive deficit to at most \(\lceil2L\rceil\) positive parts
+from \eqref{eq:prime-deficit}. For one of these primes let
+\(y=X/p\). We have \(X/(p-1)\le2y\). For \(y\) beyond an
+absolute \(Y\), positivity requires
+\((\log p)A(y)>B(y)\ge S_0/2\). In the unconditional case
+\(A(y)\ll(\log(2y))^{-2}\), giving
+\(y\le\exp(C\sqrt{\log X})\). For \(y\le Y\) there is already
+an absolute upper bound. Since \(A,B\) are bounded, each positive
+part after multiplication by \(X\) is at most
+\(C(1+\log X)\exp(C\sqrt{\log X})\). This is
+\(O_\varepsilon(X^\varepsilon)\).
+
+For the second assertion, \(|A(y)|\le C_b y^{-b}\) by
+Lemma~\ref{lem:base-est}. For \(y>Y\) positivity now requires
+\(y^b\le(2C_b/S_0)\log X\). Each scaled positive part is at most
+\(2y(\log X)C_b y^{-b}\) there. Substitution of the bound on
+\(y\) gives \(O_b((\log X)^{1/b})\), since \(0<b<1\).
+For \(y\le Y\) it is \(O(1+\log X)\), which satisfies the
+same estimate. Sum these bounds over the prime divisors.
+\end{proof}
+
+\begin{lemma}\label{lem:sampling}
+Let \(y\) be a sufficiently large positive integer with \(A(y)>0\).
+There exist an odd prime \(p\) and an integer \(k\ge1\) such that,
+for \(n=2^kp\) and the prescribed cutoff \(D=D(n)\),
+\[
+ \lfloor D/p\rfloor=y,\qquad p>\sqrt D,\qquad
+ D\Delta_n(D)\ge y,\qquad \log D\ll A(y)^{-1}.
+\]
+All constants in this lemma are absolute.
+\end{lemma}
+\begin{proof}
+Choose \(C>2+\sup_{v\ge1}|B(v)|\) and set
+\(T=C/A(y)+(\log y)^3\). The rapid logarithmic decay of \(A\)
+implies \(T\ll1/A(y)\) and \(\log y=o(T)\).
+Take the least positive \(k\) for which
+\(P_k=2^{3k/5}(y+1/2)^{-8/5}\ge e^T\). Such a \(k\)
+exists, \(P_1<e^T\), and \(e^T\le P_k<2^{3/5}e^T\).
+There is a prime in \([P_k,P_k(1+1/(10y))]\). Indeed, with
+\(z=P_k(1+1/(10y))\), the theorem of
+Baker, Harman and Pintz \cite{bhp} supplies a prime in
+\([z-z^{0.525},z]\) for large \(z\). The containment follows
+from \(z^{0.525}\le 2P_k^{0.525}<P_k/(10y)\):
+\(\log P_k\ge(\log y)^3\) gives this last strict inequality
+for all sufficiently large \(y\). Call this prime \(p\). We
+have \(\log p=T+O(1)\).
+
+For the ideal cutoff \(n^{3/8}\), division by \(p\) gives
+\[
+  \frac{n^{3/8}}p=(y+1/2)(p/P_k)^{-5/8}.
+\]
+The expression lies between \(y+1/3\) and \(y+1/2\).
+For the lower bound use \((1+v)^{-5/8}\ge1-5v/8\) for \(v\ge0\)
+and \(v\le1/(10y)\). For the original integer cutoff, put
+\(a=n^{1/4}\) and \(t=\lfloor a\rfloor\).
+We have \(D=\lfloor\sqrt{n/t}\rfloor\), since taking an integer
+part before a square root leaves its integer part unchanged.
+As \(t=a+O(1)\) and \(t\ge a/2\) for \(a\ge2\),
+\[
+ D=n^{3/8}(1+O(n^{-1/4}))+O(1).
+\]
+The error after division by \(p\) is \(O(yn^{-1/4}+1/p)=o(1)\),
+because \(n\ge p\ge \exp((\log y)^3)\). Thus
+\(y\le D/p<y+1\). We also have \(p>y+1\) and hence \(p^2>D\).
+The only odd prime divisor of \(n\) is \(p\). Formula
+\eqref{eq:positive-conv} now gives, without an asymptotic error,
+\[
+  B(D)-F_n(D)=\frac{(\log p)A(y)-B(y)}{p-1}\ge\frac1{p-1},
+\]
+since \(\log p\ge T\). Multiplying by \(D\) gives at least \(y\).
+Finally \(\log D\le\log p+\log(y+1)\ll1/A(y)\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exponent}]
+For large even \(n\), the elementary inequality
+\(n^3<(D(n)+1)^8\) gives \(n\le D(n)^3\).
+If \(\Theta<1\), Proposition~\ref{prop:uniform-stab} with \(L=3\)
+gives an upper bound \(1/b\) for the stated limsup at each
+\(0<b<1-\Theta\). Letting \(b\) increase to \(1-\Theta\)
+gives the required upper bound.
+
+Suppose that the limsup restricted to conductors \(2^kp\) is less
+than \(1/(1-\Theta)\), with the convention \(1/0=\infty\).
+Choose \(\kappa>1\) strictly between this restricted limsup
+and \(1/(1-\Theta)\). Such a choice is possible since the latter
+quantity is at least \(2\). The limsup assumption implies
+\(D\Delta_n(D)\le(\log D)^\kappa\) for all sufficiently large
+conductors in the restricted sequence. Applying
+Lemma~\ref{lem:sampling} to each large integer \(y\) with \(A(y)>0\)
+gives \(y\ll A(y)^{-\kappa}\), or
+\(A(y)\ll y^{-1/\kappa}\). For \(A(y)\le0\) the resulting
+one-sided upper bound is automatic. The same upper bound holds
+for all real \(y\ge1\), by taking integer parts and increasing
+the constant on a bounded initial interval. With \(b=1/\kappa\),
+Lemma~\ref{lem:one-sided} forbids zeta zeros of real part at least
+\(1/2\) strictly to the right of \(1-1/\kappa<\Theta\).
+There is such a zero by the definition of \(\Theta\) if \(\Theta>1/2\);
+if \(\Theta=1/2\), the functional equation and existence of zeros
+give one on the critical line. This contradiction includes the
+case \(\Theta=1\). Since the restricted sequence is a subsequence
+of the full sequence, the conclusions about both limsups follow.
+
+Finally Lemma~\ref{lem:one-sided} gives a constant \(c>0\) and
+arbitrarily large integers \(y\) with \(A(y)\ge c/\sqrt y\).
+Apply Lemma~\ref{lem:sampling}: the resulting conductors have
+\(D\Delta_n(D)\ge y\) and \(\log D\ll\sqrt y\). Hence the
+limsup of \(D\Delta_n(D)/(\log D)^2\) on this single-odd-prime
+subsequence is strictly positive.
+\end{proof}
+

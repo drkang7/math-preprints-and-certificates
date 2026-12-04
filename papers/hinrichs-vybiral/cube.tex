@@ -1,0 +1,92 @@
+
+\section{A nonnegative approximate eigenvector}
+Fix \(k,R,m_l,b_l\) as in Lemma~\ref{lem:mom}, and let \(0<p<1/2\). For each integer \(d\ge1\) form the group \(G_d=(\Z/2\Z)^D\), where \(D_l=m_ld\) and \(D=\sum_lD_l\). Divide the coordinates into blocks of sizes \(D_l\), and put weight \(b_l\) at the \(D_l\) unit vectors in block \(l\). Denote convolution by this signed measure by \(A\). Its total mass is \(d\mu_1\). For a single block, the reduction by Hamming weight gives the tridiagonal Krawtchouk matrix \cite[Section~4]{BCLTV18}. We use separate occupancies in the different blocks.
+
+\begin{proposition}\label{prop:cube}
+Let \(\gamma=2\sqrt{p(1-p)}\). For all sufficiently large \(d\) there is \(0\ne v\ge0\) on \(G_d\) such that
+\[
+ \frac{\|(A-d\gamma\mu_1)v\|_2}{\|v\|_2}
+       \le K_{k,R,p}\,d^{1/(2k+1)}.
+\]
+\end{proposition}
+\begin{proof}
+For a group element let \(r_l\) count the ones in block \(l\). The set with occupancy vector \(r=(r_1,\ldots,r_k)\) has cardinality \(s_r=\prod_l\binom{D_l}{r_l}\). Its indicator divided by \(\sqrt{s_r}\) is denoted by \(E_r\). These vectors are orthonormal for counting measure. If \(v=\sum_r v_r E_r\), counting neighbors gives
+\begin{equation}\label{eq:jacobi}
+ (Av)_r=\sum_l b_l\left[
+ \sqrt{(r_l+1)(D_l-r_l)}\,v_{r+e_l}
+ +\sqrt{r_l(D_l-r_l+1)}\,v_{r-e_l}\right],
+\end{equation}
+with boundary terms taken as zero. Indeed, at a fixed word with occupancy \(r\) there are \(D_l-r_l\) neighbors in \(r+e_l\). Multiplying their count by \(\sqrt{s_r/s_{r+e_l}}=\sqrt{(r_l+1)/(D_l-r_l)}\) gives the first coefficient whenever \(r_l<D_l\). For \(r_l>0\) the count in \(r-e_l\) is \(r_l\) and the class-size ratio is \((D_l-r_l+1)/r_l\). This gives the second coefficient.
+
+Set \(t=d^{-1/(2k+1)}\). Define \(X=(X_1,\ldots,X_k)\) at each \(r\) by
+\begin{equation}\label{eq:coords}
+ z_l=\frac{r_l}{D_l}-p
+      =\sum_{j=1}^k t^{2j} b_l^{2j}X_j .
+\end{equation}
+When \(r_l\) increases by one, Lemma~\ref{lem:dual} gives the displacement
+\begin{equation}\label{eq:delta}
+ \Delta_{lj}=t^{-2j}(W^{-1})_{jl}/D_l
+            =t^{2(k-j)+1}q_j(b_l).
+\end{equation}
+Choose a fixed smooth function \(\Phi:\R^k\to[0,1]\) of compact support, equal to one on an open box about zero. Such a function can be obtained by taking products of one-dimensional smooth cutoffs. The coefficients \(v_r=\Phi(X(r))\) and the basis functions \(E_r\) are nonnegative, so \(v\ge0\).
+
+All \(X(r)\) for which \(v_r\) or one of the neighboring values in \eqref{eq:jacobi} is nonzero lie in a fixed compact set \(K\), by \eqref{eq:delta}. On \(K\), \(z_l=O_{k,R,\Phi}(t^2)\) for every \(l\). In particular \(r_l,D_l-r_l\) there are both bounded below by a positive constant times \(D_l\) for all sufficiently large \(d\). Define \(F(z)=\sqrt{(p+z)(1-p-z)}\). Each root in \eqref{eq:jacobi} equals \(D_l F(z_l)+O_p(1)\) on \(K\). For the first root the difference between its square and \(r_l(D_l-r_l)\) is \(D_l-r_l\). For the second root the difference is \(r_l\). In either case division by the sum of the two roots yields the uniform bound. Replacing both coefficients therefore costs \(O_{k,R,p,\Phi}(1)\) pointwise.
+
+Fix \(X\in K\). For a real variable \(u\), let \(z_l(u)\), \(\Delta_l(u)\) be the right sides of \eqref{eq:coords}, \eqref{eq:delta} with \(t\) replaced by \(u\). Consider
+\[
+ G_l(u)=F(z_l(u))
+          \big[\Phi(X+\Delta_l(u))+\Phi(X-\Delta_l(u))\big].
+\]
+The coefficient of \(u^0\) is \(\gamma\Phi(X)\). At each degree \(1\le h<2k\) the coefficient is the value at \(b_l\) of one polynomial, independent of \(l\), with only the powers \(b_l^2,b_l^4,\ldots,b_l^h\) when \(h\) is even. At odd \(h\) the coefficient vanishes. Here is the degree count. In the Taylor polynomial of \(F\), a factor from \(z_l(u)\) has form \(u^{2j}b_l^{2j}X_j\). Its degree in \(b_l\) is positive, even, and equal to its degree in \(u\). In the Taylor polynomial of \(\Phi\) at \(X\), addition of the two evaluations eliminates monomials with an odd number of displacement factors. Every remaining nonconstant term contains an even number of such factors. The factor indexed by \(j\) is \(u^{2(k-j)+1}q_j(b_l)\), an odd polynomial in \(b_l\) with zero constant and degree at most its degree in \(u\). The product of an even number of these belongs to the even powers of \(b_l\), with zero constant when nonempty. Multiplication by the Taylor terms of \(F\) preserves these properties, and all coefficients involving \(X\) and derivatives of \(\Phi\) are independent of \(l\).
+
+For \(X\in K\), the coefficients of the polynomials \(z_l(u)\) and \(\Delta_l(u)\) are uniformly bounded. At sufficiently small \(|u|\), the arguments of \(F\) stay in a compact subinterval of its smooth domain. These bounds and the bounded derivatives of \(\Phi\) give a uniform bound for all derivatives of \(G_l\) through order \(2k\). Multiply the Taylor formulas by \(m_lb_l\) and sum. Equation~\eqref{eq:mom} cancels all the positive degrees below \(2k\), giving
+\[
+ \sum_l m_l b_l G_l(t)=\gamma\mu_1\Phi(X)+O_{k,R,p,\Phi}(t^{2k}).
+\]
+Since \(D_l=dm_l\), \eqref{eq:jacobi} now yields
+\begin{equation}\label{eq:point}
+ |((A-d\gamma\mu_1)v)_r|\le K'_{k,R,p,\Phi}(1+dt^{2k})
+                 =O_{k,R,p,\Phi}(d^{1/(2k+1)}).
+\end{equation}
+
+It remains to compare the number of possible output occupancies with the number of \(v_r\) of size one. Write \(B=\operatorname{diag}(m_l)W\) and \(h_j=d t^{2j}\). The inverse of \eqref{eq:coords} has the form
+\(r=r_*+ B\operatorname{diag}(h_j)X\), where \(r_*=(pD_l)_l\). Every \(h_j\) tends to infinity, including \(h_k=d^{1/(2k+1)}\).
+Fix a box \([-L_0,L_0]^k\) containing \(K\) and an inner box \([-a,a]^k\), \(a>0\), on which \(\Phi=1\). Under \(r\mapsto B^{-1}(r-r_*)\), the unit lattice cubes centered at \(r\in\Z^k\) tile \(\R^k\), with a fixed cell volume \(v_0>0\) and a common diameter \(M<\infty\). Cells centered in the outer box with side lengths \(2L_0h_j\) fit inside the box with side lengths \(2L_0h_j+2M\), so their number is \(O(\prod_j h_j)\). Every point in the inner box with side lengths \(2a h_j-2M\) belongs to a cell centered in the box with side lengths \(2a h_j\), apart from boundaries of measure zero. Dividing the volume of the smaller box by \(v_0\) gives at least \(c\prod_j h_j\) centers in the inner box for large \(d\). All such centers are admissible occupancies since \(r_l/D_l=p+O(t^2)\). It follows that \(\|v\|_2^2=\sum_r v_r^2\ge c\prod_j h_j\), whereas the number of possibly nonzero coordinates in \eqref{eq:point} is \(O(\prod_j h_j)\). Squaring \eqref{eq:point}, summing, and dividing by \(\|v\|_2^2\) proves the proposition.
+\end{proof}
+
+\section{Transfer to the integer lattice}
+\begin{lemma}\label{lem:lift}
+Let \(G=(\Z/2\Z)^D\), let \(0\ne v\ge0\) on \(G\), and let \(a\) be a real filter on \(G\) supported at zero and the coordinate vectors. For any \(\delta>0\) there are finitely supported sequences \(g\ge0\), \(b\) on \(\Z\) such that \(b\) has the same multiset of nonzero coefficients as \(a\) and
+\[
+ \frac{\|b*g\|_2^2}{\|g\|_2^2}
+ \le \frac{\|a*v\|_2^2}{\|v\|_2^2}+\delta.
+\]
+\end{lemma}
+\begin{proof}
+Choose an even integer \(L\). Extend \(v\) to \(\Z^D\) by coordinate parity and truncate the extension to \(\{0,\ldots,L-1\}^D\), obtaining \(v_L\). Lift \(a\) to the integer vectors \(0,e_1,\ldots,e_D\), obtaining \(\tilde a\). There are exactly \((L/2)^D\) representatives of each parity class in the input box, so \(\|v_L\|_2^2=(L/2)^D\|v\|_2^2\).
+At \(x\in\{1,\ldots,L-1\}^D\) all inputs used by convolution lie in the box, hence \((\tilde a*v_L)(x)=(a*v)(x\bmod 2)\).
+The output is supported in \(\{0,\ldots,L\}^D\).
+To compare its squared norm with \((L/2)^D\|a*v\|_2^2\), sum the squared periodic convolution over the same input box used for \(v_L\). The two sums agree on the interior above, and every term appearing in the two boundary sums has absolute value at most \(\|a\|_1^2\|v\|_\infty^2\).
+The absolute difference is at most \(2\|a\|_1^2\|v\|_\infty^2((L+1)^D-(L-1)^D)\). At fixed \(D,a,v\), division by \(\|v_L\|_2^2\) makes this bound tend to zero as \(L\) tends to infinity through even integers.
+Choose \(L\) so that it is at most \(\delta\). The homomorphism
+\[
+  \Z^D\longrightarrow\Z,\qquad
+ x\longmapsto \sum_{i=1}^D x_i (L+1)^{i-1}
+\]
+is injective on \(\{0,\ldots,L\}^D\) by uniqueness of base-\((L+1)\) digits. All inputs and all possible sums of their indices lie in this box. Pushing the two sequences forward thus gives the claimed \(b,g\) with exactly the same squared norms as on \(\Z^D\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+On \(G_d\), subtract \(d\gamma\mu_1\eunit\) from the measure giving \(A\) and divide by \(d(1-\gamma)\mu_1\). The denominator is positive since \(p<1/2\), and the resulting filter has coefficient sum one, with \(1+dM\) nonzero coefficients, where \(M=\sum_l m_l\). Its negative mass is
+\[
+ u=\frac{\sum_{b_l<0}m_l|b_l|+\gamma\mu_1}{(1-\gamma)\mu_1}.
+\]
+Given \(k,\eta\), choose \(R\) so that \(\sum_{b_l<0}m_l|b_l|/\mu_1<\eta/4\), using Lemma~\ref{lem:mom}. Choose \(p>0\) so that \(\gamma<\min(1/2,\eta/4)\). These inequalities give \(u\le\eta\).
+Put \(\sigma=4k/(2k+1)\). Squaring the estimate in Proposition~\ref{prop:cube} and dividing by the square of the total mass gives a ratio \(O_{k,\eta}(d^{-\sigma})\). Apply Lemma~\ref{lem:lift} with \(\delta=d^{-\sigma}\).
+
+For a prescribed large \(n\), take \(d=\lfloor(n-1)/M\rfloor\) and \(r=n-1-dM\). Then \(0\le r<M\) and \(d\) is comparable to \(n\) at fixed \(k,\eta\). If \(r>0\), multiply the integer filter by \(1-r/d>0\), and put one coefficient \(1/d\) at each of \(r\) previously unused indices. Its sum returns to one, its negative mass decreases, and it now has exactly \(n\) nonzero coefficients. By the triangle inequality and translation invariance of \(\|g\|_2\), the new unsquared norm ratio is at most the previous ratio plus \(r/d\).
+Since \(r/d=O_{k,\eta}(d^{-1})\), squaring preserves \eqref{eq:rate}.
+For \(k=1\), the only negative coefficient in the cube filter is at zero, and the transfer and padding add no negative coefficients.
+Finally, \(4k/(2k+1)=2-2/(2k+1)\). Choosing \(k\) so that \(2/(2k+1)\le\eps\) proves the last assertion.
+\end{proof}
+

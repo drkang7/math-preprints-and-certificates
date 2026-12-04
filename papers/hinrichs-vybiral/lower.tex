@@ -1,0 +1,158 @@
+\section{Negative masses tending to zero}\label{sec:negative-masses}
+\begin{proof}[Proof of \eqref{eq:uniform}]
+The bound \(1/n\) follows from \(C_n(0)=1/n\). Write \(d=n-1\), \(p=\eta^2/64\), and \(r_*=dp\). If \(r_*<64\), then \(n\eta^2\le 2d\eta^2<8192\), and hence
+\[
+ 1/n\le 8192^{1/3} n^{-4/3}\eta^{-2/3}.
+\]
+Suppose now that \(r_*\ge64\).
+On the cube with \(d\) coordinate vectors, give each flip weight one, and write \(A\) for this adjacency operator. Put \(B=d\sqrt{p(1-p)}\), \(r_0=\lfloor r_*\rfloor\), and \(w=\lfloor r_*^{1/3}\rfloor\). In the normalized occupancy basis of \eqref{eq:jacobi}, define
+\[
+ v_r=\phi((r-r_0)/w),\qquad
+ \phi(s)=\big(\max\{0,1-s^2\}\big)^2 .
+\]
+Since \(p\le1/64\), \(w+3\le r_*/2\), and \(r_*\ge64\), the support and its neighboring occupancies lie strictly between \(0\) and \(d\). At least \(w\) integers satisfy \(|r-r_0|\le w/2\), and at each of them \(v_r\ge9/16\). Thus \(\|v\|_2\ge(9/16)\sqrt w\).
+Write \(b_r=\sqrt{(r+1)(d-r)}\). The derivative of \(s(d-s)\) has absolute value at most \(d\) on \([0,d]\). Hence for \(|r-r_0|\le w+2\) the difference of \(b_r^2\) and \(B^2=r_*(d-r_*)\) has magnitude at most \(d(w+4)\). Division by \(b_r+B\ge B\) gives \(|b_r-B|\le 2(w+4)/\sqrt p\).
+The derivative of \(\phi\) equals \(-4s+4s^3\) for \(|s|\le1\) and zero outside. It is continuous and has Lipschitz constant eight, since the derivative of the inner cubic has absolute value at most eight. Subtract the integrals of \(\phi'\) over consecutive intervals of length \(1/w\) to get \(|v_{r+1}-2v_r+v_{r-1}|\le8/w^2\).
+At the at most \(2w+3\) possible output occupancies we therefore have
+\[
+ \begin{split}
+  |((A-2B)v)_r|
+  &\le |b_{r-1}-B|\,v_{r-1}+|b_r-B|\,v_{r+1}
+      +B|v_{r-1}-2v_r+v_{r+1}|\\
+  &\le 4(w+4)/\sqrt p+8d\sqrt p/w^2.
+ \end{split}
+\]
+The floor defining \(w\) gives \(\tfrac12r_*^{1/3}\le w\le r_*^{1/3}\). Both terms in the last line are \(O(r_*^{1/3}/\sqrt p)\) with absolute constants. Dividing the resulting \(\ell^2\) bound by \(\|v\|_2\) preserves this order.
+The filter \(A-2B\) has mass \(d-2B\ge3d/4\). Normalizing by its mass leaves one negative coefficient of magnitude \(2B/(d-2B)\le\eta/3\). Its squared norm ratio is bounded by an absolute constant times
+\[
+ \frac{r_*^{2/3}}{d^2p}=d^{-4/3}p^{-1/3}.
+\]
+Lemma~\ref{lem:lift} transfers the bound to \(\Z\) with additive tolerance \(d^{-4/3}p^{-1/3}\). Since \(p=\eta^2/64\) and \(n\le2d\), this proves \eqref{eq:uniform}.
+\end{proof}
+
+We work on an arbitrary countable abelian group with counting measure. Normalize \(\|g\|_2=1\), and let \(g\ge0\). The constraint that all the vectors are translates has the following consequence.
+\begin{proposition}\label{prop:star}
+Let \(P=\sum_{i=1}^{s_0} w_i\tau_{t_i}g\), where \(s_0\ge1\) and \(w_i>0\). Put \(q=\|P\|_2^2\), \(s=\sum_iw_i^2\), \(M=\max_i w_i\). For every \(y\),
+\begin{equation}\label{eq:star}
+ \langle\tau_y g,P\rangle\le M+2\sqrt{q-s}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Translating every \(t_i\) by \(-y\) reduces to \(y=0\) while preserving \(s\) and \(q\). Consider the directed edges from \(z\) to \(z+t_i\), with costs \(w_i g(z)g(z+t_i)\). Their total cost is \(\langle g,P\rangle\).
+At each source keep an index maximizing \(w_i g(z+t_i)\). At each target \(z\) keep an incoming index maximizing \(w_i g(z-t_i)\). Break each tie by the index order.
+The edges accepted by both rules have at most one edge at each source and at each target. Since \(2g(z)g(z+t_i)\le g(z)^2+g(z+t_i)^2\), their total cost is at most \(M\|g\|_2^2=M\).
+
+For nonnegative numbers \(u_i\) put \(U=\sum_i u_i\) and \(v=\max_i u_i\). Then
+\[
+ (U-v)^2\le U^2-\sum_i u_i^2,
+\]
+since \(\sum_i u_i^2\le Uv\le2Uv-v^2\).
+For the source rule take \(u_i=w_i g(z+t_i)\), and apply Cauchy--Schwarz after multiplying \(U-v\) by \(g(z)\) and summing in \(z\). The squared discarded cost is at most
+\(\sum_z(U^2-\sum_i u_i^2)=q-s\). In fact \(\sum_z\sum_i u_i^2=s\), and the norm squared of the sum with \(+t_i\) equals \(q\) because \(\sum_z g(z)g(z+h)\) is even in \(h\). For the target rule take \(u_i=w_i g(z-t_i)\). In this case \(\sum_z U^2=q\) by definition, which gives the same bound for the squared discarded cost.
+Every rejected edge fails at least one rule. Its nonnegative cost is counted in one or both discarded sums. Adding the three estimates proves \eqref{eq:star}. All sums converge, since each individual edge family has total cost at most \(w_i\|g\|_2^2\).
+\end{proof}
+
+For pairwise orthogonal translates, \(q=s\). In particular, with seven weights all equal to one, the sum of the seven correlations with any further translate is at most one. In Vyb\'iral's configuration \cite[(11)]{V26}, the seven leaf translates would have to be orthogonal, while each center--leaf correlation is \(9/35\). Their sum \(9/5\) violates \eqref{eq:star}. Thus no nonnegative translation factor on any countable abelian group realizes this particular Gram matrix.
+
+The best universal coefficient of \(\sqrt{q-s}\) in \eqref{eq:star} is at least \(\sqrt2\). On \((\Z/2\Z)^d\) take \(S\) to be the coordinate vectors, \(w_i=1/d\), \(A=\one_S\), and \(g=(\delta_0+hA/\sqrt d)/\sqrt{1+h^2}\) with \(h>0\). A zero-sum pair uses the same index twice. A zero-sum quadruple uses one index four times or two distinct indices twice each. Hence \(A^{*2}(0)=d\) and \(A^{*4}(0)=d+6\binom d2=3d^2-2d\). The odd moments through degree three vanish by parity. Expanding yields
+\[
+ \langle g,P\rangle=\frac{2h}{\sqrt d(1+h^2)},\qquad
+ q-s=\frac{2h^2(1-1/d)}{d(1+h^2)},\qquad M=\frac1d.
+\]
+Sending \(d\to\infty\) and then \(h\downarrow0\) makes
+\((\langle g,P\rangle-M)/\sqrt{q-s}\) tend to \(\sqrt2\).
+
+\begin{proof}[Proof of the lower estimate in Theorem~\ref{thm:critical}]
+Take an admissible pair with \(n\ge1\), normalize \(g\) to unit norm,
+and put \(E=\|a*g\|_2^2\), \(u=u(a)\) and \(h=1+u\).
+Write \(a*g=P-N\), with \(P\) and \(N\) the sums over positive and negative coefficients, using their magnitudes in both sums.
+Let \(q,s,M\) have the meanings in Proposition~\ref{prop:star}, for the positive terms of \(a\). Their sum is \(1+u\). Pad their list with zero weights to have length \(n\). Nonnegative inner products imply \(q\ge s\), and
+\[
+ s\ge (1+u)^2/n,\qquad
+ M\le(1+u)/n+\sqrt{s-(1+u)^2/n}.
+\]
+The second estimate follows by subtracting the mean from every weight and bounding the absolute value of one coordinate by the Euclidean norm of the centered list. By \eqref{eq:star} and Cauchy--Schwarz in \(\R^2\),
+\[
+ \langle\tau_y g,P\rangle
+ \le \frac{1+u}{n}+\sqrt{5}\sqrt{q-(1+u)^2/n}
+ \qquad\text{for all }y.
+\]
+Put \(z=\sqrt{nq}/h\), \(e=\sqrt{nE}/h\), and \(v=\sqrt n\,u/h\).
+The lower bound on \(s\) gives \(z\ge1\).
+The triangle inequality gives \(z\le v+e\) since \(\|N\|_2\le u\).
+In \(q=\langle P,N\rangle+\langle P,P-N\rangle\), the first term is
+at most \(u\) times the preceding bound on a single correlation. The
+second is at most \(\sqrt{qE}\). Multiplying by \(n/h^2\) gives
+\begin{equation}\label{eq:scaled-star}
+ z^2\le \frac{v}{\sqrt n}+\sqrt5\,v\sqrt{z^2-1}+ze .
+\end{equation}
+Write \(L=\sqrt5/2\). We claim that \(e\ge1-v/L-v/\sqrt n\).
+If \(v\ge L\), the right-hand side is nonpositive. If \(v<L\) and
+\(z\ge L\), then \(e\ge L-v=L(1-v/L)\ge1-v/L\).
+For the remaining case \(1\le z<L\), use
+\[
+ 4z^4-25(z^2-1)=(5-4z^2)(5-z^2)\ge0
+\]
+to get \(\sqrt{z^2-1}/z^2\le2/5\). Dividing the bound for \(z^2\)
+by \(z^2\) gives \(1\le v/\sqrt n+2v/\sqrt5+e\), proving the claim.
+Multiply by \(h\). The identities \(hv/\sqrt n=u\) and \(h-u=1\)
+give \(\sqrt{nE}\ge1-2\sqrt n\,u/\sqrt5\). Since \(E\ge0\)
+and \(u\le\eta\), taking the positive part, squaring and dividing
+by \(n\) gives the stated bound for each pair. Taking the infimum
+proves the result.
+\end{proof}
+
+\begin{corollary}\label{cor:plateau}
+If \(n\ge2\) and \(0\le\eta\le1/(2\sqrt{n(n-1)})\), then \(C_n(\eta)=1/n\).
+\end{corollary}
+\begin{proof}
+Keep the unit normalization of \(g\). For \(u=0\), expansion of the
+squared norm gives \(E\ge1/n\). For \(u>0\), let \(m\) and \(k\)
+count the positive and negative coefficients. Then \(m,k\ge1\) and
+\(m+k=n\). The positive weights \(w\) sum to \(h=1+u\). Since
+\(w-(h/m)\mathbf 1\) is orthogonal to \(\mathbf 1\), its inner product
+with \(e_j-\mathbf 1/m\) equals \(w_j-h/m\). Cauchy--Schwarz gives
+\[
+ M\le h/m+\sqrt{1-1/m}\,\sqrt{s-h^2/m}.
+\]
+Insert this in \eqref{eq:star} and apply Cauchy--Schwarz to the two
+square roots to obtain
+\[
+ \langle \tau_y g,P\rangle
+ \le h/m+\sqrt{5-1/m}\,\sqrt{q-h^2/m}.
+\]
+Thus \(\langle N,P\rangle\) is at most \(u\) times this bound.
+The \(k\) summands of \(N\) have nonnegative inner products, and their
+weights sum to \(u\), so \(\|N\|_2^2\ge u^2/k\). Put \(b=q-h^2/m\ge0\).
+Expanding \(E=\|P-N\|_2^2\), then using
+\((\sqrt b-u\sqrt{5-1/m})^2\ge0\), yields
+\[
+ \begin{aligned}
+ E&\ge \frac{h^2-2uh}{m}+b-2u\sqrt{5-1/m}\sqrt b+\frac{u^2}{k}\\
+  &\ge \frac1m-\left(5-\frac1k\right)u^2 .
+ \end{aligned}
+\]
+The last line uses \(h^2-2uh=1-u^2\). Since
+\(4k^2-5k+1=(4k-1)(k-1)\ge0\) and \(m\le n-1\), one has
+\((5-1/k)m\le4k(n-1)\). Thus the assumed bound
+\(u^2\le1/(4n(n-1))\) gives
+\((5-1/k)u^2\le k/(mn)=1/m-1/n\), proving \(E\ge1/n\).
+For the opposite bound take \(g=\delta_0\) and assign weight \(1/n\)
+at each of \(n\) distinct sites. This pair has \(u=0\) and \(E=1/n\).
+\end{proof}
+
+At fixed \(n\) and fixed \(\eta\), positivity gives a lower bound even when Theorem~\ref{thm:critical} does not apply.
+\begin{proposition}\label{prop:exp}
+For \(n\ge1\) and \(\eta\ge0\),
+\[
+ C_n(\eta)\ge \tfrac14\bigl(4\pi(1+2\eta)\bigr)^{1-n}.
+\]
+\end{proposition}
+\begin{proof}
+Put \(t=1/[2(1+2\eta)]\), and view the circle as \([-\pi,\pi]\) with endpoints identified and normalized Lebesgue measure \(dm\). For an admissible \(g\), let \(d\nu=|\widehat g|^2dm/\|g\|_2^2\), where \(\widehat g(\theta)=\sum_x g(x)e^{ix\theta}\). Character orthogonality shows that \(\nu\) is a probability measure and all its Fourier coefficients are nonnegative, since they are autocorrelations of \(g\).
+The \(2\pi\)-periodic function \(b(\theta)=(1-|\theta|/t)_+\) on this interval has Fourier coefficients \(t/(2\pi)\) at zero and \((1-\cos jt)/(\pi t j^2)\) for \(j\ne0\), by integration of the cosine on \([0,t]\). The resulting series is absolutely convergent and equals \(b\) (for example, by uniqueness of Fourier coefficients for continuous functions). List the nodes of \(a\) as \(x_1,\ldots,x_n\), and set \(H(\theta)=\prod_{j=2}^n b((x_j-x_1)\theta)\), taking the empty product to be one. Its absolutely convergent Fourier series has nonnegative coefficients, and its constant coefficient is at least \((t/(2\pi))^{n-1}\), by retaining the constant term from each factor. Therefore \(\int H\,d\nu\ge(t/(2\pi))^{n-1}\).
+Whenever \(H>0\), every relative phase satisfies \(|e^{i(x_j-x_1)\theta}-1|\le t\). Since \(\|a\|_1=1+2u(a)\le1+2\eta\) and \(\sum a=1\), this implies
+\(|\widehat a(\theta)|\ge1-t(1+2\eta)=1/2\).
+As \(0\le H\le1\), \(|\widehat a|^2\ge H/4\) everywhere. Integrating and using character orthogonality again gives the asserted bound.
+\end{proof}
+

@@ -1,0 +1,97 @@
+\section{Independent choices of local fiber orientation}
+\label{sec:oriented-fibers}
+Use coordinates \((t,z,v)\) on \(K^9\), with \(z,v\in K^4\), and
+let \(A\) be the \(t=1\) layer of the cap of
+Section~\ref{sec:cap-local}. The forty occupied \(z\)-addresses of each
+outer layer form a set \(Z\) consisting of the vectors with one or three
+nonzero entries. Let \(\mathcal F\) consist of the local \(v\)-fibers
+from both outer layers and all their images under signed permutations of
+the four \(v\)-coordinates. This is a set of 30 distinct caps, six of
+size 16 and twenty-four of size 12.
+
+\input{proofs/line-equations}
+
+\subsection{The independent fiber bound}
+
+\begin{theorem}\label{thm:oriented}
+Choose, independently for each \(z\in Z\), a set \(F_z\in\mathcal F\)
+and a vector \(s_z\in K^4\). Suppose the \(t=-1\) layer consists of the
+points \((z,v)\) with \(z\in Z\) and \(v\in F_z+s_z\). Every cap
+with this layer and with \(t=1\) layer \(A\) has at most 1104 points,
+even when its \(t=0\) layer is unrestricted. Every cap attaining
+equality is affinely equivalent to Holden's cap \(S\).
+\end{theorem}
+
+\begin{proof}
+In a zero-sum triple, equality of two addresses forces equality of all
+three. Such a triple lies in one translated fiber, which is a cap.
+For a triple of distinct addresses \(x,y,z\in Z\) with \(x+y+z=0\),
+the condition on the outer layer is equivalent to
+\[
+ -(s_x+s_y+s_z)\notin F_x+F_y+F_z.
+\]
+There are \(\binom{32}{3}=4960\) unordered triples with repetitions
+in \(\mathcal F\). Direct addition of their vectors gives \(K^4\) for
+4888 of them and \(K^4\setminus\{0\}\) for the other 72.
+Thus the admissible label triples are exactly those 72, and every
+accepted address triple must satisfy \(s_x+s_y+s_z=0\).
+The address set is the odd-support set for \(d=4\).
+Proposition~\ref{prop:odd} therefore gives \(s_z=Lz+b\) for a linear
+map \(L:K^4\to K^4\) and \(b\in K^4\). The 112 address lines give
+an incidence matrix of rank \(40-4-1=35\).
+An affine change \((t,z,v)\mapsto(t,z,v+(t-1)c)\), with \(c\) chosen
+to remove \(b\) at \(t=-1\), fixes \(A\) and translates the middle layer.
+We may take \(b=0\).
+
+Generate the fibers from the input coordinates and the 384 signed
+coordinate permutations. Enumerate label assignments to \(Z\)
+by maintaining a subset of \(\mathcal F\) at every address.
+For each address triple remove every label at any one of its addresses
+which has no extension to a permitted triple in the current domains of
+the other two addresses. Iterate until no change occurs. If some
+domain is empty, this branch has no completion. Otherwise, when some
+domain is nonsingleton, choose one such address and branch over all
+labels remaining at that address. Each deletion removes only inconsistent
+labels, and the branches partition the remaining completions.
+The enumeration gives 144 assignments. In all 144, the label is constant on each of
+the five address types (one nonzero entry, or a prescribed zero entry
+among three nonzero entries). Each yields exactly 512 outer points.
+The verifier performs this enumeration, evaluates all triple sums, and
+checks the rank directly by elimination.
+
+For the final shears, the group of simultaneous coordinate permutations
+on \(z\) and signed coordinate permutations on \(v\) preserving \(A\)
+acts on these 144 assignments through eight permutations. Their orbits
+number 34. For each representative matrix of fiber labels, enumerate
+the \(3^{16}\) possible \(L\). Independent sign changes on the four
+\(z\)-coordinates preserve \(A\) and the unshifted moving layer,
+since signs preserve each of the five address types. Thus changing
+the sign of any column of \(L\) gives an equivalent problem.
+There are \(1+(3^4-1)/2=41\) column representatives, including zero,
+so there are \(41^4=2825761\) normalized matrices in each case. To
+test them, assign columns of \(L\) in order. As soon as all columns
+in the support of \(z\) have been assigned, \(Lz\) is determined.
+For every point \(w\in\{z\}\times(F_z+Lz)\), discard the middle
+points \(-a-w\) for all \(a\in A\). Every continuation of the current
+columns must discard these same points. A branch with fewer than 80
+surviving positions can therefore be closed. At depth four the
+surviving positions are exactly those compatible with the two outer
+layers.
+Exactly two combinations of an orbit representative and a shear leave
+80 or more points. Both shears are zero and both sets have size 92.
+In each set there are 72 lines. The numbers of points incident with
+one, three, four and ten lines are respectively 48, 32, 8 and 4.
+Any twelve removed points meet at most \(4\cdot10+8\cdot4=72\)
+lines counting multiplicities, with equality only for the twelve
+points of degree at least four. These twelve points meet each line
+once. Fewer than twelve cannot meet all lines. The largest middle
+therefore has size 80 and is uniquely determined by the outer pair.
+The resulting two normalized 1104-point caps are \(S\) and its image
+under the linear map which fixes \(t\), reverses the order of the four
+\(z\)-coordinates and has the following columns on the \(v\)-coordinates,
+\[
+ (0,0,2,2),\quad(0,0,1,2),\quad(1,2,0,0),\quad(1,1,0,0).
+\]
+The checker verifies invertibility and both equalities of point sets.
+All preceding normalizations came from affine coordinate changes.
+\end{proof}

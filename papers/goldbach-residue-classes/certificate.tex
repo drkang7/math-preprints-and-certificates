@@ -1,0 +1,126 @@
+\section{An explicit test and its certificate}\label{sec:certificate}
+
+The command \texttt{python verify.py} uses the Python standard
+library. It checks the rational ramp matrix in Theorem~\ref{thm:subunit-certified}
+twice. The first program uses centered affine basis functions, Bernstein
+coefficients and leading principal minors. The second uses local
+coordinates \(1,(x-t_j)/\Delta_j\), tests the interior extremum of
+each concave boundary quadratic, and certifies both spectral
+inequalities by exact integer congruences. A decimal calculation
+only proposes the change of basis, whose invertibility and strict
+diagonal dominance the code then proves by integer arithmetic.
+The same command enumerates the 1515 small classes in
+Theorem~\ref{thm:effective-all} and the 24505 small classes used
+in Theorem~\ref{thm:second-extremum}. It enumerates another 392945
+classes in Theorem~\ref{thm:third-extremum} and checks the strict
+ordering of the five largest values. For the intermediate moduli
+these theorems invoke the published verification of
+\cite{OHPbounded}. Their use of that external result is specified
+by the composite-half construction in each proof.
+
+\begin{proposition}\label{prop:rank-two}
+Two fixed weights in Proposition~\ref{prop:kernel} give the
+explicit upper constant \(37481337/25000000<3/2\).
+\end{proposition}
+\begin{proof}
+Take \(w_0=g,\ w_1=tg\), and set
+\(M=\left(\begin{smallmatrix}\lambda&-1\\-1&0\end{smallmatrix}\right)\).
+The pair kernel is \((\lambda-t-u)g(t)g(u)\), with the required
+sign whenever \(g\ge0\).
+Use \(g(t)=t^{-1/5}(1-t)^{12}(1+3t)^2\) on \(0<t<1\),
+\(\lambda=13/40\), \(d=7\), and
+\[
+ V=\begin{pmatrix}1/d+\lambda^2d/4&-\lambda d/2\\
+                         -\lambda d/2&d\end{pmatrix}.
+\]
+Both \(V+M,V-M\) have determinant zero and positive bottom diagonal
+entry \(d\), hence are positive semidefinite. The nonsmooth endpoint
+of \(g\) can be reached from the preceding smooth case. Multiply by
+a smooth cutoff vanishing below \(\epsilon\), equal to one above
+\(2\epsilon\), and with derivative \(O(1/\epsilon)\). On the affected
+interval \(g=O(t^{-1/5})\), \(g'=O(t^{-6/5})\). Thus the squared
+energy \(\int_0^1 t^2|(g-g_\epsilon)'(t)|^2dt\) is
+\(O(\epsilon^{3/5})\), and its zeroth and first moments tend to zero
+for the difference. The factor \(tg\) obeys the same convergence.
+A cutoff within distance \(2\epsilon\) of one gives convergence by
+the twelfth-order vanishing there. For any such difference \(h\),
+integration by parts and Mellin Plancherel give
+\[
+ \frac1{2\pi}\int_{\mathbb R}|\rho\widehat h(\rho)|^2d\tau
+                 =\int_0^1 t^2|h'(t)|^2dt,\qquad \rho=1/2+i\tau .
+\]
+The boundary terms vanish since \(t^{1/2}g(t)\to0\) at zero.
+Since \((2\pi)^{-1}\int|\rho|^{-2}d\tau=1\), Cauchy's inequality
+also bounds the unweighted \(L^1(d\tau/(2\pi))\) norm of
+\(\widehat h(\rho)\) by the square root of this energy. Both components
+of \(K\) therefore converge in this \(L^1\) norm, and the moments
+converge by direct integration. Formula \eqref{eq:linnik-opt} follows
+for the indicated nonsmooth positive weight by passage to the limit.
+
+Write \(K_j(s)=\int_0^1 t^{s-1}w_j(t)\,dt\) and \(v_j=K_j(1)\).
+We give details of the rational certificate. Put
+\(B(z)=12!/\prod_{k=0}^{12}(z+k)\). The Mellin integrals of the two
+weights are \(K_j(s)=B(s+j-1/5)+6B(s+j+4/5)+9B(s+j+9/5)\), by
+twelve integrations by parts in the beta integral.
+The means are
+\[
+ v_0=\frac{36651611328125}{172561539923136},\qquad
+ v_1=\frac{171600341796875}{10224271240445808}.
+\]
+Writing \(u=10\tau\), the squared integrand in \(I(V,w)\) equals
+\[
+ (12!\,10^{13})^2\,
+ \frac{131776478394560064+447934617140288u^2+
+                347285439232u^4+57948416u^6}
+      {44800\prod_{k=0}^{15}((3+10k)^2+u^2)}.
+\]
+To derive it take the common denominator
+\(\prod_{k=0}^{15}(3+10k+iu)\) in \(K_0,K_1\) and use
+\(K^*VK=|K_0|^2/d+d|\lambda K_0/2-K_1|^2\).
+The supplied integer verifier performs this polynomial multiplication.
+Every numerator coefficient is positive. Partition \(0\le\tau\le32\)
+into \(256000\) equal intervals. Evaluate the numerator at each right
+endpoint, the denominator at its left endpoint, and bound the square
+root upward in units \(2^{-64}\) by integer square root. For \(\tau>32\)
+one has \(|K_j|\le16\cdot12!\tau^{-13}\) from the three beta products,
+so the integral of \(\sqrt{K^*VK}\) over this positive tail is at most
+\(80\cdot12!/(12\cdot32^{12})\). Evenness gives the full normalized
+integral on division of the positive half-integral by \(\pi\).
+The verifier bounds \(\pi\) below with the alternating arctangent series
+in \(16\arctan(1/5)-4\arctan(1/239)\). Substitution in
+\eqref{eq:linnik-opt} and outward rational rounding give
+\(37481337/25000000<3/2\), as asserted.
+\end{proof}
+
+\begin{proposition}[Rectangular tests]\label{prop:linnik-rectangle}
+Consider independent scalar estimates by the spectral triangle inequality
+for two nonnegative weights supported respectively in \((0,A)\),
+\((0,B)\). The bound obtained for the sum of the primes from the
+corresponding rectangular test has normalized constant at least
+\((A+B)/\sqrt{AB}\ge2\). The value two is attained in the limiting
+weight class by the symmetric pair \(g(t)=\log(1/t)\) on \((0,1)\).
+\end{proposition}
+\begin{proof}
+For a smooth weight \(g\) of compact support in \((0,1)\) let \(K\)
+denote its Mellin transform. Fourier inversion at the endpoint gives
+\((2\pi)^{-1}\int_{\mathbb R}K(\rho)\,d\tau=0\), with \(\rho=1/2+i\tau\).
+Integrating the inverse Mellin formula over \(0<t<1\) gives
+\[
+ K(1)=\frac1{2\pi}\int_{\mathbb R}\frac{K(\rho)}{1-\rho}\,d\tau
+     =\frac1{2\pi}\int_{\mathbb R}K(\rho)\frac{\rho}{1-\rho}\,d\tau.
+\]
+The exchange is absolute since \(K(\rho)\) decreases rapidly and
+\(t^{-1/2}\) is integrable on the given interval. Since
+\(|\rho|=|1-\rho|\), we have \(I_g=(2\pi)^{-1}\int|K(\rho)|d\tau
+\ge |K(1)|\). For support \((0,A)\), dilation gives
+\(I_g\ge |K(1)|/\sqrt A\), since the first Mellin moment scales by
+\(A\) and the absolute spectral integral by \(\sqrt A\).
+In a rectangle use scalar bounds for the two character sums and Cauchy's
+inequality across characters. The ratio of the resulting error constant
+to the product of the two main moments is
+\(I_gI_h/(K_g(1)K_h(1))\ge1/\sqrt{AB}\); the sum of the two prime
+bounds is \((A+B)x\). Finally \(K(s)=1/s^2\) for the stated logarithm,
+and \(I_g=(2\pi)^{-1}\int|\rho|^{-2}d\tau=1=K(1)\).
+The smooth approximation follows from the squared-energy argument above
+at zero and one, proving the assertion.
+\end{proof}

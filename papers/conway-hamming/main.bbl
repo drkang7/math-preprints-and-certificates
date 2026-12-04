@@ -1,0 +1,31 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{bvls}
+Elwyn~R. Berlekamp, Jacobus~H. van Lint, and Johan~J. Seidel, \emph{A strongly
+  regular graph derived from the perfect ternary {Golay} code}, A Survey of
+  Combinatorial Theory (J.~N. Srivastava et~al., eds.), North-Holland,
+  Amsterdam, 1973, pp.~25--30.
+
+\bibitem{witt}
+T.~Beth, D.~Jungnickel, and H.~Lenz, \emph{Witt designs and {Mathieu} groups},
+  Design Theory, Volume I, Cambridge University Press, 2 ed., 1999, Chapter IV,
+  \href{https://doi.org/10.1017/CBO9780511549533.004}{doi:10.1017/CBO9780511549533.004},
+  pp.~234--276.
+
+\bibitem{conway}
+John~H. Conway, \emph{Five \$1,000 problems (update 2017)}, 2017, Problem 2,
+  \url{https://oeis.org/A248380/a248380.pdf}.
+
+\bibitem{guseinov}
+Elmar Guseinov, \emph{Five new results on {Conway}'s 99-graph problem}, 2023,
+  Figshare, version 2, July 24, 2023,
+  \url{https://doi.org/10.6084/m9.figshare.23732622.v2}.
+
+\end{thebibliography}

@@ -1,0 +1,108 @@
+\section{Counting squares at a grid}\label{sec:gridcount}
+Write \(g\) for the number of induced \(3\times3\) rook graphs, called
+grids.  For a triangle \(T\), let \(r_T\) be the number of grids containing
+it.  For a point \(p\), let \(D_p\) be the graph on its seven triangles,
+two being joined when they lie in a common grid.  Write \(e_p\) for
+its number of edges.  A nonedge in a grid determines the grid: take
+its two common neighbours to complete a square; the unique triangle
+tips on its four sides are four further grid points; two tips at
+adjacent sides have the corner there and the missing ninth point as
+their two common neighbours.  Thus two distinct grids intersect in
+the empty set, a single point or a full triangle.  In particular
+\(D_p\) is simple, \(e_p\) counts the grids through \(p\), and the
+vertex corresponding to \(T\) in \(D_p\) has degree \(r_T\).
+
+We use the crossing squares from Davis's proof of \(g\le120\)
+\cite{DavisGrid}.  Their multiplicities at a specified grid and at
+the two opposite sides of a square give the two inequalities below.
+
+\begin{lemma}\label{lem:gridcapacity}
+Let \(m_p\) be the number of disjoint edge pairs of \(D_p\).  Then
+\[
+ \sum_{p\in C}e_p\le99\quad\text{for each grid }C,\qquad
+ 4\sum_p m_p\le3\sum_T\min(2,r_T)(12-2r_T).
+\]
+\end{lemma}
+\begin{proof}
+Every exterior point sees exactly one point of a grid, as proved in
+the grid argument in Section~\ref{sec:grid}.  If \(C,D\) meet only at \(p\),
+the four points of \(C\) nonadjacent to \(p\) induce a square.  Each
+already has two common neighbours with \(p\) inside \(C\).  Its unique
+neighbour in \(D\) is therefore nonadjacent to \(p\).  This gives a
+perfect matching to the corresponding four points in \(D\).
+Two four-cycles on a common four-point set have four edges in common
+or two opposite edges in common.  Indeed each is the complement of
+a perfect matching in \(K_4\).  Thus at least two sides of the
+remote square in \(C\) form crossing squares with their matched sides
+in \(D\).  Each crossing square is induced, since between the two
+remote squares the cross-edges form a matching.  It lies in no grid:
+the triangle tips of its opposite internal sides are neighbours of
+\(p\) on different triangles through \(p\), hence nonadjacent, whereas
+in a grid the two tips of opposite sides are adjacent.
+
+Fix \(C\), an internal edge and a crossing square using that edge
+and a side of \(D\).  The tip of that opposite side lies outside \(C\);
+its unique neighbour in \(C\) gives \(p\).  That point and either
+endpoint on the opposite side are nonadjacent and determine \(D\).
+An edge on a line \(T\) belongs to twelve induced squares: extend it
+by any neighbour other than the other endpoint and the edge's triangle
+tip.  The two ends of the length-two path are nonadjacent, forcing
+one further common neighbour.  The new diagonal cannot be an edge,
+since one of the original edges would then have two triangle tips.
+This construction gives the twelve squares bijectively.
+Each of the \(r_T\) grids accounts for two of them.  Thus there are
+\(12-2r_T\) grid-free squares at the edge.
+
+If the two row and column lines of \(C\) at \(p\) have grid
+multiplicities \(r,s\), the number of grids meeting \(C\) only at
+\(p\) is \(e_p-r-s+1\).  Summing the two or more crossings for each
+such grid and the capacities of the eighteen sides of \(C\) gives
+\[
+ 2\sum_{p\in C}e_p-6\sum_{T\subset C}r_T+18
+ \le 3\sum_{T\subset C}(12-2r_T)=216-6\sum_{T\subset C}r_T .
+\]
+This proves the first bound.
+
+For a fixed grid-free square and prescribed opposite sides on \(T,U\),
+at most \(\min(2,r_T,r_U)\) meeting grid pairs can produce it with
+those sides.  The root is a common neighbour of the two tips, which
+are distinct (otherwise a nonedge of the square has three common
+neighbours).  Each possible root determines both grids, as above.
+Fixing just the grid on one side also determines the root via the
+other tip.  These give the three bounds separately.  Bound the minimum
+by \((\min(2,r_T)+\min(2,r_U))/2\), then sum over both pairs of
+opposite sides and all grid-free squares.  Each of the
+\(\sum_p m_p\) pairs of grids meeting only at one point contributed
+at least two squares, proving the second inequality.
+\end{proof}
+
+We have \(\sum_p e_p=9g\); summing the first bound over the grids
+gives \(\sum_p e_p^2\le99g\), whence \(g\le121\) by Cauchy--Schwarz.
+Let \(m=121-g\).
+There are 2,079 induced squares, since each of the 4,158 nonedges is
+the diagonal of exactly one.  Of these \(2079-9g\) are in no grid.
+For a seven-vertex local graph \(D\) with \(e\) edges and vertex
+degrees \(r_i\) put \(M=\binom e2-\sum_i\binom{r_i}{2}\),
+\(d=11-e\), and
+\[
+ w=4(M-5e+35)+\sum_i(2-r_i)_+(12-2r_i).
+\]
+Here \(M\) counts the disjoint edge pairs.  Substituting
+\(\min(2,r)=2-(2-r)_+\) in Lemma~\ref{lem:gridcapacity} gives
+\[
+             \sum_p w(D_p)\le252m .                          \tag{G2}
+\]
+Indeed the term obtained by replacing the minimum by two is
+\(8(2079-9g)\) after summing over sides; subtracting
+\(20\sum e_p\) and adding \(140\cdot99\) gives \(252(121-g)\).
+
+The vertex of \(D_p\) representing a line \(T\) has degree \(r_T\).
+There is no value \(r_T=5\). In that event the complement of \(D_p\)
+would have a vertex of degree one, contrary to
+Proposition~\ref{prop:rank}. If \(C\) has a red line in both directions
+away from a cell \(p\), the two lines at that cell meet every edge of
+\(D_p\). Otherwise there is a grid meeting \(C\) precisely at \(p\).
+Two opposite edges in its remote square would have to belong to
+grid-free crossing squares. In each parallel pair one such edge is on
+a red line, whose twelve squares belong to its six grids. This is
+impossible.

@@ -1,0 +1,200 @@
+\section{The signed tail on every fixed quadratic sequence}
+\label{sec:quadratic-tail}
+Let \(f(t)=At^2+Bt+C\in\mathbb Z[t]\) be fixed, with \(A>0\)
+and \(f(m)\) even for every integer \(m\). This includes quadratics
+whose coefficients are not all even. An index in this section is a
+positive integer and \(D\) is the literal cutoff \eqref{eq:literal-d}.
+Define
+\[
+ \mathcal A_f(X)=\sum_{50000<f(m)\le X}T_D(f(m)),\qquad
+ \rho_f(p)=\#\{u\bmod p:f(u)\equiv0\bmod p\}.
+\]
+\begin{theorem}\label{thm:quadratic-tail}
+Assume Dirichlet GRH. Let \(\rho\) be any nonreal zeta zero of
+multiplicity \(j\). For each sign \(\xi\in\{-1,1\}\),
+\[
+ \limsup_{X\to\infty}
+   \frac{\xi\mathcal A_f(X)}{X^{21/16}(\log X)^j}>0,\qquad
+ \mathcal A_f(X)\ll_{f,\epsilon}X^{21/16+\epsilon}
+                         \quad(\epsilon>0).
+\]
+In particular
+\(\limsup_{X\to\infty}\log(1+[\xi\mathcal A_f(X)]_+)/\log X=21/16\).
+Infinitely many \(m\) satisfy
+\(\xi T_D(f(m))>c_{f,\rho}f(m)^{13/16}(\log f(m))^j\),
+with \(c_{f,\rho}>0\). These statements use Dirichlet GRH alone.
+\end{theorem}
+
+\input{quadratic-complete}
+
+\begin{proof}[Proof of Theorem~\ref{thm:quadratic-tail}]
+On \((X,2X]\) there are \(O_f(\sqrt X)\) indices. The freezing
+argument of Lemma~\ref{lem:thin-moving-progression} gives
+\[
+ \sum_{X<f(m)\le2X}|S_D(f(m))-f(m)F_{f(m)}(D(f(m)))|^2
+                         \ll_{f,\epsilon} X^{2+\epsilon}.
+\]
+To cover an even-valued polynomial whose coefficients are not all
+even, apply that argument directly to \(f\): only odd squarefree
+divisors \(d\) occur, and the number of solutions of
+\(f(m)\equiv u\bmod d\) is \(O_{f,\epsilon}(d^\epsilon)\).
+At primes not dividing \(A\) the number is at most two;
+the primes dividing \(A\) contribute a bounded squarefree factor.
+The index set lies on the increasing branch once \(X\) is large,
+so its intersection with a physical interval of length \(H\) has
+length \(O_f(1+H/\sqrt X)\), as in that lemma.
+Cauchy's inequality bounds the first absolute moment by
+\(O_{f,\epsilon}(X^{5/4+\epsilon})\). Lemma~\ref{lem:quadratic-complete}
+bounds the signed sum of the complete Goldbach errors by the same
+quantity. Changing \(G\) to \(R\) costs
+\(O(\sqrt X\log^3(2X))\) per target. At \(a=3/8\) the integer
+cutoff differs from \(n^a\) by \(O(1+n^{a-1/4})\). Thus replacing
+\(nF_n(D(n))\) by \(nF_n(n^a)\) costs
+\(O_\epsilon(X^{3/4+\epsilon})\) per target: each affected integer
+\(d\asymp X^a\) has coefficient \(O_\epsilon(X^{-a+\epsilon})\).
+Using \(T_D=S_D-R\) and summing the geometric sequence of dyadic
+errors gives
+\begin{equation}\label{eq:quad-model-pre}
+ \mathcal A_f(X)=\sum_{50000<f(m)\le X}f(m)
+       \{F_{f(m)}(f(m)^a)-\mathfrak S(f(m))\}
+                  +O_{f,\epsilon}(X^{5/4+\epsilon}).
+\end{equation}
+
+Extend \(\rho_f\) multiplicatively to squarefree integers, with
+\(\rho_f(1)=1\), by the Chinese remainder theorem. Then
+\(\rho_f(d)\ll_{f,\epsilon}d^\epsilon\) on squarefree inputs.
+For every such \(d\), inclusion--exclusion shows that the density
+of the indices with \((f(m),d)=1\) is
+\(a_f(d)=\prod_{p\mid d}(1-\rho_f(p)/p)\).
+In every interval of indices the discrepancy from this density
+times its length is \(O(\sum_{e\mid d}\rho_f(e))
+=O_{f,\epsilon}(d^\epsilon)\): for each root modulo \(e\) the
+count differs from the interval length divided by \(e\) by at most one.
+For \(Y\) above a constant depending on \(f\), the right-hand solution
+of \(f(t)=Y\) is \(\sqrt{Y/A}-B/(2A)+O_f(Y^{-1/2})\) by the
+quadratic formula. Therefore the count of positive indices with
+\(0<f(m)\le Y\) and \((f(m),d)=1\) equals
+\(a_f(d)\sqrt{Y/A}+O_{f,\epsilon}(d^\epsilon)\);
+finitely many initial indices contribute \(O_f(1)\).
+Partial summation gives
+\[
+ \sum_{\substack{0<f(m)\le Y\\(d,f(m))=1}}f(m)
+ =a_f(d)\frac{Y^{3/2}}{3\sqrt A}
+                  +O_{f,\epsilon}((1+Y)d^\epsilon).
+\]
+This estimate applies with either open or closed endpoints since
+each value has at most two inverse images.
+
+Put \(y=X^a\), \(h=3/(2a)=4\) and
+\[
+ c_f(d)=-\mu(d)\log d\,a_f(d)/\phi(d)
+\]
+for squarefree \(d\), and zero otherwise. Exchanging the sums
+over \(d\) and \(m\) for the first term of \eqref{eq:quad-model-pre}
+restricts \(f(m)\) to \([d^{1/a},X]\).
+The endpoint estimate just proved yields
+\[
+ \sum_{0<f(m)\le X} f(m)F_{f(m)}(f(m)^a)
+   =\frac{X^{3/2}}{3\sqrt A}
+      \sum_{d\le y}c_f(d)\{1-(d/y)^h\}
+       +O_{f,\epsilon}(X^{1+\epsilon}).
+\]
+Indeed \(\sum_{d\le y}d^\delta\log(2d)/\phi(d)\ll_\delta
+y^{3\delta}\) for any fixed \(\delta>0\), and \(\delta\) can be
+chosen as small as required.
+
+Let \(C_2=\prod_{p>2}(1-(p-1)^{-2})\). In the singular series
+expand \(\mathfrak S(f(m))/(2C_2)\) as a sum over odd squarefree
+\(d\mid f(m)\) with positive coefficient
+\(u(d)=\prod_{p\mid d}(p-2)^{-1}\ll_\epsilon d^{-1+\epsilon}\).
+The density of these indices is \(\rho_f(d)/d\), and the discrepancy
+of their count on an interval is \(O(\rho_f(d))\). The preceding
+partial summation, now for this union of classes, gives
+\[
+ \sum_{0<f(m)\le X} f(m)\mathfrak S(f(m))
+   =\frac{X^{3/2}}{3\sqrt A}\,C_f+O_{f,\epsilon}(X^{1+\epsilon}),
+ \quad
+ C_f=2C_2\prod_{p>2}
+                   \left(1+\frac{\rho_f(p)}{p(p-2)}\right).
+\]
+The endpoint errors cost
+\(O_f(X\sum_{d\le X}u(d)\rho_f(d))=O_{f,\epsilon}(X^{1+\epsilon})\).
+The completed main-term tail costs
+\(O_{f,\epsilon}(X^{3/2}\sum_{d>X}d^{-2+\epsilon})
+=O_{f,\epsilon}(X^{1/2+\epsilon})\).
+Deleting the finitely many small targets in either sum adds \(O_f(1)\).
+
+Define
+\begin{align}
+ J_f(y)&=\sum_{d\le y}c_f(d)(1-(d/y)^h)-C_f,\nonumber\\
+ H_f(s)&=\prod_p\frac{1-k_f(p)p^{-1-s}}{1-p^{-1-s}},
+ \qquad k_f(p)=\frac{p-\rho_f(p)}{p-1}.
+                                                    \label{eq:quad-euler}
+\end{align}
+Then
+\begin{equation}\label{eq:quad-model}
+            \mathcal A_f(X)=\frac{X^{3/2}}{3\sqrt A}J_f(X^a)
+                             +O_{f,\epsilon}(X^{5/4+\epsilon}).
+\end{equation}
+For all but finitely many odd primes, \(0\le\rho_f(p)\le2\).
+Hence the nonconstant local terms of \(H_f\) are absolutely
+summable, uniformly on each half-plane \(\Re s\ge-1+\delta\),
+\(\delta>0\), since
+\(k_f(p)-1=(1-\rho_f(p))/(p-1)\).
+The finite remaining denominators do not vanish there. At two
+we have \(k_f(2)=0\); at odd primes \(0\le k_f(p)\le p/(p-1)<\sqrt p\).
+Thus \(H_f\) is holomorphic on \(\Re s>-1\) and nonzero on
+\(\Re s\ge-1/2\). Its value at zero is \(C_f\), since at each
+odd prime the factor is \((p(p-2)+\rho_f(p))/(p-1)^2\).
+
+For \(\Re s>0\), the unsmoothed series with coefficients
+\(\mu(d)a_f(d)/\phi(d)\) is \(H_f(s)/\zeta(1+s)\);
+differentiating gives \(\sum c_f(d)d^{-s}\).
+We give a direct bound on the smoothed error. The \(H_f\) coefficients
+\(h_f(r)\) satisfy \(\sum_r|h_f(r)|r^v<\infty\) for every
+\(v<1\), \(v\ge0\), by the same local expansion. Convolve them
+with \(\mu(d)/d\). Under RH the harmonic sums \(m(y)\) and \(b(y)-1\)
+in Lemma~\ref{lem:uniform-euler} are \(O_v(y^{-v})\) for
+\(0<v<1/2\). The logarithmic convolution identity in that lemma
+therefore gives \(\sum_{d\le y} c_f(d)-C_f
+=O_{f,v}((1+\log y)y^{-v})\) for \(y\ge1\).
+Put \(U_f(t)=\sum_{d\le t}c_f(d)\). Termwise integration gives
+\[
+ J_f(y)=h y^{-h}\int_1^y(U_f(t)-C_f)t^{h-1}\,dt-C_f y^{-h}.
+\]
+Consequently \(J_f(y)=O_{f,\epsilon}(y^{-1/2+\epsilon})\).
+
+Its Mellin integral for \(\Re s>0\) is
+\[
+   \int_1^\infty J_f(y)y^{-s-1}\,dy
+   =\frac{h}{s(s+h)}\left(\frac{H_f(s)}{\zeta(1+s)}\right)'
+           -\frac{C_f}{s}.
+\]
+The preceding bound extends the equality to \(\Re s>-1/2\)
+by analytic continuation. The apparent pole at zero cancels
+because \((H_f/\zeta(1+\cdot))'(0)=C_f\).
+There is no pole at the real point \(-1/2\), since
+\(\zeta(1/2)\ne0\). At \(s_0=\rho-1\) the first term has a pole
+of order \(j+1\) with nonzero leading coefficient \(B_\rho\).
+For completeness suppose one signed limsup of \(J_f(y)/
+(y^{-1/2}(\log y)^j)\) were smaller than \(|B_\rho|/j!\).
+Choose a positive \(c<|B_\rho|/j!\) larger than that limsup.
+After deleting a bounded initial interval,
+\(c y^{-1/2}(\log y)^j-\xi J_f(y)\) is nonnegative.
+Its Mellin integral at \(s=-1/2+u+i\Im\rho\) is at most in
+modulus its integral at \(-1/2+u\), for \(u>0\).
+Multiply by \(u^{j+1}\) and let \(u\downarrow0\). At the
+nonreal point the model term is regular and the modulus tends
+to \(|B_\rho|\). At the real point it tends to \(c j!\), since
+the transform of \(J_f\) is regular there. The bounded deletion
+is entire and vanishes after multiplication. This contradicts
+the choice of \(c\). The resulting lower bound in
+\eqref{eq:quad-model} has scale
+\(X^{3/2-a/2}(\log X)^j=X^{21/16}(\log X)^j\),
+strictly larger than the error there for \(\epsilon<1/16\).
+The upper estimate follows from the bound on \(J_f\).
+If eventually every individual signed tail were smaller than
+\(c' f(m)^{13/16}(\log f(m))^j\), summation over
+\(O_f(\sqrt X)\) indices would contradict the positive limsup
+for sufficiently small \(c'>0\). This proves the last assertion.
+\end{proof}

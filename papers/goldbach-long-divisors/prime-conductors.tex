@@ -1,0 +1,394 @@
+\section{Oscillations at multiples of a prime}\label{sec:prime-conductors}
+
+A fixed prime divisor of the input can affect its singular series even when
+the cutoff is large. A prime divisor greater than the cutoff has a different
+effect. We use this distinction to restrict the signed oscillations to
+inputs with one large prime factor and a prescribed cofactor.
+
+\begin{theorem}\label{thm:prime-cond}
+Assume Dirichlet GRH. Fix an even \(b\ge2\), \(0<a<1/2\), and a cutoff
+\(D\) satisfying \eqref{eq:cut}. Let \(\rho\) be a nonreal zero of
+\(\zeta\) of multiplicity \(m\ge1\). There is \(c_0>0\) and, for each
+\(\xi\in\{-1,1\}\), an unbounded sequence \(X\) with the following
+properties. The constant and the sequences can depend on \(b,a,D,\rho\);
+they are independent of the modulus and residue. For \(q\ge1\) and
+\((c,q)=1\), denote by \(\mathcal P_{q,c}(X)\) the primes \(p\equiv c
+\bmod q\) with \(X<bp\le2X\). Put
+\[
+ V_{q,c}^{\xi}(X)=\{p\in\mathcal P_{q,c}(X):
+            \xi T_D(bp)\ge c_0 X^{1-a/2}(\log X)^m\}.
+\]
+At all sufficiently large members of the chosen sequence, one has
+\begin{align}
+ \xi\sum_{p\in\mathcal P_{q,c}(X)}(\log p)T_D(bp)
+   &\gg\frac{X^{2-a/2}(\log X)^m}{\phi(q)},\label{eq:pc-mean}\\
+ |V_{q,c}^{\xi}(X)|
+   &\gg_\epsilon \frac{X^{1-\epsilon}}{\phi(q)}
+       \quad(\epsilon>0),\label{eq:pc-many}\\
+ \sum_{p\in V_{q,c}^{\xi}(X)}|T_D(bp)|^2
+   &\gg\frac{X^{3-a}(\log X)^{2m-1}}{\phi(q)}. \label{eq:pc-square}
+\end{align}
+For each fixed \(0<\delta<1/2-a\), these three bounds hold simultaneously
+in \emph{every} reduced class for every \(q\le X^{1/2-a-\delta}\).
+For each fixed \(0<\delta<1-a\) and \(0<\nu<\min(\delta,1/2-a)\), they
+also hold for every \(q\le X^{1-a-\delta}\) outside at most
+\(O(\phi(q)X^{-\nu})\) reduced classes modulo \(q\). The implied
+constants may depend on the fixed parameters, \(\delta,\nu\), and in
+\eqref{eq:pc-many} also on \(\epsilon\).
+\end{theorem}
+
+For \(a=3/8\), the two ranges of moduli are \(X^{1/8-\delta}\) and
+\(X^{5/8-\delta}\). For every fixed reduced prime class the signed
+second-moment limsup exponent on these \(bp\) is \(21/8\):
+\eqref{eq:pc-square} gives the lower bound, and summing the full even-input
+second moment of Theorem~\ref{thm:variance} gives the upper bound.
+The argument works for arbitrary prime factors of the modulus.
+
+\begin{proof}
+Write \(w_b(d)=-{\bf1}_{(d,b)=1}\mu(d)\log d/\phi(d)\),
+\(F_b(y)=\sum_{d\le y}w_b(d)\), \(S_b=\mathfrak S(b)\), and \(h=2/a\).
+For \(y\ge1\) define
+\[
+ J(y)=\sum_{d\le y}w_b(d)\{1-(d/y)^h\}-S_b,\qquad
+ V(y)=4J(2^a y)-J(y).
+\]
+We first record a signed lower bound for \(V\). For fixed \(b\), every
+\(\epsilon>0\) gives
+\begin{equation}\label{eq:pc-fixed}
+ F_b(y)-S_b\ll_{b,\epsilon}y^{-1/2+\epsilon}.
+\end{equation}
+To apply Lemma~\ref{lem:uniform-euler} when \(y>b\), choose \(j\ge0\)
+minimal with \(2^jb\ge y\). Then \(2^jb<2y\), and its prime divisors
+are precisely those of \(b\), since \(b\) is even. Hence its truncated sum
+and singular series both equal those for \(b\). Bounded \(y\) can be
+absorbed in the implied constant. On integrating \(F_b(t)\) against
+\(ht^{h-1}/y^h\) from \(1\) to \(y\), the finite coefficient at \(d\)
+becomes \(w_b(d)(1-(d/y)^h)\). The constant \(S_b\) integrates to
+\(S_b(1-y^{-h})\). As \(h>1/2\), \eqref{eq:pc-fixed} implies
+\(J(y),V(y)\ll_{b,\epsilon} y^{-1/2+\epsilon}\).
+
+For \(\Re s>0\) the Dirichlet series of
+\({\bf1}_{(d,b)=1}\mu(d)/\phi(d)\) is \(G_b(s)/\zeta(1+s)\), with
+\[
+ G_b(s)=
+ \prod_{l\mid b}(1-l^{-1-s})^{-1}
+ \prod_{l\nmid b}\frac{1-l^{-s}/(l-1)}{1-l^{-1-s}},
+\]
+where \(l\) runs over primes. Multiplying by the local factor
+\(1-l^{-1-s}\) of \(1/\zeta(1+s)\) verifies the coefficients at every
+prime power. For each compact subset of \(\Re s>-1\), all but finitely
+many factors in the second product differ from one by
+\(O(l^{-2-\Re s})\) there, so this product is holomorphic by uniform
+convergence. On \(\Re s\ge-1/2\) every numerator is nonzero:
+\(l\nmid b\) implies \(l\ge3\) and \(l^{1/2}<l-1\).
+The denominators there satisfy \(|l^{-1-s}|<1\); absolute convergence
+then gives \(G_b(s)\ne0\).
+
+The Mellin transform of \(J\) on \([1,\infty)\) is
+\[
+ L_J(s)=\frac{h}{s(s+h)}
+            \left(\frac{G_b(s)}{\zeta(1+s)}\right)'
+          -\frac{S_b}{s}.
+\]
+Indeed one may integrate the absolutely convergent Dirichlet series for
+\(\Re s>0\), with the same two power integrals as in
+\eqref{eq:transform}. Changing the lower limit from \(1\) to \(2^a\)
+in the transformed dilate adds an entire function, whence
+\[
+ L_V(s)=(4\,2^{as}-1)L_J(s)+E(s)
+\]
+with \(E\) entire. The integral for \(L_V\) converges absolutely in
+\(\Re s>-1/2\). Its continuation is regular at the real number
+\(-1/2\): the alternating zeta series there shows \(\zeta(1/2)\ne0\).
+At \(s_\rho=\rho-1=-1/2+i\Im\rho\) it instead has a pole of order
+\(m+1\). In fact \(G_b(s_\rho)\ne0\), the factor \(h/(s_\rho(s_\rho+h))\)
+is nonzero, and \(|4\,2^{a s_\rho}|=2^{2-a/2}>1\). The derivative of the
+pole of order \(m\) has a nonzero leading coefficient of order \(m+1\).
+
+Let \(C\ne0\) be this leading coefficient of \(L_V\). If for some
+sign the limsup of \(\xi V(y)/(y^{-1/2}(\log y)^m)\) were below
+\(|C|/m!\), choose \(0<c_1<|C|/m!\) strictly larger than this limsup.
+For large \(Y\) the difference \(c_1y^{-1/2}(\log y)^m-\xi V(y)\)
+would be nonnegative on \([Y,\infty)\). Its Mellin transform \(H\)
+on that interval obeys \(|H(\sigma+i\Im\rho)|\le H(\sigma)\) for real
+\(\sigma>-1/2\). It equals
+\(c_1m!/(s+1/2)^{m+1}-\xi L_V(s)\) plus an entire function. Multiply
+the inequality by \((\sigma+1/2)^{m+1}\) and let \(\sigma\) decrease
+to \(-1/2\). One obtains \(|C|\le c_1m!\), a contradiction.
+Taking \(y=X^a\) gives, for each sign, a sequence of \(X\) on which
+\begin{equation}\label{eq:pc-common}
+ \xi V(X^a)\ge c_2 X^{-a/2}(\log X)^m
+\end{equation}
+for a positive \(c_2\) independent of all \(q,c\).
+
+We next calculate the mean of the deterministic approximation. For
+\(1\le q\le X\) and any reduced class put
+\[
+ B_{q,c}(X)=\sum_{p\in\mathcal P_{q,c}(X)}bp(\log p)
+                    \big(F_b((bp)^a)-S_b\big).
+\]
+There are errors \(E_{q,c}\) with
+\begin{equation}\label{eq:pc-model}
+ B_{q,c}(X)=\frac{X^2}{2b\phi(q)}\,V(X^a)+E_{q,c},\qquad
+ \sum_{c\bmod q}^{*}|E_{q,c}|^2\ll_{b,\epsilon} X^{3+\epsilon}.
+\end{equation}
+Here and below a star restricts the sum to reduced classes.
+To see the bound simultaneously for all \(q\le X\), use the GRH
+prime-number theorem for characters \cite{davenport}, including the
+imprimitive characters. As in the proof of Lemma~\ref{lem:short-square},
+orthogonality gives for \(0\le v\le2X\)
+\[
+ \left(\sum_c^*\left|
+ \vartheta(v;q,c)-v/\phi(q)\right|^2\right)^{1/2}
+ \ll \sqrt{v+1}\log^2(4X^2).
+\]
+Removing proper prime powers costs \(O(\sqrt{v+1}\log^2(2v+2))\) per
+character, and primes dividing \(q\) in an imprimitive character cost
+\(O(\log(2q)\log(2v+2))\). These bounds fit after replacing the log
+power by an absolute constant if necessary. Partial summation and the
+triangle inequality in the finite-dimensional Euclidean space of
+residues show that
+\(\sum_{p\le v,\,p\equiv c(q)}p\log p-v^2/(2\phi(q))\)
+has norm \(O(X^{3/2}\log^2(4X^2))\) throughout \(0\le v\le 2X\).
+
+At a cumulative endpoint \(U=X\) or \(2X\), interchange the sums over
+\(d\le U^a\) and primes \(d^{1/a}/b\le p\le U/b\). The two weighted
+prime main terms, multiplied by \(b\), give
+\((U^2-d^{2/a})/(2b\phi(q))\) for that \(d\). Including a lower endpoint
+which is itself prime costs at most \(O(X\log(2X))\) in Euclidean norm,
+as it occurs in at most one reduced class. Also
+\(\sum_{d\le (2X)^a}|w_b(d)|\ll_\epsilon X^\epsilon\). For the latter
+bound use \(\phi(d)^{-1}\ll_\epsilon d^{-1+\epsilon}\):
+in \(d/\phi(d)=\prod_{l\mid d}(1-1/l)^{-1}\), all sufficiently large
+prime factors contribute at most \(l^\epsilon\), and the rest contribute
+a constant. Reducing this auxiliary exponent absorbs the logarithmic
+factor and the summation. The triangle inequality after the interchange,
+together with subtraction of the \(S_b\)-term, gives
+\(U^2J(U^a)/(2b\phi(q))\) with norm error \(O_\epsilon(X^{3/2+\epsilon})\).
+The endpoint difference proves \eqref{eq:pc-model}.
+
+Put \(A(n)=n(F_n(D(n))-\mathfrak S(n))\). For \(p\) in our dyadic
+interval and \(X\) sufficiently large, \(p>D(bp)\) and \(p\nmid b\).
+Then \(F_{bp}(D)=F_b(D)\) and
+\(\mathfrak S(bp)=S_b(p-1)/(p-2)=S_b+O_b(1/p)\).
+Let \(\kappa=\min(a,\eta)>a/2\). The two cutoffs \(D(n)\) and \(n^a\)
+differ in at most \(O(1+n^{a-\eta})\) integers, each comparable to
+\(n^a\) at large \(n\). The preceding coefficient bound gives
+\[
+ A(bp)=bp\{F_b((bp)^a)-S_b\}
+                         +O_{b,\epsilon}(X^{1-\kappa+\epsilon}).
+\]
+Every prime class contains at most \(1+X/(bq)\ll_b X/q\) candidates.
+Thus the correction to its logarithmically weighted mean is
+\(O_{b,\epsilon}(X^{2-\kappa+\epsilon}/q)\), uniformly for \(q\le X\).
+
+For the remaining difference define
+\[
+ Z_{q,c}=\sum_{p\in\mathcal P_{q,c}(X)}(\log p)|T_D(bp)-A(bp)|.
+\]
+By Cauchy's inequality within each class, disjointness of the classes,
+and \eqref{eq:residual}, we have
+\begin{equation}\label{eq:pc-residual}
+ \sum_c^* Z_{q,c}^2
+ \ll \frac{X}{q}\log^2(2X)
+          \sum_{\substack{X<n\le2X\\2\mid n}} |T_D(n)-A(n)|^2
+ \ll_\epsilon \frac{X^{7/2+\epsilon}}q .
+\end{equation}
+This argument uses only the available second-moment bound on the even
+inputs. It does not require a second-moment theorem restricted to primes.
+
+Write \(M_q=X^{2-a/2}(\log X)^m/\phi(q)\). By \eqref{eq:pc-common}
+and \eqref{eq:pc-model}, the principal term has signed magnitude at
+least \(c_2 M_q/(2b)\). The cutoff correction is
+\(O_\epsilon(M_q X^{a/2-\kappa+\epsilon})\).
+For \(q\le X^{1/2-a-\delta}\), \eqref{eq:pc-model},
+\eqref{eq:pc-residual} and \(\phi(q)\le q\) give
+\[
+ \frac{|E_{q,c}|}{M_q}\ll_\epsilon
+       X^{-1/2+a/2+\epsilon}q,\qquad
+ \frac{Z_{q,c}}{M_q}\ll_\epsilon
+       X^{-1/4+a/2+\epsilon}\sqrt q .
+\]
+Both tend to zero uniformly after choosing \(\epsilon\) suitably small.
+The character estimate above also gives
+\(W_{q,c}=\sum_{p\in\mathcal P_{q,c}(X)}\log p\ll_b X/\phi(q)\)
+uniformly in this range.
+
+For the larger range, choose a fixed \(\alpha>0\) smaller than
+\(c_2/(16b)\). From \eqref{eq:pc-model} and \eqref{eq:pc-residual}, the
+proportions of classes with \(|E_{q,c}|>\alpha M_q\) and with
+\(Z_{q,c}>\alpha M_q\) are at most
+\[
+ O_\epsilon(X^{-1+a+\epsilon}\phi(q)),\qquad
+ O_\epsilon(X^{-1/2+a+\epsilon}\phi(q)/q),
+\]
+respectively. The same character estimate at \(X/b,2X/b\) bounds the
+proportion with \(W_{q,c}>2X/(b\phi(q))\) by
+\(O_\epsilon(X^{-1+\epsilon}\phi(q))\).
+For \(q\le X^{1-a-\delta}\) and \(\nu<\min(\delta,1/2-a)\), these
+proportions sum to \(O(X^{-\nu})\) by choosing a sufficiently small
+\(\epsilon>0\). In all classes under consideration we therefore have
+both \eqref{eq:pc-mean} and \(W_{q,c}\ll_b X/\phi(q)\). Moreover the
+absolute residual is at most \(\alpha M_q\) in all of them, once \(X\)
+is large.
+
+Choose a positive \(c_0\) so small that the contribution to the signed
+mean from primes outside \(V_{q,c}^{\xi}(X)\) is at most
+\(c_2 M_q/(16b)\), using their upper threshold and the bound for \(W_{q,c}\).
+After decreasing \(\alpha\) if needed, the signed contribution of the
+remaining primes is at least \(c_2 M_q/(4b)\). Replacing \(T_D(bp)\)
+there by \(A(bp)\) costs at most \(Z_{q,c}\). Lemma~\ref{lem:uniform-euler}
+gives \(|A(bp)|\ll_\epsilon X^{1-a/2+\epsilon}\). Since
+\(\log p\le\log(2X)\), division by this maximal weighted contribution
+gives \eqref{eq:pc-many}, as \(m\ge1\).
+Finally,
+\[
+ M_q^2\ll \left(\sum_{p\in V_{q,c}^{\xi}(X)}|T_D(bp)|^2\right)
+                  \log(2X)\,W_{q,c}
+\]
+by Cauchy's inequality. The bound on \(W_{q,c}\) gives
+\eqref{eq:pc-square}.
+\end{proof}
+
+\subsection{The dimension of the joint oscillation}
+For even \(b_1,\ldots,b_k\), write
+\[
+ U_j(X)=\frac{1}{X^{2-a/2}\log X}
+        \sum_{\substack{p\ {\rm prime}\\X<b_jp\le2X}}
+                        (\log p)T_D(b_jp).
+\]
+Partition the indices by equality of the sets of odd prime factors of
+\(b_j\), and let
+\[
+ \mathcal L=\{x\in\mathbb R^k:\; b_i x_i=b_j x_j
+    \text{ whenever \(i,j\) belong to the same part}\}.
+\]
+Thus \(\dim\mathcal L\) equals the number of distinct sets in the partition,
+with the empty set allowed.
+\begin{theorem}\label{thm:pc-rank}
+Under the assumptions on \(a,D\) and GRH in Theorem~\ref{thm:prime-cond},
+the set
+\[
+ \mathcal B=\bigcap_{Y\ge2}
+   \overline{\operatorname{conv}}\{(U_1(X),\ldots,U_k(X)):X\ge Y\}
+\]
+is contained in \(\mathcal L\) and contains a neighborhood of the
+origin in \(\mathcal L\). If the odd prime supports are pairwise distinct,
+there is \(c>0\), independent of the unit vector \(v\in\mathbb R^k\),
+such that
+\[
+ \limsup_{X\to\infty}\sum_j v_jU_j(X)\ge c,\qquad
+ \liminf_{X\to\infty}\sum_j v_jU_j(X)\le-c .
+\]
+\end{theorem}
+\begin{proof}
+First take one representative from each part. For \(b\) among these
+representatives, write \(J_b,V_b\) for the two functions \(J,V\) above.
+By \eqref{eq:pc-model}, \eqref{eq:pc-residual}, and the cutoff estimate,
+\[
+ U_j(X)=\frac{X^{a/2}}{\log X}\,\frac{V_{b_j}(X^a)}{2b_j}+o(1).
+\]
+The errors tend to zero for every \(X\to\infty\), since
+\(a<1/2\), \(\kappa>a/2\). With finitely many components the convergence
+holds in Euclidean norm.
+
+For a real vector \(v\ne0\), put \(W_v(y)=\sum_j v_jV_{b_j}(y)/(2b_j)\).
+Let \(P_j\) be the odd prime support of \(b_j\) and \(P=\bigcup_jP_j\).
+Relative to the factor \(G_2(s)\) the Dirichlet multiplier for the
+linear combination of \(J_{b_j}/(2b_j)\) is
+\[
+ R_v(s)=\sum_j\frac{v_j}{2b_j}
+          \prod_{l\in P_j}\left(1-\frac{l^{-s}}{l-1}\right)^{-1}.
+\]
+After multiplication by the common denominator
+\(D_P(s)=\prod_{l\in P}(1-l^{-s}/(l-1))\), its numerator \(A_v(s)\)
+is a nonzero finite Dirichlet polynomial. Indeed, before substituting
+\(x_l=l^{-s}/(l-1)\), the polynomials
+\(\prod_{l\in P\setminus P_j}(1-x_l)\) are linearly independent.
+The change of variables \(y_l=1-x_l\) turns them into distinct monomials.
+After substitution, distinct multilinear monomials in \(x_l\) give
+nonzero constants times \(n^{-s}\) with distinct integers \(n\), by unique
+factorization. A nonzero finite sum \(\sum_n a_n n^{-s}\) cannot vanish
+identically: if \(n_0\) is the least index with nonzero coefficient,
+multiplication by \(n_0^s\) and passage to real \(s\to+\infty\) gives
+the limit \(a_{n_0}\).
+
+Such a polynomial has only \(O(T)\) zeros, with multiplicities, in
+\(|s|\le T\), uniformly over real unit vectors \(v\). To see the uniformity,
+list the \(r\) distinct integers indexing monomials in the cleared
+polynomial. Evaluation at the integers \(0,1,\ldots,r-1\) gives the
+Vandermonde matrix on their distinct reciprocals. Its determinant is
+nonzero. Evaluation composed with the injective coefficient map is thus
+injective on directions. By compactness there is a fixed \(c>0\) such
+that every unit \(v\) has one of these real evaluation points \(\sigma_0\)
+with \(|A_v(\sigma_0)|\ge c\). On \(|s-\sigma_0|\le 2R\) the logarithm
+of its maximum modulus is \(O(1+R)\) uniformly, since the finitely many
+coefficients are bounded on the unit sphere. Jensen's formula bounds
+the number of zeros in the concentric disk of radius \(R\) by this
+upper bound minus \(\log|A_v(\sigma_0)|\), divided by \(\log2\);
+one may take radii with no boundary zeros and pass to a limit.
+Enlarging \(R\) by \(|\sigma_0|\) proves the asserted count.
+
+The Riemann--von Mangoldt formula counts \(\asymp T\log T\)
+nontrivial zeta zeros with \(0<\Im\rho\le T\), with multiplicities
+\cite{davenport}. Under RH they lie on \(\Re\rho=1/2\). Their translates
+\(s_\rho=\rho-1\) cannot all be zeros of \(A_v\) of at least the
+corresponding multiplicities. In fact if \(m_\rho\) is the zeta multiplicity
+and \(e_{v,\rho}\) is the order of vanishing of \(A_v\) at the translate
+(zero when it does not vanish), then
+\[
+ \sum_{0<\Im\rho\le T}\min(m_\rho,e_{v,\rho})=O(T),
+\]
+where the sum is over distinct zeros and the bound is uniform on the unit
+sphere. Thus only an \(O(1/\log T)\) fraction of the zero multiplicity
+can be cancelled. At every translate \(D_P(s_\rho)\ne0\)
+and \(G_2(s_\rho)\ne0\) by the local bounds already proved. Hence
+\(G_2(s)R_v(s)/\zeta(1+s)\) has a genuine pole at at least one \(s_\rho\).
+Its derivative has a pole of order at least two there. Both multipliers
+\(h/(s(s+h))\) and \(4\,2^{as}-1\) are nonzero there, so the Mellin
+transform of \(W_v\) has a pole of order at least two. This reasoning
+applies to each nonzero real vector, including those for which the
+contribution of a specified zero vanishes.
+
+For each \(s_\rho\) let \(\mathcal T_\rho(v)\) be the finite tuple of
+coefficients of \((s-s_\rho)^{-j}\), \(j\ge2\), in the principal part
+of this last transform. These are real-linear maps into complex vector
+spaces. Their kernels have intersection zero. Finitely many already
+have intersection zero: from any nonzero current intersection choose a
+vector in it and a map not killing that vector, reducing the dimension
+by at least one. The largest modulus of any coefficient in that finite
+list thus has a positive minimum \(c_*\) on the real unit sphere.
+
+For a unit vector \(v\), if some pole has order \(j>2\), the nonnegative
+Mellin transform argument in the proof of Theorem~\ref{thm:prime-cond}
+gives, for either sign, a positive limsup after division by
+\(y^{-1/2}(\log y)^{j-1}\). In particular the limsup on the scale
+\(y^{-1/2}\log y\) is infinite. If no pole has order exceeding two,
+one of the finite list of double coefficients has modulus at least
+\(c_*\). That same argument gives signed limsup at least \(c_*\) on
+the scale \(y^{-1/2}\log y\). Since \(\log(X^a)=a\log X\), in the
+original variable both directional limsups are at least \(ac_*\).
+For every \(Y\) the support function of the closed convex hull of the
+tail is therefore at least \(ac_*\) on every real unit direction. The
+closed-ball separation theorem implies that the hull contains the closed
+Euclidean ball about zero of radius \(ac_*\). This proves the assertion
+for distinct supports.
+
+For repeated supports, both \(F_b(y)\) and \(S_b\), and hence \(V_b(y)\),
+depend only on the support. Let \(L\) copy each representative coordinate
+to every member of its part, multiplied by the ratio of the representative
+cofactor to that member's cofactor. Its range is precisely \(\mathcal L\).
+The full vector differs from \(L\) of the representative vector by a
+quantity tending to zero in norm. Its distance to \(\mathcal L\)
+therefore tends to zero, and projection onto \(\mathcal L^\perp\) shows
+that \(\mathcal B\subseteq\mathcal L\). For every unit \(w\in\mathcal L\),
+\(|L^{\mathrm T}w|\) is bounded below by a fixed positive constant:
+it is continuous on the compact unit sphere of \(\mathcal L\) and has
+no zero there. More generally \(L^{\mathrm T}w=L^{\mathrm T}\pi w\),
+where \(\pi\) is orthogonal projection onto \(\mathcal L\).
+The directional lower estimates for the representatives thus bound the
+support function of every full tail hull below by \(c'|\pi w|\) in every
+ambient direction. This is the support function of the closed ball of
+radius \(c'\) in \(\mathcal L\). Separation now gives inclusion of that
+relative ball in every hull, as required.
+\end{proof}

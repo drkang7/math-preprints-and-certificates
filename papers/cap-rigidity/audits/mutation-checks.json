@@ -1,0 +1,8 @@
+{
+  "rejected_corrupted_certificates": 11,
+  "small_independently_bruteforced_cover_problems": 120,
+  "sampled_matching_masks_verified_by_independent_perfect_pairing": 214,
+  "projective_pairs_cross_checked_by_signed_vectors": 1600,
+  "nonlinear_projective_permutation_rejected": true,
+  "expected_source_sha256": "5a5077411a9123d4e013c3f808bc159649e2acaeac153d271eba54c7617bd791"
+}

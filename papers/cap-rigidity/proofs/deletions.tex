@@ -1,0 +1,76 @@
+\section{An exclusion radius at the 1104-cap}\label{sec:cap-radius}
+\begin{theorem}\label{thm:deletions}
+For every cap \(S'\subseteq\F^9\) satisfying \(|S\setminus S'|\le35\),
+one has \(|S'|\le1104\).
+\end{theorem}
+
+\begin{proof}
+Put \(I=S'\setminus S\) and \(D=S\setminus S'\). We prove \(|I|\le |D|\).
+For \(x\notin S\), let \(E_x\) consist of all pairs of distinct points
+\(u,v\in S\) satisfying \(x+u+v=0\). These pairs form a matching,
+since \(x,u\) determine \(v\). Write \(d_x=|E_x|\), and denote its set
+of endpoints by \(V_x\). If \(x\in I\), then \(D\) covers every edge of
+\(E_x\). In particular \(d_x\le |D|\). For a set \(P\) of exterior
+points, suppose we can choose one edge of \(E_p\) for every \(p\in P\),
+with all chosen edges disjoint. If \(I\subseteq P\), these edges
+require at least \(|I|\) distinct elements of \(D\).
+
+There are 428 exterior points with \(d_x\le16\). The supplementary
+list assigns them mutually disjoint edges. This proves the assertion if every point of \(I\)
+has degree at most 16, including the case \(I=\varnothing\).
+Otherwise \(|D|\ge17\), so we may assume \(|I|\ge3\).
+Choose distinct \(x,y,z\in I\) successively by greatest remaining
+degree. Ties can be resolved arbitrarily.
+
+Write \(\tau(u,v)\) for the minimum vertex cover size of
+\(E_u\cup E_v\). If \(u\ne v\), the two matchings give paths and
+even cycles, since each edge has a unique third point and the edges
+of a cycle alternate between the matchings. If \(u=v\), the graph
+is one matching. On a path or an even cycle with \(m\) consecutive
+vertices, the pairs \(\{1,2\},\{3,4\},\ldots\) are disjoint and the
+even-numbered vertices meet every edge. Thus the component contributes
+\(\lfloor m/2\rfloor\) to \(\tau\). If \(u,v\in I\), then
+\(\tau(u,v)\le35\). The inequality
+\(\tau(u,v)\ge d_u+d_v-|V_u\cap V_v|\) follows by counting the
+vertices of a cover in \(V_u\) and \(V_v\) separately.
+
+Starting with \(x\), place every potential insertion in
+\[
+ P_x=\{p\notin S : d_p\le d_x,\ \tau(x,p)\le35\}.
+\]
+If this set has a disjoint choice of secants, the conclusion follows.
+Otherwise take each \(y\in P_x\setminus\{x\}\) in turn. Retain
+\(x,y\) and the points \(p\in P_x\) with \(d_p\le d_y\) and
+\(\tau(y,p)\le35\). Two further tests apply with these two specified
+points, or later with three. First, omit any other \(p\) completing
+a line with two specified points. Second, suppose that
+\(E_u\cup E_v\), for two specified points \(u,v\), contains a
+matching \(M\). Add to \(M\) the edges of \(E_p\) disjoint from all
+its endpoints. The resulting edges are pairwise disjoint. If their
+number is at least 36, then \(D\) cannot meet all of them and
+\(p\notin I\). Each omission by this test is checked by exhibiting
+the edges.
+
+If the pool for \(x,y\) still has no supplied disjoint choice,
+take each remaining \(z\ne x,y\) in turn. Retain the three specified
+points and all other candidates of degree at most \(d_z\) with
+\(\tau(z,p)\le35\), subject to the same two tests. At the branch
+corresponding to the actual \(x,y,z\), the pool still contains \(I\).
+The successive choices give the degree inequalities, \(D\) gives
+the cover inequalities, and every point removed by either test
+would violate the cap condition or the deletion budget.
+
+The calculation has 11820 exterior points of degree at most 35.
+The coordinate symmetries checked on \(S\) divide those with degrees
+17 through 35 into 61 orbits. Forty-four representatives have a
+disjoint choice already on \(P_x\). For the other seventeen,
+the verifier checks 17143 choices of \(y\), reaching a third
+choice in 11315 branches indexed by \(z\). The terminal pools use
+26228 distinct lists of disjoint secants, with 590174 entries in
+total and at most 485 per list. The file \file{radius-multiple.json.gz}
+supplies these lists. The verifier reconstructs every required branch,
+checks each omitted point, and tests each listed edge against the
+coordinates. A coordinate symmetry carries the representative branch
+to any prescribed \(x\) in its orbit. The disjoint choice at the
+appropriate leaf gives \(|D|\ge |I|\).
+\end{proof}

@@ -1,0 +1,368 @@
+\section{Distribution at a fixed even target}
+\label{sec:sm-distribution}
+
+Write \(P(z)=\prod_{p<z}p\), with a strict inequality, and put
+\(\vartheta(t;d,n)=\sum_{p\le t,\ p\equiv n\bmod d}\log p\).
+The letter \(p\) in this sum always denotes a prime. We will need the
+distribution estimate with an interval of primes chosen separately for
+each divisor. All the estimates in this section are unconditional.
+
+\begin{proposition}\label{prop:sm-maximal}
+Set \(\theta=21/40\), fix \(1/2<\beta<\theta\), and put
+\(\epsilon=(\theta-\beta)/2\). Fix \(0<\delta\le\epsilon/200\).
+For every \(A>0\) there is \(B>0\) such that, for all sufficiently large
+even \(n\), the union
+\begin{equation}\label{eq:sm-union}
+ \mathcal Q(n)=
+ \{d:d\le\sqrt n/(\log n)^B\}\ \cup\
+ \{d:d\le n^\beta,\ d\mid P(n^\delta)\}
+\end{equation}
+satisfies
+\begin{equation}\label{eq:sm-maximal}
+ \sum_{\substack{d\in\mathcal Q(n)\\(d,n)=1}}\ 
+ \sup_{0\le t\le n}
+    \left|\vartheta(t;d,n)-\frac{t}{\phi(d)}\right|
+       \ll_{A,\beta,\delta} \frac{n}{(\log n)^A}.
+\end{equation}
+For the second set alone the choice of \(B\) is unnecessary.
+\end{proposition}
+
+\begin{proof}
+We give the endpoint argument for the second set. Write \(L=\log n\),
+\(\mathcal Q_s=\{d\le n^\beta:d\mid P(n^\delta),\ (d,n)=1\}\),
+\(\pi_d(t)=\#\{p\le t:(p,d)=1\}\), and
+\[
+ E_d(t)=\pi(t;d,n)-\frac{\pi_d(t)}{\phi(d)}.
+\]
+Summing the identity
+\[
+ \frac d{\phi(d)}=\sum_{h\mid d}\frac{\mu^2(h)}{\phi(h)}
+\]
+after division by \(d\) gives \(\sum_{d\le z}1/\phi(d)\ll\log(2z)\). The remaining series \(\sum_h\mu^2(h)/(h\phi(h))\) converges by its Euler product.
+
+Stadlmann's Theorem~1 applies to one integer residue, with a bound
+independent of the integer. In its proof the smoothness exponent may
+be taken to be \(\epsilon/100\)
+\cite[Theorem~1 and \S2.1.2]{sm-stadlmann}. We may set the residue
+equal to \(n\) separately for each \(n\). In a formulation requiring
+a unit residue modulo the entire small-prime product, assign \(n\bmod p\)
+at \(p\nmid n\) and \(1\bmod p\) at \(p\mid n\). The Chinese remainder
+theorem gives a single unit with these assignments, and its reduction
+modulo every \(d\in\mathcal Q_s\) equals \(n\bmod d\). No choice of
+different residues for different \(d\)'s is involved.
+
+For fixed \(M>0\), whenever \(n/L^M\le t\le n\) and \(n\) is large,
+\[
+      n^\beta<t^{\theta-\epsilon},\qquad
+      n^\delta<t^{\epsilon/100}.
+\]
+Thus \(\mathcal Q_s\) is contained in the family to which Stadlmann's
+theorem applies at \(t\), yielding
+\(\sum_{d\in\mathcal Q_s}|E_d(t)|\ll_{H,\beta}t/(\log t)^H\)
+for every \(H>0\), uniformly on that range. For \(2\le t<n/L^M\)
+we have the elementary estimate
+\[
+      \sum_{d\in\mathcal Q_s}|E_d(t)|
+       \ll tL+n^\beta .
+\]
+It follows by counting at most \(t/d+1\) integers in one class
+and using the preceding bound for \(\sum 1/\phi(d)\).
+
+Put \(\vartheta_d(t)=\sum_{p\le t,\ (p,d)=1}\log p\).
+Partial summation expresses
+\(\vartheta(t;d,n)-\vartheta_d(t)/\phi(d)\) as
+\(E_d(t)\log t-\int_2^t E_d(v)\,dv/v\) for \(t\ge2\).
+For \(t\ge n/L^M\) the contribution of \(v<n/L^M\), summed over
+\(d\), is \(O(nL^{1-M}+n^\beta L)\); on the upper range the
+contribution and endpoint are \(O_{H,\beta}(nL^{1-H})\).
+For \(2\le t<n/L^M\) the endpoint and integral together are
+\(O(nL^{2-M}+n^\beta L)\). Both prime sums vanish below 2.
+Taking \(M,H\) arbitrarily large gives, for each \(J>0\),
+\[
+ \sup_{0\le t\le n}\sum_{d\in\mathcal Q_s}
+ \left|\vartheta(t;d,n)-\frac{\vartheta_d(t)}{\phi(d)}\right|
+      \ll_{J,\beta,\delta}nL^{-J}.
+\]
+The prime number theorem gives
+\(\sup_{0\le t\le n}|\vartheta(t)-t|\ll_J nL^{-J}\).
+This uniform form follows by splitting at \(n/L^{J+2}\).
+Also \(|\vartheta_d(t)-\vartheta(t)|\le\log d\), since only primes
+dividing \(d\) are removed. The estimate therefore holds with \(t\)
+in place of \(\vartheta_d(t)\), with a larger choice of \(J\).
+
+To interchange the supremum and the sum, split \([0,n]\) into
+\(\lceil L^{A+3}\rceil\) equal intervals with endpoints \(t_j\).
+For \(t_j\le t\le t_{j+1}\), monotonicity gives
+\[
+ \left|\vartheta(t;d,n)-t/\phi(d)\right|
+ \le \max_{\ell\in\{j,j+1\}}
+       |\vartheta(t_\ell;d,n)-t_\ell/\phi(d)|
+           +(t_{j+1}-t_j)/\phi(d).
+\]
+Bound the endpoint maximum over all \(j\) by the sum of absolute
+endpoint errors. Taking \(J>2A+5\) absorbs the number of intervals.
+The total last term is \(O(nL^{-A-2})\). This proves
+\eqref{eq:sm-maximal} for the smooth moduli.
+
+For the first set in \eqref{eq:sm-union} use the classical maximal
+Bombieri--Vinogradov estimate for \(\psi(t;d,n)\)
+\cite{sm-bombieri}, choosing \(B\) for the indicated savings.
+We check the replacement by primes directly. For \(p^j\le n\),
+\(j\ge2\), \(p^j\ne n\), the number of moduli in the sum for which
+\(p^j\equiv n\bmod d\) is at most \(\tau(|n-p^j|)\). This is
+\(O_\eta(n^\eta)\) for each \(\eta>0\). There are
+\(O(\sqrt n\log n)\) such powers, each of weight at most \(L\).
+If \(p^j=n\) it contributes at most \(O(\sqrt nL)\) across all
+the moduli in the first set. Positivity bounds the error at every
+partial endpoint by this same total. The two modulus families
+give \eqref{eq:sm-maximal} on taking their union.
+\end{proof}
+
+\begin{corollary}\label{cor:sm-polymath}
+Proposition~\ref{prop:sm-maximal} also holds for the union
+\eqref{eq:sm-union} whenever positive constants
+\(\varpi,\sigma<1/4\) satisfy
+\[
+   600\varpi+180\sigma<7,\qquad
+   1/2<\beta<1/2+2\varpi,\qquad 0<\delta<\sigma .
+\]
+In particular one may take \(\delta=31/1000\) and any
+\(1/2<\beta\le403/800\).
+\end{corollary}
+
+\begin{proof}
+By Theorem~2.4(i), Claim~2.3 and Lemma~2.10(iii) of
+\cite{sm-polymath}, for a fixed \(\eta>0\) and a unit residue
+modulo the product of the primes in a bounded set \(I\), the sum of
+the absolute discrepancies of \(\Lambda\,1_{[x,2x]}\) over
+squarefree \(x^\sigma\)-smooth moduli \(d\le x^{1/2+2\varpi-\eta}\)
+supported on \(I\) is \(O_{H,\varpi,\sigma,\eta}(x(\log x)^{-H})\)
+for every \(H\). Smooth integers are four-tuply densely divisible,
+as required in that theorem. Its discrepancy uses the sum over
+integers coprime to \(d\), divided by \(\phi(d)\). It permits \(I\)
+and the unit residue to depend on \(x\).
+
+For the target \(n\), take \(I\) to consist of the primes less than
+\(n^\delta\). Use the single Chinese remainder residue equal to
+\(n\bmod p\) for \(p\in I\) not dividing \(n\), and to \(1\bmod p\)
+for the other primes in \(I\). On every modulus coprime to \(n\)
+the resulting class is \(n\bmod d\). With \(L=\log n\), choose
+\(\eta>0\) so that \(\beta<1/2+2\varpi-\eta\). For fixed \(M\)
+and \(n/L^M\le x\le n\), the inequalities
+\(n^\beta\le x^{1/2+2\varpi-\eta}\) and \(n^\delta<x^\sigma\)
+hold for all large \(n\). The estimate therefore applies to
+every such dyadic block with the original \(n\)-dependent moduli.
+
+For a prefix ending at \(t\le n\) take the intervals
+\((t/2^{j+1},t/2^j]\) whose left endpoint is at least \(n/L^M\).
+The total bound over these blocks is \(O_H(nL^{-H})\), since
+\(\log x\asymp\log n\) on the retained blocks and their lengths
+sum to at most \(n\). Changing a closed lower endpoint to an open
+one costs nothing unless \(x\) is an integer. If \(x\) is an
+integer, its contribution over the congruence classes is at most
+\(\log n\,\tau(n-x)\), since \(x\le n/2\) in this decomposition.
+The mean side costs at most \(\log n\sum_{d\le n^\beta}1/\phi(d)\).
+There are \(O(\log n)\) endpoints, so these corrections have total
+size \(O_\nu(n^\nu)\) for each \(\nu>0\). The omitted initial
+segment has length at most \(2n/L^M\). Counting all integers of
+each class and bounding \(\Lambda\) by \(L\), its total discrepancy
+is \(O(nL^{2-M}+n^\beta L)\). This also treats a prefix entirely
+inside the initial segment.
+
+The prime-power terms can now be removed uniformly in \(t\).
+In the congruence classes their total cost is
+\(O_\nu(n^{1/2+\nu}L^2+n^\beta L)\), by the divisor count for
+\(n-p^j\ne0\) in the proof of Proposition~\ref{prop:sm-maximal}.
+The \(n^\beta L\) term covers \(p^j=n\), which can occur for even
+prime powers. On the mean side the cost is
+\(O(\sqrt nL^2\sum_{d\le n^\beta}1/\phi(d))\).
+This proves the required fixed-prefix estimate for primes with a
+prescribed logarithmic saving. The prime number theorem, the
+endpoint grid, and the ordinary Bombieri--Vinogradov range from
+Proposition~\ref{prop:sm-maximal} give the asserted maximal estimate.
+
+For the stated constants take \(\varpi=23/10000\) and
+\(\sigma=311/10000\). Then
+\(600\varpi+180\sigma=6.978<7\),
+\(1/2+2\varpi=0.5046>403/800\), and \(\sigma>31/1000\).
+For example \(\eta=1/2500\) leaves a strict gap at \(\beta=403/800\).
+\end{proof}
+
+Both modulus estimates also apply with \(P^+(d)\le n^\delta\)
+in place of \(d\mid P(n^\delta)\), provided \(d\) is squarefree.
+Indeed the large-block inequalities in the proofs are strict:
+even a prime equal to \(n^\delta\) lies below the smoothness
+cutoff at \(t\) or \(x\) used in the published theorem. In the
+Chinese remainder construction one then includes that prime in
+the finite set of assignments. This allows either convention
+in the modulus sums.
+
+For the complementary divisor sum let
+\[
+  V(n,d;l,u)
+   =\sum_{\substack{l<p\le u\\p\equiv n\bmod d\\p\nmid n}}\log p,
+      \qquad 0\le l\le u\le n-2 .
+\]
+For \((d,n)>1\) this sum vanishes, since any common prime divisor
+of \(d,n\) would equal \(p\) and hence divide \(n\). For \((d,n)=1\)
+put
+\[
+  C(n,d;l,u)=
+    \sum_{\substack{p\mid n,\ p\ \mathrm{prime}\\
+          l<p\le u,\ d\mid(n/p-1)}}\log p .
+\]
+Indeed \(d\mid n-p\) is equivalent to \(d\mid n/p-1\) for such
+\(p\), since \((p,d)=1\). This also accounts for \(p=2\).
+
+\begin{corollary}\label{cor:sm-local-main}
+Let \(\mathcal D\subseteq\{d\in\mathcal Q(n):(d,n)=1\}\) and real
+\(|w_d|\le1\) be arbitrary, and choose \(0\le l_d\le u_d\le n-2\)
+independently for each \(d\). Then
+\begin{align}
+ \sum_{d\in\mathcal D}w_d\mu(d)\log d\,V(n,d;l_d,u_d)
+  ={}&\sum_{d\in\mathcal D}\frac{w_d\mu(d)\log d}{\phi(d)}
+       \{\vartheta_d(u_d)-\vartheta_d(l_d)\}\nonumber\\
+   &-\sum_{d\in\mathcal D}w_d\mu(d)\log d\,C(n,d;l_d,u_d)
+       +O_A(n(\log n)^{-A}) .\label{eq:sm-literal}
+\end{align}
+Equivalently the right side is
+\[
+       \sum_{d\in\mathcal D}\frac{w_d\mu(d)\log d}{\phi(d)}
+                           (u_d-l_d)+O_A(n(\log n)^{-A}).
+\]
+Here and below constants can depend on \(\beta,\delta\).
+When the nonsmooth moduli in the first set are used, \(B\) is
+chosen after \(A\). For the full prime interval the right side
+is \(n\sum_{d\in\mathcal D}w_d\mu(d)\log d/\phi(d)+O_A(n(\log n)^{-A})\).
+These formulas apply to a set or endpoint chosen as a function of
+the target \(n\).
+\end{corollary}
+
+\begin{proof}
+Subtract the two endpoint estimates in
+Proposition~\ref{prop:sm-maximal} with savings exponent \(A+3\).
+Multiplication by \(|w_d\mu(d)|\log d\le\log n\) preserves the
+asserted bound. To obtain \eqref{eq:sm-literal} note that
+\[
+ V(n,d;l,u)=\vartheta(u;d,n)-\vartheta(l;d,n)-C(n,d;l,u),
+ \qquad
+ \vartheta_d(t)=\vartheta(t)-\sum_{\substack{p\mid d\\p\le t}}\log p.
+\]
+The prime number theorem and \(\sum_{d\le n}1/\phi(d)\ll\log n\)
+allow \(\vartheta_d(t)\) or \(t\) at both endpoints. Moreover
+\[
+ \sum_{d\in\mathcal D}\log d\, C(n,d;l_d,u_d)
+     \le (\log n)\sum_{p\mid n}\log p\ \tau(n/p-1)
+     \ll_\eta n^\eta(\log n)^2
+\]
+for all sufficiently large even \(n\), when \(n/p-1\ge1\).
+For \(l_d=0,u_d=n-2\) and squarefree \(d\) the exact expected
+numerator is \(\vartheta(n-2)-\log d\), since \(d<n-2\).
+Replacing \(n-2\) by \(n\) in the length form changes that
+form by \(O((\log n)^2)\). This proves all assertions.
+\end{proof}
+
+\paragraph{Cofactor restrictions.}
+In the original sum \(k=(n-p)/d\). For integers
+\(0\le K_0(d)\le K_1(d)\), imposing \(K_0(d)<k\le K_1(d)\)
+amounts to using
+\begin{equation}\label{eq:sm-cofactor}
+ l_d=[n-K_1(d)d-1]_0^{n-2},\qquad
+ u_d=[n-K_0(d)d-1]_0^{n-2},\qquad
+ [v]_0^{n-2}=\min\{n-2,\max\{0,v\}\}.
+\end{equation}
+In fact \(n-K_1(d)d\le p<n-K_0(d)d\), and the primes are integers.
+Thus the general endpoint version gives the deterministic contribution
+for each cofactor window, with no independence assumption on its
+choice.
+
+The two ends of the prime sum can also be removed directly in the
+actual H3 tail, uniformly over any subset of its divisors. If
+\(2\le h\le n/2\), the total absolute contribution from
+\(p\le h\) or \(n-p\le h\) is
+\begin{equation}\label{eq:sm-edge}
+                 O\bigl((h+\sqrt n)(\log n)^3\bigr).
+\end{equation}
+Indeed, each input \(m=n-p\) costs at most
+\(\tau(m)(\log n)^2\). For an interval of length \(h\) in
+\([1,n]\), count a divisor pair of \(m\) using its smaller member
+\(j\le\sqrt n\). This gives
+\(\sum_{m\ \mathrm{in\ the\ interval}}\tau(m)
+ \le2\sum_{j\le\sqrt n}(h/j+1)\ll h\log n+\sqrt n\).
+Apply the estimate to \([1,h]\) and \([n-h,n-1]\).
+Consequently, in a band \(n^{b_0}<d\le n^{b_2}\) with
+\(1/2<b_0<b_2<21/40\), all its contribution apart from
+\(O_A(n(\log n)^{-A})\) comes from
+\[
+       n^{1-b_2}(\log n)^{-A-5}<k<n^{1-b_0}<\sqrt n .
+\]
+Here \eqref{eq:sm-edge} is used with \(h=n/(\log n)^{A+5}\).
+With no restriction on \(d\), smaller \(k\) can also correspond
+to \(d>n^{b_2}\), outside the modulus range of
+Proposition~\ref{prop:sm-maximal}.
+
+\begin{proposition}\label{prop:sm-positive-density}
+Fix \(0<b_0<b_2<1\) and \(\delta>0\). Uniformly for all
+sufficiently large \(n\) and \(n^{b_0}\le X\le n^{b_2}\),
+\[
+ \#\{X<d\le 2X:d\mid P(n^\delta),\ (d,n)=1\}
+       \gg_{b_0,b_2,\delta} X\frac{\phi(n)}n .
+\]
+These squarefree smooth moduli occupy a positive proportion of the
+integers coprime to \(n\) in every such dyadic interval. Omitting
+the coprimality condition gives a lower bound
+\(\gg_{b_0,b_2,\delta}X\) among all integers.
+\end{proposition}
+
+\begin{proof}
+Choose a positive integer \(J>2b_2/\delta+2\), write
+\(X=n^\xi\), and put \(t=\xi/(J+1/2)\). Select \(J\) distinct primes
+not dividing \(n\), each in
+\[
+       n^t<p\le n^{t+t/(8J)} .
+\]
+The upper exponent is strictly less than \(\delta\).
+The sum of their reciprocals, before choosing the tuple, is
+\(\log(1+1/(8J))+o(1)\), uniformly in
+\(t\in[b_0/(J+1/2),\,b_2/(J+1/2)]\), by the prime number theorem
+and partial summation. At most \(1/t\) primes in this interval divide
+\(n\), so their omission costs \(O(n^{-t}/t)\). In the \(J\)-th
+power of the remaining reciprocal sum, terms with two specified
+primes equal contribute at most
+\((\sum p^{-2})(\sum p^{-1})^{J-2}=o(1)\) when \(J\ge2\).
+Summing over pairs and dividing by \(J!\) proves
+\(\sum_P1/P\gg_{J,b_0,b_2}1\), where \(P\) ranges over the distinct
+products of \(J\) selected primes.
+
+For such a \(P\) set \(Z=X/P\). Then
+\(n^{3t/8}\le Z<n^{t/2}\). The number of squarefree
+\(m\in(Z,2Z]\) coprime to \(n\) is
+\[
+ Z\frac{\phi(n)}n\prod_{p\nmid n}(1-p^{-2})
+             +O\bigl(\sqrt Z\,(\tau(n)+1)\bigr).
+\]
+To see this, use \(\mu^2(m)=\sum_{e^2\mid m}\mu(e)\), restrict
+to \((e,n)=1\), and count \(m/e^2\) coprime to \(n\) by
+inclusion--exclusion over the divisors of \(n\). Each such count
+has error at most \(\tau(n)\). Extending the main sum from
+\(e\le\sqrt{2Z}\) to infinity costs \(O(\sqrt Z)\).
+The product is at least \(1/\zeta(2)\), \(\tau(n)=n^{o(1)}\), and
+\(n/\phi(n)\le\tau(n)\). Since \(Z\) exceeds a fixed power of
+\(n\), the error is \(o(Z\phi(n)/n)\), uniformly in \(P\).
+
+For large \(n\), \(2Z<n^t\). Hence \(d=mP\) is squarefree and
+coprime to \(n\), with all prime factors less than \(n^\delta\).
+Its prime factors greater than \(n^t\) are precisely those of \(P\),
+so different choices of \(P\) yield different integers. Summing
+\(\gg (X/P)\phi(n)/n\) over \(P\) proves the displayed bound.
+The total number of integers coprime to \(n\) in \((X,2X]\) is
+\(X\phi(n)/n+O(\tau(n))\). If coprimality is omitted, the same
+argument counts all squarefree \(m\), giving the last assertion.
+\end{proof}
+
+The normalization by \(\phi(n)/n\) is necessary for a uniform
+count with the coprimality condition. On the even primorials it
+tends to zero, and the total coprime count on these dyadic intervals
+is asymptotic to \(X\phi(n)/n\) by the same inclusion--exclusion
+estimate. Moduli sharing a prime with \(n\) contribute exactly zero
+to the actual H3 sum.

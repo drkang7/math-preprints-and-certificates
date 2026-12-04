@@ -1,0 +1,121 @@
+\section{Balanced prime pairs at the limiting scale}\label{sec:unit-density}
+For even \(n\) write
+\[
+ \mathfrak S(n)=2\prod_{p>2}(1-(p-1)^{-2})
+       \prod_{\substack{p\mid n\\p>2}}\frac{p-1}{p-2}.
+\]
+\begin{theorem}\label{thm:unit-density}
+Assume Dirichlet GRH and fix \(C>1\). Define
+\[
+ \epsilon=\min(C-1,1)/16,\quad k=\lceil1/\epsilon\rceil,\quad
+ d_\epsilon=\frac{\epsilon}{4\log(2k)},\qquad
+ Y=\frac{Cq(\log q)^2}{r(q,b)} .
+\]
+For all sufficiently large \(q\), uniformly over admissible \(b\), at
+least
+\[
+ \frac{d_\epsilon^2}{512000}\,\frac Yq
+\]
+distinct even \(n\le Y\), \(n\equiv b\bmod q\), have at least
+\[
+ \frac{d_\epsilon}{128}\,
+      \frac{n\mathfrak S(n)}{(\log n)^2}
+\]
+ordered representations \(n=p+p'\) by distinct odd primes with
+\(p,p'\ge\epsilon^2 n/220\). The starting value of \(q\) may depend
+on \(C\).
+\end{theorem}
+\begin{proof}
+Set \(L=Y/q\), and use \(\alpha,\Delta,\lambda,c_j\) from the proof
+of Theorem~\ref{thm:linnik-unit}. The kernel in that proof has the
+uniform upper bound
+\[
+ P(t,u)\le k\sum_{j=2}^{k-1}\frac{1}{(j-1)(k-j)}
+ =\frac{2k}{k-1}\sum_{j=1}^{k-2}\frac1j\le4\log(2k).
+\]
+The equality follows by adding \(1/(j-1)+1/(k-j)\); the last
+inequality follows from \(\sum_{j=1}^{m}1/j\le1+\log m\) and
+\(k\ge16\). Every represented prime has size at least \(\alpha x\)
+with \(x=Y/\lambda\). Since \(\Delta\ge\epsilon/(1+\epsilon)\) and
+\(\lambda\le1+\epsilon\le17/16\), we have
+\(\alpha/\lambda\ge\epsilon^2/(100(1+\epsilon)^2)>
+\epsilon^2/220\). For \(n\le Y\), let \(R_*(n)\) be the sum of
+\((\log p)(\log p')\) over the distinct ordered odd prime pairs in
+the theorem. The trace mass in the proof of Theorem~\ref{thm:linnik-unit}
+is at least \(\epsilon Y^2r(q,b)/q\); removing the bounded kernel
+and retaining its original support \(2\alpha x\le n\le Y\) gives
+\begin{equation}\label{eq:unit-weighted}
+ \sum_{\substack{2\alpha x\le n\le Y\\2\mid n,\ n\equiv b\,(q)}}
+                     R_*(n)\ge d_\epsilon YLr(q,b).
+\end{equation}
+
+We record absolute constants for the local singular series. At an odd
+\(p\mid q\) the factor in \(r(q,b)\) is
+\((1-(p-1)^{-2})((p-1)/(p-2))^{{\bf1}_{p\mid b}}\).
+The factor at two, when present, equals two. At even \(n\equiv b\bmod q\)
+this gives
+\[
+ \frac{\mathfrak S(n)}{r(q,b)}
+       \le 2\prod_{\substack{p\mid n\\p>2,\ p\nmid q}}
+                         (1+1/(p-2)).
+\]
+Put \(z=\log(2Y)\), comparable to \(\log q\). Each \(n\le Y\) has at
+most \(\log Y/\log z\) prime divisors above \(z\). For sufficiently
+large \(q\) their factors therefore satisfy
+\[
+ \prod_{p\mid n,\ p>z}(1+1/(p-2))
+ \le \exp\big(2\log Y/(z\log z)\big)\le2.
+\]
+At \(2<p\le z\) let \(h(p)=(1+1/(p-2))^2-1\le9/p\).
+Expand the remaining squared product with the nonnegative coefficients
+\(h(d)=\prod_{p\mid d}h(p)\) over squarefree \(d\) coprime to \(q\).
+For each such \(d\) the multiples in the target class have one residue
+modulo \(qd\), so their number is at most \(1+L/d\). Consequently
+\[
+ \sum_{\substack{n\le Y\\2\mid n,\,n\equiv b\,(q)}}\mathfrak S(n)^2
+ \le 16r(q,b)^2
+    \left\{L\prod_{2<p\le z}(1+h(p)/p)+
+                \prod_{2<p\le z}(1+h(p))\right\}.
+\]
+The first product is at most
+\(\exp(9\sum_{j\ge3}j^{-2})\le \exp(9/2)<100\).
+For the second,
+\(\sum_{p\le z}p^{-1}\le e\log\zeta(1+1/\log z)
+\le e\log(1+\log z)\), since \(p^{1/\log z}\le e\) and
+\(\zeta(1+s)\le1+1/s\) for \(s>0\). Hence
+\(\prod(1+h(p))\le(1+\log z)^{9e}\).
+To compare this with \(L\), split
+\(q/\phi(q)=\prod_{p\mid q}(1-1/p)^{-1}\) at \(\log(2q)\).
+The factors above this cutoff give a bounded product by the preceding
+prime-factor count. The smaller factors give at most a constant times
+\((1+\log\log(2q))^{2e}\), by the same bound on the sum of prime
+reciprocals. Therefore \(L=C(\log q)^2/r(q,b)\), with
+\(r(q,b)\le q/\phi(q)\), eventually exceeds \((1+\log z)^{9e}\).
+We have proved
+\[
+ \sum_{\substack{n\le Y\\2\mid n,\ n\equiv b\,(q)}}\mathfrak S(n)^2
+      \le 2000 Lr(q,b)^2 .
+\]
+The number of these integers is at most \(1+L\le2L\) for large \(q\).
+Cauchy's inequality gives the first-moment bound \(64Lr(q,b)\).
+
+The binary Goldbach upper-bound sieve gives
+\(R_*(n)\le 8 n\mathfrak S(n)\) for all sufficiently large even \(n\).
+For instance Theorem~1.2 of \cite{lichtman} bounds the number of
+representations by at most \(4n\mathfrak S(n)/(\log n)^2\) for
+large \(n\); a factor of two suffices to allow either ordering convention,
+and each logarithmic product is at most \((\log n)^2\).
+Every \(n\) in \eqref{eq:unit-weighted} tends to infinity with \(q\).
+The contribution of those with
+\(R_*(n)<(d_\epsilon/128)n\mathfrak S(n)\) is at most
+\(d_\epsilon YLr(q,b)/2\) by the first-moment bound. On the remaining
+set \(\mathcal A\), Cauchy's inequality and the sieve upper bound give
+\[
+ \frac{d_\epsilon^2 Y^2L^2r(q,b)^2}{4}
+ \le |\mathcal A|\sum_{n\in\mathcal A}R_*(n)^2
+ \le |\mathcal A|\;64Y^2\cdot2000 Lr(q,b)^2 .
+\]
+This yields the displayed count. Finally divide the lower bound for
+each \(R_*(n)\) by \((\log n)^2\) to recover a lower bound on the
+number of ordered balanced pairs.
+\end{proof}

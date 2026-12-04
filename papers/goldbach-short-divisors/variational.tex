@@ -1,0 +1,135 @@
+\section{The exact constant at every logarithmic scale}\label{sec:variational}
+
+The argument admits a more precise statement than the equality of exponents.
+For \(r>1\) put \(C_r=(r-1)^{r-1}/r^r\) and
+\[
+  W_r=\limsup_{y\to\infty}y[A(y)]_+^r .
+\]
+The limit superior may be taken through integers, since the arithmetic
+sum is constant on \([j,j+1)\) and \((j+1)/j\to1\).
+Products of positive finite constants with \(+\infty\) have their usual
+extended-real meaning.
+
+\begin{theorem}\label{thm:variational}
+Fix a nonintegral real \(\gamma>1\), and put \(m=\lfloor\gamma\rfloor\).
+Suppose a positive cutoff \(X(n)\) on the even integers satisfies
+\[
+ X(n)=n^{1/\gamma}(1+O(n^{-\delta}))+O(1)
+\]
+for some fixed \(\delta>0\). For every \(r>1\),
+\begin{equation}\label{eq:constant}
+ \limsup_{\substack{n\to\infty\\2\mid n}}
+ \frac{X(n)\Delta_n(X(n))}{(\log X(n))^r}
+     = m\,C_r S_0^{\,1-r}W_r .
+\end{equation}
+For each integer \(j\) with \(1\le j\le m\), restricting the
+limsup to integers with exactly \(j\) distinct odd prime divisors
+replaces the factor \(m\) by \(j\). The restriction to integers of
+the form \(2^k p_1\cdots p_j\) with distinct odd primes already
+attains this value.
+\end{theorem}
+\begin{proof}
+Write \(X=X(n)\). Then \(\log n/\log X\to\gamma\), so that
+\(n\le X^{\gamma+1}\) for large \(n\).
+In the positive-part upper bound from
+Lemma~\ref{lem:small-free}, any prime contributing a positive term
+has \(p=X/y\) with \(y\le\exp(C\sqrt{\log X})\), as proved in
+Proposition~\ref{prop:uniform-stab}. The implied constants do not
+depend on the conductor. The product of \(m+1\) such primes
+would be at least \(X^{m+1}\exp(-C(m+1)\sqrt{\log X})>n\)
+for large \(n\), because \(m+1>\gamma\). Thus at most \(m\)
+terms contribute to the upper bound. Restricting the conductor
+to \(j\) odd prime divisors reduces the count to at most \(j\).
+
+If \(W_r<\infty\), fix \(0<\varepsilon<S_0\) and choose \(Y\)
+so that \(y[A(y)]_+^r\le W_r+\varepsilon\) and
+\(B(y)>S_0-\varepsilon\) for \(y>Y\). Terms with \(y\le Y\)
+contribute \(O_Y((\log X)^{1-r})\) after normalization.
+For the others write \(u=\log p\). Positivity gives \(A(y)>0\),
+and direct differentiation yields, for \(a,b>0\),
+\[
+ \sup_{u>0}\frac{[u a-b]_+}{u^r}=C_r\,a^r b^{1-r},
+ \qquad u_{\rm max}=\frac{rb}{(r-1)a}.
+\]
+The normalized contribution from \(p\) is at most
+\[
+ \frac{p}{p-1}
+ \left(\frac{\log p}{\log X}\right)^r
+ y C_r[A(y)]_+^r B(y)^{1-r}
+ \le(1+o(1))C_r(W_r+\varepsilon)(S_0-\varepsilon)^{1-r}.
+\]
+Here \(p>\sqrt X\) gives a uniform \(o(1)\), and \(p\le X\).
+Let \(\varepsilon\) decrease to zero and sum the at most \(m\)
+or \(j\) terms. If \(W_r=\infty\) the upper bound in
+\eqref{eq:constant} holds in the extended reals.
+
+For the lower bound fix \(1\le j\le m\). If \(W_r=0\),
+nonnegativity suffices. Otherwise take integers \(y\to\infty\)
+with \(A(y)>0\) and \(yA(y)^r\to W_r\). We can assume \(B(y)>0\).
+Put
+\[
+ T=\frac{rB(y)}{(r-1)A(y)},\qquad
+ P_k=2^{k/(\gamma-j)}(y+1/2)^{-\gamma/(\gamma-j)}.
+\]
+Since \(B(y)\to S_0\) and \(A(y)\) decays faster than
+\((\log y)^{-K}\) for every fixed \(K\), the quotient
+\(T/(\log y)^3\) tends to infinity. Choose the first \(k\ge1\)
+with \(P_k\ge e^T\), and put \(P=P_k\). Consecutive values of
+\(P_k\) have ratio \(2^{1/(\gamma-j)}\), a fixed number greater
+than one, since \(\gamma>j\). Hence \(\log P=T+O_\gamma(1)\)
+where the constant can be taken uniformly over \(1\le j\le m\)
+with \(\gamma\) fixed.
+
+There are \(j\) distinct primes in
+\([P,P(1+1/(100jy))]\). Divide this interval into \(2j\) equal
+pieces and use the pieces with even index, leaving a separating
+piece between consecutive choices. At each chosen right endpoint
+\(z\) the interval \([z-z^{0.525},z]\) is contained in that
+piece for large \(y\), since \(z\le2P\) and its length is at
+most \(2P^{0.525}<P/(200j^2y)\). The inequality follows from
+\(\log P\ge T\gg(\log y)^3\). Apply \cite{bhp} at the \(j\)
+right endpoints. Write \(p_i=P t_i\) for the resulting primes
+and \(n=2^k\prod_{i=1}^j p_i\). The definition of \(P_k\) gives
+\[
+ \frac{n^{1/\gamma}}{p_i}
+   =(y+1/2)\frac{(\prod_{\ell=1}^j t_\ell)^{1/\gamma}}{t_i}.
+\]
+With \(v=1/(100jy)\), the fraction lies between \((1+v)^{-1}\)
+and \((1+v)^{j/\gamma}\le1+v\).
+Thus \(|n^{1/\gamma}/p_i-(y+1/2)|\le(y+1/2)v<1/50\).
+The prescribed cutoff changes these quotients by at most
+\(O(yn^{-\delta}+1/p_i)=o(1)\), since \(n\ge e^T\).
+It follows that \(\lfloor X/p_i\rfloor=y\) for every \(i\);
+also \(p_i>\sqrt X\). The \(p_i\) are precisely the odd prime
+divisors of \(n\), so \eqref{eq:prime-deficit} is an equality.
+
+We have \(X/p_i=y+O(1)\),
+\(\log p_i=T+O_\gamma(1)\), and
+\(\log X=T+O_\gamma(1)+\log(y+O(1))\sim T\).
+It follows that
+\[
+ (\log p_i)A(y)-B(y)=\frac{B(y)}{r-1}+O_\gamma(A(y))
+                   \sim \frac{B(y)}{r-1} .
+\]
+This is positive for large \(y\). Each term therefore contributes
+\((1+o(1))C_r\,y A(y)^r B(y)^{1-r}\) to the normalized
+deficit. Taking the limit along the chosen integers proves the
+claimed lower bounds, both for finite positive \(W_r\) and
+for \(W_r=\infty\).
+\end{proof}
+
+At the Goldbach cutoff, \(\gamma=8/3\), so two odd primes suffice
+to attain the unrestricted limsup. For \(r=2\) the constant is
+\(W_2/(2S_0)\) on all even conductors and \(W_2/(4S_0)\) on
+those with a single odd prime divisor. Lemma~\ref{lem:one-sided}
+ensures \(W_2>0\). It also gives an obstruction to a bounded
+endpoint estimate. If \(D\Delta_n(D)=O((\log D)^2)\), then
+\(A(y)\le C/\sqrt y\) by \eqref{eq:constant}. The first part
+of Lemma~\ref{lem:one-sided} implies the Riemann hypothesis.
+With any majorant constant larger than \(C\), the final
+Mellin-transform argument in that lemma bounds
+\((\sigma+1/2)|H(\sigma+i\gamma_0)|\) for the ordinate
+\(\gamma_0\) of each critical zero. A pole of order at least two
+is incompatible with this bound. Thus every nontrivial zero
+would be simple as well.
+

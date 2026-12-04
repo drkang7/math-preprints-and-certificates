@@ -1,0 +1,348 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sfrac}[2]{\tfrac{#1}{#2}}
+\emergencystretch=2em
+\raggedbottom
+\title[Large values of a Goldbach divisor tail]{The largest values of a Goldbach divisor tail up to 1.4 billion}
+\date{}
+\subjclass[2020]{Primary 11P32; Secondary 11Y35, 11N37}
+\keywords{Binary Goldbach problem, M\"obius function, finite convolution, computer-assisted proof}
+\begin{document}
+\begin{abstract}
+We determine the upper tail of the empirical distribution of the long-divisor
+term in a M\"obius expansion of the binary Goldbach convolution. Among the
+699,975,000 even integers in the certified interval, precisely 105 have normalized
+tail greater than \(2/5\). Its unique maximum occurs at \(58354\) and lies
+between \(0.445380215101223\) and \(0.445380215101224\). The second largest
+occurs at \(268066\). We give the complete order above \(2/5\).
+For \(2^{27}<n\le10^9\) we obtain a uniform upper bound of \(0.285344\).
+The additional range \(10^9<n\le 1400000000\) has uniform upper bound \(0.236815147\). The proof combines prime counts in residue classes with one-sided finite-field
+convolutions. All comparisons use integer arithmetic and directed bounds for
+logarithms.
+\end{abstract}
+\maketitle
+\section{The tail and its large values}
+For an even integer \(n>50000\), put \(t(n)=\floor{n^{1/4}}\) and
+\(D(n)=\floor{\sqrt{\floor{n/t(n)}}}\). Write \(\mathcal P(n)\) for the
+primes \(p\le n-2\) which do not divide \(n\). The quantity studied here is
+\begin{equation}\label{eq:tail}
+ T(n)=\sum_{p\in\mathcal P(n)}(\log p)
+             \sum_{\substack{d\mid n-p\\d>D(n)}}\mu(d)\log d .
+\end{equation}
+Here \(\mu\) denotes the M\"obius function, and all logarithms are natural.
+In the proposed divisor-cutoff reduction of the binary Goldbach conjecture
+the third hypothesis asks whether \(T(n)\le n/2\) for every such
+\(n\) \cite{reduction}. Its original index is \(k=(n-p)/d\).
+The condition \(d>D\) is equivalent to \(p+kD<n\) for divisors
+\(k\mid n-p\). It gives \(1\le k\le\floor{(n-1)/(D+1)}\).
+Also \((k,n)=1\) since any prime dividing both would divide \(p\) and \(n\).
+The inverse map \(d=(n-p)/k\) recovers \eqref{eq:tail}.
+The cutoff written with successive integer square roots in
+\cite{reduction} agrees with \(D(n)\), since \(j^4\le n\) holds exactly when
+\(j^2\le\floor{\sqrt n}\).
+
+A Goldbach partition supplies a single positive term in the prime
+convolution. Its existence was verified up to \(4\cdot10^{18}\) by
+Oliveira e Silva, Herzog and Pardi \cite{oshp}. The value in
+\eqref{eq:tail} depends on the weights of many prime pairs and on all
+squarefree divisors exceeding the cutoff.
+\begin{theorem}\label{th:rank}
+For \(n\) even and \(50000<n\le10^9\), the maximum of \(T(n)/n\) occurs
+only at \(n=58354\), where \(D=62\), and belongs to the interval
+\([0.445380215101223,0.445380215101224]\).
+The runner-up occurs only at \(n=268066\), where \(D=110\). Its value lies in
+\[
+ [0.438247628446744,0.438247628446745].
+\]
+Exactly 105 values exceed \(2/5\). Table~\ref{tab:rank} gives their strict
+order and rational enclosures. Throughout \(2^{27}<n\le10^9\),
+\begin{equation}\label{eq:high}
+ \frac{T(n)}n\le
+ \frac{19844475364186631}{69545839181168640}<0.285344 .
+\end{equation}
+\end{theorem}
+Define the complementary short-divisor term and the prime-power convolution by
+\[
+ S(n)=-\sum_{p\in\mathcal P(n)}(\log p)
+       \sum_{\substack{d\mid n-p\\d\le D(n)}}\mu(d)\log d,\qquad
+ R(n)=\sum_{p\in\mathcal P(n)}(\log p)\Lambda(n-p).
+\]
+For \(m>1\), a fixed prime \(l\mid m\) has coefficient
+\(\sum_{A\subseteq\{p:p\mid m,\ p\ne l\}}(-1)^{|A|}\) in
+\(-\sum_{d\mid m}\mu(d)\log d\), viewed as a linear combination of prime
+logarithms. This coefficient is one when \(m\) is a power of \(l\) and zero
+otherwise. At \(m=1\) both sides vanish. Thus
+\begin{equation}\label{eq:split} T(n)=S(n)-R(n).\end{equation}
+All divisors contributing to \(S(n)\) are odd and coprime to \(n\).
+Indeed \(p\) is odd and coprime to \(n\), so \(n-p\) has both properties.
+
+\section{An upper bound for the short-divisor term}
+Let \(B=2^{34}\), \(K=4096\), \(H=2^{32}\). The verifier checks the
+supplied integer table \(g_0,\ldots,g_K\) against
+\begin{equation}\label{eq:grid}
+ g_j\le B\log(1+j/K)\le g_j+2\qquad(0\le j\le K).
+\end{equation}
+Here \(g_0=0\). For \(i=0,\ldots,K-1\), put \(m=K+i\). The alternating
+series for \(\log(1+1/m)\), terminated after its negative sixth term,
+bounds the increment below. Adding its seventh term bounds it above.
+Round the two rational bounds down and up, respectively, in units of
+\(2^{-101}\), and add them to the preceding running endpoints. Starting at
+zero gives \eqref{eq:grid} by integer checks for each \(j\).
+For \(2^e\le v<2^{e+1}\), set \(j=\floor{K(v-2^e)/2^e}\), and put
+\[
+ u(v)=e g_K+g_j,\qquad u'(v)=e(g_K+2)+g_{j+1}+2 .
+\]
+Monotonicity gives \(u(v)\le B\log v\le u'(v)\). If \(Q=1024\) or
+\(2048\), put \(a_Q(v)=\floor{Qu(v)/B}\). For \(v\le10^9\),
+\begin{equation}\label{eq:coarse}
+ a_Q(v)\le Q\log v\le a_Q(v)+2 .
+\end{equation}
+The difference between \(e\log 2+\log(1+j/K)\) and \(\log v\) is at
+most \(1/K\), and \eqref{eq:grid} bounds the tabulation error by
+\(2(e+1)/B\). Since \(e\le29\), their sum times \(Q\) is less than one,
+which proves the upper inequality after rounding down.
+
+Write
+\[
+ F_n=-\sum_{\substack{d\le D(n)\\(d,n)=1}}
+                \frac{\mu(d)\log d}{\varphi(d)}.
+\]
+\begin{lemma}\label{lem:ap}
+Every even \(2^{27}<n\le10^9\) satisfies \(S(n)/n\le F_n+1/15\).
+\end{lemma}
+\begin{proof}
+Partition the even inputs into bands with even endpoints \(A,C\).
+Starting at \(A=2^{27}+2\), take \(C\) to be the largest even integer
+at most \(\min(10^9,A+\max(2,\floor{A/4096}))\) and begin the next band
+at \(C+2\). Throughout such a band \(D(n)\le d_*=
+\floor{\sqrt{\floor{C/t(A)}}}\).
+Fix \(c=n\bmod105\). For each odd squarefree \(3\le d\le d_*\), put
+\(g=(d,105)\). The reduced residue \(n\bmod d\), whenever it occurs,
+belongs to
+\(\mathcal U_{d,c}=\{r\bmod d:(r,d)=1,\ r\equiv c\bmod g\}\).
+Ignore \(d\) if this set is empty. Define
+\(\theta(x;d,r)=\sum_{p\le x,\,p\text{ odd},\,p\equiv r\,(d)}\log p\).
+An odd prime at \(n-1\) cannot belong to \(n\bmod d\) for \(d>1\).
+For \(r\in\mathcal U_{d,c}\), bound \(\theta(n;d,r)\) below by the
+smallest \(\theta(A;d,r)\) and above by the largest \(\theta(C;d,r)\).
+Let \(L_{d,c}, U_{d,c}\) denote the corresponding directed bounds.
+Writing \(\pos{x}=\max(0,x)\), the resulting upper charge at this \(d\)
+is \(\log d\) times
+\[
+ \begin{cases}
+ \pos{U_{d,c}-n/\varphi(d)},&\mu(d)=-1,\\
+ \pos{n/\varphi(d)-L_{d,c}},&\mu(d)=1.
+ \end{cases}
+\]
+The charges dominate the excess over \(n F_n\) for primes initially
+allowed to divide \(n\). Missing or inactive moduli can be included
+because every charge is nonnegative. Removing primes dividing \(n\)
+adds at most \(d_*\log d_*\log C\), since each of their logarithms has
+coefficient of absolute value at most \(d_*\log d_*\) and their sum
+is at most \(\log n\).
+The sum of the charges is convex in \(n\), so its maximum on \([A,C]\)
+is bounded by the larger endpoint value. Divide this value plus the
+deletion bound by \(A\).
+
+To compute \(L,U\), the program counts each residue and sums \(a_Q(p)\)
+in it at each endpoint, using \eqref{eq:coarse} and \(Q=1024\).
+It rounds each charge up, replaces \(Q\log d\) by \(a_Q(d)+2\), and
+rounds the normalized result up in units of \(1/H\). Across 8,227
+bands the largest resulting integer is \(273661984\).
+An independent program uses \(Q=2048\), band denominator \(8192\),
+and the larger endpoint of each individual charge. A segmented sieve,
+with prime gaps added modulo each \(d\), supplies its class counts.
+Its 16,453 bands give \(271295395\). Both integers are less than \(H/15\).
+The finite sums and the checks of their maxima are reproduced by the
+programs specified in Section~\ref{sec:rep}.
+\end{proof}
+
+\section{One-sided convolution over the large inputs}
+For odd squarefree \(d>1\) define integers \(w_d\) by
+\[
+ w_d=\begin{cases}
+       \ceil{u'(d)/(4\varphi(d))},&\mu(d)=-1,\\
+       -\floor{u(d)/(4\varphi(d))},&\mu(d)=1.
+      \end{cases}
+\]
+Take \(w_d=0\) otherwise and let
+\(F^+(n)=\sum_{d\le D(n),(d,n)=1}w_d\). Since \(B=4H\), we have
+\(H F_n\le F^+(n)\). At fixed \(D=D(n)\), use the exact formula
+\begin{equation}\label{eq:inclusion}
+ F^+(n)=\sum_{\substack{r\mid n\\ r\le D}}\mu(r)
+                 \sum_{\substack{d\le D\\r\mid d}}w_d.
+\end{equation}
+Indeed the coefficient of \(w_d\) on the right is
+\(\sum_{r\mid(n,d)}\mu(r)\), equal to one for \((n,d)=1\) and zero
+otherwise. For a current input \(n\), the integers \(t,D\) stay fixed up
+to the smaller of \((t+1)^4-1\) and \(t(D+1)^2-1\). At the next
+fourth power one reevaluates \(D\), which can decrease.
+
+For \(j=1,5\) define \(P_j(z)=\sum_{6i+j\,\mathrm{prime}}
+v(6i+j)z^i\), through the required endpoint, where \(v(p)=\floor{u(p)/B}\).
+Thus \(0\le v(p)\le\log p\). Set \(P=3489660929\).
+For an integer \(k\) write \([k]_P\) for the least nonnegative residue.
+Define \(G(n)\) as follows. If \(n\equiv 2j\bmod6\), \(j=1,5\), put
+\[
+  G(n)=\bigl[[z^{(n-2j)/6}]P_j(z)^2\bigr]_P
+      -{\bf1}_{n/2\ {\rm prime},\, n/2\equiv j\ (6)}v(n/2)^2.
+\]
+For \(n\equiv0\bmod6\), put
+\[
+  G(n)=2\bigl[[z^{(n-6)/6}]P_1(z)P_5(z)\bigr]_P .
+\]
+In both displays the inner brackets denote coefficient extraction.
+Every integer convolution coefficient is nonnegative, so its reduced
+value is a lower bound, even when the original coefficient exceeds \(P\).
+For a prime pair \(p+q=n\), a prime \(p\mid n\) forces \(p=q\).
+The indicated subtraction removes this diagonal. In the mixed class
+there is no diagonal, and the two orderings have equal weight.
+Terms from 2 or 3 and proper prime powers in the second slot of \(R\)
+all have nonnegative weight. We conclude that \(G(n)\le R(n)\).
+
+Put \(W(n)=30HG(n)-(30F^+(n)-13H)n\). From Lemma~\ref{lem:ap} and
+\eqref{eq:split} we obtain
+\[
+ T(n)/n\le F^+(n)/H+1/15-G(n)/n
+              =1/2-W(n)/(30Hn).
+\]
+The exhaustive computation of the smallest normalized slack gives
+\begin{center}\small
+\begin{tabular}{rrrr}
+\toprule
+\(n\bmod6\)&Inputs&Minimizing \(n\)&\(W(n)/(30Hn)\) at that input\\
+\midrule
+0&144297045&138384504&\(4101901525062371952/17830707568595435520\)\\
+2&144297045&138200624&\(3899301061320622112/17807014811003781120\)\\
+4&144297046&138175168&\(3821681721957808384/17803734830379171840\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The counts sum to \((10^9-2^{27})/2=432891136\).
+Subtracting the least entry in the last column from \(1/2\) proves
+\eqref{eq:high}.
+
+Partition each \(P_j\) into consecutive coefficient blocks of length
+\(L=2^{23}\) and write
+\(P_j=\sum_i z^{iL}P_{j,i}\). For output block \(k\), compute
+\(\sum_{i+j=k}P_{r,i}P_{s,j}\) modulo \(P\) by a transform of length
+\(2L\). Since its degree is at most \(2L-2\), its upper half
+contributes only to the next block and is added there. For a square,
+off-diagonal block pairs are counted twice. Trial division through
+\(\sqrt P\) proves that \(P\) is prime. For
+\(\omega=3^{(P-1)/(2L)}\bmod P\), the program checks
+\(\omega^L=-1\bmod P\), so its order is \(2L\).
+At this root the sum \(\sum_{i=0}^{2L-1}\omega^{ij}\) is \(2L\)
+when \(2L\mid j\) and zero otherwise, by a geometric sum. This gives
+both the inverse transform and the coefficient formula for the product.
+The final three extremal slacks can also be reproduced by a direct
+segmented prime sieve applied to the two linear forms \(p\) and \(n-p\).
+
+\section{Small inputs and certification of the ordering}
+Put \(N=2^{27}\), \(Q=1024\). For each odd prime, enclose \(Q\log p\)
+between integers \(l_p,h_p\), and use \(l_d,h_d\) for divisor logarithms.
+The interval comes from
+\[
+ \log x=e\log2+2\sum_{j=0}^{11}\frac{v^{2j+1}}{2j+1}+\varepsilon_v,
+ \quad e=\floor{\log_2 x},\quad v=\frac{x-2^e}{x+2^e},\quad
+ 0\le\varepsilon_v\le \frac{3v^{25}}{25}.
+\]
+Here \(0\le v\le1/3\), and the remainder is bounded by
+\(2v^{25}/(25(1-v^2))\). For \(\log2\) apply the same series with
+\(v=1/3\) and no binary term. The program rounds down and up at each
+operation in units of \(2^{-28}\), then rounds the scaled endpoints
+outward to integers.
+
+Store \(l_p\) at index \((p-1)/2\) in a first array. In a second array
+store \(l_p\) at \((p^a-1)/2\) for every odd prime power \(p^a\le N\).
+Their unscaled indices for \(p+q^a=n\) add to \(n/2-1\). Each array has
+degree at most \(N/2-1\), so a transform of length \(N\) gives
+the ordinary product. The program uses the primes \(2013265921\) and
+\(2281701377\), verifies primality by trial division and checks the root
+orders for this length. Each coefficient is at most
+\((N/2+1)\max_p h_p^2\). Before the transforms the program checks
+that this bound is strictly below the product of the moduli. The Chinese
+remainder formula recovers each coefficient exactly. If \(p\mid n\)
+and \(n-p\) is a prime power, its base must be \(p\). Subtract
+\(l_p^2\) once for every such
+\(p\). The resulting integer is a lower bound for \(Q^2R(n)\).
+
+For the upper bound on \(Q^2 S(n)\), sweep upward through the primes and
+accumulate \(l_p,h_p\) by residue modulo every active odd squarefree \(d\).
+At \(n\) use the reduced residue of \(n\bmod d\) if it exists. A term with
+\(\mu(d)=-1\) uses \(h_dh_p\), while one with \(\mu(d)=1\) uses
+\(-l_dl_p\). Both products are upper bounds. For each excluded odd
+\(p\mid n\), subtract exactly the surrogate just included, for every
+squarefree \(d\mid n-p\) coprime to \(n\), \(1<d\le D(n)\).
+Since \(n-p=p(n/p-1)\) and \(d\) is coprime to \(p\), this list is
+obtained by taking products of the distinct permitted prime factors of
+\(n/p-1\). The corrected total is the sum of upper surrogates over
+precisely the allowed pairs. Subtracting the integer lower bound for
+\(Q^2R(n)\) gives an upper bound for \(Q^2 T(n)\).
+
+The 67,083,864 even inputs in this sweep give 117 upper bounds at
+least \(2Q^2n/5\). Among the inputs discarded here the largest
+normalized upper bound is \(111333886137/278430482432<2/5\).
+At each survivor we evaluate \eqref{eq:tail} directly. Enclose prime
+logarithms by the preceding series with thirty terms and units
+\(2^{-80}\). The omitted part is at most \(9/(4\cdot3^{61})\), by
+\(v\le1/3\) and the geometric sum of positive powers. Add prime
+logarithms with multiplicity to obtain a composite logarithm. For each
+distinct \(D\), add the interval for \(\mu(d)\log d\) at every odd
+multiple of every squarefree odd \(d>D\), up to the largest input with
+this cutoff. Thus the interval at \(n-p\) contains exactly the inner
+sum of \eqref{eq:tail}. For a negative lower endpoint use the upper
+prime logarithm when taking its product, and use the lower prime
+logarithm for a negative upper endpoint. For nonnegative endpoints the
+ordinary order gives the lower and upper products. Summing these intervals
+and dividing by \(n\) gives the last comparisons.
+
+An independent check builds \(\log2=\sum_{j\ge1}1/(j2^j)\) from its first
+129 terms at precision \(2^{-110}\). The omitted positive tail is less
+than \(2^{-129}\). It then obtains \(\log k\) from
+\(\log(k-1)+\log(1+1/(k-1))\), using the alternating series with its
+next omitted term as a bound. It calculates \(S(n)-R(n)\) with the
+short divisors and a separate table of odd prime powers. Both evaluations
+yield identical integer endpoints after multiplication by \(10^{15}\)
+and outward rounding. Of the 117 intervals, 105 have lower endpoint
+above \(2/5\), and the other twelve have upper endpoint below \(2/5\).
+The smallest gap between consecutive included intervals, already after
+outward rounding, equals \(369566073/10^{15}\). It separates
+\(n=125162\) from \(n=265402\). The absence of any input above \(2/5\)
+in \eqref{eq:high} completes the proof of Theorem~\ref{th:rank}.
+
+\section{Reproduction}\label{sec:rep}
+The accompanying command \texttt{python verify.py} starts from the integer
+logarithm grid, checks its entries, compiles four C++17 programs, and
+recreates the exclusions and the ranked table. It requires a compiler
+with signed 128-bit arithmetic. In the small-input code a file-backed
+array stores the residue of the first transform before the second one
+is inverted. In the large-input code the prime indicator occupies one
+bit per odd integer, and the transformed blocks for one residue class
+at a time use less than 3 GiB of temporary storage. All mathematical
+comparisons are integer comparisons. Floating-point square-root
+approximations used to initialize the large-input code are corrected
+by exact square comparisons before their values enter the calculation.
+The optional quick run recomputes the extremal large-input slacks
+directly and the 117 small-input intervals by both divisor formulas.
+The complete run also regenerates all excluded-input bounds.
+Table~\ref{tab:rank} is checked directly against the regenerated
+intervals.
+\input{order-table}
+\input{extension}
+\section*{Research provenance}
+OpenAI Codex developed the mathematical arguments, wrote the manuscript, and produced the verification software in a human-directed research project. The cited results and data retain their original attributions.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\end{document}

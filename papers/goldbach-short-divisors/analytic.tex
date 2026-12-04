@@ -1,0 +1,153 @@
+\section{An explicit lower bound in the infinite range}\label{sec:tail}
+
+\begin{lemma}\label{lem:global-products}
+We have \(S_0>33/25,\ J_0<19/2,\ V<11/5\). If \(X\ge1000\) and
+\(n^3<(X+1)^8\), then \(J_n/S_n<260X^{1/9}\).
+\end{lemma}
+\begin{proof}
+The finite products run over primes up to \(P=90000=300^2\).
+To bound the omitted factors for \(S_0\), include every integer
+\(m>P\), since the factors are less than one. Successive cancellation
+in \(\prod_{m=P+1}^{Q}(1-(m-1)^{-2})\) gives
+\((P-1)Q/[P(Q-1)]\); its limit is \((P-1)/P\).
+For \(J_0\), comparison with \(\int_P^\infty t^{-3/2}\,dt\) gives
+\[
+ \sum_{m>P}\frac{1}{(m-1)(\sqrt m-1)}
+ \le \frac{2}{(1-P^{-1})(1-P^{-1/2})\sqrt P}=a .
+\]
+For \(V\) the extra above one at \(m\) equals \(2/[m(m-2)]\);
+the corresponding sum telescopes to \(a'=1/(P-1)+1/P\).
+For nonnegative \(x_j\) with sum \(c<1\) we have
+\(\prod(1+x_j)\le e^c\le(1-c)^{-1}\) by the exponential series.
+Use \(1/(1-a)\) and \(1/(1-a')\) for the last two product tails.
+Directed rational multiplication of the finite factors gives
+\[
+ S_0\ge1.320310145352,\qquad J_0\le9.433586051544,\qquad
+ V\le2.140746146144 .
+\]
+The certificate for these three comparisons uses integer square roots
+to enclose \(\sqrt p\), rounds outward after each multiplication, and
+is specified in Section~\ref{sec:certificate}.
+
+Changing the local factor of \(J_n/S_n\) at an odd prime dividing
+\(n\) replaces \(h(p)/s(p)\) by
+\(i(p)(1-1/p)=1+p^{-1/2}\). The old factor is at least one.
+For \(p\ge64\),
+\(\log(1+p^{-1/2})\le p^{-1/2}\le1/8\le(\log p)/24\):
+indeed \(\log64=6\log2>3\) by integrating \(1/t\) on \([1,2]\).
+Consequently
+\[
+ \frac{J_n}{S_n}
+ \le \frac{19/2}{33/25}
+ \prod_{3\le p<64}(1+p^{-1/2})\,n^{1/24}.
+\]
+Since \(n^{1/24}<(X+1)^{1/9}\le(1001/1000)X^{1/9}\), it remains to bound
+\[
+ \frac{1001}{1000}\frac{19/2}{33/25}\prod_{3\le p<64}(1+p^{-1/2}).
+\]
+The rational square-root bounds used above give an upper bound of \(260\).
+\end{proof}
+
+\begin{lemma}\label{lem:published}
+For \(0<y\le10^{14}\),
+\[
+ |m(y)|\le\sqrt{2/y},\qquad |b(y)-1|\le15.5/\sqrt y .
+\]
+For \(y\ge10^{14}\),
+\[
+ |m(y)|\le0.010032/\log y,\qquad |b(y)-1|\le0.043/\log y .
+\]
+\end{lemma}
+\begin{proof}
+For \(1\le y\le10^{14}\) the first assertion for \(m\) is
+\cite[(9)]{rz2}. The large-\(y\) bound for \(m\) follows from
+Corollary~1.2 of the same work, dropping a negative term. For \(b\)
+use \cite[Theorem~1.6]{rz1} with \(\sigma=1\). Its main term at one
+equals one because \(1/\zeta(s)=(s-1)+O((s-1)^2)\) near one.
+That theorem covers the ranges \(15\le y\le10^{14}\) and
+\(y\ge10^{14}\). For \(1\le y<15\),
+\cite[Theorem~1.2]{rz1} gives \(0\le b(y)\le1.00303\), so that
+\(|b(y)-1|\le1\le15.5/\sqrt y\). For \(0<y<1\), both sums are
+zero and the two displayed small-\(y\) inequalities hold.
+\end{proof}
+
+\begin{proposition}\label{prop:infinity}
+Suppose \(n\) is positive and even and \(n^3<(X+1)^8\).
+If \(X\ge10^{14}\), then \(F_n(X)>(7/8)S_n\).
+For integer \(120000000\le X\le10^{14}\) we have
+\(F_n(X)>1.11485\).
+\end{proposition}
+\begin{proof}
+Subtract \(S_n\) from the identity in Lemma~\ref{lem:convolution}.
+For \(X\le10^{14}\), every \(y=X/r\) satisfies the first pair of
+bounds in Lemma~\ref{lem:published}, whence
+\begin{equation}\label{eq:square}
+ |F_n(X)-S_n|\le(15.5+\sqrt2\log X)J_n/\sqrt X.
+\end{equation}
+We detail the finite product estimate in this range. Partition the
+integer interval into \([L,U]\) starting at \(L=120000000\), with
+\(U=\min(2L-1,10^{14})\) and next left endpoint \(U+1\).
+Fix the subset \(E\) of the first ten odd primes that divide \(n\).
+Set \(q=2\prod_{p\in E}p\). List the primes after the tenth odd
+prime in increasing order as \(\ell_1,\ell_2,\ldots\).
+If the remaining prime divisors of \(n\), excluding the first ten
+odd primes and two, are \(p_1<\cdots<p_j\), then \(p_h\ge\ell_h\).
+Moreover
+\[
+ \left(q\prod_{h=1}^{j}\ell_h\right)^3\le n^3<(U+1)^8 .
+\]
+A case with \(q^3\ge(U+1)^8\) is empty. Otherwise take the largest
+\(k\ge0\) with \((q\prod_{h=1}^{k}\ell_h)^3<(U+1)^8\).
+Since \(i\) is decreasing and \(h>1\), \eqref{eq:j} gives
+\[
+ J_n\le J_0\prod_{p\in E}\frac{i(p)}{h(p)}
+                   \prod_{h=1}^{k} i(\ell_h).
+\]
+Equation~\eqref{eq:s} gives the lower bound
+\(S_n\ge S_0\prod_{p\in E}(p-1)/(p-2)\).
+In \eqref{eq:square} use \(\sqrt L\ge\lfloor\sqrt L\rfloor\),
+\(\sqrt2<1.415\) and
+\(\log X\le\lfloor1+\log_2 U\rfloor\,0.694\).
+For the last inequality,
+\(\log2=2\sum_{j\ge0}3^{-(2j+1)}/(2j+1)<0.694\):
+the first four terms and the geometric tail with denominator at
+least nine give this rational comparison. The least of the resulting
+rational lower bounds, rounded down to twelve decimal places, is
+\(1.114858853571\). The full list and its independent verifier are
+given with the certificate.
+
+Now let \(X\ge10^{14}\). Partition indices \(r\ge1\) by the size of
+\(y=X/r\). Those with \(y\le10^{14}\) contribute to
+\(|F_n(X)-S_n|/S_n\) at most
+\[
+ 260(15.5+\sqrt2\log X)X^{-7/18}.
+\]
+Here \(-7/18=1/9-1/2\). For \(y>10^{14}\) and \(r\le\sqrt X\),
+we have \(\log y\ge\tfrac12\log X\) and \(\log y>28\).
+These indices contribute at most
+\((11/5)(0.043/28+2\cdot0.010032)\).
+For \(y>10^{14}\) and \(r>\sqrt X\), one has \(X>10^{28}\) and
+\(\sum_{r>\sqrt X}|g_n(r)|\le X^{-1/4}J_n\).
+Their contribution is at most
+\[
+ 260(0.043+0.010032\log X)X^{-5/36}/28 .
+\]
+This third set is empty for \(X\le10^{28}\). For \(A,B,c>0\),
+the derivative of \((A+B\log X)X^{-c}\) has the sign of
+\(B-c(A+B\log X)\). This sign is negative for the first bound
+when \(\log X\ge28\), and for the third when \(\log X\ge56\).
+We have \(2<\log10<7/3\), since
+\(\log2>2/3\) by its positive series and
+\(\log10=3\log2+\log(5/4)<3(0.694)+1/4<7/3\).
+Thus \(\log10^{14}<33\) and \(\log10^{28}<66\).
+The integer inequalities \(10^{49}>250000^9\) and
+\(10^{35}>7000^9\) bound the two powers at the lower endpoints.
+The three corresponding upper bounds satisfy
+\begin{align*}
+ \frac{260(15.5+1.415\cdot33)}{250000}&<0.07,\\
+ \frac{11}{5}\left(\frac{0.043}{28}+0.020064\right)&<0.05,\\
+ \frac{260(0.043+0.010032\cdot66)}{28\cdot7000}&<0.001 .
+\end{align*}
+Their sum is less than \(1/8\).
+\end{proof}
+

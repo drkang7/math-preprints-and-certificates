@@ -1,0 +1,34 @@
+{
+  "conway_fixed_action_cases": [
+    [
+      1,
+      [
+        [
+          1,
+          0,
+          0,
+          7
+        ]
+      ],
+      7,
+      0,
+      42,
+      0,
+      0
+    ]
+  ],
+  "rook": {
+    "points": 9,
+    "directions": 2,
+    "nonfixed_outer_orbits": 2,
+    "verified_mate_pairs": 1,
+    "square_equations": 8
+  },
+  "golay": {
+    "points": 243,
+    "directions": 11,
+    "nonfixed_outer_orbits": 110,
+    "verified_mate_pairs": 55,
+    "square_equations": 24200
+  }
+}

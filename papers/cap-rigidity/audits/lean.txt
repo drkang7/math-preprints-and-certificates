@@ -1,0 +1,2 @@
+'CapFiber.fiveDetermine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CapFiber.zeroTriangle' depends on axioms: [propext]

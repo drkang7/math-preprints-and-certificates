@@ -1,0 +1,75 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage[letterpaper,hmargin=1.08in,vmargin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\emergencystretch=2em
+\raggedbottom
+\title[Reflected prime weights in a Goldbach divisor sum]{A critical second
+moment for reflected perturbations of a Goldbach divisor sum}
+\subjclass[2020]{Primary 11P32; Secondary 11N36, 11N64, 11N60}
+\keywords{Goldbach's problem, additive arithmetic functions, sieve,
+reflection, character sums}
+\date{}
+\begin{document}
+\begin{abstract}
+We study a proposed pointwise upper bound for the long-divisor part of
+a binary Goldbach sum. A single positive change of the logarithmic
+weights on the ordinary primes can reverse the inequality at infinitely
+many even integers, while preserving their entire short sums and every
+nontrivial short target progression exactly. The perturbation obeys
+uniform square-root bounds against mixed characters and additive
+frequencies, and its progression discrepancies have relative level one.
+Its logarithmic prime moment can be made arbitrarily small for any
+prescribed subquadratic gauge. For reflection-odd perturbations a finite
+second moment forces the quadratic change to be sublinear. The ordinary
+logarithmic problem remains open.
+\end{abstract}
+\maketitle
+\input{pointwise}
+\input{gauges}
+\section{Finite examples}\label{sec:pointwise-verification}
+The script \texttt{verify.py} enumerates the literal long-divisor sum.
+In the table it uses the cutoff \(\sqrt n\) for reflected primes and
+\(|h|=63/64\); the finite identity permits any cutoff above
+\(\sqrt n\), including equality. Each interval given in the table is
+rounded outwards. The entry at \(56576\) includes two previously
+changed primes \(13,17\), both divisors of the target.
+\begin{center}
+\begin{tabular}{rcrr}
+\toprule
+\(n\)&Unordered pairs&\(T(n)/n\)&\(T(b,b;n)/n\)\\
+\midrule
+58354&354&\([0.445380214,0.445380216]\)&\([1.597746737,1.597746739]\)\\
+60060&1548&\([-3.861005326,-3.861005324]\)&\([1.076059293,1.076059294]\)\\
+56576&446&\([-0.052234635,-0.052234633]\)&\([1.445641499,1.445641501]\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+To enclose each prime logarithm the program writes \(p=2^e t\),
+\(1\le t<2\), and uses \(z=(t-1)/(t+1)\le1/3\).
+It sums the first 21 terms of
+\(2\sum_{k\ge0}z^{2k+1}/(2k+1)\), rounding each down in units
+of \(2^{-40}\). The omitted tail is at most
+\(2z^{43}/(43(1-z^2))<2^{-40}\). Adding 22 units therefore encloses
+both truncation and rounding. The same calculation at \(z=1/3\)
+encloses \(\log2\). Products of intervals and signed sums over
+the squarefree divisors give the stated enclosures.
+Separate integer sums with a common fixed endpoint for each logarithm
+check the two one-sided cancellations and the two-sided quadratic
+identity exactly. A wrong sign destroys the cancellation on
+\(37+113=150\); moving the weight of the prime 3 at the target 20
+changes the proper-square contribution \(20=11+3^2\).
+The one-command check also runs an independently implemented
+divisor-sum matrix on 3,675 small perturbations and checks the
+odd-character identity on all 36 qualifying cyclic groups of units
+modulo \(2p\le318\).
+\section*{Research provenance}
+OpenAI Codex developed the mathematical arguments, wrote the manuscript, and produced the verification software in a human-directed research project. The cited results and data retain their original attributions.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\end{document}

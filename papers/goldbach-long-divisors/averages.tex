@@ -1,0 +1,237 @@
+\section{A one-dimensional mean for the moving cutoff}\label{sec:reduction}
+
+Throughout this section \(0<a<1\) is fixed and the positive
+integer cutoff satisfies
+\begin{equation}\label{eq:cut}
+ D(n)=n^a(1+O(n^{-\eta}))+O(1),\qquad \eta>a/2.
+\end{equation}
+The constants in our estimates may depend on \(a,\eta\) and the
+two constants in \eqref{eq:cut}. Write \(h=2/a\) and put
+\[
+ K_h(y)=-\sum_{\substack{d\le y\\2\nmid d}}
+       \frac{\mu(d)\log d}{d}\{1-(d/y)^h\}.
+\]
+
+\begin{lemma}\label{lem:moving-average}
+Assume RH for \(\zeta\). For every \(\varepsilon>0\), \(X\ge3\),
+\begin{align}
+ \sum_{\substack{n\le X\\2\mid n}}T_D(n)
+ &=\frac{X^2}{4}\{K_h(X^a)-2\} \notag\\
+ &\quad+O_\varepsilon\bigl(X^{3/2+\varepsilon}
+            +X^{2-\min(a,\eta)+\varepsilon}\bigr).\label{eq:mean}
+\end{align}
+\end{lemma}
+\begin{proof}
+Every prime in the defining short sum is odd, since \(2\mid n\)
+and \(p\nmid n\). For \(d\mid n-p\) this also forces \(d\) to be
+odd and \((d,n)=1\): an odd prime common to \(d\) and \(n\) would
+divide \(p\) and hence \(n\). First replace \(d\le D(n)\) by
+\(d\le n^a\). For large \(n\) the number of possible differing
+integers is \(O(1+n^{a-\eta})\), and each lies between
+\(n^a/2\) and \(2n^a\). For each such \(d\), the progression
+\(p\equiv n\bmod d,\ p\le n\), contains at most \(1+n/d\)
+integers. Bounding \(\log d\) and \(\log p\) by \(O(\log n)\),
+the change per \(n\) is \(O((n^{1-a}+n^{1-\eta})\log^2(2n))\).
+Summation yields the last error in \eqref{eq:mean}.
+
+We may now allow odd \(p\mid n\), keeping all odd \(d\mid n-p\).
+For \(1\le n-p\le X\), the resulting divisor sum in absolute
+value is at most \(\tau(n-p)\log X\). The elementary bound
+\(\tau(m)\ll_\varepsilon m^\varepsilon\) follows by writing
+\(m=\prod p^{e_p}\): at a prime with \(p^{\varepsilon/2}\ge2\)
+one has \(e_p+1\le 2^{e_p}\le p^{\varepsilon e_p/2}\), and
+the product of the suprema of
+\((e+1)p^{-\varepsilon e/2}\) for the remaining finitely many
+primes is finite. Since \(\sum_{p\mid n}\log p\le\log n\),
+the total cost here is \(O_\varepsilon(X^{1+\varepsilon})\)
+after absorbing logarithms. A prime \(p=n-1\) contributes only
+\(d=1\), of weight zero. Thus endpoints may be expressed by
+\(p<n\) in place of \(p\le n-2\).
+
+For an odd divisor \(d\le Z=X^a\), put \(L_d=d^{1/a}\) and write
+\(n=p+kd\). The variable \(k\) runs through the positive odd integers
+at most \(X/d\). At fixed \(d,k\) the prime is odd and satisfies
+\(L_d-kd\le p\le X-kd\). Under RH,
+\(\vartheta_{\rm odd}(v)=v+O(\sqrt v\log^2(2v))\) for \(v\ge2\)
+\cite{schoenfeld}. Set \(\vartheta_{\rm odd}(v)=0\) for \(v<2\).
+Thus the sum of prime logarithms on this closed interval is
+\[
+ (X-kd)_+-(L_d-kd)_++O(\sqrt X\log^2(2X)).
+\]
+The possible prime at the lower endpoint changes the estimate by
+at most \(\log(2X)\). Since
+\(\sum_{d\le Z}(X/d)\log(2d)\ll X\log^2(2X)\),
+the total prime-counting error is \(O(X^{3/2}\log^4(2X))\).
+
+Write \(R_0(t)=\min_{j\in\mathbb Z}|t-j|^2\). For \(Y\ge0\), the
+sum over odd positive \(k\) has the exact value
+\begin{equation}\label{eq:tent}
+ \sum_{k\ {\rm odd}\ge1}(Y-kd)_+
+   =mY-dm^2=\frac{Y^2}{4d}-dR_0\!\left(\frac{Y}{2d}\right),
+ \qquad m=\left\lfloor\frac{Y}{2d}+\frac12\right\rfloor .
+\end{equation}
+In fact the first \(m\) odd integers sum to \(m^2\). If the last
+summand is zero, including it makes no change.
+The quadratic terms at \(Y=X,L_d\) yield
+\[
+ -\sum_{\substack{d\le Z\\2\nmid d}}
+       \frac{\mu(d)\log d}{4d}(X^2-d^{2/a})
+       =\frac{X^2}{4}K_h(X^a).
+\]
+We bound both rounding errors with cancellation in \(\mu(d)\).
+Under RH the Littlewood estimate \(M(t)\ll_\epsilon t^{1/2+\epsilon}\)
+\cite{sound} gives the same bound for
+\(M_{\rm odd}(t)=\sum_{2\nmid d,\ d\le t}\mu(d)\), since
+\(M_{\rm odd}(t)=\sum_{2^j\le t} M(t/2^j)\). The identity follows
+at each integer by cancellation of the terms with an even factor.
+The function \(R_0\) is bounded by \(1/4\) and is 1-Lipschitz:
+on each interval between consecutive half-integers its derivative
+has absolute value at most one, and it is continuous at the joins.
+Consequently the absolutely continuous functions
+\[
+ f_1(u)=u\log u\,R_0(X/(2u)),\qquad
+ f_2(u)=u\log u\,R_0(u^{1/a-1}/2)
+\]
+on \(1\le u\le Z\) have almost everywhere derivative bounds
+\[
+ |f_1'(u)|\ll \log(2X)(1+X/u),\qquad
+ |f_2'(u)|\ll_a \log(2X)(1+u^{1/a-1}).
+\]
+For \(i=1,2\), partial summation gives a boundary term
+\(M_{\rm odd}(Z)f_i(Z)\ll_\epsilon Z^{3/2+\epsilon}\log(2X)\)
+and an integral of \(M_{\rm odd}(u)f_i'(u)\). For \(i=1\) the
+integral is
+\(O_\epsilon((Z^{3/2+\epsilon}+XZ^{1/2+\epsilon})\log(2X))\);
+for \(i=2\) it is
+\(O_{a,\epsilon}((Z^{3/2+\epsilon}+Z^{1/2+1/a+\epsilon})\log(2X))\).
+Substitute \(Z=X^a\). Both bounds are
+\(O_{a,\epsilon}(X^{1+a/2+\epsilon})\), upon reducing the
+internal \(\epsilon\), and \(1+a/2<3/2\). This completes the
+evaluation of the short sum.
+
+It remains to average \(R(n)\). The odd prime logarithm convolved
+with the odd von Mangoldt function has cumulative sum
+\[
+ \sum_{\substack{p\le X\\p\ {\rm odd}}}
+      (\log p)\psi_{\rm odd}(X-p)
+  =\frac{X^2}{2}+O(X^{3/2}\log^2(2X)).
+\]
+In fact ordinary RH gives
+\(\psi_{\rm odd}(v)=v+O(\sqrt v\log^2(2v)+1)\), since the
+removed powers of two have total weight \(O(\log(2v))\).
+The sum of the errors is \(O(X^{3/2}\log^2(2X))\) by
+\(\vartheta(X)=O(X)\). Integrating \(\vartheta_{\rm odd}\)
+from zero to \(X\) evaluates the sum of the linear main terms.
+If \(p\mid n\) and \(\Lambda(n-p)\ne0\), the complementary
+integer is a power of \(p\); for a fixed \(n\) the removed
+weight is at most \(\sum_{p\mid n}(\log p)^2\le(\log n)^2\).
+The restriction \(p\le n-2\) makes no additional change,
+since \(\Lambda(1)=0\). This proves the formula for \(R\).
+Subtract it from the short sum to obtain \eqref{eq:mean}.
+\end{proof}
+
+\section{The poles of the mean and its sign changes}
+Set \(J(s)=((1-2^{-1-s})\zeta(1+s))^{-1}\). For \(\Re s>0\)
+this is the Dirichlet series of \({\bf1}_{2\nmid d}\mu(d)/d\).
+It has \(J(0)=0,\ J'(0)=2\), by the residue of \(\zeta\) at
+one. Hence
+\begin{equation}\label{eq:transform}
+ \int_1^\infty (K_h(y)-2)y^{-s-1}\,dy
+    =\frac{hJ'(s)}{s(s+h)}-\frac2s\qquad (\Re s>0).
+\end{equation}
+Indeed each summand of \(J'(s)\) provides the weight
+\(-\mu(d)\log d/d\) at odd \(d\). Integrating
+\(1-(d/y)^h\) over \(y\ge d\) against \(y^{-s-1}\)
+contributes \(d^{-s}(1/s-1/(s+h))\). The exchange of integral
+and sum is absolute for \(\Re s>0\).
+
+\begin{lemma}\label{lem:scalar-poles}
+Assume RH. For every \(\varepsilon>0\) we have
+\(K_h(y)-2=O_{h,\varepsilon}(y^{-1/2+\varepsilon})\).
+If \(\rho=1/2+i\gamma\), \(\gamma\ne0\), is any simple zeta zero
+and \(s_0=\rho-1\), then for each sign
+\begin{equation}\label{eq:kernel-lower}
+ \limsup_{y\to\infty}\frac{\pm(K_h(y)-2)}
+                              {y^{-1/2}\log y}
+ \ \ge\
+ \frac{h}{|s_0(s_0+h)(1-2^{-\rho})\zeta'(\rho)|}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Under RH, the classical Littlewood bound is
+\(M(v)=\sum_{d\le v}\mu(d)\ll_\varepsilon v^{1/2+\varepsilon}\)
+\cite{sound}. For the odd sum we have
+\(\sum_{d\le v,\,2\nmid d}\mu(d)=\sum_{2^j\le v}M(v/2^j)\),
+by multiplying the Dirichlet series of \(\mu\) by
+\((1-2^{-s})^{-1}\). The geometric series preserves the
+\(O_\varepsilon(v^{1/2+\varepsilon})\) bound. Partial summation
+against \(-(\log d)/d\) now shows that the partial sums \(P(v)\)
+of these weighted odd coefficients have a limit and that
+the tail is \(O_\varepsilon(v^{-1/2+\varepsilon})\).
+To see this exponent use the bound for \(M\) with
+\(\varepsilon/2\); the derivative of \((\log v)/v\) is
+\((1-\log v)/v^2\), and the resulting logarithms are absorbed
+by the remaining \(v^{\varepsilon/2}\). The limit is \(J'(0)=2\)
+by the Abelian limit of the convergent series at zero. Integrating
+these partial sums yields
+\[
+ K_h(y)=h y^{-h}\int_1^y P(t)t^{h-1}\,dt .
+\]
+Since \(h=2/a>2\), integration of the error in \(P(t)\)
+gives the asserted upper bound for \(K_h(y)-2\).
+
+By this bound the integral on the left of \eqref{eq:transform}
+converges absolutely when \(\Re s>-1/2\). Denote it by \(L(s)\).
+The right side extends holomorphically at the real point
+\(-1/2\): the alternating zeta series gives
+\(\zeta(1/2)\ne0\), and the other denominator factors are
+nonzero. At \(s_0\) the continuation instead has a double pole
+with leading coefficient
+\[
+ C_\rho=-\frac{h}{s_0(s_0+h)(1-2^{-\rho})\zeta'(\rho)} .
+\]
+In particular the coefficient does not vanish.
+If the limsup in \eqref{eq:kernel-lower} for sign
+\(\xi\in\{-1,1\}\) were less than \(|C_\rho|\), take a
+positive \(c<|C_\rho|\) larger than that limsup. On
+\([Y,\infty)\) for large \(Y\) the function
+\(U(y)=c y^{-1/2}\log y-\xi(K_h(y)-2)\) is nonnegative.
+Its transform on this interval is
+\[
+ H(s)=\frac{c}{(s+1/2)^2}-\xi L(s)+E(s)
+\]
+with \(E\) entire, since changing an integral on \([1,Y]\)
+gives an entire function. For real \(\sigma>-1/2\),
+\(|H(\sigma+i\gamma)|\le H(\sigma)\).
+After multiplication by \((\sigma+1/2)^2\) and passage to the
+limit from the right, the two sides tend respectively to
+\(|C_\rho|\) and \(c\). This contradiction proves
+\eqref{eq:kernel-lower} for both signs.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mean}]
+In \eqref{eq:mean}, \(3/2\) and \(2-\min(a,\eta)\) are
+strictly less than \(2-a/2\), because \(0<a<1\) and
+\(\eta>a/2\). Take the \(\varepsilon\) in the remainder
+smaller than both gaps.
+Lemma~\ref{lem:scalar-poles}, with \(y=X^a\), gives the upper
+bound and for each sign the lower limsup \(a|C_\rho|/4\)
+on the scale \(X^{2-a/2}\log X\).
+At the actual cutoff the nested floors satisfy
+\(D(n)=n^{3/8}(1+O(n^{-1/4}))+O(1)\), as follows by substituting
+\(t=n^{1/4}+O(1)\) into \(\lfloor\sqrt{n/t}\rfloor\).
+For \(a=3/8\) and \(h=16/3\), the zero certificate in the
+appendix gives
+\(|s_0|<283/20,\ |s_0+h|<15,\ |\zeta'(\rho)|<4/5\).
+Also \(|1-2^{-\rho}|\le1+2^{-1/2}<12/7\).
+Since \(ah/4=1/2\), we obtain
+\[
+ \frac{a|C_\rho|}{4}>
+ \frac{1}{2(283/20)\,15\,(12/7)(4/5)}>\frac1{600}.
+\]
+Finally \(\sum_{n\le X,\,2\mid n} n^{13/16}\log n
+ \sim X^{29/16}\log X/(2(29/16))\) by comparison with the
+integral. Thus for each sign the pointwise limsup normalized
+by \(n^{13/16}\log n\) exceeds \(29/4800>1/170\).
+\end{proof}
+

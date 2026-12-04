@@ -1,0 +1,186 @@
+\section{Counting in an interval}
+Let \(t\) satisfy \eqref{eq:wide}, \(u=\log t\), and
+\(\ell_X=\log X\). From \eqref{eq:saddle},
+\(y=\exp(te^{-\gamma}+O(1/t))\). Consequently
+\(s=y\log y=O_M(\ell_X)\). Set \(z=(\log H)/16\) and
+\(P=\prod_{p\le z}p\); the prime number theorem gives
+\(P\le H^{1/8}\) for large \(X\). In this section constants
+may also depend on the fixed \(\theta>0\). In particular
+\(s/z\ll_M1\) uniformly in \(H\).
+
+For either model \(i\), first retain the finite state of the
+primes with \(C_p=0\). On the positive support write
+\[
+ Z_i=Z_{i,z}+Q,\qquad Q=\sum_{p>z}\alpha_p I_p\ge0,
+\]
+where \(\alpha_p=b_p\) for \(i=0\), and
+\(\alpha_p=b_p+d_p\) for \(i=1\). The truncated variable
+includes the complete constant \(-\sum_{p>z}d_p\) in the
+second case. On the zero event set \(Z_{1,z}=-\infty\).
+In both models \(0<\alpha_p\ll1/p\) for \(p>z\). The same
+decomposition holds for integers upon setting
+\(I_p={\bf1}_{p\mid n}\). We use \(\PP_X\) for the uniform
+probability on the integers in \(I\). Each residue modulo
+\(P\) has \(H/P+O(1)\) representatives there. Thus the law
+of the small-prime data has total variation distance
+\(O(P/H)\) from its independent model.
+
+\begin{lemma}\label{lem:residue}
+Uniformly for each residue \(r\bmod P\), for either choice of
+the coefficients and at the indicated saddle,
+\[
+ \EE_{X,r}\bigl(e^{2sQ}-1\bigr)
+           \ll_M 1/\log z+X^{-\theta/3}.
+\]
+Here the expectation is uniform on \(n\in I\) with
+\(n\equiv r\bmod P\).
+\end{lemma}
+\begin{proof}
+Since \(s\ll_M z\), the numbers \(c_p=e^{2s\alpha_p}-1\) are
+nonnegative and \(c_p\ll_M s/p\) for \(p>z\).
+For squarefree \(d\) with all prime factors above \(z\) let
+\(c_d=\prod_{p\mid d}c_p\), and set the coefficients zero
+on all other \(d>1\). Expanding the product over divisors gives
+\(e^{2sQ}=\sum_{d\mid n}c_d\), with \(c_1=1\).
+For a supported \(d\), the number of its multiples in a fixed
+class \(r\) equals \(H/(Pd)+O(1)\) by coprimality.
+After division by the population of the class the probability
+is \(1/d+O(P/H)\), uniformly in \(d\). The contribution of the
+main terms at \(d>1\) is bounded by
+\[
+ \prod_{p>z}(1+c_p/p)-1\ll_M s/(z\log z),
+\]
+since \(\sum_{p>z}p^{-2}\ll1/(z\log z)\) by partial summation.
+For the errors put \(\delta=\theta/4\) and use \(d\le2X\) to obtain
+\[
+ \sum_{d\le2X}c_d
+ \le (2X)^\delta\prod_{p>z}(1+c_p/p^\delta)
+ \le (2X)^\delta\exp(O_M(s z^{-\delta}))=X^{\delta+o_M(1)}.
+\]
+The last bound follows by summing \(m^{-1-\delta}\) over all
+integers \(m>z\) and using \(s=O_M(\ell_X)\).
+Multiplication by \(P/H\le X^{-7\theta/8}\) proves the claim.
+\end{proof}
+
+Write \(M(s),V\) for the untruncated tilted moment and
+scaled variance of the model under consideration. Write
+\(M_z(s),V_z,\EE_{z,s}\) for their analogues with \(Z_z=Z_{i,z}\).
+The independent prime tail gives
+\begin{equation}\label{eq:trunc-s}
+ \log(M(s)/M_z(s))=o_M(1),\quad
+ s|\EE_i Z_i-\EE_{z,s}Z_z|=o_M(1),\quad |V-V_z|=o_M(1).
+\end{equation}
+Indeed, for \(p>z\) the tilted success probability is
+\(O_M(1/p)\) because \(e^{s\alpha_p}=O_M(1)\). The first
+two quantities are bounded by
+\(O_M(s\sum_{p>z}p^{-2})=O_M(s/(z\log z))\), using
+\(e^{s\alpha_p}-1\ll_M s/p\) for the first. The last is
+\(O_M(s^2\sum_{p>z}p^{-3})=O_M(s^2/(z^2\log z))\).
+These estimates tend to zero since \(s/z\ll_M1\).
+
+The conclusion of Lemma~\ref{lem:inversion} and its
+unit-interval bound \eqref{eq:concentration} hold with these
+truncated variables. To see this, \(y/z\ll_M1/L\to0\), so the
+prime intervals proving both lower variance and characteristic
+decay lie below \(z\). Deleting the upper summands preserves the
+upper moment and Fourier Taylor bounds. For a displacement
+\(\delta=o(1/s)\), undoing the original tilt contributes
+\(e^{-s\delta}=1+o(1)\). The centered arguments shift by
+\(O(L^3)\) by \eqref{eq:mean-diff} and \eqref{eq:trunc-s},
+and the scaled variances have ratio tending to one. Hence
+\begin{equation}\label{eq:cut-law}
+ \PP(Z_z>u+\delta)\sim\PP(Z_i>u)
+     \asymp M_z(s)e^{-su}/\sqrt y.
+\end{equation}
+
+We next compare the integer probability with this rare model
+event. Let \(\Delta=C_{\HH,M,\theta}(1/\log z+X^{-\theta/3})\) be a valid
+upper bound in Lemma~\ref{lem:residue}, and put
+\(\xi=(\log z)^{-1/3}\). Since \(Q\ge0\),
+\[
+ \PP_X(Z_i>u)\ge \PP_X(Z_z>u)
+                 =\PP(Z_z>u)+O(P/H).
+\]
+For the upper bound the event \(Z_z>u-\xi/s\) has probability
+\(\PP(Z_z>u-\xi/s)+O(P/H)\). On its complement a zero state
+cannot cross and makes no contribution. Put
+\(Y=s(u-Z_z)\ge\xi\) on the remaining positive states, constant
+in each residue class. The conditional probability of crossing
+is at most \(\Delta/(e^{2Y}-1)\) by Lemma~\ref{lem:residue}
+and Markov's inequality. The bound is \(o(1)\) uniformly, so
+we may replace the residue law by the independent small-prime
+law at cost \(O(P/H)\). Changing to the latter's tilted measure
+then bounds this part by
+\[
+ M_z(s)e^{-su}\Delta\,
+   \EE_{z,s}\!\left[{\bf1}_{Y\ge\xi}\frac{e^Y}{e^{2Y}-1}\right]
+       +O(P/H).
+\]
+For \(\xi\le Y\le1\) the integrand is \(O(1/\xi)\); on each
+\([j,j+1)\), \(j\ge1\), it is \(O(e^{-j})\).
+The estimate \eqref{eq:concentration} for the truncated tilted
+law bounds every unit interval probability by \(O(1/\sqrt y)\).
+The displayed expression is therefore
+\(O((\Delta/\xi) M_z(s)e^{-su}/\sqrt y)+O(P/H)\).
+By \eqref{eq:cut-law} and \(\Delta/\xi\to0\) its first term is
+\(o(\PP(Z_i>u))\). By Weingartner's estimate \cite[Theorem~1]{weingartner},
+\(\PP(Z_0>u)\ge\exp(-O_M(\ell_X/\log\ell_X))=X^{-o_M(1)}\)
+in \eqref{eq:wide}; Theorem~\ref{thm:dilation} gives the same
+lower bound for \(i=1\). Since \(P/H\le X^{-7\theta/8}\), these
+endpoint errors are negligible too. We have proved, including
+displacements \(\delta=o(1/s)\) by the same tilt and the
+substitution \(Y=s(u+\delta-Z_z)\), that
+\begin{equation}\label{eq:arith-comparison}
+ \PP_X(Z_i>u+\delta)\sim\PP(Z_i>u).
+\end{equation}
+Taking the ratio for the two models and applying
+Theorem~\ref{thm:dilation} proves the first assertion of
+Theorem~\ref{thm:dyadic}.
+
+For the last assertion, let
+\(G(n)=\sum_{m=1}^{n-1}\Lambda(m)\Lambda(n-m)\).
+The pairs in \(G(n)\) omitted by \(R_{pp}(n)\) have a proper
+prime power in one of the two positions. For each exponent
+\(2\le j\le\log n/\log2\) there are at most
+\(n^{1/j}\le\sqrt n\) root choices. This bounds the number of
+proper prime powers at most \(n\) by \(O(\sqrt n\log n)\). Each omitted pair has
+weight at most \(\log^2 n\), hence
+\(0\le G(n)-R_{pp}(n)\ll\sqrt n\log^3 n\).
+By \cite[Theorem~1.3(iv)]{mrt}, for every fixed \(D>0\) one has
+\begin{equation}\label{eq:pp-good}
+ |R_{pp}(n)/n-\SSS(\{0,n\})|\le \ell_X^{-3}
+\end{equation}
+outside \(O_{D,\theta}(H/\ell_X^D)\) integers in \(I\) if
+\(\theta>8/33\). In detail, choose
+\(8/33<\alpha<\min(\theta,1/2)\), and
+\(0<\epsilon<\min(\alpha-8/33,1-\alpha)/2\).
+Cover \(I\) by at most \(H/\lfloor X^\alpha\rfloor+2\) intervals
+of length \(\lfloor X^\alpha\rfloor\) with starting points
+between \(X-1\) and \(2X\). Each length is between
+\(x^{8/33+\epsilon}\) and \(x^{1-\epsilon}\) at its starting
+point \(x\) for large \(X\). Apply the cited estimate with
+exponent greater than \(\max(D,3)+1\) and sum the exceptional
+counts; since \(X^\alpha\le H\), the bound follows.
+Under Dirichlet GRH the classical complete variance
+estimate \(\sum_{n\le2X}|G(n)-n\SSS(\{0,n\})|^2
+\ll_\epsilon X^{5/2+\epsilon}\) of Hardy and Littlewood
+\cite{hardy-littlewood}, in the normalization of
+\cite[\S2.2]{bhowmik-halupczok},
+gives \eqref{eq:pp-good} outside \(O_\epsilon(X^{1/2+\epsilon})\)
+integers, by Chebyshev's inequality and a decrease of \(\epsilon\).
+The proper-power correction is \(o(\ell_X^{-3})\) after division
+by \(n\) in \(I\).
+
+On all remaining integers the count above \(t\) lies between the
+singular-series counts above \(t+\ell_X^{-3}\) and \(t-\ell_X^{-3}\).
+Their logarithmic displacements are
+\(O(\ell_X^{-3}/t)=o(1/s)\), so both have the same main term by
+\eqref{eq:arith-comparison}. In the unconditional range
+\(t\le e^\gamma\log_3 X+M\), Weingartner's formula gives
+\(B(t)\ge \ell_X^{-C_M}\) for a fixed \(C_M\).
+Choose \(D>C_M+1\) in \eqref{eq:pp-good}.
+In the conditional range \(H B(t)\ge X^{\theta-o_M(1)}\)
+absorbs the exceptional set by choosing
+\(0<\epsilon<\theta-1/2\). At odd \(n\) the
+Goldbach count is at most \(2\log2\log n\), as one of the primes
+must equal two. This proves \eqref{eq:gold-count}.

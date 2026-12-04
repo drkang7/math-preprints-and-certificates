@@ -1,0 +1,28 @@
+\appendix
+\section{Reproducing the arithmetic}\label{sec:reproduction}
+
+From the directory containing the source of this article run
+\begin{center}\texttt{python verify.py}\end{center}
+with a standard installation of Python 3.11 or later, with assertions
+enabled. The verifier reads the two data files in \texttt{certificates}
+and uses integer arithmetic, rational endpoints, and integer square
+roots. The largest array is the odd-integer sieve up to \(120000000\).
+The local table for this range occupies less than \(1\) GiB. The
+verification has been run with Python 3.13. The printed lower bounds
+for the three ranges in the finite minimum calculation are
+\[
+ \begin{array}{ll}
+  n\le120000000,\ n\ne185074 & 110434995273/10^{11},\\
+  1006\le D\le120000000 & 18968736080/17179869184,\\
+  120000000\le D\le10^{14} & 1114858853571/10^{12}.
+ \end{array}
+\]
+For the Euler products, use a scale \(10^{12}\) and enclose each
+\(\sqrt p\) between
+\(\lfloor\sqrt{10^{24}p}\rfloor/10^{12}\) and that endpoint
+plus \(10^{-12}\). Every product is rounded toward the asserted
+endpoint. The 353 finite rows can also be regenerated using the
+divisor-cost proof in Section~\ref{sec:certificate}. An independent
+implementation used a different odd-factor sieve and a reverse scan
+for each row's extremum, and obtained the same integers in all 353 rows.
+

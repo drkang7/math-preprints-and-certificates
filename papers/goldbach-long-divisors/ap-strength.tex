@@ -1,0 +1,89 @@
+\begin{corollary}\label{cor:local-relative}
+Under Dirichlet GRH, for every fixed \(0<\epsilon<1\) there exist
+\(C_\epsilon,c_\epsilon,N_\epsilon>0\) with the following property.
+For every integer \(N\ge N_\epsilon\), odd \(q\), class \(b\bmod q\)
+and integer \(H\le N/3\) with
+\[
+       H B(q,b)\ \ge\ C_\epsilon q\log^2(2N),
+\]
+at least \(c_\epsilon H/q\) even targets \(n\equiv b\bmod q\)
+in \([N-H,N+H]\) satisfy
+\(R_{pp}(n)>(1-\epsilon)n\mathfrak S(n)\).
+At least \(c_\epsilon H/q\) satisfy
+\(R_{pp}(n)<(1+\epsilon)n\mathfrak S(n)\), with a possibly
+different set of targets. These constants are uniform over
+the modulus and the residue class.
+\end{corollary}
+\begin{proof}
+Write \(B=B(q,b)\), \(\ell=\log(2N)\). We have \(B\le q\) by
+comparison prime by prime, and \(B\ll\log\log(3q)\) by Mertens'
+bound or \(\mathfrak S(2q)\ll\log\log(3q)\).
+In particular \(H\ge\ell^2\), \(H\ge q\), and \(H/q\to\infty\)
+uniformly when \(C_\epsilon\ge1\). The preceding proof of
+\eqref{eq:ap-loc-r} and of the singular-series average used only
+these size conditions and \(H\le N/3\). That proof applies
+directly to \(R_{pp}\) as well as \(R\), and gives
+\[
+ \left|\sum_{\substack{2\mid n\\n\equiv b\bmod q}}w(n-N)
+            (R_{pp}(n)-n\mathfrak S(n))\right|
+       \le C_1' N\ell^2+o(HN/q).
+\]
+On each such even target \(\mathfrak S(n)\ge2 C_2 B\), since every
+prime dividing \((q,b)\) divides \(n\).
+For either sign \(\xi\), the weighted sum of
+\(\epsilon n\mathfrak S(n)+\xi(R_{pp}(n)-n\mathfrak S(n))\)
+is at least \(c\,\epsilon BHN/q\) for large \(C_\epsilon,N\),
+because the even class has weighted sum of \(n\) equal to
+\(HN/(2q)+O(N)\). The squared unweighted sum of the same
+quantity is \(\ll N^2((H/q)B^2+\ell^2)\ll N^2(H/q)B^2\)
+by the second singular-series moment and the prime-pair upper
+sieve. Apply Cauchy--Schwarz on its positive set. This yields
+the stated count for each sign separately.
+\end{proof}
+
+For the absolute threshold of Theorem~\ref{thm:uniform-ap-window},
+the factor \(B(q,b)^2\) in its denominator can be reduced to
+\begin{equation}\label{eq:improved-loss}
+                  B(q,b)\log(2+\log(2+B(q,b))).
+\end{equation}
+To prove this let \(L=\log(2N)\) and take
+\(j=\max(2,1+\lceil\log(2+B)\rceil)\). On the even class, the
+prime factors in \(q\) contribute the constant \(B\) to
+\(s(n)/(2C_2)\). The product over the primes \(p\mid n,\ p>L\) is
+bounded absolutely: there are \(O(L/\log L)\) such primes and
+each contributes \(1+O(1/L)\). For odd \(p\le L,\ p\nmid q\), put
+\(\gamma_p=(p-1)/(p-2)\) and \(h_p=\gamma_p^j-1\ge0\).
+Expansion over squarefree products of these primes, with the same
+congruence count \(O(1+H/(qd))\), gives
+\[
+ \sum_{\substack{|n-N|\le H,\ 2\mid n\\n\equiv b\bmod q}}
+    (s(n)/B)^j
+ \le C^j\left\{\frac Hq\prod_{3\le p\le L}(1+h_p/p)
+                         +\prod_{3\le p\le L}(1+h_p)\right\}.
+\]
+Both products are over primes. The last one is at most
+\((C'\log(2L))^j\) by Mertens' theorem. Because
+\(B\ll\log(2L)\), one has \(j=O(1+\log\log(3L))\), so this
+error is \(o(L^2)\), uniformly. For \(p\le 2j+3\),
+\((1+h_p/p)^{1/j}\le\gamma_p\) and their product is
+\(O(\log(2j))\). For larger primes,
+\(h_p\ll j/p\) since \(j/(p-2)<1\). Their contribution to the
+logarithm of the product is \(O(j\sum_{m>2j+3}m^{-2})=O(1)\).
+Since \(H/q\ge C_\lambda L^2\), these bounds show that the
+\(j\)-th root of the normalized moment is \(O(\log(2j))\).
+
+In the proof of Theorem~\ref{thm:uniform-ap-window}, let
+\(\mathcal V_\xi\) be the set where \(\lambda n-\xi T_D(n)>0\).
+Its weighted surplus is \(\gg_\lambda NH/q\).
+By the upper sieve, \(\lambda n+|T_D(n)|\ll_\lambda N s(n)\)
+on the even targets; here \(s(n)\ge2C_2>0\).
+H\"older's inequality now gives
+\[
+  H/q\ll_\lambda |\mathcal V_\xi|^{1-1/j}
+                 (H/q)^{1/j}B\log(2j).
+\]
+The factors \(B^{1/(j-1)}\) and
+\((\log(2j))^{1/(j-1)}\) are bounded absolutely with the chosen
+\(j\). Solving for \(|\mathcal V_\xi|\) gives the asserted
+improvement \eqref{eq:improved-loss}.
+

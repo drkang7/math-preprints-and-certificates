@@ -1,0 +1,306 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,booktabs,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Ham}{H(3,3)}
+\title[Ternary Hamming subgraphs of strongly regular graphs]{Ternary Hamming subgraphs of strongly regular graphs with common-neighbor numbers one and two}
+\date{December 2, 2026}
+\subjclass[2020]{05E30, 05C35, 94B25}
+\keywords{strongly regular graph, Hamming graph, Conway's 99-graph, forbidden subgraph}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+A strongly regular graph in which adjacent vertices have one common
+neighbor and nonadjacent vertices have two can contain the ternary
+Hamming graph \(\Ham\) only if its degree is at least \(22\). The
+Berlekamp--van Lint--Seidel graph attains this bound and the
+corresponding minimum order \(243\). This answers Guseinov's question
+about embedding \(\Ham\) in a Conway 99-graph. The same minimum degree
+and order hold for each subgraph obtained by deleting any three of the
+27 Hamming vertices, even when additional edges are allowed. The
+deletion result has a finite certificate consisting of 161 local
+counting inequalities. We also count all three-, four- and five-dimensional
+cube images in the Golay graph and determine the minimum host after up to
+eleven deletions in dimension four and thirty-five in dimension five.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A finite simple graph with parameters \(\operatorname{srg}(v,k,\lambda,\mu)\)
+has \(v\) vertices, degree \(k\), and exactly \(\lambda\) or \(\mu\)
+common neighbors for each pair of distinct vertices, according as the
+pair is adjacent or nonadjacent. Conway asked whether such a graph exists
+with parameters \((99,14,1,2)\) \cite{conway}. A related question asks
+which Cartesian products of triangles could occur inside it. The
+Hamming graph \(H(d,3)\) has vertex set \(\{0,1,2\}^d\), with edges
+between words that differ in exactly one coordinate. Guseinov
+\cite[p.~14]{guseinov} posed the embedding question for \(d=2,3\) and
+excluded \(d=4\). We give a negative answer for \(d=3\).
+Throughout, a subgraph embedding is an injective map that preserves
+edges. The images of nonadjacent vertices may initially be adjacent.
+
+\begin{theorem}\label{th:main}
+Among strongly regular graphs with \(\lambda=1,\mu=2\) that contain
+\(\Ham\) as a subgraph, the minimum degree is \(22\) and the minimum
+order is \(243\).
+\end{theorem}
+
+\begin{theorem}\label{th:puncture}
+Let \(D\subseteq V(\Ham)\) with \(|D|\le3\). No graph with parameters
+\((99,14,1,2)\) contains \(\Ham-D\) as a subgraph.
+\end{theorem}
+
+The first theorem has a counting proof. In the second, the deleted
+points permit extra edges and alter the number of common neighbors
+available outside the subgraph. We give a local inequality and exhibit
+a violating vertex and a set of labels for every possible induced
+completion. The existence question for a graph with parameters
+\((99,14,1,2)\), including the possibility of a nine-vertex
+\(H(2,3)\) subgraph, remains open.
+
+\section{A lower bound on the degree}\label{sec:local}
+\begin{lemma}\label{lem:local}
+If a graph with adjacent and nonadjacent common-neighbor numbers one and
+two contains \(\Ham\), each vertex of this copy has degree at least
+\(18\) in the ambient graph.
+\end{lemma}
+\begin{proof}
+The copy is induced. Vertices at Hamming distance two already have two
+common neighbors, obtained by changing their two differing coordinates
+in either order. They cannot be adjacent. If two words \(a,b\) at
+distance three were joined, change one coordinate of \(a\) to its value
+in \(b\), obtaining \(c\). The two Hamming common neighbors of \(b,c\)
+are different from \(a\); the added edge \(ab\) would give them a third.
+This exhausts the possible extra edges. The Hamming common-neighbor
+counts also appear in \cite[Lemma~4.2]{guseinov}.
+
+Independent permutations of the letters in each coordinate send
+any specified word to \(x=000\). Each of the eight words
+in \(U=\{1,2\}^3\) has two common neighbors with \(x\), both outside
+the cube. Two distinct words of \(U\) at distance one or two already
+have their full allowance of common neighbors inside the cube. The
+distance-one pair has the third letter on its differing coordinate as
+its sole common neighbor. Thus an exterior neighbor of \(x\) meets
+at most two elements of \(U\). If it meets two, one is obtained from
+the other by interchanging 1 and 2 in all three coordinates. This
+partitions \(U\) into four pairs.
+
+For each such pair \(y,z\), the two common neighbors of \(x,y\) and the
+two of \(x,z\) give at least three distinct exterior neighbors of \(x\).
+An overlap of size two would give two vertices having \(x,y,z\) in
+common. The contributions of the four pairs are disjoint because words
+from different pairs agree in some coordinate. Hence \(x\) has at
+least twelve neighbors outside the cube in addition to its six inside.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The neighborhood of a vertex induces a matching, so \(k\) is even.
+Counting length-two walks from a vertex to its nonneighbors gives
+\(2(v-1-k)=k(k-2)\), or \(v=1+k^2/2\). If \(A\) is the adjacency
+matrix and \(J\) the all-ones matrix, then
+\[
+                 A^2+A=(k-2)I+2J.
+\]
+The graph is connected since every nonedge has common neighbors.
+On the orthogonal complement of the constants the eigenvalues are
+roots of \(t^2+t-(k-2)\). If \(\sqrt{4k-7}\) is irrational,
+the two roots have equal multiplicity in the rational characteristic
+polynomial. They sum to \(-1\), so the trace equation gives
+\(k=(v-1)/2=k^2/4\), whence \(k=4\). Lemma~\ref{lem:local} gives
+\(k\ge18\), and \(4\cdot18-7=65\) and \(4\cdot20-7=73\) are
+nonsquares. Thus \(k\ge22\) and \(v\ge243\).
+
+We use the ternary Golay graph of Berlekamp, van Lint and Seidel
+\cite{bvls} for attainment. We give coordinates to identify the
+embedded cube. Work modulo
+\[
+               g(X)=X^5+2X^3+X^2+2X+2\quad\text{over }\F_3
+\]
+and put \(x=X\bmod g\). The following table lists the coefficients of
+\(x^j\) in ascending order, using \(x^5=1+x+2x^2+x^3\).
+\[
+\begin{array}{c|cccccc}
+ j&0&1&2&3&4&5\\ \hline
+ x^j&10000&01000&00100&00010&00001&11210\\[2pt]
+ j&6&7&8&9&10&11\\ \hline
+ x^j&01121&11022&20222&21112&21201&10000
+\end{array}
+\]
+The table implies \(g\mid X^{11}-1\), and \(g(1)\ne0\). If an
+irreducible factor of \(g\) has degree \(d\), its root in
+\(\F_{3^d}\) has order 11. Since \(3,3^2,3^3,3^4\) are respectively
+\(3,9,5,4\bmod 11\), \(d\ge5\). This proves that \(g\) is irreducible.
+Let \(K=\F_3[X]/(g)\) and \(D=\{\pm x^i:0\le i<11\}\), a subgroup
+of \(K^\times\) of order 22. Join \(a,b\in K\) when \(b-a\in D\).
+
+Every unordered sum of signed generators on distinct coordinate
+directions has the form \(d(1\pm x^i)\) with \(d\in D\) and
+\(1\le i\le5\). To obtain this form, order the two exponents so that
+their difference modulo 11 lies in \(\{1,\dots,5\}\), then factor out
+the first signed generator. The ten cosets \((1\pm x^i)D\) are nonzero, distinct, and
+different from \(D\). Indeed their 22nd powers are \(x^h\) with
+\(h\) given below. The entries follow by multiplying
+\((1\pm x^i)(1\pm x^{3i})(1\pm x^{9i})^2\) using \(x^{11}=1\)
+and the preceding coefficient table.
+\[
+\begin{array}{c|rrrrr}
+ i&1&2&3&4&5\\\hline
+ h\ (1+x^i)&3&5&9&1&4\\
+ h\ (1-x^i)&10&2&8&7&6
+\end{array}
+\]
+Every element of \(D\) has 22nd power one, which proves the coset
+assertion. These cosets give 220 distinct sums, exactly the number of
+unordered pairs of signed generators on distinct directions. A
+generator \(d\) itself has only the ordered representation
+\((-d)+(-d)\). Opposite generators sum to zero. Each remaining
+nonzero vector has two ordered representations, the two orders of its
+unique pair. Ordered representations of \(b-a\) by two generators
+count common neighbors of \(a,b\), so the graph has parameters
+\((243,22,1,2)\). In the span of \(1,x,x^2\), the coefficient table
+shows that the only generators are \(\pm1,\pm x,\pm x^2\).
+Their edges induce \(\Ham\).
+\end{proof}
+
+\section{Common neighbors after a deletion}
+Let \(F\) be an induced subgraph of a graph \(G\) with parameters
+\((99,14,1,2)\). For distinct \(u,v\in V(F)\) set
+\[
+ c(u,v)=2-\mathbf1_{\{uv\in E(F)\}}-|N_F(u)\cap N_F(v)|.
+\]
+This is the number of common neighbors of \(u,v\) outside \(F\).
+\begin{lemma}\label{lem:witness}
+For \(p\in V(F)\) and \(U\subseteq V(F)\setminus\{p\}\), one has
+\[
+ \sum_{u\in U}c(p,u)
+ -\#\{\{u,v\}\subseteq U:u\ne v,\ c(u,v)>0\}
+ \ \le\ 14-d_F(p).
+\]
+\end{lemma}
+\begin{proof}
+For each exterior neighbor \(z\) of \(p\) put \(T_z=N_G(z)\cap U\).
+Counting by \(u\) gives \(\sum_z|T_z|=\sum_{u\in U}c(p,u)\).
+For each pair \(u,v\in T_z\), the vertex \(z\) uses one of the
+\(c(u,v)\) available common neighbors. This pair cannot occur in a
+second \(T_{z'}\), since \(z,z'\) would then have \(p,u,v\) in
+common. Hence the sum of \(\binom{|T_z|}{2}\) over \(z\) is at most
+the number of pairs in the displayed inequality. For each nonnegative
+integer \(t\), \(t\le1+\binom t2\). There are \(14-d_F(p)\) choices
+of \(z\). Summing this last inequality proves the bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:puncture}]
+An embedding after fewer than three deletions restricts to one after
+exactly three. Encode a word
+\((i,j,k)\) by \(9i+3j+k\). Coordinate permutations and independent
+permutations of the three letters in each coordinate preserve all
+Hamming edges. Applying these \(6^4=1296\) permutations to the
+ten triples in Table~\ref{tab:cases} gives disjoint sets of triples
+with the stated sizes. The sizes sum to \(\binom{27}{3}=2925\).
+
+Fix a representative and let \(F_0\) denote its 24-vertex Hamming
+graph. Its image induces a graph \(F\) containing all the edges of
+\(F_0\). For each missing edge \(e\) of \(F_0\) retain \(e\) only
+if every \(c(u,v)\) for \(F_0+e\) is nonnegative. Adding edges only
+decreases these quantities, so every extra edge of \(F\) is retained.
+Enumerate all subsets of the retained edges, discarding a subset if
+some \(c(u,v)\) is negative or if the induced graph would have too
+many edges. For the latter test an \(m\)-point subset \(S\) in \(G\)
+satisfies
+\[
+ 2e(S)\le 14m^2/99+3(m-m^2/99)=3m+m^2/9.
+\]
+Indeed the vector \(\mathbf1_S-(m/99)\mathbf1\) is perpendicular to
+the constants and the largest eigenvalue there is \(3\), by the
+adjacency equation with \(k=14\).
+
+\begin{table}[ht]
+\centering
+\caption{Deleted triples and induced completions surviving both tests.}
+\label{tab:cases}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Deleted labels & Orbit size & Retained edges & Completions\\
+\midrule
+\(0,1,2\)&27&0&1\\
+\(0,1,3\)&324&0&1\\
+\(1,2,3\)&324&2&4\\
+\(2,4,6\)&54&9&28\\
+\(1,3,9\)&216&4&8\\
+\(0,4,9\)&648&3&4\\
+\(2,4,9\)&648&5&9\\
+\(4,5,9\)&324&6&12\\
+\(5,7,9\)&324&7&30\\
+\(8,13,18\)&36&9&64\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The file \texttt{deletions.json} gives a vertex \(p\) and a set \(U\)
+violating Lemma~\ref{lem:witness} for each of the 161 surviving
+graphs. The verifier reconstructs the ten orbits and
+all the retained-edge subsets from their definitions. It looks up
+the certificate by the exact set of additional edges and evaluates the
+two sides of the lemma by integer counts. It requires a certificate
+for every surviving graph and checks that each listed certificate was
+used exactly once. This excludes the embedding.
+\end{proof}
+
+For the first row of Table~\ref{tab:cases} the calculation fits on a
+single line. Delete \(0,1,2\) and take
+\[
+              p=3,\qquad U=\{10,11,16,17,25,26\}.
+\]
+Every retained vertex lies in an intact nine-point coordinate plane:
+its first or its second coordinate is nonzero. Two points in such a
+plane already use their common-neighbor allowance there. Every word
+outside the plane has its prescribed neighbor in the plane, so no
+extra edge can meet it. In the induced 24-point graph, \(d_F(p)=5\)
+and \(c(p,u)=2\) for all six labels. The only pairs in \(U\) with
+positive demand are \(\{10,26\}\) and \(\{11,25\}\). The lower
+bound \(12-2=10\) on the exterior neighborhood of \(p\) exceeds
+its size \(14-5=9\).
+
+\begin{corollary}\label{cor:minimum}
+For each set of at most three deleted vertices, the minimum degree and
+order of a strongly regular host with \(\lambda=1,\mu=2\) are
+respectively \(22\) and \(243\).
+\end{corollary}
+\begin{proof}
+A host must have at least 24 vertices. The equation \(v=1+k^2/2\)
+and the parity of \(k\) give \(k\ge8\). As in the proof of
+Theorem~\ref{th:main}, an irrational square root of \(4k-7\) would
+force \(k=4\). For even \(k\) between 8 and 20, the possible values
+of \(4k-7\) are \(25,33,41,49,57,65,73\). Only \(k=8,14\) give
+squares. For \(k=8\), the order is 33 and the two nonprincipal
+eigenvalues are \(2,-3\). If \(f\) is the multiplicity of 2, the trace
+equation is \(8+2f-3(32-f)=0\), or \(5f=88\), which is impossible.
+Theorem~\ref{th:puncture} excludes \(k=14\). The 243-vertex graph in
+Theorem~\ref{th:main} contains the full cube and hence every
+subgraph under consideration.
+\end{proof}
+
+\input{larger}
+\section*{Verification and provenance}
+The command \texttt{python verify.py}, run with
+\texttt{deletions.json} alongside the script, checks the finite
+inequalities using only the Python standard library. It also constructs
+the 243-vertex example and checks all 29,403 unordered pairs and all
+351 pairs in the specified cube. A separate module tests the rank of
+every generator triple, quadruple and quintuple and counts the 66 four-spaces. The file \texttt{Hamming.lean}
+formalizes the implication \(k\ge18\) for every injective
+edge-preserving map from the cube into a strongly regular graph
+with common-neighbor numbers one and two, and its specialization to
+\(k=14\). It was checked with Lean 4.33.1 and Mathlib.
+The proof, manuscript and computational material were produced by
+OpenAI's Codex through a research project directed by a human user.
+Independent checks reported here include separate AI-agent and
+software checks. At the date of this version the manuscript has not
+undergone human mathematical peer review.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\end{document}

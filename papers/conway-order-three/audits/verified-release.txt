@@ -1,0 +1,28 @@
+labeled coverage 6899 basic orbits 38 exact exclusions 12 integer frequency witnesses 26
+graph 36 base grouping sizes [1, 1] raw spin tables 96 orbit reps 13
+graph 36 base grouping sizes [2] raw spin tables 92 orbit reps 16
+graph 63 base grouping sizes [1, 1, 1] raw spin tables 96 orbit reps 18
+graph 63 base grouping sizes [2, 1] raw spin tables 92 orbit reps 30
+graph 63 base grouping sizes [3] raw spin tables 64 orbit reps 11
+graph 31 base grouping sizes [1, 1, 1, 1, 1] raw spin tables 10752 orbit reps 162
+graph 31 base grouping sizes [2, 1, 1, 1] raw spin tables 8720 orbit reps 902
+graph 31 base grouping sizes [3, 1, 1] raw spin tables 5064 orbit reps 510
+graph 31 base grouping sizes [2, 2, 1] raw spin tables 7422 orbit reps 1043
+graph 31 base grouping sizes [2, 3] raw spin tables 4296 orbit reps 425
+graph 1 base grouping sizes [1, 1, 1, 1] raw spin tables 10752 orbit reps 302
+graph 1 base grouping sizes [2, 1, 1] raw spin tables 8720 orbit reps 1189
+graph 1 base grouping sizes [3, 1] raw spin tables 5064 orbit reps 452
+graph 1 base grouping sizes [2, 2] raw spin tables 7422 orbit reps 533
+twelve-exception words: 6753 disjoint classes, 4299876 labelings
+a5: 19 completed profiles, 15 graph classes
+a2pair: 5 completed profiles, 4 graph classes
+d3: 6 completed profiles, 2 graph classes
+d4-matching: 29 completed profiles, 1 graph classes
+d4-star: 18 completed profiles, 1 graph classes
+d5-star: 162 completed profiles, 1 graph classes
+d5-matching: 2110 completed profiles, 1 graph classes
+empty-six: 14 completed profiles, 1 graph classes
+empty-nine: 447 completed profiles, 1 graph classes
+empty-twelve: 6753 completed profiles, 1 graph classes
+Alternate native runs verified for all 162 five-axis stars and 7214 low-support tables.
+All requested checks passed.

@@ -1,0 +1,139 @@
+\section{The blocks that fail to be grids}\label{sec:defects}
+For the root \(o\) and the two-subsets \(e=\{i,j\}\) from the proof
+of Theorem~\ref{th:saturated}, let
+\[
+ S_e=\{o,i^+,i^-,j^+,j^-\}\cup Y_e,\qquad
+ f_e=(A-3I)\mathbf1_{S_e}-\mathbf1 .
+\]
+Call \(e\) good if \(S_e\) induces a grid. Write \(H\) for the simple
+graph on the seven ground indices whose edges are the remaining
+two-subsets. The definition places no symmetry assumption on \(G\).
+
+\begin{proposition}\label{prop:rank}
+The family \((f_e)\) spans a subspace of dimension at least two.
+Every nonisolated vertex of \(H\) has degree at least two.
+\end{proposition}
+
+\begin{proof}
+Each \(f_e\) is an integral \((-4)\)-eigenvector or zero, by the
+calculation in Theorem~\ref{th:nine}. Let \(D=(f_e(x))_{x,e}\).
+Every column vanishes on \(o\) and \(N(o)\). For example, a signed
+neighbor on a line of \(e\) sees the root, its mate and exactly two
+corners in \(S_e\). A signed neighbor on another line sees only \(o\).
+For an outer vertex \(x\in Y_b\), the entry is
+\begin{equation}\label{eq:deviation}
+ f_e(x)=|N(x)\cap Y_e|-2\mathbf1_{\{b=e\}}
+                         -\mathbf1_{\{b\cap e=\varnothing\}} .
+\end{equation}
+The formula follows by counting the signed neighbors of \(x\) in
+\(S_e\), which number \(|b\cap e|\), and subtracting
+\(3\mathbf1_{\{b=e\}}+1\).
+For \(x\in Y_e\), put \(s_x=|N(x)\cap Y_e|\). Each of the four
+signed vertices on the two lines of \(e\) occurs once as an index
+of an outer neighbor of \(x\). In fact a signed neighbor of \(x\)
+on its own line has one common neighbor with \(x\), in the outer
+layer. Its opposite sign has two common neighbors with \(x\), one of
+which is the first signed vertex. These four occurrences bound
+\(s_x\le2\). If \(s_x=2\), both occurrences with the same sign as
+\(x\) must come from its two internal neighbors, one for each
+coordinate, so those two neighbors are the side flips of \(x\).
+
+Write \(T_{be}=\sum_{x\in Y_b} f_e(x)\). Since \(f_e\) vanishes on
+the first layer and has sum zero,
+\[
+ \langle f_b,f_e\rangle
+   =\langle\mathbf1_{S_b},(A-3I)f_e\rangle=-7T_{be}.
+\]
+Thus \(D^{\mathsf T}D=-7T\). In particular \(T\) is symmetric
+negative semidefinite. Its zero columns correspond precisely to the
+good blocks: by Theorem~\ref{th:nine}, equality in the nine-point edge
+bound gives a grid, and a grid gives \(f_e=0\).
+If \(m_e\) counts the edges in \(Y_e\), let \(\delta_e=-T_{ee}=8-2m_e\).
+The other parts of \(S_e\) contribute 14 edges, so
+Theorem~\ref{th:nine} gives \(\delta_e\in\{4,6,8\}\) for a bad block.
+
+For each ground index \(i\), we have \(\sum_{e\ni i}f_e=0\).
+To see this in row \(x\in Y_b\), the actual outer-neighbor occurrences
+at index \(i\) number two if \(i\in b\), as above. If \(i\notin b\),
+both signed vertices at \(i\) have two common neighbors with \(x\),
+all in the outer layer, giving four. The subtracted terms in
+\eqref{eq:deviation} sum to two in the former case and four in the
+latter. It follows that \(H\) cannot have a vertex of degree one,
+since its only nonzero summand at that vertex would have to vanish.
+
+Rank zero would make every block good, contrary to
+Theorem~\ref{th:saturated}. Suppose the rank is one. At every ground
+vertex the nonzero incident columns sum to zero. Any two different such
+columns have nonpositive inner product: the corresponding supports
+intersect in one point, so \(T_{be}\) counts edges between their
+disjoint blocks and is nonnegative. In a one-dimensional space at
+most two nonzero vectors can have pairwise nonpositive inner products.
+Consequently \(H\) is a disjoint union of cycles, and on each cycle
+the columns alternate between a vector and its negative. All cycles
+have even length. There are only seven indices, so there is one cycle
+of length \(r=4\) or \(6\). Write \(f_e=\epsilon_e k\) on that cycle,
+with alternating \(\epsilon_e\in\{1,-1\}\) and a common vector \(k\).
+Let \(\delta=\|k\|^2/7\).
+
+For each cycle edge \(e\), another cycle edge \(b\) of the same sign is
+disjoint from \(e\). On \(Y_e\) one therefore has
+\(-1\le f_b(x)=f_e(x)=s_x-2\le0\), using \eqref{eq:deviation}
+for \(b\). Summing shows \(\delta\le4\). The bad-block alternatives
+above force \(\delta=4\), so \(k=-\epsilon_e\) on all of \(Y_e\)
+and \(\|k\|^2=28\).
+If a good block \(b\) meets the cycle in a ground index, choose a
+cycle edge \(e\) meeting \(b\). Every point of \(Y_e\) meets the grid
+\(S_b\) in a signed root neighbor, and therefore cannot meet \(Y_b\).
+Equation~\eqref{eq:deviation} gives \(f_e=0\) on \(Y_b\). Thus \(k\)
+is supported on the cycle blocks and the blocks with both indices
+outside the cycle. On the latter blocks, using bad columns of each sign
+in \eqref{eq:deviation} gives \(-1\le k\le1\).
+For \(r=6\) there are no such blocks and \(\|k\|^2=24\), impossible.
+
+For \(r=4\) there are three blocks on the three unused indices, each
+good. Their twelve entries of \(k\) must all have absolute value one
+to bring the squared norm from 16 to 28. The sum in each block is zero
+because its row of \(T\) vanishes. A vertex \(x\) in one of these
+three squares has \(1+\epsilon_e k(x)\) neighbors in each bad \(Y_e\).
+Its four neighbors in the bad blocks all have \(k=-k(x)\). The three
+good blocks in question pairwise share an index, hence have no edges
+between them. All other blocks carry zero. The equation \(Ak=-4k\)
+requires the two neighbors of \(x\) in its square to have opposite
+values of \(k\). On a square this says that at each pair of diagonally
+opposite vertices the values are opposite. The resulting sign
+function is, up to a factor of \(-1\), one of the two coordinate sign
+functions. Mark the ground index of that coordinate in each square.
+At the positive root neighbor of any unused index \(i\), the same
+eigenvector equation requires the sum of \(k\) to be zero. Each
+incident square marked at \(i\) contributes \(2\) or \(-2\), and each
+incident square marked at its other index contributes zero. Thus
+the number of marks at each unused index is even. There are three
+marks in total, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:fifteen}
+Each vertex belongs to at most fifteen grids. If it belongs to fifteen,
+the six bad line pairs form \(K_4\) or \(K_{2,3}\) on the seven indices,
+with the remaining vertices isolated.
+\end{corollary}
+\begin{proof}
+Let \(C_H\) be the unsigned incidence matrix of \(H\). Every row of
+\(D\), restricted to the bad columns, belongs to \(\ker C_H\).
+Proposition~\ref{prop:rank} gives nullity at least two. In a connected
+component on \(v\) vertices, the rank of the unsigned incidence matrix
+over the reals is \(v-1\) if it is bipartite and \(v\) otherwise:
+the equations for a left null vector require opposite values across
+each edge, leaving one choice up to scale in the bipartite case and
+forcing zero along an odd cycle. A component of positive nullity has
+at least four edges. If \(H\) has at most six edges, all the nullity
+must come from one component. In the bipartite case it must have at
+least \(v+1\) edges, which requires \(v\ge5\) since a bipartite graph
+on four or fewer vertices has at most \(\lfloor v^2/4\rfloor\) edges.
+Six edges thus require \(v=5\) and the complete bipartite graph
+\(K_{2,3}\). In the nonbipartite case it needs at least \(v+2\)
+edges, possible at six or fewer edges only on four vertices with all
+six edges present. Hence there are at least six bad pairs and the
+two cases stated are the only possibilities at equality.
+Each pair of lines determines at most one grid through the root,
+since the four other vertices in it are forced. The result follows.
+\end{proof}

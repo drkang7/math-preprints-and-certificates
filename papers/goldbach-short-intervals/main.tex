@@ -1,0 +1,142 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,hmargin=1.10in,vmargin=1.10in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\emergencystretch=2em
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\title[Additive Selberg integrals and short Goldbach intervals]
+      {An additive Selberg integral and numerical lengths for short Goldbach intervals}
+\date{}
+\subjclass[2020]{Primary 11P32, 11N05; Secondary 11M26}
+\begin{document}
+\begin{abstract}
+Assuming the Riemann hypothesis, we bound the additive Selberg
+integral for \(h\sim c\log^2 X\) by
+\((L^++o(1))Xh\log^2X\), where \(L^+<1.074790\) is the
+Fej\'er-kernel majorant constant of Carneiro, Chandee, Chirre and
+Milinovich. For every fixed \(0<\epsilon\le1\), a positive
+proportion of the even integers in each sufficiently large interval
+of length \((2.15/\epsilon)\log^2 x\) have an ordered weighted
+Goldbach count exceeding \(1-\epsilon\) times its predicted main
+term. At the integer cutoff in a public Goldbach divisor reduction,
+the inequality \(T_D(n)<n/2\) holds for a positive proportion in
+every such interval of length \(8.6\log^2 x\).
+\end{abstract}
+\maketitle
+\section{The truncated divisor sum}
+For an even integer \(n\ge4\), let
+\begin{equation}\label{eq:literal-d}
+ D(n)=\left\lfloor\sqrt{\left\lfloor
+               n/\lfloor n^{1/4}\rfloor\right\rfloor}\right\rfloor .
+\end{equation}
+This is the integer cutoff in the public strong Goldbach
+reduction \cite{registry}. It satisfies \(D(n)\asymp n^{3/8}\),
+since \(n^{1/4}-1<\lfloor n^{1/4}\rfloor\le n^{1/4}\).
+For the von Mangoldt function \(\Lambda\) and the M\"obius
+function \(\mu\), set
+\begin{align*}
+ S_D(n)&=-\sum_{\substack{p\le n-2\\p\nmid n}}\log p
+     \sum_{\substack{d\mid n-p\\d\le D(n)}}\mu(d)\log d,\\
+ R(n)&=\sum_{\substack{p\le n-2\\p\nmid n}}\log p\,\Lambda(n-p),
+ & T_D(n)&=S_D(n)-R(n).
+\end{align*}
+Here \(p\) runs over primes. The identity
+\(\sum_{d\mid m}\mu(d)\log d=-\Lambda(m)\) identifies
+\(T_D\) with the complementary sum over \(d>D\).
+At a given prime divisor \(p\) of \(m\), the coefficient of
+\(\log p\) in this divisor identity is
+\(-\sum_{A\subseteq\{p'\mid m:\ p'\text{ prime},\ p'\ne p\}}(-1)^{|A|}\).
+This is \(-1\) when \(m\) is a positive power of \(p\) and zero
+otherwise. Both sides vanish at \(m=1\).
+
+For even \(n\), write
+\[
+ \mathfrak S(n)=2\prod_{p>2}\left(1-\frac1{(p-1)^2}\right)
+                      \prod_{\substack{p\mid n\\p>2}}\frac{p-1}{p-2}.
+\]
+The following bound supplies the only information about the cutoff
+needed for the short-interval argument:
+\begin{equation}\label{eq:local-bv}
+ S_D(n)=n\mathfrak S(n)+O_A(n/\log^A n)\qquad(A>0).
+\end{equation}
+To prove it, first keep only \(d\) coprime to \(n\). If a prime
+\(p\) in the defining sum satisfied \(d\mid n-p\) and
+\((d,n)>1\), some prime divisor of \((d,n)\) would divide \(p\)
+and thus equal \(p\), contradicting \(p\nmid n\).
+The Bombieri--Vinogradov theorem
+\cite[Ch.~17]{iwaniec-kowalski} estimates the sum of the largest
+reduced-class discrepancies for \(d\le D\) by
+\(O_A(n/\log^{A+2}n)\). Its range includes
+\(D\ll n^{3/8}\) for every fixed logarithmic loss in the
+square-root upper bound on \(d\). Multiplication by \(\log d\)
+costs at most \(\log n\). Replacing the prime-power weights by
+prime weights, deleting \(p\mid n\), and deleting the endpoints
+above \(n-2\) together cost \(O(D\sqrt n\log^2 n)\).
+Indeed the total proper-power weight is \(O(\sqrt n)\) by Chebyshev,
+and the sum of \(\log p\) over \(p\mid n\) is at most
+\(\log n\). It remains to evaluate
+\[
+     -\sum_{d\le D}\frac{\mu(d)\mathbf1_{(d,n)=1}}{\phi(d)}\log d .
+\]
+
+Factor the multiplicative function in this sum as the Dirichlet
+convolution of \(j\mapsto\mu(j)/j\) with \(h_n\). Its local
+factors at positive powers are
+\[
+ h_n(p^k)=
+ \begin{cases}
+      p^{-k},&p\mid n,\\
+      -p^{-k}/(p-1),&p\nmid n .
+ \end{cases}
+\]
+Indeed the convolution at \(p^k\) is
+\(h_n(p^k)-h_n(p^{k-1})/p\), giving the required coefficient
+at \(k=1\) and zero at \(k\ge2\). At \(p\mid n\) the sum of
+the local series is \(p/(p-1)\), and at \(p\nmid n\) it is
+\(1-1/(p-1)^2\). Hence \(\sum h_n(u)=\mathfrak S(n)\).
+For \(\delta=1/\sqrt{\log n}\) one has
+\(\sum |h_n(u)|u^\delta\ll(\log n)^C\) with an absolute \(C\).
+The logarithms of the local factors for \(p\nmid n\) are
+\(O(p^{-7/4})\) for all sufficiently large \(n\).
+For \(p\mid n\), \(p\le\exp(\sqrt{\log n})\), the logarithm is
+\(O(1/p)\), allowing an absolute constant for the finitely many
+small primes. The sum is \(O(\log\log n)\) by Mertens. At the
+at most \(\sqrt{\log n}\) remaining prime divisors of \(n\), the
+individual logarithms are \(O(\exp(1-\sqrt{\log n}))\).
+This proves the claimed absolute bound and, in particular, a tail
+bound \((\log n)^C D^{-\delta/2}\) after \(u>\sqrt D\).
+
+The prime number theorem with its classical zero-free region
+and partial summation give, for every \(B>0\),
+\[
+  \sum_{j\le y}\frac{\mu(j)}j=O_B(\log^{-B}y),\qquad
+  \sum_{j\le y}\frac{\mu(j)\log j}{j}
+             =-1+O_B(\log^{-B}y),\qquad y\ge3.
+\]
+For the constants, the first full series is the limit of
+\(1/\zeta(1+s)\) as \(s\downarrow0\), and the negative of the
+second is the limit of its derivative, giving zero and one.
+Partial summation with the usual zero-free-region bound
+for \(\sum_{j\le y}\mu(j)\) justifies both convergence and the
+stated tail bounds \cite[Chs.~6, 13]{montgomery-vaughan}.
+Writing \(d=uj\), apply these two estimates at
+\(y=D/u\ge\sqrt D\) for \(u\le\sqrt D\). The first error
+is multiplied by \(\log u\le\log D\). The absolute bound just
+proved absorbs both errors for \(B>A+C+2\).
+For \(u>\sqrt D\) the corresponding inner sum is
+\(O(\log^2(2D))\) by the harmonic sum; the tail bound absorbs
+it with room for every fixed log power. The same tail bound
+extends the main sum over \(h_n(u)\) to infinity. This proves
+\eqref{eq:local-bv}.
+
+\input{explicit-rh-windows}
+\section*{Research provenance}
+OpenAI Codex developed the mathematical arguments, wrote the manuscript, and produced the verification software in a human-directed research project. The cited results and data retain their original attributions.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\end{document}

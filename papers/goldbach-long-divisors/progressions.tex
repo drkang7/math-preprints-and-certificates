@@ -1,0 +1,364 @@
+\section{Oscillations in arithmetic progressions}\label{sec:progressions}
+
+In this section \(a=3/8\), \(h=16/3\), and \(D(n)\) is the integer
+cutoff of the problem. Assume Dirichlet GRH. For odd \(q\) and any
+integer \(b\), write
+\[
+ A_{q,b}(X)=\sum_{\substack{2\mid n,\ n\le X\\n\equiv b\pmod q}}T_D(n).
+\]
+Write \(\operatorname {rad}(q)=\prod_{\ell\mid q}\ell\), the product
+over prime divisors, with \(\operatorname {rad}(1)=1\).
+
+\begin{theorem}\label{thm:progressions}
+Fix an odd squarefree integer \(P\ge1\) and a divisor \(u\mid P\).
+There exist \(c=c(P,u)>0\) and, for each \(\sigma\in\{-1,1\}\), an
+unbounded sequence of \(X\) with the following property. For each fixed
+\(0<\delta<5/8\), at all sufficiently large \(X\) of this sequence,
+simultaneously for
+\[
+ q\le X^{5/8-\delta},\qquad
+ \operatorname {rad}(q)=P,\qquad (b,P)=u,
+\]
+one has
+\[
+ \sigma A_{q,b}(X)\ge c\,q^{-1}X^{29/16}\log X .
+\]
+Each such class contains an even \(n\le X\) with
+\(\sigma T_D(n)\ge (c/4)X^{13/16}\log X\).
+For each \(\epsilon>0\), the number of these \(n\) is
+\[
+ \gg_{P,u,\epsilon}
+ \frac {X^{1-\epsilon}}{q+q^2X^{-1/8}} .
+\]
+In particular the lower bound is
+\(\gg_{P,u,\epsilon}X^{1-\epsilon}/q\) when \(q\le X^{1/8}\).
+The two sequences can depend on \(P,u\) and the sign. They are
+independent of \(q,b,\epsilon,\delta\).
+\end{theorem}
+
+We first compute the kernel of the signed mean. For odd \(d\) put
+\begin{align*}
+ v_{q,b}(d)&= {\bf1}_{(b,(d,q))=1}\frac{(d,q)}{\phi((d,q))},\\
+ K_{q,b}(y)&=-\sum_{\substack{d\le y\\2\nmid d}}
+ \frac{\mu(d)\log d}{d}\,v_{q,b}(d)\{1-(d/y)^h\}.
+\end{align*}
+On the support of \(\mu\), this weight depends only on \(P\) and \(u\).
+Set
+\[
+ r(q,b)=\prod_{\ell\mid q}
+ \frac{\ell(\ell-2+{\bf1}_{\ell\mid b})}{(\ell-1)^2}.
+\]
+We use \(\log(2X)=L\) in the estimates below. Fixed small values of \(X\)
+may be absorbed into the constants.
+
+\begin{lemma}\label{lem:apcomparison}
+For fixed \(P\), for every fixed \(\delta>0\), uniformly for
+\(\operatorname {rad}(q)=P,\ q\le X^{5/8-\delta}\) and all \(b\),
+put \(\kappa=\min(\delta/4,1/96)\). Then
+\[
+ A_{q,b}(X)=\frac{X^2}{4q}\{K_{q,b}(X^a)-2r(q,b)\}
+       +O_{P,\delta}\bigl(q^{-1}X^{29/16-\kappa}\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let \(\theta(t;v,r)\) be the sum of \(\log p\) over primes
+\(p\le t\) in the class \(r\bmod v\). For a reduced residue \(r\),
+define \(E_v(t,r)=\theta(t;v,r)-t/\phi(v)\).
+For \(v\le 2X\) and \(0\le t\le X\), Dirichlet GRH gives
+\begin{equation}\label{eq:ap-par}
+ \sum_{r\bmod v}^{*}|E_v(t,r)|^2\ll XL^4 .
+\end{equation}
+Character orthogonality expresses the left side as
+\[
+ \frac1{\phi(v)}\sum_{\chi\bmod v}
+ \left|\sum_{p\le t}\chi(p)\log p-{\bf1}_{\chi=\chi_0}t\right|^2.
+\]
+The prime sum for each character differs from its pole term by
+\(O(\sqrt X L^2)\) by the GRH prime number theorem. Removing proper
+prime powers costs \(O(\sqrt X L^2)\) per character. This argument
+also proves the pointwise bound for each reduced residue.
+
+Consider the sum of \(S_D(n)\) in the chosen progression. Replacing
+\(d\le D(n)\) by \(d\le n^a\) costs \(O(X^{7/4}L^2/q)\): the
+pointwise difference is \(O(n^{3/4}\log^2(2n))\) by the cutoff
+estimate in Lemma~\ref{lem:moving-average}, and the class contains at
+most \(X/(2q)+1\) integers. We can omit \(p\mid n\) throughout the
+comparison at total cost \(O(X^{3/2}L^2/q)\), since
+\(\sum_{p\mid n}\log p\le\log n\) and
+\(\sum_{d\mid n-p}|\mu(d)\log d|\le2\sqrt n\log n\).
+We may also sum the reduced classes \((n,d)=1\) first and replace
+the inner prime sum by \(\theta(n;d,n)\). The deleted prime divisors
+have the same error bound. The new endpoints may include \(p=2\)
+or \(p>n-2\).
+The prime 2 contributes at most \(O(\sqrt n\log n)\) for each \(n\).
+Since \(n\) is even, \(p>n-2\) can contribute only \(p=n-1\) for
+\(n>2\); its divisor \(d\mid1\) has \(\log d=0\). All divisors in
+the original sum are odd.
+
+First suppose \(q\le X^{3/8}\). Fix an odd \(d\le X^a\), set
+\(g=(d,q)\) and \(t_d=d^{1/a}\). For an odd prime \(p\), the
+congruences \(n\equiv b\pmod q,\ n\equiv p\pmod d,\ 2\mid n\)
+are compatible exactly when \(p\equiv b\pmod g\). The common
+progression has step \(2qd/g\). Its count for
+\(\max(p+2,t_d)\le n\le X\) is
+\[
+ \frac g{2qd}\{X-\max(p,t_d)\}_+ +O(1).
+\]
+The \(O(1)\) errors summed with the prime and divisor weights are
+\(O(X^{1+a}L)\) by Chebyshev's estimate. For reduced \(b\bmod g\)
+the prime sum with this linear weight equals
+\[
+ \int_{t_d}^{X}\theta(t;g,b)\,dt
+    =\frac{X^2-t_d^2}{2\phi(g)}+O(X^{3/2}L^2),
+\]
+up to \(O(X)\) for the single prime 2. For nonreduced \(b\bmod g\),
+every eligible prime divides \(g\); its total possible logarithmic
+weight is at most \(\log(2g)\). The same formula then has zero main
+term and the displayed error remains valid. The sum of the errors
+from these integrals is \(O(X^{3/2}\tau(q)L^4/q)\), since
+\[
+ \sum_{d\le X^a}\frac{(d,q)\log(2d)}{d}
+ \le L\sum_{r\mid q}\frac{\phi(r)}r
+               \sum_{j\le X^a/r}\frac1j
+ \ll \tau(q)L^2.
+\]
+Here one can use \((d,q)\le P\) on squarefree \(d\), replacing
+\(\tau(q)\) by \(P\). The main term is precisely
+\(X^2 K_{q,b}(X^a)/(4q)\).
+
+For \(X^{3/8}<q\le X^{5/8-\delta}\) we estimate the discrepancy of
+the prime sums before integrating their principal term. Partition
+odd squarefree \(d\le X^a\) into intervals \(U\le d<2U\) with
+\(U=2^j\). For each \(d\) we may assume \((b,g)=1\); otherwise
+no \(n\equiv b\pmod q\) satisfies \((n,d)=1\).
+In \([t_d,X]\) the even targets of this class progress in steps of
+\(2q\). Before imposing \((n,d)=1\), divide them into consecutive
+blocks of at most
+\[
+ m=\min\bigl(d/g,\ \max(1,\lfloor M\rfloor)\bigr),
+ \qquad M=(XU^2/q^2)^{1/3}.
+\]
+Within a block the residues modulo \(d\) are distinct, since their
+period is \(d/g\). Let \(t\) be the first target of a block. The
+sum of \(|E_d(t,n\bmod d)|\) over its reduced residues is
+\(O(\sqrt{mX}L^2)\) by \eqref{eq:ap-par}. Moving the endpoint to
+the individual \(n\) adds
+\(O((qm/d+1)L^2)\) for each target: the interval of length \(2qm\)
+contains at most \(2qm/d+1\) integers in one residue class, and
+\(d/\phi(d)\ll L\). The number of blocks is \(O(X/(qm))\), since
+\(qm\le qd\le X\). Thus the discrepancy for a single \(d\), before
+its weight \(|\mu(d)\log d|\), is
+\[
+ \ll L^2\left\{\frac{X^{3/2}}{q\sqrt m}
+                      +\frac{Xm}{d}+\frac Xq\right\}.
+\]
+If \(M<1\), take the pointwise bound from \eqref{eq:ap-par}
+directly at \(n\). All these \(d\) together cost
+\(O(L^3X^{3/2}U/q)=O(XL^3)\), since \(U<q/\sqrt X\).
+When \(m=d/g\le M\), we have \(m\asymp_P U\) and
+\(U\ll_P X/q^2\). After summing over these \(d\), the first term
+costs \(O_P(L^3X^{3/2}\sqrt U/q)\), and the second costs
+\(O(L^3XU)\). Each is \(O_P(L^3X^2/q^2)\).
+In the remaining case \(m\asymp M\). Summed over \(d\), the first
+and second terms are each
+\(O(L^3X^{4/3}U^{2/3}q^{-2/3})\). The third term costs
+\(O(L^3XU/q)\) throughout. Summing the at most \(O(L)\) dyadic
+blocks, the discrepancy for all \(d\) is at most
+\begin{equation}\label{eq:ap-freeze}
+ O_P\left(L^4\left\{X+\frac{X^2}{q^2}
+       +\frac{X^{19/12}}{q^{2/3}}+\frac{X^{11/8}}q\right\}\right).
+\end{equation}
+
+For squarefree \(d\) with \((b,g)=1\), no prime dividing \(g\)
+divides a target in the progression. The indicator for
+\((n,d)=1\) therefore equals \(\sum_{r\mid(d/g,n)}\mu(r)\).
+Every divisor \(r\) of \(d/g\) is coprime to \(2q\).
+The sum of \(n\) in the corresponding progression of step
+\(2qr\) on \([t_d,X]\) is
+\((2qr)^{-1}\int_{t_d}^X t\,dt+O(X)\), by partial summation of its
+counting function. Dividing by \(\phi(d)\) and summing over \(r\)
+gives
+\[
+ \frac{g}{2qd\phi(g)}\int_{t_d}^X t\,dt
+       +O\bigl(X\tau(d)/\phi(d)\bigr).
+\]
+The errors summed with the divisor weights are \(O(XL^5)\):
+use \(d/\phi(d)\ll L\) and
+\(\sum_{d\le X}\tau(d)/d\le(1+\log X)^2\).
+The same kernel therefore holds for the larger moduli.
+
+We next average \(R(n)\). Put \(v=2q\), and let \(b_0\) be the even
+residue modulo \(v\) congruent to \(b\) modulo \(q\).
+Removing \(p\mid n\) or restoring the last endpoint costs
+\(O(XL^2)\); for each \(n\) the omitted nonzero weights sum to at
+most \(\log^2 n\), and \(\Lambda(1)=0\). Let
+\(\psi(z;v,r)=\sum_{k\le z,\,k\equiv r\ (v)}\Lambda(k)\).
+The unrestricted pair count is
+\(\sum_{p\le X}\log p\,\psi(X-p;v,b_0-p)\).
+Outer primes dividing \(v\) cost \(O(X\log(2v))\) by Chebyshev.
+For any nonreduced inner residue, every von Mangoldt term is a
+power of a prime dividing \(v\). Its total in that residue is at most
+\(\omega(v)L\), also when \(b=0\). These residues thus cost
+\(O(XL^2)\). On reduced residues the analogue of \eqref{eq:ap-par}
+holds for \(\psi\) directly.
+
+Divide the range of \(p\) into half-open intervals of length \(v\).
+On one interval with left endpoint \(t\), freeze \(X-p\) at \(X-t\).
+The change to a reduced-residue discrepancy is \(O(L)\), since an
+interval of length \(v\) has at most two integers in that class and
+\(v/\phi(v)\ll L\). The frozen inner residues for distinct \(p\)
+are distinct modulo \(v\). Cauchy's inequality and
+\eqref{eq:ap-par}, applied to \(\psi\), bound their weighted
+contribution by \(O(\sqrt{vX}L^3)\) per interval.
+There are \(O(X/v+1)\) intervals. The total inner error is
+\(O(X^{3/2}q^{-1/2}L^3+XL^2)\) in the range of the lemma.
+
+Let \(U_0=\{w\bmod v:(w(b_0-w),v)=1\}\) and \(s_0=|U_0|\).
+In the remaining principal term, integrate the outer primes over
+these \(s_0\) residues. By \eqref{eq:ap-par},
+\[
+ \frac1{\phi(v)}\sum_{w\in U_0}\int_0^X\theta(t;v,w)\,dt
+   =\frac{s_0 X^2}{2\phi(v)^2}
+    +O\!\left(\frac{\sqrt{s_0}}{\phi(v)}X^{3/2}L^2\right).
+\]
+Here \(s_0\le\phi(v)\) and \(v/\phi(v)\ll L\).
+The factor at 2 contributes one admissible residue. For
+\(\ell^e\Vert q\), there are
+\(\ell^{e-1}(\ell-2+{\bf1}_{\ell\mid b})\) choices; counting
+independently at each prime proves \(s_0/\phi(v)^2=r(q,b)/q\).
+The total estimate for \(R\) is consequently
+\[
+ \frac{X^2}{2q}r(q,b)
+      +O\bigl(X^{3/2}q^{-1/2}L^4+XL^2\bigr).
+\]
+
+Subtract the two means and divide their errors by \(X^{29/16}/q\).
+The floor error contributes \(O(X^{-1/16}L^2)\).
+If \(q\le X^{3/8}\), the CRT endpoint error contributes
+\(O(X^{-1/16}L)\). For larger \(q\), the greatest term in the
+resulting bound from \eqref{eq:ap-freeze} is at most
+\(O_P(X^{-1/48}L^4)\), because \(X^{-11/48}q^{1/3}\le X^{-1/48}\).
+The normalized estimate for \(R\) contributes
+\(O(X^{-\delta/2}L^4+X^{-3/16}L^2)\).
+These bounds imply the claimed error.
+\end{proof}
+
+\begin{corollary}\label{cor:equal-local-class}
+Let \(q\le X\) be odd. If the same prime divisors of \(q\) divide
+\(b\) and \(b'\), the literal integer cutoff satisfies
+\[
+ |A_{q,b}(X)-A_{q,b'}(X)|
+ \ll \bigl(X^{3/2}/\sqrt q+X^{11/8}\bigr)\log^4(2X).
+\]
+The constant is absolute.
+\end{corollary}
+
+\begin{proof}
+We retain the integer cutoff in the elementary CRT argument of
+Lemma~\ref{lem:apcomparison}. For an odd \(d\), let \(I_d\) be the
+set of real \(1\le t\le X\) satisfying
+\(d^2\lfloor t^{1/4}\rfloor\le t\). At integer \(n\) this is exactly
+\(d\le D(n)\). This set is a union of at most four intervals.
+Indeed, on \(j^4\le t<(j+1)^4\) it is the portion with \(t\ge jd^2\).
+For \(J=\lceil d^{2/3}\rceil\), all blocks with \(j\ge J\) are full.
+All blocks with \(1\le j\le J-4\) are empty:
+\((j+1)^4\le j(j+3)^3<jd^2\). The polynomial difference in the first
+inequality is \(5j^3+21j^2+23j-1>0\). Only the three intervening
+blocks can be partial.
+
+Replace \([t_d,X]\) in the elementary CRT count by \(I_d\).
+At most four interval endpoint errors per \(d,p\) now occur; their
+total is \(O(X^{11/8}L)\), since \(D(n)\ll X^{3/8}\). The integral
+main term after averaging \(p\) is
+\[
+ -\sum_{\substack{I_d\ne\varnothing\\2\nmid d}}
+ \frac{\mu(d)\log d}{2qd}\,v_{q,b}(d)
+            \int_{I_d}t\,dt .
+\]
+By \eqref{eq:ap-par} and integration over \(I_d\), its error is
+\(O(X^{3/2}\tau(q)L^4/q)\), in addition to the endpoint error and
+the \(O(X^{3/2}L^2/q)\) contribution of the deleted prime divisors.
+The integral expression has the same value for \(b\) and \(b'\).
+The principal term for \(R\) in Lemma~\ref{lem:apcomparison} is
+also equal in the two classes. Its error
+\(O(X^{3/2}L^4/\sqrt q+XL^2)\) remains valid for \(q\le X\):
+the block count \(X/(2q)+1\) is at most \(3X/(2q)\) in this
+range. Finally \(\tau(q)\le2\sqrt q\), by pairing divisors below
+and above \(\sqrt q\). Subtraction proves the bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:progressions}]
+For \(\Re s>0\) the coefficients of the progression kernel have
+Dirichlet series
+\[
+ F_{P,u}(s)=
+ \frac{1}{(1-2^{-1-s})\zeta(1+s)}
+ \prod_{\ell\mid P}\frac{1-w_\ell\ell^{-1-s}}{1-\ell^{-1-s}}.
+\]
+Here \(w_\ell=0\) for \(\ell\mid u\), and \(w_\ell=\ell/(\ell-1)\)
+otherwise. Compare the coefficients at each squarefree
+prime factor; the Möbius function vanishes on the remaining
+integers. The finite product at \(s=0\) is \(r(q,b)\).
+Since \(1/\zeta(1+s)=s+O(s^2)\), we have
+\(F_{P,u}'(0)=2r(q,b)\). The Mellin transform on \([1,\infty)\)
+of \(K_{q,b}(y)-2r(q,b)\) is
+\[
+ \frac{hF_{P,u}'(s)}{s(s+h)}-\frac{2r(q,b)}s.
+\]
+At \(s=\rho-1\) for a critical-line zero \(\rho\) of \(\zeta\),
+the finite product is nonzero. Its denominator factors have
+\(|\ell^{-\rho}|=\ell^{-1/2}<1\). Its numerator factors have
+\(w_\ell|\ell^{-\rho}|<1\), since
+\(\ell/(\ell-1)<\sqrt\ell\) for every odd prime \(\ell\).
+Hence the transform has a pole of order \(m+1\) there if \(\rho\)
+has multiplicity \(m\). It is regular at the real point \(-1/2\).
+The proof of Lemma~\ref{lem:scalar-poles} now gives both signs
+\(\Omega_{P,u}(y^{-1/2}\log y)\): its argument by a nonnegative
+Mellin transform applies unchanged to this finite product. To check
+the initial convergence bound used there, write the finite product
+as \(\sum_j e_j j^{-1-s}\). Each of its local factors has coefficients
+\(1-w_\ell\) at all positive powers of \(\ell\). Consequently
+\(\sum_j |e_j|j^{-r}<\infty\) for every \(r>0\). The unweighted
+odd Mertens sum is \(O_\epsilon(t^{1/2+\epsilon})\): convolve the
+ordinary Mertens function with the powers of 2 and sum
+\(\sum_{i\ge0}2^{-i(1/2+\epsilon)}\). Convolution with the \(e_j\)
+therefore gives
+\(B_0(t)=\sum_{d\le t,\,2\nmid d}\mu(d)v_{q,b}(d)
+ =O_{P,\epsilon}(t^{1/2+\epsilon})\).
+Partial summation of \(d^{-1}\log d\) against \(B_0\) bounds its
+tail beyond \(y\) by \(O_{P,\epsilon}(y^{-1/2+\epsilon}\log(2y))\).
+Partial summation of \(d^{h-1}\log d\) up to \(y\), followed by
+multiplication by \(y^{-h}\), gives the same bound. The complete
+logarithmically weighted sum is \(F_{P,u}'(0)\), with the negative
+sign in the definition of \(K_{q,b}\). Reducing \(\epsilon\) absorbs
+the logarithm. This gives absolute Mellin convergence in
+\(\Re s>-1/2\).
+
+Set \(y=X^{3/8}\). The kernel and \(r(q,b)\) are identical for
+all the specified \(q,b\). Choosing a sequence for each sign before
+choosing the modulus, then applying Lemma~\ref{lem:apcomparison},
+proves the signed lower bound with a fixed \(c(P,u)>0\).
+
+For the counting assertion, write
+\[
+ B(n)=n\left(-\sum_{\substack{d\le D(n)\\(d,n)=1}}
+                 \frac{\mu(d)\log d}{\phi(d)}-\mathfrak S(n)\right).
+\]
+The estimates in the proof of Theorem~\ref{thm:variance} give
+\(|B(n)|\ll_\epsilon n^{13/16+\epsilon}\) and
+\(\sum_{2\mid n\le X}|T_D(n)-B(n)|^2\ll_\epsilon X^{5/2+\epsilon}\).
+The first bound is uniform in \(n\); the second can be restricted
+to a residue class by positivity. Using \(|x+y|^2\le2|x|^2+2|y|^2\),
+we obtain
+\[
+ \sum_{\substack{2\mid n\le X\\ n\equiv b\ (q)}} |T_D(n)|^2
+   \ll_\epsilon X^{21/8+\epsilon}/q+X^{5/2+\epsilon}.
+\]
+Define \(t=(c/4)X^{13/16}\log X\). There are at most \(2X/q\)
+integers in the class. The contribution of those with
+\(\sigma T_D(n)<t\) is at most \(2tX/q\), half the signed lower bound.
+Cauchy's inequality on the remaining integers
+then gives the stated count, and their positive total ensures there
+is at least one even if the numerical lower bound is smaller than one.
+\end{proof}

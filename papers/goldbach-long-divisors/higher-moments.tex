@@ -1,0 +1,226 @@
+\section{Fractional and higher moments of both signs}\label{sec:higher-moments}
+
+For \(I_X=\{n\in2\mathbb Z:X<n\le2X\}\) put
+\[
+ B(n)=n\bigl(F_n(D(n))-\mathfrak S(n)\bigr),\qquad
+ E(n)=T_D(n)-B(n),\qquad
+ M_p^\xi(U;X)=\sum_{n\in I_X}[\xi U(n)]_+^p
+\]
+when \(p>0\) and \(\xi\in\{-1,1\}\). In particular, the two signed
+cubic moments count separately the positive and the negative values.
+
+\begin{theorem}\label{thm:tail-higher-moments}
+Assume Dirichlet GRH and take a cutoff as in Theorem~\ref{thm:mean},
+with fixed \(0<a<1\). Suppose for some fixed \(0\le b<1\) that
+\begin{equation}\label{eq:higher-square-input}
+        \sum_{n\in I_X}|E(n)|^2\ll_\epsilon X^{2+b+\epsilon}
+                   \qquad(\epsilon>0,\ X\ge 4).
+\end{equation}
+The implied constant may depend on the cutoff and \(b\).
+Write \(\gamma=1-a/2\), \(g=(1-a-b)/2\), \(P=2(1-b)/a\).
+If \(a\le1-b\), then for each sign and every fixed \(0<p\le P\),
+\begin{equation}\label{eq:higher-exponent}
+   \limsup_{X\to\infty}\frac{\log(1+M_p^\xi(T_D;X))}{\log X}
+       = N_p,\qquad N_p=1+p\gamma .
+\end{equation}
+For a zero \(\rho\) of multiplicity \(j\ge1\), let \(c_\rho>0\)
+be the explicit right side of Corollary~\ref{cor:multiple}. For every
+fixed \(p\ge1\), even beyond \(P\),
+\begin{equation}\label{eq:higher-log-lower}
+ \limsup_{X\to\infty}
+ \frac{M_p^\xi(T_D;X)}{X^{N_p}(\log X)^{jp}}
+  \ge 2^{p-1}\{(2^{1+\gamma}-1)c_\rho\}^{p}.
+\end{equation}
+At the literal cutoff one may also use \(j=1\) and \(c_\rho=1/600\)
+in this last bound, by Theorem~\ref{thm:mean}.
+
+For \(0<p\le P\) one has, for every \(\epsilon>0\),
+\begin{equation}\label{eq:higher-transfer}
+ \sum_{n\in I_X}\big|[\xi T_D(n)]_+^p-[\xi B(n)]_+^p\big|
+   \ll_{p,\epsilon}X^{N_p-\Delta_p+\epsilon},\qquad
+ \Delta_p=\begin{cases}
+       pg,&0<p\le1,\\
+       g,&1\le p\le2,\\
+       \min\{g,1-b-pa/2\},&2\le p\le P.
+ \end{cases}
+\end{equation}
+Thus whenever \(\Delta_p>0\) the signed moment sums for \(B\)
+and \(T_D\) have the same limsup exponent. If also \(p\ge1\), their difference,
+after division by the denominator in \eqref{eq:higher-log-lower},
+tends to zero. If \(a+b<1\), the model \(B\) itself satisfies
+\eqref{eq:higher-exponent} for every \(p>0\) and \eqref{eq:higher-log-lower}
+for every \(p\ge1\), with \(T_D\) replaced by \(B\) in both formulas.
+The implicit constants in these statements may also
+depend on the fixed parameters and constants of the cutoff and of
+\eqref{eq:higher-square-input}.
+\end{theorem}
+
+\begin{proof}
+On \(I_X\), Lemma~\ref{lem:uniform-euler} gives
+\(\max|B|\ll_\epsilon X^{\gamma+\epsilon}\) since \(D(n)\asymp X^a\).
+We also have \(\max |E|\ll X\log^3(2X)\). Indeed \(R(n)\ll X\log^2(2X)\).
+For any \(d\le D(n)\), the interval up to \(n\) contains at most
+\(1+n/d\) integers in a given residue class. Summing
+\((\log d)\log(2X)(1+2X/d)\) over \(d\le D(n)\ll X^a\) gives the
+asserted bound for \(|S_D(n)|\), by
+\(\sum_{d\le y}(\log d)/d\ll\log^2(2y)\) and \(a<1\). The formula
+\(E=S_D-R-B\), with any \(\epsilon<a/2\) in the bound on \(B\),
+proves the pointwise estimate. Let \(u=(1+b)/2\), so \(g=\gamma-u\).
+H\"older's inequality on the \(O(X)\) inputs, followed by
+\eqref{eq:higher-square-input}, gives
+\begin{equation}\label{eq:higher-residual-range}
+ \sum_{n\in I_X}|E(n)|^p\ll_{p,\epsilon}
+ \begin{cases}
+    X^{1+pu+\epsilon},& 0<p\le2,\\
+    X^{p+b+\epsilon},& p\ge2.
+ \end{cases}
+\end{equation}
+For the second line bound \(|E|^{p-2}\) by its pointwise maximum and
+sum \(|E|^2\). In this proof an arbitrarily small input \(\epsilon\)
+may first be chosen in terms of the desired exponent loss and \(p\);
+fixed powers of \(\log(2X)\) are absorbed in that loss.
+The assumptions \(u\le\gamma\) and \(p\le P\) imply that the relevant
+exponent in \eqref{eq:higher-residual-range} is at most \(N_p\).
+The bound \(|B+E|^p\le\max(1,2^{p-1})(|B|^p+|E|^p)\) now gives
+\(M_p^\xi(T_D;X)\ll_{p,\epsilon}X^{N_p+\epsilon}\), including \(p=P\).
+
+Write \(k=1+\gamma\) and \(A(X)=\sum_{4\le n\le X,\,2\mid n}T_D(n)\).
+For either sign, Corollary~\ref{cor:multiple} gives
+\(\limsup \xi A(X)/(X^k(\log X)^j)\ge c_\rho\). The differences
+\(A(2Y)-A(Y)\) have signed limsup at least
+\((2^k-1)c_\rho\) on the same scale \(Y^k(\log Y)^j\). To prove this,
+suppose their limsup were smaller and choose a positive constant
+\(d<(2^k-1)c_\rho\) above it. For \(Y\) sufficiently large each
+signed dyadic difference is at most \(dY^k(\log Y)^j\). Telescope at
+\(Y=2^{-i}X\), \(i\ge1\), stopping once \(Y\) is below that fixed
+cutoff. The omitted initial part of \(A\) is bounded independently
+of \(X\). Using \(\log Y\le\log X\) on the other intervals gives a
+normalized cumulative limsup at most
+\(d\sum_{i\ge1}2^{-ik}=d/(2^k-1)<c_\rho\), a contradiction.
+For \(p\ge1\), Jensen's inequality gives
+\[
+ M_p^\xi(T_D;X)\ge |I_X|^{1-p}
+                 [\xi(A(2X)-A(X))]_+^p.
+\]
+Since \(|I_X|=X/2+O(1)\), this proves \eqref{eq:higher-log-lower}.
+
+For \(0<p<1\), choose any \(0<d<(2^k-1)c_\rho\). Along an unbounded
+sequence the signed first moment exceeds \(dX^k(\log X)^j\).
+The inputs with \(\xi T_D(n)\le(d/4)X^\gamma(\log X)^j\)
+contribute at most \((d/2)X^k(\log X)^j\), because \(|I_X|\le2X\).
+The remaining inputs have a sum exceeding half the lower bound.
+Cauchy's inequality and the already proved upper bound at \(p=2\)
+(which is in range since \(a\le1-b\)) show that their number is
+\(\gg_{\epsilon,d}X^{1-\epsilon}\), for every \(\epsilon>0\), on that
+same sequence. Each contributes at least
+\(((d/4)X^\gamma(\log X)^j)^p\). Taking logarithms, passing to the
+limsup and then letting \(\epsilon\downarrow0\) gives
+\eqref{eq:higher-exponent} also for \(p<1\). The sequences may depend
+on the sign and on the zero.
+
+For \(0<p\le1\), subadditivity of \(t^p\) on \([0,\infty)\) and
+the Lipschitz bound for the positive part give
+\(\big|[v+w]_+^p-[v]_+^p\big|\le |w|^p\). Apply
+\eqref{eq:higher-residual-range}. For \(p\ge1\), the mean value theorem
+on the nonnegative real line instead gives
+\[
+ \big|[v+w]_+^p-[v]_+^p\big|
+ \le p|w|(|v|+|w|)^{p-1}
+ \ll_p |v|^{p-1}|w|+|w|^p .
+\]
+At \(p=1\) use the Lipschitz inequality itself. With
+\(v=\xi B(n),w=\xi E(n)\), the first term sums to
+\(O_{p,\epsilon}(X^{(p-1)\gamma+1+u+\epsilon})
+=O_{p,\epsilon}(X^{N_p-g+\epsilon})\) by the pointwise bound for
+\(B\) and the first line of \eqref{eq:higher-residual-range} at one.
+The second term is handled by \eqref{eq:higher-residual-range} at \(p\).
+For \(1\le p\le2\) its saving is \(pg\ge g\); for \(p\ge2\) it is
+\(1-b-pa/2\). This proves \eqref{eq:higher-transfer}. If \(\Delta_p>0\),
+choose the internal \(\epsilon<\Delta_p\). For \(p\ge1\) the error is
+a smaller power than the normalizing factor in \eqref{eq:higher-log-lower}.
+For \(p<1\), the lower bound just proved is \(X^{N_p-o(1)}\) along
+its sign sequence, which likewise exceeds the error in power order.
+
+If \(a+b<1\) then \(u<\gamma\). Equation~\eqref{eq:higher-residual-range}
+at \(p=1\), with \(\epsilon<\gamma-u\), shows that the signed dyadic
+first moments of \(B\) and \(T_D\) differ by \(o(X^{1+\gamma})\).
+The dyadic lower bound obtained from \(c_\rho\) thus holds for \(B\) with
+the same constant. Its pointwise estimate gives
+\(\sum_{n\in I_X}|B(n)|^p\ll_{p,\epsilon}X^{N_p+\epsilon}\) for every
+fixed \(p>0\). Apply Jensen to that dyadic lower bound for \(p\ge1\).
+For \(0<p<1\) use the preceding level-set argument with this upper
+estimate at two. Both stated model formulas follow.
+\end{proof}
+
+For \(0<a\le1/2\), formula~\eqref{eq:residual} supplies \(b=1/2\)
+under Dirichlet GRH. Under \(\mathcal F(s)\), formula~\eqref{eq:full-tail-moment}
+supplies \(b=\max(a,s)\). At \eqref{eq:literal-d} we have
+\(a=3/8,\gamma=13/16\), and the two ranges are respectively
+\(0<p\le8/3\) and \(0<p\le16/5\) when \(s=2/5\). Under the latter
+input, each one-sided cubic moment has limsup exponent \(55/16\).
+The centered cubic sum and the error in replacing the signed cubic
+powers by their deterministic model both satisfy
+\begin{equation}\label{eq:higher-cubic}
+ \sum_{n\in I_X}|E(n)|^3+
+ \sum_{n\in I_X}\big|[\xi T_D(n)]_+^3-[\xi B(n)]_+^3\big|
+       \ll_\epsilon X^{17/5+\epsilon}.
+\end{equation}
+Here \(55/16-17/5=3/80\).
+
+\begin{corollary}\label{cor:higher-boundary}
+Assume also the two-sided estimate in \cite[Theorem~4.4(2)]{droll},
+with its threshold from the proof, and fix the literal cutoff. For
+\(b=1/2\) or \(b=2/5\) as above, put \(\delta=1/25600000\). The
+limsup conclusion \eqref{eq:higher-exponent} extends to
+\[
+         0<p\le \frac{1-b-2\delta}{3/16-\delta}.
+\]
+At the original endpoint \(P=2(1-b)/(3/8)\), the signed moments
+transfer to \(B\) with a power saving of \((P-2)\delta\) in
+\eqref{eq:higher-transfer}. The savings are \(1/38400000\) and
+\(3/64000000\), respectively. Under \(\mathcal F(2/5)\) the exponent
+\(17/5\) in \eqref{eq:higher-cubic} may also be replaced by
+\(17/5-\delta\).
+\end{corollary}
+\begin{proof}
+At \(\theta=3/8\) the fourth step of Droll's proof takes, in its
+notation, \(c=1/2-\theta=1/8\), \(g_c=1/4-3c/2=1/16\),
+\(s_0=g_c/20=1/320\), \(\xi_0=s_0/10000\), and finally
+\(\delta=\xi_0/8\). For every sufficiently large integer \(Y\), outside
+\(O(Y^{3/8})\) exceptions in \([Y,2Y]\), the ordered von Mangoldt
+convolution differs from \(n\mathfrak S_{\lfloor Y^{1/3}\rfloor}(n)\)
+by at most \(Y^{1-\delta}\). For real \(X\) set \(Y=\lfloor X\rfloor\).
+Each even integer in \(I_X\) belongs to \([Y,2Y]\), including when
+\(X\) lies between integers. Completing the singular series costs
+\(O_\epsilon(X^{2/3+\epsilon})\) pointwise by the Ramanujan-tail
+calculation in Section~\ref{sec:fourth}; replacing the convolution by
+\(R(n)\) costs \(O(\sqrt X\log^3(2X))\) by the proof of
+Theorem~\ref{thm:variance}. For the complementary short sum, use the
+uniform GRH progression estimate in the proof of Lemma~\ref{lem:short-square}
+for each \(d\le D(n)\). After summing its \(O(\sqrt X\log^2(2X))\)
+error with weights of magnitude at most \(\log(2X)\), and including
+the \(O(D(n)\log^2(2X))\) endpoint and prime-divisor cost there,
+we obtain \(|S_D(n)-nF_n(D(n))|\ll X^{7/8}\log^3(2X)\).
+Choosing the internal \(\epsilon<1/3-\delta\) proves
+\(|E(n)|\ll X^{1-\delta}\) off that same set.
+
+For \(p\ge2\), on the exceptions use \(\max |E|\ll X\log^3(2X)\).
+On their complement bound \(|E|^{p-2}\) by \(O_p(X^{(p-2)(1-\delta)})\)
+and sum \(|E|^2\) using \eqref{eq:higher-square-input}. Thus
+\[
+ \sum_{n\in I_X}|E(n)|^p
+ \ll_{p,\epsilon}X^{\max\{p+3/8,\ p+b-(p-2)\delta\}+\epsilon}.
+\]
+The first exponent is at most \(N_p\) for \(p\le10/3\). The second is
+at most \(N_p\) exactly up to the claimed endpoint, which is smaller
+than \(10/3\) in both cases. The lower-bound argument in the theorem
+is unchanged for the enlarged range. At \(p=P\), the exponent of the
+centered \(p\)-sum saves the smaller of \(b-3/8\) and \((P-2)\delta\);
+the mixed term saves \(g=(1-3/8-b)/2\). In both cases the minimum of
+these three positive quantities is \((P-2)\delta\). For the cubic
+specialization \(p=3,b=2/5\), the largest of the exceptional exponent
+\(27/8\), the other exponent \(17/5-\delta\), and the mixed exponent
+\(133/40\) is \(17/5-\delta\). These comparisons give the two
+additional assertions. The constants in the exceptional-set estimate
+and its starting scale are those of the cited theorem.
+\end{proof}

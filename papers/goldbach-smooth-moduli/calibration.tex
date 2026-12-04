@@ -1,0 +1,194 @@
+\section{Choosing the smoothness of the divisors}
+\label{sm-calibration}
+We use the following change of sign with arbitrarily small
+smoothness parameters.
+\begin{lemma}\label{sm-dilate}
+For every real \(\lambda>1\), the function
+\(H(\lambda u)-H(u)\) takes both strict signs arbitrarily far along
+the positive real axis.
+\end{lemma}
+\begin{proof}
+The bound on \(\omega'\) in the proof of \eqref{fr-factorial}
+implies that \(\omega(u)\) tends to a real number \(L\), and
+that \(u(\omega(u)-L)\) tends to zero. Indeed the variation on
+the tail beyond an integer \(k\ge2\) is at most
+\(\sum_{j\ge k}1/j!\). Put \(e(u)=\omega(u)-L\).
+The same bound implies absolute integrability of \(e\) on \([2,\infty)\).
+Integrating \((ue(u))'=e(u-1)\) from \(u>2\) to infinity yields
+\[
+                    ue(u)=-\int_{u-1}^\infty e(v)\,dv .
+\]
+If \(e\ge0\) eventually, the right side is nonpositive for all large
+\(u\), so \(e=0\) on a tail. The same consequence follows if \(e\le0\)
+eventually. Constancy of \(\omega\) on a tail propagates one unit
+to the left by the delay equation until it conflicts with
+\(\omega(u)=1/u\) on \((1,2)\). Thus \(e\) takes both signs
+arbitrarily far out.
+
+For \(u>2\), integrating the delay equation over \([u,u+1]\) gives
+\[
+ H(u)-L=(u+1)e(u+1)-ue(u).
+\]
+If this difference were eventually nonnegative, the sequence
+\((u+j)e(u+j)\), \(j=0,1,\ldots\), would be nondecreasing from
+each sufficiently large \(u\) to its limit zero. This would give
+\(e(u)\le0\) for all such \(u\). Eventual nonpositivity gives
+\(e(u)\ge0\) by reversing the argument. Hence \(H-L\) has both
+signs arbitrarily far out. Finally, \(H(u)\to L\). If
+\(H(\lambda u)-H(u)\ge0\) on a tail, iteration at
+\(u,\lambda u,\lambda^2u,\ldots\) would give \(H(u)\le L\)
+throughout that tail. Eventual nonpositivity gives \(H(u)\ge L\).
+Both conclusions have been ruled out.
+\end{proof}
+
+Here is the uniform estimate for the nonsmooth part below the
+square-root range. Put
+\[
+ F_n(z)=-\sum_{\substack{d\le z\\(d,n)=1}}
+                    \frac{\mu(d)\log d}{\phi(d)} .
+\]
+For fixed \(a_0>0,\ A>0\), uniformly in even \(n\) and
+\(n^{a_0}\le z\le n\), we have
+\begin{equation}\label{sm-unrestricted}
+ F_n(z)=\mathfrak S(n)+O_{a_0,A}((\log n)^{-A}).
+\end{equation}
+To prove this, write \(m(x)=\sum_{j\le x}\mu(j)/j\) and
+\(b(x)=\sum_{j\le x}(\mu(j)/j)\log(x/j)\).
+The classical zero-free region for \(\zeta\) gives for each
+fixed \(B>0\) the Mertens bound
+\(\sum_{j\le x}\mu(j)\ll_B x(1+\log x)^{-B}\) for \(x\ge1\)
+\cite{sm-davenport}. Partial summation to infinity gives
+\(m(x)\ll_B(1+\log x)^{-B}\), taking the starting exponent larger
+by two. Its complete sum is zero by the Abelian limit at zero of
+\(1/\zeta(1+s)\). The identity
+\(b(x)=\int_1^x m(v)\,dv/v\) and the limit
+\(1/(s\zeta(1+s))\to1\) give
+\(b(x)=1+O_B((1+\log x)^{-B})\), by absolute integration.
+For \(x<1\) both sums are zero. The local multiplier \(g_n\) in
+Section~\ref{fr-section} gives
+\[
+ F_n(z)-\mathfrak S(n)=
+ \sum_r g_n(r)\{b(z/r)-1-(\log z)m(z/r)\}.
+\]
+This follows by writing \(d=rj\), distributing \(\log d\), and using
+\(\sum_r g_n(r)=\mathfrak S(n)\).
+For \(r\le\sqrt z\), the logarithmic estimates and the mass bound
+\eqref{fr-log-moments} with \(j=0\) give any required log saving.
+For \(r>\sqrt z\) both \(b(z/r)-1\) and \(m(z/r)\) are bounded.
+The product \(\sum|g_n(r)|r^{1/4}\) is \(O_\epsilon(n^\epsilon)\). Indeed,
+at primes outside \(n\) the increments are \(O(p^{-7/4})\);
+at primes dividing \(n\) the logarithms of their factors sum to
+\(O(\sum_{j\le\log_2 n} j^{-3/4})=O((\log n)^{1/4})\).
+The tail is therefore \(O_\epsilon(z^{-1/8}n^\epsilon\log n)\).
+Choose \(\epsilon<a_0/16\) to obtain \eqref{sm-unrestricted}.
+
+\begin{proof}[Proof of Theorem~\ref{sm-main}]
+Choose \(\beta\) strictly between \(c\) and \(21/40\), then a
+fixed smoothness exponent \(\delta_0>0\) small enough for
+Proposition~\ref{prop:sm-maximal}. For \(u=1/(2\delta)\) put
+\(\lambda=2c>1\). By Lemma~\ref{sm-dilate} there are two
+arbitrarily small values of \(\delta\) at which
+\[
+              H(c/\delta)-H(1/(2\delta))
+\]
+has opposite strict signs. Continuity allows two rational
+choices \(0<\delta_-<\delta_+<\delta_0\), with the sign order
+unspecified. For fixed \(c\) these are constants in the algorithm.
+Let
+\[
+ M_n(y)=-\sum_{\substack{Q<d\le n^c\\(d,n)=1,\ P^+(d)\le y}}
+                     \frac{\mu(d)\log d}{\phi(d)} .
+\]
+At \(y=n^\delta\), the lower endpoint on the scale of
+Section~\ref{fr-section} is
+\(\log Q/(\delta\log n)=1/(2\delta)+O_\delta((\log\log n)^2/\log n)\).
+The proof of \eqref{fr-harmonic} is uniform on compact intervals
+of \(w>1\). The function \(H\) is Lipschitz on the compact interval
+containing the two endpoints. Hence
+\[
+ M_n(n^\delta)=\mathfrak S(n)\{H(c/\delta)-H(1/(2\delta))\}+o(1)
+\]
+for each of the two fixed choices. Here
+\(\mathfrak S(n)\ll1+\log\log(3n)\) by \eqref{fr-log-moments},
+and the product of this bound with the endpoint displacement tends
+to zero. Its lower bound for even \(n\) is
+\(2\prod_{p>2}(1-1/(p-1)^2)>0\).
+Thus the two finite sums have opposite signs for every sufficiently
+large even \(n\).
+
+Start at \(\lfloor n^{\delta_-}\rfloor\) and increase the integer
+threshold until \(M_n\) first has opposite weak sign to its
+initial value. Let \(Y(n)\) be that threshold. If no such threshold
+occurs by \(\lfloor n^{\delta_+}\rfloor\) at a small \(n\), use
+the latter endpoint. At large \(n\) an actual crossing occurs at
+a prime \(p\) and \((p,n)=1\). Only the terms with largest prime
+factor \(p\) enter. Writing \(d=pe\) and bounding their total
+absolute weight gives
+\[
+ |M_n(p)-M_n(p-1)|
+     \le\frac{\log n}{p-1}\sum_{e\le n^c}\frac{\mu^2(e)}{\phi(e)}
+     \ll n^{-\delta_-}(\log n)^2.
+\]
+The sum over \(e\) is at most
+\(\prod_{r\le n^c,\ r\ {\rm prime}}(1+1/(r-1))\ll\log n\).
+The absolute value at the crossing is bounded by this jump.
+The decision uses only signs of rational linear combinations
+of \(\log d\). Multiplication by the least common multiple of
+the finitely many denominators reduces such a decision to
+comparison of two products of positive integers.
+For computable \(c\), a rational pair with opposite strict response can itself be
+found by enumerating pairs and rational error enclosures in
+parallel. The delay equation method in the proof of
+Corollary~\ref{fr-windows} works on every finite interval since
+on each unit interval its integrated form uses the previous
+interval, and piecewise polynomial approximation with rational
+rounding and an a posteriori residual bound converges there.
+For an arbitrary real \(c\), the threshold algorithm takes
+\(\lfloor n^c\rfloor\) as an input.
+
+All these moduli are covered by the smooth part of
+Proposition~\ref{prop:sm-maximal}; the strict margin
+\(\delta_+<\delta_0\) allows either convention at the smoothness
+boundary. By Corollary~\ref{cor:sm-local-main} their literal
+contribution is \(-nM_n(Y(n))+O_{A,c}(n/(\log n)^A)\).
+The jump bound absorbs the first term for every fixed \(A\).
+The entire earlier band \(D<d\le Q\) is covered by the first part
+of the same proposition, since \(Q\le\sqrt n/(\log n)^B\)
+eventually for each fixed \(B\). Its contribution is
+\(-n(F_n(Q)-F_n(D))+O_{A,c}(n/(\log n)^A)\), of the required size
+by \eqref{sm-unrestricted}. The two bands are disjoint and their
+complement in the original sum is precisely \(\mathcal R_n\).
+The lower bound for the number of eligible removed moduli follows
+from Proposition~\ref{prop:sm-positive-density} with any fixed
+smoothness exponent strictly below \(\delta_-\) and with a fixed
+lower scale exponent less than \(1/2\). The bounds on \(k\) follow
+from \(kd=n-p<n\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sm-concrete}]
+In Corollary~\ref{cor:sm-polymath} take
+\(\varpi=23/10000,\ \sigma=311/10000\). This leaves strict
+room above \(\delta\) and includes every upper exponent in
+Corollary~\ref{fr-windows}. By Corollary~\ref{cor:sm-local-main},
+the literal band is \(-nW_n(U,V)+O_A(n/(\log n)^A)\).
+Equation~\eqref{fr-asymptotic} and the positive lower bound for
+\(\mathfrak S(n)\) give the two signed limits.
+
+Fix the lower exponent \(\delta(259/16)\). At the two upper
+exponents \(\delta(1037/64)\), \(\delta(519/32)\) the deterministic
+prefixes have opposite signs by the last two certified rows of
+Corollary~\ref{fr-windows}. Move the upper endpoint through
+integers and select the first opposite weak sign between them.
+Each jump now consists of one divisor weight, of magnitude
+\(\ll_\epsilon n^{-\delta(1037/64)+\epsilon}\) since
+\(1/\phi(d)\ll_\epsilon d^{-1+\epsilon}\). Its contribution
+after multiplication by \(n\) is absorbed in every prescribed
+logarithmic saving. The prime-distribution estimate is uniform
+in the chosen subset, so it applies to this endpoint too.
+\end{proof}
+
+A fixed \(V_*\) in Corollary~\ref{fr-windows} also gives a band of
+size \(O(n(1+\log\log(3n))^2/\log n)\) without tuning the integer
+endpoint. The proof of Theorem~\ref{sm-main} uses the stronger
+logarithmic error to move the original cutoff on every even input.
+The remaining pointwise inequality for \(L_n(\mathcal R_n)\) is open.

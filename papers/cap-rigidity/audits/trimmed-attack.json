@@ -1,0 +1,46 @@
+[
+  {
+    "template": 0,
+    "order": 2,
+    "raw_sizes": 292,
+    "line_packing": 8
+  },
+  {
+    "template": 0,
+    "order": 4,
+    "raw_sizes": 12650
+  },
+  {
+    "template": 1,
+    "order": 2,
+    "raw_sizes": 292,
+    "line_packing": 8
+  },
+  {
+    "template": 1,
+    "order": 4,
+    "raw_sizes": 12650
+  },
+  {
+    "template": 2,
+    "order": 2,
+    "line_packing": 268,
+    "raw_sizes": 8
+  },
+  {
+    "template": 2,
+    "order": 4,
+    "raw_sizes": 10626
+  },
+  {
+    "template": 3,
+    "order": 2,
+    "line_packing": 268,
+    "raw_sizes": 8
+  },
+  {
+    "template": 3,
+    "order": 4,
+    "raw_sizes": 10626
+  }
+]

@@ -1,0 +1,170 @@
+\section{A characterization of the FunSearch cap}\label{sec:split-units}
+
+Write an eight-dimensional vector as \((z,v)\in\F^4\times\F^4\).
+For \(1\le i\le4\), let \(Z_i\) consist of the eight vectors \(z\)
+whose only zero coordinate is \(i\). The other addresses used below
+are the eight signed unit vectors. The regular fiber at \(Z_i\) is
+constant across its eight addresses. At the signed unit addresses we
+impose no relation between fibers.
+
+\begin{theorem}\label{thm:funsearch-equality}
+Let \(C\subseteq\F^8\) be a cap supported at these forty addresses.
+For each \(i\), suppose \(C\cap(Z_i\times\F^4)=Z_i\times R_i\),
+where the four sets \(R_i\) are invariant under reflection about the
+same point of \(\F^4\). Then \(|C|\le512\). Every cap attaining
+equality is affinely equivalent to the FunSearch cap. After translating
+the common center to the origin, permuting the four address coordinates
+and applying a single linear transformation in the four fiber
+coordinates suffice for the equivalence.
+\end{theorem}
+
+\begin{proof}
+Translate the common center to zero. A centrally symmetric cap
+containing zero has at most one point, since \(0,w,-w\) are collinear
+for \(w\ne0\). Each remaining \(R_i\) consists of both signs of a set
+\(A_i\) of points in \(\mathcal P=\mathrm{PG}(3,3)\), including the
+possibility \(A_i=\varnothing\). The set \(A_i\) is a projective cap.
+Indeed, any three distinct collinear projective points have a relation
+with three nonzero coefficients, and these coefficients are signs in
+\(\F\). Conversely, a line in the signed lift of a projective cap
+would give such a relation. Two equal projective directions in a
+relation force all three to coincide, and a direction has only two
+nonzero representatives.
+
+For projective point sets \(A,B\), put
+\[
+ K(A,B)=(A\cap B)\ \cup\!
+ \bigcup_{a\in A,\ b\in B,\ a\ne b}
+      (\langle a,b\rangle\setminus\{a,b\}),
+ \qquad H(A)=\mathcal P\setminus K(A,A).
+\]
+Here \(\langle a,b\rangle\) is the four-point projective line. The
+nonzero third vectors obtained from a signed representative of a point
+of \(A\) and one of \(B\) give both representatives of precisely the
+directions in \(K(A,B)\). When the directions coincide, equal signs
+give that direction and opposite signs give zero. When the directions
+differ, their sum and difference give the other two directions on the
+line.
+
+The address-line types can be read off coordinate by coordinate.
+Two distinct vectors in \(Z_j\) whose third point is a signed unit
+agree in exactly one coordinate. That coordinate can be any \(i\ne j\)
+with either sign. If two regular addresses have different missing
+coordinates, their sum is nonzero in each of those two coordinates.
+For the third address to be occupied they must also agree in exactly
+one of the other two coordinates. The third then has a third missing
+coordinate. To realize any three distinct missing coordinates,
+choose equal signs in the common occupied coordinate and at each
+remaining coordinate choose the two nonzero signs opposite. Two
+distinct signed unit addresses have a third point of support zero or
+two, so no line uses two of them.
+
+First assume no \(R_i\) is the singleton \(\{0\}\). For three distinct
+indices \(i,j,k\), the regular-fiber condition gives
+\[
+ A_k\cap K(A_i,A_j)=\varnothing .
+\]
+At \(z=\pm e_i\), every nonzero fiber direction belongs to
+\(Q_i=\bigcap_{j\ne i}H(A_j)\). If at least two regular fibers are
+nonempty, zero is also excluded at every unit address. Take a
+nonempty regular fiber with \(j\ne i\) and opposite representatives
+at the two corresponding addresses in \(Z_j\). If at most one
+regular fiber is nonempty, even the bounds 20 on every fiber and
+eight unit addresses give \(|C|\le 8\cdot20+8\cdot20<512\).
+The four-dimensional affine cap bound is 20~\cite[Theorem~4.10]{diagrams}.
+Writing \(m(Q)=\min(20,2|Q|)\), we have in the remaining cases
+\begin{equation}\label{eq:split-upper}
+ |C|\le16\sum_{i=1}^4 |A_i|+2\sum_{i=1}^4m(Q_i).
+\end{equation}
+
+We give the complete finite reduction for this inequality. Normalize
+each projective point by scaling its first nonzero coordinate to one,
+list the resulting forty vectors in lexicographic order, using
+\(0<1<2\), and encode a subset by the integer whose set bits are its
+zero-based indices. Every projective cap of at least five points spans
+the four-dimensional vector space. In a projective plane over \(\F\),
+a hypothetical five-cap meets each of the four lines through any cap
+point in two points. At an exterior point, the four lines would
+therefore partition five cap points into sets of size zero or two.
+Thus any projective cap of size at least five contains a projective
+basis of four independent points.
+
+Starting with one such basis, add each point outside the existing
+points and their secants. The supplementary transfers give an invertible
+linear map, on projective points, from each extension to its listed
+representative. The checker verifies all forty images using the four
+basis vectors and their possible signs and verifies that the extension
+list is complete. For sizes \(4,5,6,7,8,9,10\) the numbers of listed
+representatives are \(1,2,2,2,3,1,1\), respectively. At size four
+only the spanning basis is required. None of the listed ten-caps
+admits an extension. Induction on size proves coverage and the
+projective cap bound ten used below.
+
+Permute the indices so that \(a=|A|\ge b=|B|\ge c=|D|\ge e=|E|\)
+are the four projective fiber sizes, in that order. To reach 512 in
+\eqref{eq:split-upper} one needs \(a\ge6\) and \(b\ge4\). For
+\(a\le5\) the regular sizes sum to at most 20, and for \(b\le3\)
+their sum is at most \(10+3\cdot3=19\). The unit contribution is at most 160.
+Fix \(A\)
+among the nine listed possibilities of size at least six and generate
+every projective cap \(B\) of size \(b\le a\). Adding a point removes
+from the remaining domain the other two points of each line it makes
+with a point already chosen. This enumerates every cap subset once
+when choices follow increasing indices.
+
+Write \(J=\mathcal P\setminus K(A,B)\). Both remaining regular sets
+are contained in \(J\). For a partial second set \(B_0\subseteq B\),
+the known unit bounds sum to at most
+\[
+ U_2=m(H(A))+m(H(B_0))+2m(H(A)\cap H(B_0)).
+\]
+All these domains shrink when points are added. If
+\(8(a+b+2\min(b,|\mathcal P\setminus K(A,B_0)|))+U_2<256\),
+this branch cannot reach 512. On completing \(B\), enumerate each
+\(D\subseteq J\) of size at most \(b\) that can still reach the bound.
+The fourth set lies in
+\(J\setminus(K(A,D)\cup K(B,D))\). At this stage its size is at most
+\(c\), and the four unit bounds use the intersections of the known
+\(H\)'s for the indices other than the unit index. Enumerate the
+remaining projective caps and apply \eqref{eq:split-upper} to each.
+The independent checker reaches 155470 third choices and six ordered
+fourth choices. Sorting the four masks in the cases of bound at least
+512 gives one row,
+\[
+ 82115,\quad139795,\quad11012147200,\quad309441071104.
+\]
+All four sets have size six. Each \(Q_i\) is the same eight-point
+set with mask \(774729891840\). The bound equals 512. Hence equality
+forces each unit fiber to contain both representatives of each of
+these eight directions.
+
+It remains to admit the singleton \(\{0\}\). If at least two regular
+fibers are such singletons, the regular contribution is at most
+\(8(1+1+20+20)\), which leaves a total of at most 496 after the unit
+fibers. With one such singleton, the other regular projective sets
+\(A,B,D\) must be pairwise disjoint, since opposite representatives
+would complete a zero-sum triple with the singleton. If any of
+these sets is empty, the same bound 496 applies. Otherwise their unit
+domains are contained in the intersections of the corresponding
+known \(H\)'s because the singleton removes only the zero vector.
+The checker again fixes the largest regular set and enumerates the
+second and third, using
+\[
+ \begin{aligned}
+ 4+8(a+b+c)&+m(H(B)\cap H(D))+m(H(A)\cap H(D))\\
+ &+m(H(A)\cap H(B))+m(H(A)\cap H(B)\cap H(D))
+ \end{aligned}
+\]
+as an upper bound on \(|C|/2\). It tests whether this quantity can
+reach 256. The test leaves no case.
+
+Finally, the 512-point layer of Holden's published cap satisfies the
+hypotheses. The checker verifies its forty addresses, central symmetry
+of the four regular fibers and every unordered point pair. Holden
+gives a linear equivalence from this layer to the FunSearch
+cap~\cite{holden,funsearch}. Sorting the four regular masks amounts
+to a permutation of address coordinates. Composing the projective
+transfers gives one linear change of the fiber coordinates, and
+the unit fibers at equality are forced. This proves the stated
+classification.
+\end{proof}

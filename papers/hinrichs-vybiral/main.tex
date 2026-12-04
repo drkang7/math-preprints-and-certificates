@@ -1,0 +1,198 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\eunit}{\delta_0}
+\title[An extremal problem for nonnegative convolution kernels]{Small norms of signed sums of translates\\ of a nonnegative sequence}
+\date{December 2026}
+\subjclass[2020]{Primary 43A15, 42A85; Secondary 47B35, 05E30}
+\keywords{Discrete convolution, translates of a nonnegative sequence, positive definite functions, Hamming cube, Toeplitz matrix}
+\begin{document}
+\begin{abstract}
+Hinrichs and Vyb\'iral conjectured that a signed sum of \(n\) translates of a nonnegative sequence in \(\ell^2(\Z)\), with coefficients summing to one, has squared norm at least \(1/n\) times the input squared norm. We give a counterexample with 35 integer coefficients supported in \([-1091,1091]\). For every fixed \(\eta,\eps>0\), we construct examples with negative coefficient mass at most \(\eta\) and squared norm ratio \(O_{\eta,\eps}(n^{-2+\eps})\). Weighted coordinate flips on a Boolean cube cancel successive Taylor terms in the action on a nonnegative function of the block occupancies. For a decreasing allowance \(\eta_n\), the squared norm ratio can be \(o(1/n)\) whenever \(\sqrt n\,\eta_n\to\infty\). For all \(n\) the norm ratio before squaring is at least \(\max\{0,n^{-1/2}-2\eta_n/\sqrt5\}\).
+\end{abstract}
+\maketitle
+
+\section{The convolution inequality}
+Let \(\tau_t g(x)=g(x-t)\). For a finitely supported real sequence \(a\) on \(\Z\), write \(a*g=\sum_t a(t)\tau_t g\).
+Hinrichs and Vyb\'iral asked whether every nonnegative sequence \(g\in\ell^2(\Z)\) satisfies
+\begin{equation}\label{eq:hv}
+ \|a*g\|_2^2\ \ge\ \frac{\|g\|_2^2}{|\supp a|}
+                  \left|\sum_t a(t)\right|^2
+\end{equation}
+for every nonzero finitely supported \(a\) \cite[Conjecture~6, (14)]{HV11}.
+If \(a\ge0\), expansion of the squared norm gives at least
+\(\|g\|_2^2\sum_t a(t)^2\), since every cross term is nonnegative.
+Cauchy--Schwarz then gives \eqref{eq:hv}. Equality is possible with \(g=\delta_0\) and \(a\) constant on its support.
+
+\begin{theorem}\label{thm:finite}
+Integer sequences \(a,g\) supported in \([-1091,1091]\) satisfy \(g\ge0\) and
+\[
+ |\supp a|=35,\qquad \sum_t a(t)=30,\qquad
+ \|g\|_2^2=155,\qquad \|a*g\|_2^2=3976.
+\]
+In \eqref{eq:hv} the proposed lower bound is \(27900/7>3976\).
+\end{theorem}
+
+For a real sequence \(a\) put \(u(a)=\sum_t\max\{-a(t),0\}\). For \(\eta\ge0\), define
+\[
+ C_n(\eta)=\inf_{\substack{a,g\ \mathrm{finitely\ supported\ on}\ \Z\\
+                 g\ge0,\ g\ne0,\ |\supp a|=n\\
+                 \sum_t a(t)=1,\ u(a)\le\eta}}
+   \frac{\|a*g\|_2^2}{\|g\|_2^2}.
+\]
+The preceding observation gives \(C_n(0)=1/n\). A fixed positive allowance for negative mass changes the available exponents.
+
+\begin{theorem}\label{thm:main}
+For every integer \(k\ge1\) and every \(\eta>0\), there are constants \(K_{k,\eta},N_{k,\eta}\) such that
+\begin{equation}\label{eq:rate}
+ C_n(\eta)\le K_{k,\eta}\,n^{-4k/(2k+1)}
+ \qquad(n\ge N_{k,\eta}).
+\end{equation}
+At \(k=1\) the filter can have exactly one negative coefficient.
+Consequently, for all fixed \(\eta,\eps>0\),
+\(C_n(\eta)=O_{\eta,\eps}(n^{-2+\eps})\).
+\end{theorem}
+
+The best exponent at fixed \(\eta>0\) remains open. For a decreasing allowance the transition occurs on the scale \(n^{-1/2}\).
+
+\begin{theorem}\label{thm:critical}
+There is an absolute constant \(K\) such that for every \(n\ge2\) and \(0<\eta\le1\),
+\begin{equation}\label{eq:uniform}
+ C_n(\eta)\le \min\{n^{-1},K n^{-4/3}\eta^{-2/3}\}.
+\end{equation}
+For every \(n\ge1\) and \(\eta\ge0\),
+\[
+ C_n(\eta)\ge
+ \left(\frac{1}{\sqrt n}-\frac{2\eta}{\sqrt5}\right)_+^2,
+ \qquad x_+=\max\{0,x\}.
+\]
+\end{theorem}
+
+In particular, for \(0\le\lambda<\sqrt5/2\) and every \(n\ge1\),
+\(nC_n(\lambda/\sqrt n)\ge(1-2\lambda/\sqrt5)^2>0\).
+At the smaller scale \(\eta\le1/(2\sqrt{n(n-1)})\), \(n\ge2\), the
+infimum is exactly \(1/n\) (Corollary~\ref{cor:plateau}).
+Applying \eqref{eq:uniform} with \(\min(\eta_n,1)\) gives
+\(nC_n(\eta_n)\to0\) whenever \(\sqrt n\,\eta_n\to\infty\), since
+\(C_n\) is nonincreasing in its argument.
+
+The original paper grew out of a quadrature problem of Novak \cite{Novak99}. Its Conjecture~2 asks for a matrix lower bound for all pointwise nonnegative positive-definite kernels. The autocorrelation \(f(t)=\langle \tau_t g,g\rangle/\|g\|_2^2\) in \eqref{eq:hv} has both properties. Its matrices also come from translates of a single nonnegative vector. Vyb\'iral's eight-point example disproves Conjecture~2 \cite[Theorem~1]{V26}. Proposition~\ref{prop:star} below rules out a representation of its eight-by-eight matrix by translates of a nonnegative vector on a countable abelian group.
+
+The matrix bound does hold for pointwise squares of positive-definite functions \cite{V20}, including Novak's quadrature kernel \cite[Section~3]{V26}. Krieg and Vyb\'iral study sums of such squares \cite[Theorem~2 and Section~3.1]{KV23}. In that setting an autocorrelation of Fourier coefficients represents the pointwise square of a kernel. In \eqref{eq:hv} the autocorrelation supplies the values of the kernel at the sampling differences.
+
+\section{An integer counterexample}
+We use the quadratic-residue construction of Erd\H{o}s and Tur\'an \cite{ET41}. For \(0\le j\le16\) let \(r_j\) be the least nonnegative residue of \(j^2\) modulo \(17\). Set
+\[
+ b_j=34j+r_j,\qquad T=546,\qquad
+ S=\{\pm(T+b_j):0\le j\le16\},\qquad A=\one_S .
+\]
+The values \(b_j\) increase because their consecutive differences are at least \(34-16\). Thus \(b_0=0\), \(b_{16}=545\), and \(T\le T+b_j\le 1091<2T\).
+
+\begin{lemma}\label{lem:sidon}
+The equality \(b_i+b_j=b_s+b_t\) implies equality of the unordered pairs \(\{i,j\},\{s,t\}\), with multiplicities.
+\end{lemma}
+\begin{proof}
+The integer \(34(i+j-s-t)\) equals \(r_s+r_t-r_i-r_j\), which is between \(-32\) and \(32\). Hence \(i+j=s+t\) and \(r_i+r_j=r_s+r_t\). In the field \(\mathbb F_{17}\) the two pairs have equal sums and equal sums of squares. Subtracting the latter equality from the equality of squared sums and dividing by two gives \(ij=st\) in the field. Both pairs are the roots with multiplicities of \(X^2-(i+j)X+ij\). Since the indices lie between zero and sixteen, equality of their residue multisets gives equality of the original multisets.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+Let \(m=|S|=34\).
+The constant coefficient \(A^{*r}(0)\) counts ordered zero-sum \(r\)-tuples from \(S\), where \(A^{*0}=\eunit\).
+The first moment vanishes, and the second equals \(m\) by pairing a term with its negative. No three terms sum to zero, since one positive magnitude is less than \(2T\) and two positive magnitudes have sum at least \(2T\).
+A zero sum of four terms must have two of either sign, since one magnitude is less than \(2T\) and three have sum at least \(3T\).
+Lemma~\ref{lem:sidon} identifies the positive multiset with the negative multiset after changing signs. One repeated index gives \(6\cdot17\) ordered tuples. Two distinct indices give \(24\binom{17}{2}\). Consequently
+\[
+ A^{*4}(0)=3m^2-3m=3366 .
+\]
+Set \(g=11\eunit+A\), \(a=A-4\eunit\). Then \(\|g\|_2^2=121+m=155\), and \(a\) has 35 terms of sum \(m-4=30\).
+The sequences are symmetric about zero. For a real symmetric sequence \(h\), \(\|h\|_2^2=(h*h)(0)\). In this case
+\(a*g=A^{*2}+7A-44\eunit\), so expansion gives
+\[
+ \|a*g\|_2^2=A^{*4}(0)+(49-88)A^{*2}(0)+44^2
+ =3366-39\cdot34+1936=3976 .
+\]
+Finally \(35\cdot3976=139160<139500=155\cdot30^2\).
+\end{proof}
+
+The same finite inputs give a continuous example on the line. Given \(0\ne g\ge0\) of finite support on \(\Z\), set \(h=\sum_j g(j)\one_{[j,j+1)}\) and \(f(x)=\int_\R h(y)h(y-x)\,dy/\|h\|_2^2\). Its values are nonnegative, and its matrices of values at differences are Gram matrices of real translates of \(h/\|h\|_2\). The overlap of two unit intervals is a triangular function of their displacement, so \(f\) is piecewise linear, continuous and compactly supported. At each \(t\in\Z\), the intervals are disjoint up to endpoints unless their integer left endpoints agree, giving \(f(t)=\langle \tau_tg,g\rangle/\|g\|_2^2\). Thus Theorem~\ref{thm:finite} gives the same violation with integer sampling sites for this one-dimensional kernel.
+
+\section{Signed block weights}
+The proof of Theorem~\ref{thm:main} uses \(k\) types of coordinate flips. Their multiplicities must be positive integers even when the desired moments vanish.
+
+\begin{lemma}\label{lem:mom}
+For each \(k\ge1\) and each integer \(R\ge2\), one can choose positive integers \(m_l\) and nonzero integers \(b_l\) for \(1\le l\le k\) with \(|b_l|=R^{l-1}\). Write \(\mu_j=\sum_l m_l b_l^j\). These choices satisfy
+\begin{equation}\label{eq:mom}
+ \mu_1>0,\qquad \mu_{2j+1}=0\ (1\le j<k),\qquad \mu_{2k+1}\ne0 .
+\end{equation}
+At fixed \(k\), \(\sum_{b_l<0}m_l|b_l|/\mu_1\longrightarrow0\) as \(R\to\infty\).
+\end{lemma}
+\begin{proof}
+Put \(x_l=R^{2(l-1)}\), \(P(X)=\prod_l(X-x_l)\), and choose an integer \(C\) of sign \((-1)^{k-1}\) such that every \(|P'(x_l)|R^{3(l-1)}\) divides \(|C|\). Set
+\[
+ c_l=C/P'(x_l),\qquad
+ b_l=\sgn(c_l)R^{l-1},\qquad m_l=|c_l|/|b_l|^3 .
+\]
+Then \(m_l b_l^3=c_l\). For \(0\le h\le k-1\), the interpolation formula
+\[
+ X^h=\sum_l \frac{x_l^h P(X)}{(X-x_l)P'(x_l)}
+\]
+holds, since both sides have degree at most \(k-1\) and agree at all \(k\) nodes. Comparing the coefficients of \(X^{k-1}\) gives
+\(\sum_l x_l^h/P'(x_l)=\one_{\{h=k-1\}}\). This proves the vanishing and the last inequality in \eqref{eq:mom}, with \(\mu_{2k+1}=C\). Dividing the interpolation formula for \(h=0\) by \(P(X)\) and evaluating at zero gives
+\(\mu_1=\sum_l c_l/x_l=-C/P(0)>0\), since \(P(0)\) has sign \((-1)^k\).
+
+The first coefficient \(m_1 b_1\) is positive. For \(l\ge2\),
+\[
+ \frac{|m_l b_l|}{m_1b_1}
+ =\frac1{x_l}\prod_{j\ne 1,l}\frac{x_j-1}{|x_l-x_j|}.
+\]
+For \(j>l\) each factor is at most \((1-R^{-2})^{-1}\), because \(x_l/x_j\le R^{-2}\). For \(1<j<l\) it is at most \(x_j/(x_l-x_j)\le (1-R^{-2})^{-1}\). The displayed ratio is \(O_k(R^{-2})\). Thus \(\mu_1/(m_1b_1)=1+O_k(R^{-2})\), and division proves the claim about the negative coefficients. When \(k=1\), the product is empty and \(b_1>0\).
+\end{proof}
+
+\begin{lemma}\label{lem:dual}
+The matrix \(W=(b_l^{2j})_{1\le l,j\le k}\) is invertible. For \(1\le j\le k\) there is an odd polynomial \(q_j\) of degree at most \(2(k-j)+1\) such that
+\[
+ (W^{-1})_{jl}=m_lq_j(b_l).
+\]
+\end{lemma}
+\begin{proof}
+Factoring \(x_l=b_l^2\) out of each row of \(W\) gives the Vandermonde matrix at distinct nonzero \(x_l\). Write \(q_j(X)=\sum_{w=0}^{k-j}\beta_w X^{2w+1}\). The desired row-inverse identity is
+\(\sum_{w=0}^{k-j}\beta_w\mu_{2i+2w+1}=\one_{\{i=j\}}\) for \(1\le i\le k\).
+For \(i<j\), each moment on the left equals zero by \eqref{eq:mom}. For \(i=j\), the sole nonzero multiplier is \(\mu_{2k+1}\) at \(w=k-j\), which determines \(\beta_{k-j}\). At step \(i=j+1,\ldots,k\), terms with \(w>k-i\) have been determined. The term \(w=k-i\) has nonzero multiplier \(\mu_{2k+1}\), and all smaller \(w\) have zero multipliers. Solving this equation fixes \(\beta_{k-i}\), down to \(\beta_0\) at the last step.
+\end{proof}
+
+\input{cube}
+\input{lower}
+
+\appendix
+\section{Exact checks}
+OpenAI Codex selected the convolution problem and constructed the integer sequences and the Boolean-cube examples. It developed the proofs and wrote the Python verifier and the Lean certificate. The certificate checks Theorem~\ref{thm:finite}.
+
+The companion file \texttt{verify.py} uses the Python standard library. Run
+\texttt{python verify.py} in its directory. It constructs the two integer sequences in Theorem~\ref{thm:finite} and adds each of the \(35^2\) coefficient products to a dictionary indexed by its integer sum. The code checks the distinct nodes, the total coefficient mass, the input squared norm, the output squared norm, and the strict inequality using integers.
+It also recomputes the block moment identities and the inverse matrices for
+\(1\le k\le8\) and \(R=2,3\) in exact rational arithmetic. Three local exponential tests per pair check the Taylor coefficients below order \(2k\), using \(p=1/5\) to keep the square-root series rational. Perturbing one multiplicity provides a check that the second-order cancellation fails when the cubic moment is lost. The finite Taylor checks are supplementary to the proof of Proposition~\ref{prop:cube}.
+
+The same command runs \texttt{verify\_bounds.py}. It tests the lower
+bound on 296045 finite-group examples by integer comparisons. Of these,
+85671 satisfy the hypothesis of Corollary~\ref{cor:plateau}. Section~\ref{sec:negative-masses}
+proves the lower bound for arbitrary admissible inputs.
+
+The file \texttt{FiniteWitness.lean} gives a second computation of the 35-node example. In Lean~4.8.0, \texttt{lean FiniteWitness.lean} checks the support count, signs, exact energies, and strict inequality by kernel reduction. It uses the core library's ordered map to collect the convolution coefficients.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+OpenAI Codex drafted the manuscript and revised the exposition after checks of the mathematics and the references.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\end{document}
+

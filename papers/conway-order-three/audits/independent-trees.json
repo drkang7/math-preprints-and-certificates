@@ -1,0 +1,16 @@
+{
+  "profiles": 146872,
+  "profiles_by_support": {
+    "15": 36222,
+    "18": 66729,
+    "21": 38673,
+    "24": 5162,
+    "27": 86
+  },
+  "nodes": 41921277,
+  "identical_node_counts": 63988,
+  "different_node_counts": 82884,
+  "rerun_at_normative_threshold": 6,
+  "sha256": "ba37afb4e5828fdf8889264669870709599cfddafdfc12e39248480aa240bbea",
+  "algorithm": "fixed-cardinality subsets, coordinatewise requests, reversed 27 outside indices, no timeout"
+}

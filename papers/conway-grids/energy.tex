@@ -1,0 +1,19 @@
+Set \(d_p=11-e_p\). Every grid indicator \(z\) satisfies
+\(Az=3z+\mathbf1\), since its points have four neighbors in the grid
+and its exterior points each have one. Summing over grids yields
+\[
+  \sum_p d_p=9m,\qquad Ad=3d+m\mathbf1,\qquad
+  \sum_p d_p^2\le99m .
+\]
+The last inequality follows by expanding \((11-e_p)^2\) and using
+\(\sum e_p^2\le99g\). At a point of deficit \(d\), its fourteen
+neighbors have total deficit \(3d+m\) and its other 84 points have
+total \(8m-4d\). For \(s=ka+b\), \(0\le b<k\), any \(k\) integers
+with sum \(s\) have sum of squares at least
+\(F(k,s)=(k-b)a^2+b(a+1)^2\). Replacing two entries differing by
+at least two by entries one unit closer lowers the square sum while
+preserving the sum, which proves the formula. Every permitted local
+degree sequence therefore satisfies
+\[
+ d^2+F(14,3d+m)+F(84,8m-4d)\le99m .
+\]

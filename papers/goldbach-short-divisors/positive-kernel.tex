@@ -1,0 +1,228 @@
+\section{A positive kernel with fourteen zero ordinates}\label{sec:positive-kernel}
+
+The absolute-value inequality in Proposition~\ref{prop:loglog-endpoint}
+uses one frequency. A nonnegative Mellin integrand also imposes
+simultaneous restrictions on its values at every finite set of
+frequencies. Finite independence of zero ordinates has been used
+for oscillation bounds on the Mertens function by Best and
+Trudgian~\cite{best-trudgian}, following Ingham and Anderson--Stark.
+Here the boundary coefficients are the residues of~\eqref{eq:mellin},
+and the transfer to the conductor uses~\eqref{eq:constant}.
+
+\begin{proposition}\label{prop:matrix-kernel}
+Suppose \(L_1=\limsup_{y\to\infty}\sqrt y\,[A(y)]_+<\infty\).
+For real \(t\) let \(c(t)=0\) unless \(1/2+it\) is a zeta zero,
+and in that case put
+\[
+ c(t)=\frac{G(-1/2+it)}{(-1/2+it)\zeta'(1/2+it)}.
+\]
+For all distinct real \(u_1,\ldots,u_b\), the Hermitian matrix
+\((c(u_i-u_j))_{i,j=1}^b\) has largest eigenvalue at most \(L_1\).
+\end{proposition}
+
+\begin{proof}
+The finite upper bound implies RH by Lemma~\ref{lem:one-sided}.
+A zero of multiplicity \(d\ge2\) would imply \(L_d>0\)
+by~\eqref{eq:residue-endpoint}, whereas \(L_1<\infty\) gives
+\(L_d=0\). All nontrivial zeros are simple. Hence each
+denominator in the definition of \(c\) is nonzero, and
+\(c(-t)=\overline{c(t)}\). In particular \(c(0)=0\).
+
+Fix \(C>L_1\) and choose \(Y\) so that
+\(U(y)=Cy^{-1/2}-A(y)\ge0\) for \(y\ge Y\). Its Mellin
+transform on this tail is
+\[
+ J(s)=\frac{C}{s+1/2}-\frac{G(s)}{s\zeta(1+s)}+E(s)
+\]
+with \(E\) entire. The integrals converge for \(\Re s>-1/2\)
+by Lemma~\ref{lem:base-est}. For real \(\sigma>-1/2\), integrate
+\(U(y)y^{-\sigma-1}|\sum_j b_j y^{iu_j}|^2\) over \([Y,\infty)\).
+Its nonnegativity for every complex vector \((b_j)\) shows that
+\((J(\sigma+i(u_i-u_j)))_{ij}\) is positive semidefinite.
+Multiply by \(\sigma+1/2\) and take the limit at \(-1/2\) from
+the right. The diagonal tends to \(C\). A nonzero difference
+\(t\) gives \(-c(t)\) by the simple pole calculation if it is an
+ordinate, and gives zero by holomorphy otherwise.
+The limit is positive semidefinite. Let \(C\downarrow L_1\).
+\end{proof}
+
+\begin{corollary}\label{cor:many-residues}
+For the literal Goldbach cutoff,
+\[
+ \limsup_{\substack{n\to\infty\\2\mid n}}
+ \frac{D\Delta_n(D)}{(\log D)^2}>\frac{77}{1000}>\frac1{13}.
+\]
+\end{corollary}
+
+\begin{proof}
+If \(L_1=\infty\), equation~\eqref{eq:constant} gives the
+conclusion. Take \(L_1<\infty\). Write \(0<t_1<t_2<\cdots\) for
+the positive ordinates, in the range used below, and use the
+following ordered list of pairs \((j,l_j)\):
+\[
+\begin{array}{c|rrrrrrr}
+j&1&2&3&4&5&6&7\\ l_j&6&4&4&3&2&3&1\\[2pt]
+j&8&9&10&11&13&14&18\\ l_j&1&1&1&1&1&1&1
+\end{array}
+\]
+Let \(I\) be this set of fourteen indices. We verify below that
+the frequencies \(u_a=\sum_{j\in I}a_jt_j\),
+\(0\le a_j\le l_j\), are distinct, and that \(u_a-u_b\) is a
+zeta ordinate precisely when \(a-b=\pm e_j\) for some \(j\in I\).
+
+On this grid the matrix in Proposition~\ref{prop:matrix-kernel}
+connects a vertex only to its nearest neighbors in each coordinate.
+Write \(c(t_j)=|c(t_j)|e^{i\phi_j}\), and take the vector
+\[
+ v_a=\exp\left(i\sum_{j\in I}a_j\phi_j\right)
+       \prod_{j\in I}\sin\left(\frac{\pi(a_j+1)}{l_j+2}\right).
+\]
+In the \(j\)-th coordinate the two neighbor terms are
+\(c(t_j)v_{a-e_j}\) and \(\overline{c(t_j)}v_{a+e_j}\).
+The missing boundary terms have sine factor zero under the same
+formula. The identity \(\sin(x-y)+\sin(x+y)=2\sin x\cos y\)
+therefore shows that this nonzero vector has eigenvalue
+\[
+ K=\sum_{j\in I}2|c(t_j)|\cos\frac{\pi}{l_j+2}.
+\]
+It follows that \(L_1\ge K\). Equation~\eqref{eq:constant} for
+\(r=2\) now gives a lower bound of \(K^2/(2S_0)\). We give the
+finite certificate for the frequency and residue assertions.
+
+\smallskip\noindent\emph{Zero count.}
+The program \texttt{certificates/positive\_kernel.py} contains 639
+rational centers \(h_i\), each with denominator \(10^{18}\).
+It proves that each disk \(|s-(1/2+ih_i)|<v\), \(v=10^{-12}\),
+contains exactly one zero counted with multiplicity. The disks
+are disjoint and lie in \(14<\Im s<988\). The functional-equation
+reflection fixes the unique zero in each disk.
+
+Here are the estimates for the zero census. Use the Euler--Maclaurin
+formula in Corollary~\ref{cor:explicit-residue} with twenty
+corrections. At height \(t\), let \(N\) be the smallest power of
+two at least 64 with \(2N\ge\lceil t\rceil+45\), and put
+\[
+ E_t=\frac{4(\lceil t\rceil+43)^{40}N}{39\cdot6^{40}N^{40}}.
+\]
+The remainder has modulus at most \(E_t\) throughout the disk of
+radius \(1/4\) centered at \(1/2+it\). Indeed its periodic
+Bernoulli factor is bounded by \(4/6^{40}\), each rising-factorial
+factor by \(\lceil t\rceil+43\), and the integral of
+\(x^{-40-\Re s}\) over \([N,\infty)\) by \(N^{1-40}/39\).
+Cauchy's formula bounds the derivative remainder at the center
+by \(4E_t\). Differentiate the finite terms by the product rule.
+The Bernoulli numbers come from \(B_0=1\) and
+\(\sum_{j=0}^{k}\binom{k+1}{j} B_j=0\) for \(k\ge1\).
+The integral estimate for \(\zeta''\) in the preceding section is
+less than \(20000\) on every radius-\(v\) disk, using \(\Re s>0.49\),
+\(|s|<990\), and \(|s-1|>13\). At each center \(w\) the program
+checks \(|\zeta(w)|+10000v^2<v|\zeta'(w)|\). Rouch\'e's theorem
+proves the asserted disk isolation.
+
+To exhaust the interval, take \(T=988\). The same finite
+Euler--Maclaurin calculation proves \(\Re\zeta(\sigma+iT)>0\)
+on \(1/2\le\sigma\le2\). It partitions this interval into 384
+pieces of length \(1/256\). The power \(n^{-\sigma}\) on each
+piece is enclosed by its endpoint values, obtained by successive
+multiplication by \(n^{-1/256}\). This multiplier is enclosed by
+eight square roots starting from \(1/n\). The finite corrections
+are evaluated on the full real interval for \(\sigma\), and
+the error bound \(E_T\) still applies. On \(\Re s=2\),
+\(\sum_{n\ge2}n^{-2}\le1/4+\int_2^\infty u^{-2}\,du<1\), so
+\(\Re\zeta(2+it)>0\) at every height.
+
+Put \(b=T/2\) and
+\(\vartheta(T)=\Im\log\Gamma(1/4+ib)-b\log\pi\), using the
+branch real on the positive real axis. We use
+\[
+ \left|\vartheta(T)-\{b\log(b/\pi)-b-\pi/8\}\right|<1/b .
+\]
+For \(z=1/4+ib\), Euler--Maclaurin for \(\log\Gamma(z)\) gives
+the main expression \((z-1/2)\log z-z+\tfrac12\log(2\pi)\),
+the correction \(1/(12z)\), and a remainder bounded by
+\((1/12)\int_0^\infty |x+z|^{-2}\,dx<\pi/(24b)\). The factor
+\(1/12\) is half the maximum of \(|B_2(\{x\})|\).
+Using \(0\le\log(1+x)\le x\) and \(0\le\arctan x\le x\), the
+imaginary part of the main expression differs from
+\(b\log b-b-\pi/8\) by at most \(1/(32b)+1/(16b)\).
+The stated bound follows after adding \(1/(12b)\).
+The rational intervals give \(637.5<\vartheta(T)/\pi<638.5\).
+
+For the argument principle, follow the path from 2 to \(2+iT\)
+and then to \(1/2+iT\). On it the continuous argument of \(\zeta\)
+started at zero lies in \((-\pi/2,\pi/2)\). The argument of
+\(s(s-1)\) along this path ends at \(\pi\). On the rest of the
+upper boundary and on the left edge of the rectangle with vertical
+sides \(-1,2\), the functional equation and conjugation double
+the argument variation of the completed entire function
+\(\xi(s)=s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)/2\) on the chosen
+path. The real bottom edge contributes zero: \(\xi(s)>0\) there,
+by the Euler product for \(s>1\), the alternating eta series for
+\(0<s<1\), continuity at 0 and 1, and reflection for \(s<0\).
+The zero count is consequently the integer
+\(1+\vartheta(T)/\pi+\arg\zeta(1/2+iT)/\pi\). The bounds just
+proved place it strictly between 638 and 640. All 639 positive
+ordinates below \(T\) have been isolated.
+
+\smallskip\noindent\emph{Finite frequency separation.}
+Every possible difference has the form \(\sum_{j\in I}b_jt_j\)
+with \(-l_j\le b_j\le l_j\). There are
+\(\prod_{j\in I}(2l_j+1)=1{,}692{,}639{,}585\) coefficient
+vectors. The largest absolute value is less than 967, using the
+upper endpoints \(h_j+v\). Compare their center sums to zero and
+to each of the 639 centers. Exclude the trivial comparison of the
+zero vector with zero and the comparison of a positive unit vector
+with its own center. The smallest remaining distance is
+\[
+ 574466700/10^{18}>31v .
+\]
+Here \(\sum l_j=30\), so changing the summands and the target to
+their actual ordinates moves the difference by at most \(31v\).
+Negating the vector covers negative ordinate targets. Comparing
+to zero also proves distinctness of the grid nodes.
+
+The exact comparison splits \(I\) into two groups and lists the
+partial sums in each group, recording signed unit vectors and the
+zero vector. For every partial sum in the first group and every
+target, binary search in the sorted second group gives the two
+neighbors of the required value. If an exact match is excluded,
+its immediate predecessor and successor are the closest remaining
+values. The second list's values are distinct, as the verifier
+checks. This computes the stated minimum on the full product of
+the coefficient ranges.
+
+\smallskip\noindent\emph{Residues and directed rounding.}
+The denominator bound at \(\rho_j=1/2+it_j\) uses
+\(\left|\zeta'(\rho_j)\right|\le |\zeta'(1/2+ih_j)|+20000v\)
+and \(|\rho_j-1|\le\sqrt{1/4+(h_j+v)^2}\). For \(G\), enclose
+the complex local factors in square modulus as in
+Corollary~\ref{cor:explicit-residue}, through \(P=2500\).
+Write \(M=10^6\). An upper bound on the sum of the omitted
+distances of the local factors from 1 is
+\[
+ \sum_{P<p\le M}\frac1{(p-1)(\lfloor\sqrt p\rfloor-1)}
+ +\frac{2}{\sqrt M(1-1/M)(1-1/\sqrt M)}.
+\]
+The denominators in the first sum use integer square roots;
+the primes are enumerated by the sieve of Eratosthenes. Subtract
+this upper bound from 1 to get a lower bound on the omitted
+product's modulus. The upper bound on \(S_0\) uses its positive
+product through \(P\).
+
+All endpoints use the directed dyadic grid from the preceding
+section. A shorter recurrence for sine and cosine is used for the
+zero census. Reduce the exact angle to \([-4,4]\), take a dyadic
+point in its enclosure, and apply the Taylor recurrence there.
+Write \(U=2^{100}\), let \(a/U\) be the current approximate
+term, and let \(e/U\) bound its error. If the next Taylor
+denominator is \(h\), the squared argument is rounded with error
+at most \(1/U\), and the multiplication and division with one
+further error at most \(1/U\). Thus the new error in units of
+\(1/U\) is at most
+\(1+\lceil(16e+\lceil|a|/U\rceil)/h\rceil\).
+Sum these errors, add the Taylor remainders \(4^{45}/45!\) and
+\(4^{46}/46!\) for cosine and sine, and enlarge by the original
+angle uncertainty using their derivatives of modulus at most one.
+The computed lower endpoint for \(K^2/(2S_0)\) is greater than
+\(770017/10^7>77/1000\). This proves the corollary.
+\end{proof}

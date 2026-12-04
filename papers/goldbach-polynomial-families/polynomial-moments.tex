@@ -1,0 +1,185 @@
+\section{How many polynomial values attain the oscillation}
+\label{sec:polynomial-moments}
+Write \(t=1/k,\ \gamma=1-a/2,\ [v]_+=\max(0,v)\). Define
+\[
+ d_2=\tfrac14,\qquad d_3=\tfrac5{24},\qquad d_4=\tfrac3{16},
+ \qquad d_k=\tfrac1{k+1}\quad(k\ge5).
+\]
+Set \(\Delta=t-d_k\) and \(e_0=\max(0,a-\Delta)\).
+All the sums in this section range over the indices with
+\(X<f(m)\le2X\), and \(n_m=f(m)\).
+
+\begin{theorem}\label{thm:poly-moments}
+Under the hypotheses of Theorem~\ref{thm:polynomial-cutoffs}, fix a
+nonreal zeta zero of multiplicity \(j\) and a sign \(\xi\).
+There is a constant \(c>0\) and a sequence of unbounded scales \(X\)
+such that, for every fixed \(\lambda,\epsilon>0\), the interval
+\((X,2X]\) contains \(\gg_{\lambda,\epsilon}X^{t-e_0-\epsilon}\)
+indices satisfying
+\[
+       cX^\gamma(\log X)^j <\xi T_D(n_m)
+                 \le X^{\gamma+e_0+\lambda}.
+\]
+The scales may be chosen from the powers of two. If \(a\le\Delta\),
+then for every fixed \(0<p\le2\Delta/a\) and either sign,
+\[
+ \limsup_{X\to\infty}
+ \frac{\log(1+\sum_m[\xi T_D(n_m)]_+^p)}{\log X}=t+p\gamma .
+\]
+For \(1\le p\le2\Delta/a\), the signed-part sum on the selected
+scales is \(\gg_p X^{t+p\gamma}(\log X)^{jp}\).
+Constants may also depend on the data in Theorem~\ref{thm:polynomial-cutoffs}
+and the selected zero.
+\end{theorem}
+
+At the literal cutoff and for every fixed even-valued quadratic,
+there are \(\gg_{f,\epsilon,\rho}X^{3/8-\epsilon}\) indices on
+the scales belonging to each sign for which the signed tail is at
+least \(cX^{13/16}(\log X)^j\) and at most \(X^{15/16+\epsilon}\).
+The moment conclusion holds for all the cutoffs of
+Theorem~\ref{thm:polynomial-cutoffs} when \(k\ge4\). Indeed
+\(\Delta=1/16=2\vartheta_4/4\) for \(k=4\); for \(k\ge5\),
+\(2^{2-k}(k+1)\le1\) and \(2(k+1)\le k(k-1)\) give
+\(2\vartheta_k/k\le1/[k(k+1)]=\Delta\).
+In degrees two and three the moment conclusion holds through
+\(a=1/4\) and \(a=1/8\), respectively.
+
+\begin{proof}
+We first restrict the complete binary error to the selected
+polynomial values. Put \(G_0(n)=G(n)-n\mathfrak S(n)\) on
+even targets and \(H(\alpha)=\sum_{X<n\le2X,\,2\mid n}
+G_0(n)e(n\alpha)\). The classical Hardy--Littlewood binary
+mean-square theorem under Dirichlet GRH gives
+\(\|H\|_2\ll_\epsilon X^{5/4+\epsilon}\)
+by Parseval \cite{hardy-littlewood,lang-zacc}. Also
+\(\|H\|_1\ll X\log^2(2X)\). To prove the latter estimate, the
+coefficients of \((\sum_{j\le2X}\Lambda(j)e(j\alpha))^2\) give
+\(G(n)\) through \(2X\). Its \(L^1\) norm is at most
+\(\sum_{j\le2X}\Lambda(j)^2\ll X\log(2X)\).
+Projection onto even \(n\) in the interval convolves with a
+geometric sum of \(L^1\) norm \(O(\log(2X))\), by integrating
+\(\min(2X,(2\|2\alpha\|)^{-1})\).
+For the series term expand
+\(\mathfrak S(n)=2C_2\sum_{d\mid n,\,2\nmid d}\mu^2(d)
+\prod_{p\mid d}(p-2)^{-1}\).
+The sum of \(n e(n\alpha)\) over multiples of \(2d\) in this
+interval has norm \(O(X\log(2X))\) by partial summation, uniformly
+in \(d\). The weights sum to \(O(\log(2X))\), since their
+Euler product times \(\prod_{2<p\le2X}(1-1/p)\) is bounded by
+\(\prod_{p>2}(1+1/(p(p-2)))\). Mertens' product estimate proves the claim.
+
+Choose \((h,b)=(4,0)\) for \(k=2\), \((8,1)\) for \(k=3,4\), and
+\((k(k+1),k(k-1)/2)\) for \(k\ge5\). Put \(M=X^t\).
+For every subset \(A_0\) of the indices, the polynomial restriction
+bounds \cite[Cor.~E, Thm.~F and Lem.~G]{acpp},
+\cite[Thm.~4.1]{hughes-wooley-thin} give
+\[
+ \Big\|\sum_{m\in A_0} e(f(m)\alpha)\Big\|_h
+         \ll_{f,\epsilon} M^{b/h+\epsilon}|A_0|^{1/2}.
+\]
+All indices are \(\ll_f M\), and the cited estimates apply to the
+polynomial \(f\) itself. For complex coefficients \(w_m\) of
+Euclidean norm one, discard those of magnitude below \(M^{-2}\);
+their total contribution is \(O_f(M^{-1})\). Partition the
+others into \(O(\log(2M))\) levels \(2^{-l-1}<|w_m|\le2^{-l}\).
+Since \(h\) is even, expansion and orthogonality bound the
+\(h\)-norm on a level by \(2^{-l}\) times the set norm.
+The sum of \(2^{-l}|A_l|^{1/2}\) is \(O(\sqrt{\log(2M)})\)
+by Cauchy's inequality and the initial normalization.
+Reducing \(\epsilon\) absorbs this factor.
+Interpolating the two bounds on \(H\) gives
+\(\|H\|_{h/(h-1)}\ll_\epsilon X^{1+1/(2h)+\epsilon}\).
+Pair \(H\) with the weighted polynomial sum, apply H\"older's
+inequality and take the supremum over the unit vectors. We obtain
+\[
+ \sum_m |G_0(n_m)|^2\ll_{f,\epsilon}X^{2+d_k+\epsilon},
+               \qquad d_k=(1+2tb)/h.
+\]
+
+Let \(B(n)=n(F_n(D(n))-\mathfrak S(n))\) and \(E(n)=T_D(n)-B(n)\).
+We record the uniform bound \(B(n)\ll_\epsilon X^{\gamma+\epsilon}\).
+For this purpose let \(u(m)=\mu(m)/m\). The convolution of \(u\)
+with the multiplicative function \(g_n\) having prime-power
+coefficients \(p^{-l}\) for \(p\mid n\) and
+\(-p^{-l}/(p-1)\) for \(p\nmid n\), \(l\ge1\), has coefficient
+\(\mu(d){\bf1}_{(d,n)=1}/\phi(d)\); multiplication at each prime
+gives the identity. Its multiplier has mass
+\(\sum_r g_n(r)=\mathfrak S(n)\). For fixed \(0<v<1/2\),
+the product for \(\sum|g_n(r)|r^v\) at primes outside \(n\)
+is bounded by \(\prod_p(1+O_v(p^{-2+v}))\).
+At primes of \(n\) the logarithm of the product is
+\(O_v(\sum_{p\mid n}p^{v-1})=O_v((1+\log n)^v)\), by ordering
+the prime factors. The product is therefore \(\ll_{v,\epsilon} n^\epsilon\).
+Use \(M_1,B_1\) from the proof of Theorem~\ref{thm:polynomial-cutoffs}.
+Expanding the logarithm in the convolution expresses
+\(F_n(z)-\mathfrak S(n)\) as
+\(\sum_r g_n(r)(B_1(z/r)-1-(\log z)M_1(z/r))\).
+It is \(O_{v,\epsilon}(n^\epsilon (1+\log z)z^{-v})\).
+Since \(D(n)\asymp X^a\), taking \(v\) sufficiently close to \(1/2\)
+and reducing the initial \(\epsilon\) proves the bound for \(B\).
+
+For each squarefree \(d\le Q\ll_D X^a\), a residue of \(f(m)\bmod d\)
+occurs \(O_{f,\epsilon}(X^\epsilon(1+M/d))\) times, as in the
+proof of Theorem~\ref{thm:polynomial-cutoffs}. By
+Lemma~\ref{lem:poly-max} the progression-error vector on the selected
+indices, including the restriction \(d\le D(n_m)\), has Euclidean
+norm \(O(X^{1/2+\epsilon}(1+\sqrt{M/d}))\). The triangle inequality
+over \(d\) gives \(O(X^{1/2+\epsilon}(Q+\sqrt{MQ}))\).
+Removing the primes dividing the target costs \(O(\sqrt M Q\log^2(2X))\).
+Passage from \(G\) to \(R\) costs \(O(\sqrt{MX}\log^3(2X))\)
+in this norm. Since \(Q\ll M,\ t+a\le1\), these errors have squared
+norm \(O(X^{2+\epsilon})\). We conclude that
+\[
+ \sum_m|E(n_m)|^2\ll X^{2+d_k+\epsilon},\qquad
+ \sum_m|T_D(n_m)|^2\ll X^{t+2\gamma+e_0+\epsilon}.
+\]
+Also \(E(n_m)\ll_\epsilon X^{1+\epsilon}\) uniformly. Indeed the
+absolute short sum is bounded by
+\[
+ \log(2X)\sum_{d\le Q}\log(2d)(1+2X/d)\ll X\log^3(2X).
+\]
+The complete convolution is \(O(X\log^2(2X))\), and we have already
+bounded \(B\).
+
+For each sign Theorem~\ref{thm:polynomial-cutoffs} supplies an
+unbounded sequence of real \(Y\) on which the signed cumulative mass
+exceeds \(c_0Y^{t+\gamma}(\log Y)^j\).
+There are arbitrarily large real \(X\) at which the signed mass
+on \((X,2X]\) exceeds \(c_1X^{t+\gamma}(\log X)^j\):
+otherwise summing over \((Y/2^{l+1},Y/2^l]\) would bound
+the cumulative mass by \(O(1)+C c_1Y^{t+\gamma}(\log Y)^j\),
+where \(C\) is finite since \(t+\gamma>0\). Choose \(c_1<c_0/(2C)\).
+The indices with \(\xi T_D(n_m)\le c_2X^\gamma(\log X)^j\)
+contribute at most half this lower bound for sufficiently small
+fixed \(c_2>0\), since there are \(O_f(X^t)\) indices.
+The remaining positive mass intersects at most two consecutive
+blocks \((2^l,2^{l+1}]\); keep the one carrying at least half,
+and relabel its left endpoint \(X\). The two scales differ
+by at most a factor of two, which changes only the positive constants.
+This selection is independent of \(\lambda,\epsilon,p\).
+For fixed \(\lambda>0\) the positive mass above
+\(X^{\gamma+e_0+\lambda}\) is at most
+\(X^{-\gamma-e_0-\lambda}\sum_m|T_D(n_m)|^2
+ \ll X^{t+\gamma-\lambda/2}\), by using \(\epsilon<\lambda/2\)
+in the squared bound. Cauchy's inequality on the surviving mass,
+and the same squared bound with any prescribed \(\epsilon\),
+give the claimed count.
+
+When \(a\le\Delta\), we have \(e_0=0\). For \(0<p\le2\),
+H\"older's inequality gives the upper bound
+\(O(X^{t+p\gamma+\epsilon})\) from the squared sum and the number
+of indices. For \(p\ge2\) the \(B\)-part satisfies the same bound
+termwise, and
+\[
+ \sum_m |E(n_m)|^p\ll_{p,\epsilon}X^{p+d_k+\epsilon}
+                  \le X^{t+p\gamma+\epsilon}
+            \quad\text{if }p\le2\Delta/a.
+\]
+The inequality \(|u+v|^p\le2^{p-1}(|u|^p+|v|^p)\)
+for \(p\ge1\) finishes this upper estimate.
+For \(p\ge1\), the positive mass kept in the fixed block gives the
+stated lower bound by H\"older's inequality and its cardinality
+upper bound \(O(X^t)\). For \(0<p<1\), the count already proved
+gives \(X^{t+p\gamma-\epsilon}\) for every \(\epsilon>0\).
+This proves the two signed limsup identities.
+\end{proof}

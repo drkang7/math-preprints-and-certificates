@@ -1,0 +1,81 @@
+\section{Incidences outside the six triangles}
+\begin{theorem}\label{th:exceptions}
+Under the hypotheses of Proposition~\ref{th:main}, let $k_i$ count the
+invariant triangles adjacent to the $i$th outside orbit. At least fifteen
+of the twenty-seven values $k_i$ belong to $\{0,2,3,5,6\}$.
+\end{theorem}
+\begin{proof}
+For $X=0$, each distinguished index has twelve outside neighbours
+and each pair has six common outside neighbours.
+Writing $n_j=\#\{i:k_i=j\}$ gives $\sum_i k_i=72$ and
+$\sum_i k_i^2=252$, so $\sum_i(k_i-1)(k_i-4)=0$.
+Expansion gives $n_2+n_3=2n_0+2n_5+5n_6$. Thus the number of
+exceptional values, those outside $\{1,4\}$, is
+$3u=3(n_0+n_5+2n_6)$.
+
+Treat $k$ as a column vector. From~\eqref{eq:complete} and the row sums,
+$Lk=36\one-3k$ and $L\one=14\one-k$. If every $k_i$ were one or
+four, $L(k-\one)$ would have all entries divisible by three. Its
+value $22\one-2k$ has entries congruent to two modulo three. This
+excludes $u=0$.
+
+Fix the multiset $\mathcal E$ of exceptional words. Denote by $m_i$
+the number of its words containing $i$, by $c_{ij}$ the number
+containing $i,j$, and put
+\[
+       W_i=\sum_{Y\in\mathcal E:\,i\in Y}(|Y|-1),\qquad
+       C=\sum_{Y\in\mathcal E}\binom{|Y|}{2}.
+\]
+There must be $15-C/6$ ordinary four-subsets, since the fifteen
+pairs require ninety incidences. Of these four-subsets,
+$10-W_i/3$ contain $i$, by counting pair incidences at $i$.
+Exactly $2-m_i+W_i/3$ singleton rows are then $\{i\}$.
+Subtracting the numbers of four-subsets containing $i$ and $j$
+from the total and adding back the $6-c_{ij}$ containing both gives
+the number whose missing pair is $\{i,j\}$,
+\[
+                1-C/6+(W_i+W_j)/3-c_{ij}.
+\]
+These formulas reconstruct the whole multiset of twenty-seven words.
+All stated counts must be nonnegative integers.
+
+For each $u=1,2,3,4$, enumerate $0\le n_6\le\lfloor u/2\rfloor$
+and choose, with repetitions, $u-2n_6$ exceptional words of size
+zero or five and $2u+n_6$ words of size two or three. Add $n_6$
+copies of the full word. This enumerates every exceptional multiset
+by the formulas for $u$ and $n_2+n_3$. The program splits the sorted
+list of size-two and size-three words into two parts. It joins partial
+lists only when the six $W_i$ vanish modulo three and $C$ vanishes
+modulo six, and checks the reconstruction above. Quotienting by the
+permutations of the six indices leaves, respectively, $0$, $14$,
+$447$ and $6,753$ profiles. Before quotienting the counts are $0$,
+$2,442$, $225,695$ and $4,299,876$. For the last case the verifier
+also acts on each recorded multiset by all $6!$ permutations and
+checks that its orbit is disjoint from the other recorded orbits.
+
+For these profiles the distinguished Gram is $I+J/3$. Its inverse
+is $I-J/9$, giving exact projections of the binary words and the
+residual Gram matrix after scaling by nine. The row-completion
+recursion of Proposition~\ref{prop:completed} exhausts each of the
+$14+447+6,753$ cases with no completion. Thus $3u\ge15$.
+\end{proof}
+
+For completeness, a second enumeration counts all incidence profiles
+before testing the outside block $L$. Starting with 27 empty words,
+append one column at a time. In each existing word class of size $n$,
+choose $v$ of its rows, $0\le v\le n$, to receive a one. The new
+column must contain twelve ones and meet each previous column in
+six positions. The program enumerates these choices on two disjoint
+sets of classes and matches the partial sums. It identifies tables
+under all permutations of the columns. It retains an extension only
+when its new column has a largest signature, which counts its
+incidences in rows of each weight. Any table can be produced in this
+order by deleting a largest-signature column, relabeling the shorter
+table and then restoring the deleted column. Induction therefore
+preserves every class.
+
+There are 154,087 six-column classes and 103,729,799 tables before
+quotienting by column permutations. The counts for $3u\le12$ agree
+with the preceding reconstruction. For $3u=15,18,21,24,27$ the
+numbers of classes are, respectively, 36,222, 66,729, 38,673, 5,162
+and 86.

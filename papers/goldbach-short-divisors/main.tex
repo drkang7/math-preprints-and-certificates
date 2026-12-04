@@ -1,0 +1,140 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,hmargin=1.10in,vmargin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,microtype}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=3em
+\raggedbottom
+\setcounter{tocdepth}{1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title[Prime factors in a truncated Goldbach singular series]{Prime factors and one-sided fluctuations in a truncated Goldbach singular series}
+\date{}
+\subjclass[2020]{Primary 11N37, 11M26; Secondary 11P32, 11Y35}
+\keywords{M\"obius function, Goldbach problem, singular series, Riemann zeta function, extremal order}
+\begin{document}
+\begin{abstract}
+Consider the logarithmic M\"obius sum with denominator \(\varphi(d)\)
+over integers \(d\le X\) coprime to an even integer \(n\).
+We determine how far removing the odd prime factors of \(n\) can
+depress this sum below its value at the even base \(2\).
+On the short-divisor Goldbach cutoff \(X\sim n^{3/8}\), the exact
+logarithmic exponent of the deficit after multiplication by \(X\)
+is \(1/(1-\Theta)\), where \(\Theta\) is the supremum of the real
+parts of the nontrivial zeta zeros. One odd prime already attains
+this exponent. At every fixed logarithmic scale the unrestricted
+limsup is given by an explicit variational formula in which two
+odd prime divisors can contribute. For the literal integer cutoff
+the full sum has a unique minimum over even \(n>50000\), at
+\(n=185074\). An integer certificate separates all other inputs
+from the minimum by a positive absolute gap.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let \(\mu\) and \(\varphi\) denote the M\"obius and Euler functions.
+For even \(n\), define
+\[
+ F_n(X)=-\sum_{\substack{d\le X\\(d,n)=1}}
+         \frac{\mu(d)\log d}{\varphi(d)},\qquad
+ B(X)=F_2(X),\qquad
+ \Delta_n(X)=\max\{0,B(X)-F_n(X)\}.
+\]
+Here \(B(X)\) keeps every odd divisor allowed by the cutoff. In a
+short-divisor decomposition of binary Goldbach, replacing the
+Chebyshev sum in each reduced progression by \(n/\varphi(d)\)
+produces the term \(nF_n(D)\), with
+\begin{equation}\label{eq:D}
+ t=\lfloor\sqrt{\lfloor\sqrt n\rfloor}\rfloor,\qquad
+ D=D(n)=\left\lfloor\sqrt{\lfloor n/t\rfloor}\right\rfloor .
+\end{equation}
+This specific main term and the threshold \(n>50000\) were posed
+in the public Left to Solve reduction \cite{registry}.
+The other terms of that reduction involve primes in progressions
+and a long-divisor correlation between the two summands.
+
+A prime factor of the conductor changes the full Euler product by
+a positive factor \((p-1)/(p-2)\) for \(p>2\). Before the sum has
+converged, a large excluded prime can instead lower it. The
+effect is largest when \(D/p\) is an integer scale where the
+harmonic sum
+\[
+ A(y)=\sum_{\substack{d\le y\\2\nmid d}}\frac{\mu(d)}{\varphi(d)}
+\]
+is positive. A conductor with one odd prime divisor already
+realizes the extremal exponent.
+
+\begin{theorem}\label{thm:exponent}
+Let \(\Theta=\sup\{\Re\rho:\zeta(\rho)=0,\ 0<\Re\rho<1\}\). Then
+\[
+ \limsup_{\substack{n\to\infty\\2\mid n}}
+ \frac{\log(1+D(n)\Delta_n(D(n)))}{\log\log D(n)}
+     =\frac{1}{1-\Theta}.
+\]
+The same equality holds on the subsequence \(n=2^k p\) with
+\(p\) an odd prime. On that subsequence the limsup of
+\(D\Delta_n(D)/(\log D)^2\) is strictly positive.
+\end{theorem}
+
+\input{rh-corollary}
+
+The endpoint estimate \(D\Delta_n(D)=O((\log D)^2)\) would also
+force every nontrivial zeta zero to be simple.
+
+Optimizing over \(\log p\) in Theorem~\ref{thm:variational}
+determines the limsup at each logarithmic scale. For a power cutoff of
+nonintegral reciprocal exponent \(\gamma>1\), at most
+\(\lfloor\gamma\rfloor\) distinct odd prime factors suffice to attain the
+unrestricted limsup. For the cutoff in \eqref{eq:D}, at most two suffice.
+The estimates behind the upper bound are uniform over the possible
+factorizations of \(n\). The lower construction puts several
+distinct primes in intervals on which every integer quotient
+\(\lfloor D/p\rfloor\) takes a prescribed value.
+
+\begin{theorem}\label{thm:minimum}
+Over the even integers \(n>50000\), the least value of \(F_n(D(n))\)
+is
+\[
+ -\sum_{\substack{d\le96\\(d,\,2\cdot37\cdot41\cdot61)=1}}
+          \frac{\mu(d)\log d}{\varphi(d)} .
+\]
+Equality occurs only at \(n=185074\), and
+\[
+ 1.10304671513<F_{185074}(96)<1.10304671705 .
+\]
+Every other eligible integer satisfies \(F_n(D(n))>1.104\).
+\end{theorem}
+
+The candidate \(185074\) was already recorded in finite searches
+in the registry. A separate team had reported an effective
+all-input lower bound greater than one and an eventual
+liminf calculation \cite{registry,turtle}. The uniqueness,
+separation, and one-sided fluctuation results here concern the
+literal cutoff in \eqref{eq:D}. In the related Ramanujan expansion
+of the Goldbach and prime-pair singular series, Goldston, Ziegler
+Hunts and Ngotiaoco studied a weighted second moment of the
+truncation error \cite{gzn}. Our perturbation holds the cutoff
+fixed and changes the coprimality condition inside a logarithmic
+M\"obius sum.
+
+\input{euler}
+\input{mellin}
+\input{stability}
+\input{variational}
+\input{analytic}
+\input{finite}
+\input{scalar}
+\input{residue}
+\input{positive-kernel}
+\input{computational}
+\section*{Research and writing tools}
+The project director requested an investigation of a public decomposition of the Goldbach conjecture and a separate conditional statement under the Riemann hypothesis. OpenAI Codex developed the proofs in this paper, wrote the manuscript and produced its computational certificates. The introduction credits the source of the decomposition and the earlier numerical identification of the minimizing input.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\end{document}
+

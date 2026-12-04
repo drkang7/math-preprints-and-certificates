@@ -1,0 +1,73 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{acpp}
+Ingo Alth{\"o}fer, Dijia Chen, Alberto Perelli, and J{\'a}nos Pintz, \emph{The
+  exceptional set of {Goldbach} numbers among polynomial values}, 2026,
+  \href{https://arxiv.org/abs/2611.09386}{arXiv:2611.09386}.
+
+\bibitem{brs-osc}
+Gautami Bhowmik, Olivier Ramar{\'e}, and Jan-Christoph Schlage-Puchta,
+  \emph{Tauberian oscillation theorems and the distribution of {Goldbach}
+  numbers}, J. Th\'eor. Nombres Bordeaux \textbf{28} (2016), no.~2, 291--299,
+  \href{https://doi.org/10.5802/jtnb.940}{doi:10.5802/jtnb.940}.
+
+\bibitem{bourgain}
+Jean Bourgain, \emph{On the {Vinogradov} mean value}, Proc. Steklov Inst. Math.
+  \textbf{296} (2017), 30--40, Theorems 4 and 5 in
+  \href{https://arxiv.org/abs/1601.08173}{arXiv:1601.08173}.
+  \href{https://doi.org/10.1134/S0081543817010035}{doi:10.1134/S0081543817010035}.
+
+\bibitem{davenport}
+Harold Davenport, \emph{Multiplicative number theory}, third ed., Graduate
+  Texts in Mathematics, vol.~74, Springer, 2000, Revised by Hugh L. Montgomery.
+  \href{https://link.springer.com/book/9780387950976}{ISBN 978-0-387-95097-6}.
+
+\bibitem{hardy-littlewood}
+G.~H. Hardy and J.~E. Littlewood, \emph{Some problems of {Partitio numerorum}
+  ({V}): a further contribution to the study of {Goldbach}'s problem}, Proc.
+  London Math. Soc. (2) \textbf{22} (1924), no.~1, 46--56,
+  \href{https://doi.org/10.1112/plms/s2-22.1.46}{doi:10.1112/plms/s2-22.1.46}.
+
+\bibitem{hughes-wooley-thin}
+Kevin Hughes and Trevor~D. Wooley, \emph{Discrete restriction for \((x,x^3)\)
+  and related topics}, Int. Math. Res. Not. IMRN (2022), no.~20, 15612--15631,
+  \href{https://doi.org/10.1093/imrn/rnab113}{doi:10.1093/imrn/rnab113},
+  \href{https://arxiv.org/abs/1911.12262}{arXiv:1911.12262}.
+
+\bibitem{lang-zacc}
+Alessandro Languasco and Alessandro Zaccagnini, \emph{Sums of many primes}, J.
+  Number Theory \textbf{132} (2012), no.~6, 1265--1283,
+  \href{https://doi.org/10.1016/j.jnt.2011.11.004}{doi:10.1016/j.jnt.2011.11.004},
+  \href{https://arxiv.org/abs/1101.3489}{arXiv:1101.3489}.
+
+\bibitem{registry}
+{Left to Solve contributors}, \emph{Short-divisor and long-divisor hypotheses
+  for strong {Goldbach}}, 2026, Reduction R2, third hypothesis,
+  \url{https://lefttosolve.com/p/GoldbachConjecture.goldbach.R2.H3}.
+
+\bibitem{mantilla-profiles}
+Guillermo Mantilla-Soler, \emph{On a question of {Perlis} and {Stuart}
+  regarding arithmetic equivalence}, New York Journal of Mathematics
+  \textbf{25} (2019), 558--573,
+  \href{https://nyjm.albany.edu/j/2019/25-25v.pdf}{Journal article},
+  \href{https://arxiv.org/abs/1807.03243}{arXiv:1807.03243}.
+
+\bibitem{neukirch-profiles}
+J{\"u}rgen Neukirch, \emph{Algebraic number theory}, Grundlehren der
+  mathematischen Wissenschaften, vol. 322, Springer-Verlag, Berlin, 1999,
+  Translated by Norbert Schappacher.
+  \href{https://doi.org/10.1007/978-3-662-03983-0}{doi:10.1007/978-3-662-03983-0}.
+
+\bibitem{perelli-poly}
+Alberto Perelli, \emph{{Goldbach} numbers represented by polynomials}, Rev.
+  Mat. Iberoam. \textbf{12} (1996), no.~2, 477--490,
+  \href{https://doi.org/10.4171/RMI/205}{doi:10.4171/RMI/205}.
+
+\end{thebibliography}

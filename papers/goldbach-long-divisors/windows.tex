@@ -1,0 +1,224 @@
+\section{Sharp intervals}\label{sec:local}
+
+The summatory oscillations persist when the interval length is a
+small power of its left endpoint. The range below includes the
+critical length \(N^{3/16}\) at the integer cutoff \eqref{eq:literal-d}.
+Put
+\[
+ P(z)=-\sum_{\substack{d\le z\\2\nmid d}}\frac{\mu(d)\log d}{d}.
+\]
+On RH, partial summation in Lemma~\ref{lem:scalar-poles} gives
+\(P(z)-2\ll_\epsilon z^{-1/2+\epsilon}\).
+
+\begin{theorem}\label{thm:sharp-windows}
+Assume ordinary RH. Fix a cutoff from Theorem~\ref{thm:mean} with
+\(0<a\le1/2\). For integers \(N\ge3\), \(1\le H\le N\), set
+\[
+ L(N,H)=\sum_{N<n\le N+H,\ 2\mid n}T_D(n).
+\]
+Uniformly in \(N,H\), with \(\ell=\log(2N)\),
+\begin{align}
+ L(N,H)&=\frac12\sum_{N<n\le N+H}(n-1)\{P(n^a)-2\}\notag\\
+ &\quad+O_{a,\eta,D}\big((N+H\sqrt N+
+        HN^{1-\min(a,\eta)})\ell^8\big).
+ \label{eq:sharp-model}
+\end{align}
+The scalar sum on the right includes odd and even integers.
+For every fixed \(\beta\in[a/2,1]\), let \(H_N=\lfloor N^\beta\rfloor\).
+For each sign \(\xi\),
+\begin{align}
+ \limsup_{N\to\infty}
+   \frac{\log(1+[\xi L(N,H_N)]_+)}{\log N}
+       &=1+\beta-a/2,\label{eq:sharp-exp}\\
+ \limsup_{N\to\infty}
+   \frac{\xi L(N,H_N)}{N^{1+\beta-a/2}\log N}&>0.
+ \label{eq:sharp-log}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+First fix a cutoff \(z\le (2N)^{1/2}\), \(z\ge1\), and take an
+integer \(M=2N\). Initially use unrestricted odd primes in the
+first slot of the convolution. On \(1\le k\le M\) put
+\[
+ f(k)={\bf1}_{k\ {\rm odd\ prime}}\log k,\qquad
+ g(k)={\bf1}_{k\ {\rm odd}}\Lambda(k),\qquad
+ b_z(k)=-{\bf1}_{k\ {\rm odd}}\sum_{\substack{d\mid k\\d\le z}}\mu(d)\log d.
+\]
+Its divisor and prime-power difference \(b_z-g\) is supported on
+odd integers. Thus \(f*(b_z-g)\), where \(*\) here means additive
+convolution, vanishes on odd targets. On each even target up to
+\(M\), deleting \(p\mid n\) costs \(O_\epsilon(N^\epsilon)\):
+use \(\sum_{p\mid n}\log p\le\log n\) and
+\(\tau(n-p)\log n\ll_\epsilon N^\epsilon\), with a smaller input
+exponent to absorb logarithms. The \(p=n-1\) summand is zero.
+
+Write \(e(t)=\exp(2\pi i t)\). An odd multiple of an odd \(d\) lies
+in the class \(d\bmod 2d\). Its indicator has the finite expansion
+\[
+ (2d)^{-1}\sum_{r=0}^{2d-1}e(r(k-d)/(2d)).
+\]
+Consequently \(b_z(k)\) has constant coefficient \(B_z=P(z)/2\).
+Its nonconstant frequencies are reduced fractions \(r/q\) with
+\(2\le q\le2z\), whose coefficients \(c(r/q)\) satisfy
+\begin{equation}\label{eq:local-rat}
+ |c(r/q)|\le\sum_{\substack{d\le z,\ 2\nmid d\\q\mid2d}}
+                   \frac{\log(2d)}{2d}\ll \ell^2/q .
+\end{equation}
+Indeed \(q/(q,2)\) divides \(d\) and is at least \(q/2\), so the
+harmonic sum over its multiples gives the bound. Counting each
+class \(d\bmod 2d\) up to \(y\) with error at most one also gives
+\begin{equation}\label{eq:local-prefix}
+ \sum_{k\le y}\{b_z(k)-B_z\}\ll z\ell\qquad(1\le y\le M).
+\end{equation}
+
+For a sequence \(v\) supported on \([1,M]\), denote its window
+sum by \(v_h(m)=\sum_{m<k\le m+h}v(k)\), for integers \(h,m\).
+The sequences centered at their natural densities are
+\[
+ f_0=f-1,\quad g_0=g-1,\quad b_0=b_z-B_z,\qquad(1\le k\le M);
+\]
+extend each by zero elsewhere. We claim that, uniformly for integer
+\(1\le h\le M\),
+\begin{align}
+ \sum_{m\in\mathbb Z}(|(f_0)_h(m)|^2+|(g_0)_h(m)|^2)
+     &\ll M h\ell^4,\label{eq:local-pr-var}\\
+ \sum_{m\in\mathbb Z}|(b_0)_h(m)|^2&\ll M h\ell^6.
+      \label{eq:local-div-var}
+\end{align}
+For interior windows the first bound follows already with \(\ell^2\)
+from Selberg's RH estimate for the integral of
+\((\vartheta(t+h)-\vartheta(t)-h)^2\) from 1 to \(M\)
+\cite[eqs.~(2), (4)]{goldston-short}; see also \cite[Lemma~6]{saffari-vaughan}.
+For integer \(h\) the integrand is constant on each interval
+\([m,m+1)\). The point \(m=0\) costs \(O(h\ell^4)\) by RH.
+Removing 2, or including proper prime powers, preserves the
+bound: their total logarithmic weight up to \(2M\) is \(O(\sqrt M)\),
+using \(\vartheta(y)\ll y\) and summing over exponents \(j\ge2\).
+Their nonnegative weight in any window is at most this total, and
+the sum of all their window weights is at most \(h\) times the
+total. The squared sum costs \(O(Mh)\).
+There are at most \(2h\) partly supported windows, at the two
+endpoints of \([1,M]\). Each has centered prime or prime-power
+sum \(O(\sqrt M\,\ell^2)\) by the two endpoint RH prime number
+theorem, giving \eqref{eq:local-pr-var}.
+
+For \eqref{eq:local-div-var}, first sum over the fully supported
+windows. There the Fourier coefficient at \(r/q\) is
+\(c(r/q)\sum_{j=1}^h e(rj/q)\). Distinct frequencies have circular
+separation at least \(1/(4z^2)\). The squared norm of their
+exponential sum on an interval of at most \(M\) integers is at most
+\[
+ (M+C z^2\log(2z))\sum_{r/q}
+  \left|c(r/q)\sum_{j=1}^h e(rj/q)\right|^2 .
+\]
+To see this, expand the square. A diagonal entry of the Gram
+matrix is at most \(M\); a nondiagonal entry at circular distance
+\(t\) has modulus at most \(1/(2t)\) by the finite geometric
+series. Measured in units of \(1/(4z^2)\), each unit interval
+contains at most two frequencies on either side of a given
+frequency. Summing the resulting harmonic bound controls every
+absolute row sum by \(M+Cz^2\log(2z)\). Finally use
+\(2|v_i v_j|\le |v_i|^2+|v_j|^2\).
+For one denominator \(q\), write \(v=h\bmod q\). The sum over
+\(1\le r<q\) of the squared geometric sums is exactly \(v(q-v)\):
+complete periods vanish at nonzero frequencies, and orthogonality
+over all \(q\) frequencies gives \(qv\); subtract the zero term
+\(v^2\). This is at most \(q\min(q,h)\). By \eqref{eq:local-rat}, the energy of
+all coefficients is \(O(h\ell^5)\), after separating \(q\le h\)
+from \(q>h\). The row bound is \(O(M\ell)\) because \(z^2\le M\).
+The partly supported windows contribute \(O(h z^2\ell^2)\)
+by \eqref{eq:local-prefix}. This proves \eqref{eq:local-div-var}.
+
+Write \(U(\alpha)=\sum f_0(k)e(k\alpha)\) and
+\(V(\alpha)=\sum(b_0(k)-g_0(k))e(k\alpha)\).
+For \(1\le h\le M\), Parseval and
+\(\left|\sum_{j=1}^h e(j\alpha)\right|\ge 2h/\pi\) when
+\(\|\alpha\|\le1/(2h)\) give
+\[
+ \int_{\|\alpha\|\le1/(2h)}|U(\alpha)|^2d\alpha\ll M\ell^4/h,\qquad
+ \int_{\|\alpha\|\le1/(2h)}|V(\alpha)|^2d\alpha\ll M\ell^6/h.
+\]
+Here \(\|\alpha\|\) is the distance to the nearest integer, and
+the integrals are on the unit circle. Cauchy--Schwarz, followed by
+choosing \(h=\lfloor1/(2t)\rfloor\) when \(t\le1/2\), shows that
+\(\int_{\|\alpha\|\le t}|UV|\ll Mt\ell^5\) for \(1/(2M)\le t\le1/2\);
+the floor is at least \(1/(4t)\) in that range.
+
+To sum the Fourier coefficients of \(UV\) over any interval of
+\(J\) integers with \(1\le J\le M\), multiply by a translated
+Dirichlet kernel, whose modulus is at most
+\(\min(J,(2\|\alpha\|)^{-1})\). The central segment
+\(\|\alpha\|\le1/(2J)\) contributes \(O(M\ell^5)\).
+Each of the \(O(\ell)\) successive segments
+\(2^{i}/(2J)<\|\alpha\|\le\min(2^{i+1}/(2J),1/2)\)
+costs \(O(M\ell^5)\) by the integral bound. Therefore
+\begin{equation}\label{eq:local-mixed}
+ \left|\sum_{n\ {\rm in\ the\ interval}}(f_0*(b_0-g_0))(n)\right|
+                \ll M\ell^6 .
+\end{equation}
+For \(n\le M\) the constant part of the original convolution is
+\((B_z-1)(n-1)\). The two linear terms are a prefix of \(b_0-g_0\)
+and \(B_z-1\) times a prefix of \(f_0\). Each is
+\(O(\sqrt N\,\ell^2+z\ell)\) by RH, \eqref{eq:local-prefix}, and
+\(B_z=O(1)\). We have proved the fixed-cutoff comparison on any
+interval of length \(J\) in \((N,2N]\), with total error
+\(O((N+J\sqrt N)\ell^6)\).
+
+Partition the \(H\) targets into consecutive blocks of length at most
+\(\lfloor\sqrt N\rfloor\), using full blocks except possibly the
+last. For a block length \(J\) with left endpoint \(Y\), freeze
+the cutoff at \(z=Y^a\). For every even \(n\) in the block, each
+changed divisor is comparable to \(N^a\) when \(N\) is large,
+and there are
+\(O(1+N^{a-\eta}+N^{a-1}J)\) choices. Each modulus gives at most
+\(1+2N/d\) primes; the two logarithms cost \(O(\ell^2)\).
+These changes cost at most
+\(O(J(N^{1-a}+N^{1-\eta}+J)\ell^2)\) on the block.
+Replacing \(P(Y^a)\) by \(P(n^a)\) in the scalar term
+costs \(O(J(N^{1-a}+J)\ell)\): use
+\(O(1+N^{a-1}J)\) terms, each of size \(O(N^{-a}\ell)\).
+Since the number of blocks is \(O(1+H/\sqrt N)\) and
+\(\sum J^2\le H\sqrt N\), the block errors give \eqref{eq:sharp-model}.
+
+The RH bound for \(P(z)-2\) gives the upper bound in
+\eqref{eq:sharp-exp} since \(\beta\ge a/2\),
+\(\min(a,\eta)>a/2\), and \(1/2<1-a/2\).
+For the lower bound fix a sign \(\xi\) and work backwards from
+a large integer \(X\). From the current upper endpoint \(x\)
+choose the largest \(n\) with \(n+\lfloor n^\beta\rfloor\le x\),
+use the interval starting at \(n\), and continue with upper
+endpoint \(n\). Consecutive values of \(n+\lfloor n^\beta\rfloor\)
+differ by one or two. Thus each step leaves at most one integer,
+which is outside the image of that map. In any dyadic shell
+\((Y,2Y]\), at most \(O(Y^\beta+1)\) integers are outside the
+image: each skipped integer corresponds to a unit increase in
+\(\lfloor n^\beta\rfloor\), for \(n\le2Y\). There are also
+\(O(1+Y^{1-\beta})\) steps with a missed integer in this shell,
+since \(n\ge (Y-1)/2\), and successive upper endpoints differ
+by at least a constant times \(Y^\beta\).
+Hence the number missed is \(O(\sqrt Y+1)\), including \(\beta=1\).
+The elementary pointwise bound \(T_D(n)\ll n\log^3(2n)\) follows
+from \(\sum_{d\le D}\log(2d)(1+n/d)\log(2n)\) and
+\(R(n)\ll n\log^2(2n)\). Thus the total absolute missed weight up
+to \(X\) is \(O(X^{3/2}\ell^3)\), with \(\ell\) here replaced by
+\(\log(2X)\).
+
+Suppose \eqref{eq:sharp-log} fails. For each \(c>0\), every
+sufficiently large starting point then has signed window sum at
+most \(c N^{1+\beta-a/2}\log N\).
+Summing over the disjoint chosen intervals up to \(X\) costs at
+most \(C c X^{2-a/2}\log X\), because each weight is at most a
+constant times the interval length times \(X^{1-a/2}\log X\).
+The bounded terminal segment contributes \(O_c(1)\).
+As \(2-a/2>3/2\), the missed integers contribute
+\(o(X^{2-a/2}\log X)\). Let \(c\) be smaller than the positive
+signed lower constant in Theorem~\ref{thm:mean} divided by \(2C\).
+This contradicts that theorem, whose unbounded real endpoints can
+be replaced by their integer parts without changing the partial sum.
+This proves \eqref{eq:sharp-log} and the reverse exponent bound.
+In fact the tiling argument proves the signed lower bound
+\eqref{eq:sharp-log} for every \(0\le\beta\le1\); the restriction
+\(\beta\ge a/2\) entered only in the matching upper estimate.
+\end{proof}
+

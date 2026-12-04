@@ -1,0 +1,43 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{sm-bombieri}
+Enrico Bombieri, \emph{On the large sieve}, Mathematika \textbf{12} (1965),
+  no.~2, 201--225,
+  \href{https://doi.org/10.1112/S0025579300005313}{doi:10.1112/S0025579300005313}.
+
+\bibitem{sm-polymath}
+{D. H. J. Polymath}, \emph{New equidistribution estimates of {Zhang} type},
+  Algebra \& Number Theory \textbf{8} (2014), no.~9, 2067--2199,
+  \href{https://doi.org/10.2140/ant.2014.8.2067}{doi:10.2140/ant.2014.8.2067}.
+  \href{https://arxiv.org/abs/1402.0811}{arXiv:1402.0811}.
+
+\bibitem{sm-davenport}
+Harold Davenport, \emph{Multiplicative number theory}, third ed., Graduate
+  Texts in Mathematics, vol.~74, Springer, 2000, Revised by Hugh L. Montgomery.
+  \href{https://link.springer.com/book/9780387950976}{ISBN 978-0-387-95097-6}.
+
+\bibitem{fr-dbt}
+R{\'e}gis de~la Bret{\`e}che and G{\'e}rald Tenenbaum, \emph{Friable averages
+  of oscillating arithmetic functions}, Number Theory in Memory of Eduard
+  Wirsing, Springer, 2023, arXiv:2207.04777, pp.~43--71.
+
+\bibitem{sm-registry}
+{Left to Solve contributors}, \emph{The long-divisor hypothesis for strong
+  {Goldbach}}, 2026, Reduction R2.H3,
+  \url{https://lefttosolve.com/p/GoldbachConjecture.goldbach.R2.H3}.
+
+\bibitem{sm-stadlmann}
+Julia Stadlmann, \emph{On primes in arithmetic progressions and bounded gaps
+  between many primes}, Advances in Mathematics \textbf{468} (2025), 110190,
+  \href{https://doi.org/10.1016/j.aim.2025.110190}{doi:10.1016/j.aim.2025.110190}.
+  \href{https://arxiv.org/html/2309.00425v3}{arXiv:2309.00425v3, Theorem 1 and
+  Section 2.1.2}.
+
+\end{thebibliography}

@@ -1,0 +1,382 @@
+\section{The largest value for moduli at least five}\label{sec:third-extremum}
+
+\begin{theorem}\label{thm:third-extremum}
+Assume Dirichlet GRH. For $q\ge7$ and every admissible $b$ one has
+\[
+             g_*(q,b)\le \frac{37q(\log q)^2}{20r(q,b)}.
+\]
+For $q\ge5$ the largest normalized value is $6/(\log6)^2$, attained
+only at $(q,b)=(6,0)$. In the full range $q\ge3$ the first five
+classes, in strictly decreasing order, are
+\[
+              (3,0),\quad(4,2),\quad(4,0),\quad(3,1),\quad(6,0).
+\]
+\end{theorem}
+
+The estimate uses the sign of a weight on pairs of prime summands.
+The weight is positive in the triangle where their sum is below the
+cutoff; the associated character energy has a closed expression in
+Poisson kernels and one Poisson derivative. This finite-conductor
+calculation distinguishes the leading classes whose normalized values
+lie below two.
+
+\begin{proof}
+First assume $q\ge Q=2^{56}$ and put
+\[
+ L=\log q,\quad \kappa=37/20,\quad x=\kappa qL^2/r,\quad
+ c=1/32,\quad d=1/2+c,\quad h=d+1,\quad z=7/3.
+\]
+Write $\phi=\varphi(q)$ and retain $U,m$ from
+Section~\ref{sec:effective-all}. The elementary bound
+\[
+ q/\phi=\prod_{p\mid q}(1+1/p)\prod_{p\mid q}(1-p^{-2})^{-1}
+ \le 2\sum_{a\mid\operatorname{rad}q}1/a\le2(1+L)
+\]
+follows from $\zeta(2)<2$ and the harmonic-series integral. Hence
+$r\le2(1+L)$, $\phi\ge\sqrt q$, $q\le x\le 4qL^2$, and
+$\log x\le5L/4$. Indeed $L\ge56\log2>38$,
+$2(1+L)\le e^{L/2}$ and $2(1+L)\le\kappa L^2$ on this range;
+$\log4+2\log38<38/4$ and $L/4-2\log L$ increases for $L>8$.
+The lower bound $r\ge1/2$ follows from Lemma~\ref{lem:eff-parameters}.
+
+For $j=0,1$ set $w_j(t)=t^{c+j}\log(1/t)$ on $0<t\le1$ and
+$w_j(t)=0$ for $t>1$. Their transforms are
+$W_j(s)=(s+c+j)^{-2}$ and their first moments form the vector
+$v=(v_0,v_1)^{\mathsf T}$ where $v_j=(1+c+j)^{-2}$. Let
+\[
+ M=\begin{pmatrix}1&-1\\-1&0\end{pmatrix},\qquad
+ V=\begin{pmatrix}1/z+z/4&-z/2\\-z/2&z\end{pmatrix}.
+\]
+Both $V+M$ and $V-M$ have determinant zero and positive trace, so they
+are positive semidefinite. The matrix $V$ is positive definite, with
+determinant one. Write $\|y\|_V=(y^*Vy)^{1/2}$. The kernel
+\[
+     w(t)^{\mathsf T}Mw(u)=w_0(t)w_0(u)(1-t-u)
+\]
+is nonpositive if $t+u\ge1$. Its mean is
+$m_0=v^{\mathsf T}Mv=v_0^2-2v_0v_1=2146435072/5010516225$.
+
+\smallskip\noindent\textit{Euler series near one.}
+Use $\mathbb E$ for the uniform average over all characters modulo $q$.
+For $\sigma=1+c$ define $B_\chi=\Re(L'/L)(\sigma,\chi)$ for the full
+modulus. Its series and orthogonality give $\mathbb EB_\chi\le0$ as in
+\eqref{eq:second-euler}. Further,
+\begin{equation}\label{eq:third-euler}
+    |B_\chi|<33,\qquad \mathbb EB_\chi^2<(8/5)^2 .
+\end{equation}
+The pointwise Euler majorant is $-\zeta'(1+c)/\zeta(1+c)$.
+The integrable function $f(t)=(\log t)t^{-1-c}$ decreases for $t\ge3$
+and has maximum less than $1/e$. Bound its values at 2 and 3 by this
+maximum and its tail by $\int_3^\infty f$ to get
+$-\zeta'(1+c)<1+c^{-2}$. The denominator exceeds $1/c$.
+For the second estimate, take the complex Euler sum prior to taking its
+real part. On $n<q$ the reduced residue classes are distinct, so its
+mean square by orthogonality is at most
+\[
+ \sum_{n\ge2}\frac{(\log n)^2}{n^2}<23/10.
+\]
+Indeed the summand decreases for $n\ge3$, the integral over $[1,\infty)$
+is 2, and the two initial terms sum to at most $2/e^2<3/10$.
+On any fixed reduced residue the absolute tail from $n\ge q$ is at most
+\[
+ q^{-1-c}\sum_{j\ge1}(L+1+\log j)j^{-1-c}
+             \le q^{-1-c}\{33(L+1)+1026\},
+\]
+because $jq\le n<(j+1)q$ in the $j$th block, and the same integral
+estimate for $f$ applies. Orthogonality bounds the root mean square of
+these tails by $q^{-1/2-c}\{33(L+1)+1026\}<1/1000$; the bound
+after replacing $q^{-c}$ by one decreases with $L\ge38$ and
+$56\log2<39$. Combining the two root mean squares proves
+\eqref{eq:third-euler}.
+
+\smallskip\noindent\textit{The two Poisson kernels.}
+For the nontrivial zeros $1/2+i\gamma$ of the primitive character
+inducing $\chi$, counted with multiplicity, put
+\[
+ H_b=\sum_\gamma (b^2+\gamma^2)^{-1},\qquad
+ J_b=\sum_\gamma (b^2+\gamma^2)^{-2}\quad(b>0).
+\]
+These quantities throughout this proof depend on $\chi$.
+We shall use
+\begin{align}
+  &\mathbb E H_d^2\le L^2/(4d^2),\quad \mathbb E H_d\le L/(2d),
+       \quad H_d\le(L/2+33)/d,\label{eq:third-Hd}\\
+  &H_h\le (L/2+3/5)/h,\qquad
+   J_h\le\{(L/2+3/5)/h+23/10\}/(2h^2).\label{eq:third-Hh}
+\end{align}
+At $1/2+d=1+c$, equation~\eqref{eq:eff-zeroweight} and the missing
+Euler factor bound~\eqref{eq:second-absorb} give
+\[
+     dH_d\le L/2-1/2+B_\chi+33\delta_\chi.
+\]
+For both parities the maximal gamma argument is $1+c/2$. The series
+$\psi(1+t)\le-\gamma_0+t\zeta(2)$ gives a negative value, and
+$\log\pi>1$. The pole contribution for the principal character is
+$1/(1+c)+1/c<33$. Also, for that character directly $dH_d<33$, since
+both the zeta Euler derivative and the combined archimedean terms are
+negative. This proves the pointwise estimate in \eqref{eq:third-Hd}.
+Put $D=L/2-1/2$. The displayed majorant is nonnegative, since $H_d$
+is. After squaring, the mean of $2DB_\chi$ is nonpositive. The extra
+principal contribution is at most
+\[
+ [66(D+33)+33^2]/\phi < 1/1000
+\]
+by $\phi\ge\sqrt q$ and $38<\log Q<39$. Hence
+$d^2\mathbb EH_d^2\le D^2+(8/5)^2+1/1000<D^2+3\le L^2/4$.
+Cauchy's inequality proves the remaining expectation in
+\eqref{eq:third-Hd}.
+
+At $1/2+h=2+c$ the gamma argument lies between one and two, so
+$\psi\le1-\gamma_0<1/2$. For the Euler derivative, the decreasing function
+$(\log t)t^{-2}$ gives $-\zeta'(2)\le(\log2)/4+\int_2^\infty
+(\log t)t^{-2}\,dt=1/2+3\log2/4$, and $\zeta(2)>5/4$. Their quotient gives
+$-\zeta'(2)/\zeta(2)<17/20$.
+Equation~\eqref{eq:eff-zeroweight} now proves the bound on $H_h$
+for $f>1$. If $f=1$, the zeta gamma term is negative at the even
+parity, as follows from the formula for $\psi(1+c/2)$ above. Then
+$hH_h<1/(2+c)+1/(1+c)<3/2$.
+For $S(b)=bH_b$, termwise differentiation (by locally uniform
+absolute convergence) gives $H_b-S'(b)=2b^2J_b$.
+In the differentiated Hadamard formula the gamma term has nonnegative
+derivative. The absolute Euler derivative at $2+c$ is majorized by
+$\sum_{n\ge2}(\log n)^2/n^2<23/10$. For the principal character
+there is also a cost at most $(2+c)^{-2}+(1+c)^{-2}<5/4$. The sharper
+principal estimate $H_h<3/(2h)$ absorbs this cost, since
+$3/(2h)+5/4<(L/2+3/5)/h$. This proves \eqref{eq:third-Hh}.
+
+\smallskip\noindent\textit{A quadratic bound for the zero vector.}
+Let $Z_\chi=\sum_\gamma x^{i\gamma}(W_0,W_1)^{\mathsf T}(1/2+i\gamma)$.
+With $R(t)=((d+it)/(h+it))^2$, the triangle inequality and Cauchy
+give
+\[
+ \begin{split}
+ \|Z_\chi\|_V^2
+ &\le\left(\sum_\gamma\frac{\sqrt{1/z+z|R(\gamma)-1/2|^2}}
+                            {d^2+\gamma^2}\right)^2\\
+ &\le H_d\sum_\gamma\frac{1/z+z|R(\gamma)-1/2|^2}{d^2+\gamma^2}.
+ \end{split}
+\]
+For $s=t^2$ direct multiplication gives
+\[
+ |R(t)-1/2|^2=1/4-\frac{(2d-1)s+d^2(2d+1)}{(s+h^2)^2}.
+\]
+Define $A=2d^2/(2d+1)^2$ and $B=A(2d+1)-(2d-1)$. At our parameters
+$0<A<1/4$ and $B>0$. The partial fractions are
+\[
+ \frac{|R(t)-1/2|^2}{s+d^2}
+ =\frac{1/4-A}{s+d^2}+\frac A{s+h^2}+\frac B{(s+h^2)^2}.
+\]
+To check, multiply by $(s+d^2)(s+h^2)^2$ and use $h^2-d^2=2d+1$.
+All coefficients in the upper bound for $\|Z_\chi\|_V^2$ are positive.
+Put $\alpha=1/z+z(1/4-A)$, $\beta=z(A+B/(2h^2))$ and
+$\eta=(23/10)zB/(2h^2)$. Equations \eqref{eq:third-Hd}--\eqref{eq:third-Hh}
+yield
+\[
+ \frac{\mathbb E\|Z_\chi\|_V^2}{L^2}
+ \le\frac{\alpha}{4d^2}+\frac{\beta(1/2+3/(5\cdot38))}{2dh}
+                           +\frac{\eta}{2d\cdot38}
+ =\frac{274918528}{361947663}< (7/8)^2.
+\]
+Also put $\ell=Mv=(v_0-v_1,-v_0)^{\mathsf T}$. The triangle bound
+for the scalar zero vector is
+$|\ell^{\mathsf T}Z_\chi|\le(v_0-v_1)H_d+v_0H_h$.
+
+\smallskip\noindent\textit{From the explicit formula to the odd primes.}
+For $j=0,1$ the explicit formula used in Section~\ref{sec:second-extremum}
+has the double-pole residue
+$x^{-c-j}(D_*'(-c-j)+D_*(-c-j)\log x)$. At every nonpositive integer
+$k$, $|W_j(k)|\le1024$, hence the total absolute trivial-zero contribution
+is at most $2048$. At $s=-1/32,-33/32$ the gamma arguments in the
+functional equation are among
+\[
+   -1/64,31/64,-33/64,33/64,65/64,97/64.
+\]
+Shift each negative argument up by one using the gamma recurrences.
+For the resulting positive arguments use
+$|\psi(u)|\le1+1/u$ when $0<u<1$, $|\psi(u)|\le1$ on $[1,2]$,
+and $\psi'(u)\le u^{-2}+\zeta(2)$. This bounds the absolute digamma
+and trigamma values by 67 and 4200, respectively. At both reflected points the Euler
+derivative itself has absolute value below 33. Its derivative is at
+most
+\[
+ \sum_{n\ge2}\frac{(\log n)^2}{n^{1+c}}
+ \le\int_1^\infty(\log t+\log2)^2 t^{-1-c}\,dt
+ =2c^{-3}+2(\log2)c^{-2}+(\log2)^2c^{-1}<67000.
+\]
+As before, integrate over $n-1\le t\le n$. The functional equation
+therefore gives $|D_*(-c-j)|\le L+110$ and $|D_*'(-c-j)|<80000$.
+The maximum of $w_0$ is $1/(ce)<12$, where $e$ here denotes the base
+of natural logarithms; $0\le w_1\le w_0$.
+Inducing to modulus $q$ contributes at most $12\omega(q)\log x<24L^2$.
+The vector of weighted $\Lambda$-sums minus its principal mean is
+therefore $-\sqrt{x}Z_\chi$ plus an error whose two coordinates are
+bounded in absolute value by
+\[
+ 24L^2+2048+80000+(L+110)(5/4)L
+ <\frac{\sqrt{x}L}{50000}.
+\]
+Indeed after division by $\sqrt{x}L$ this is at most
+$(26L+82900/L+138)e^{-L/2}$; evaluate the decreasing summands at
+$L=\log Q\in(38,39)$. The $V$-norm of the error is at most the sum
+of its coordinate bounds times $\sqrt{1/z+z/4}+\sqrt z<27/10$.
+Consequently its contribution to the normalized root mean square is
+below $1/10000$. Write $T_\chi=\sum_n\Lambda(n)\chi(n)w(n/x)-\delta_\chi xv$ for the
+full two-coordinate error. Its scalar projection satisfies
+\[
+ \frac{1}{\sqrt{x}L}|\ell^{\mathsf T}T_\chi|
+ \le (v_0-v_1)\frac{1/2+33/38}{d}
+     + v_0\frac{1/2+3/(5\cdot38)}h+\frac2{50000}<11/5.
+\]
+
+Removing 2 and the proper prime powers has a smaller root mean square
+than its pointwise absolute bound. For real $y\ge2$ take $k$ with
+$2^{k-1}<y\le2^k$. The products of the primes
+in $(2^{i-1},2^i]$ divide $\binom{2^i}{2^{i-1}}\le2^{2^i}$.
+Summing the logarithms gives $\vartheta(y)<2^{k+1}\log2<3y$.
+For the excluded integers $n$ we consequently have
+\[
+ \sum_{n\ {\rm excluded},\ n\le x}\Lambda(n)
+ \le \log2+3\sqrt x+3(\log x/\log2)x^{1/3}<5\sqrt x.
+\]
+Here $(\log x/\log2)x^{-1/6}\le56\,2^{-56/6}<1/8$ since $x\ge Q$.
+For each such $n$, $\Lambda(n)\le(\log x)/2$. There are at most
+$1+x/q$ integers in a single class up to $x$, and
+$\|w(t)\|_V\le12\sqrt{1/z+z/4}<13$ since $0\le t\le1$.
+By Cauchy in each residue and then Parseval, the root mean square of
+the deleted character sums is at most
+\[
+ 13\{(1+x/q)3\sqrt{x}\log x\}^{1/2}.
+\]
+In units of $\sqrt{x}L$ it is at most
+$13\sqrt{15}\,q^{-1/4}<1/300$, using
+$1+x/q\le2x/q$, $\sqrt{x}\le2\sqrt q L$ and $\log x\le5L/4$.
+
+For units $a\bmod q$ let $A_a$ be the vector of weighted odd-prime sums
+in the class, and let $E_a=A_a-xv/\phi$. The preceding bounds, combined
+by the triangle inequality in root mean square, prove
+\begin{equation}\label{eq:third-vector}
+    \sum_a^*\|E_a\|_V^2< xL^2(7/8+1/10000+1/300)^2.
+\end{equation}
+For compatible classes the scalar inclusion--exclusion in
+Section~\ref{sec:effective-all} gives
+\[
+ \left|\sum_{a\in U}\ell^{\mathsf T}E_a\right|
+ \le (11/5)2^{\omega(q)}\sqrt{x}L+45\sqrt{x}.
+\]
+Indeed the first contribution comes from the full $\Lambda$ vector. In
+the remaining terms, $|\ell^{\mathsf T}w(t)|\le12\max(v_0-v_1,v_1)<9$,
+so the removed mass costs at most $9\cdot5\sqrt x$ globally.
+Multiplying by $2x/\phi$ and dividing by $xL^2$ gives at most
+\[
+ 2\sqrt{\kappa/r}\,
+ \frac{(11/5)2^{\omega(q)}q/\phi+(45/L)q/\phi}{\sqrt q}
+ <4\left(\frac{(11/5)27}{2^{14}}+
+         \frac{90(1+38)}{38\,2^{28}}\right)<3/200.
+\]
+We used Lemma~\ref{lem:eff-parameters}, the elementary totient bound
+above, and $\sqrt{\kappa/r}<2$.
+
+\smallskip\noindent\textit{Completion of the analytic case.}
+Consider $P=\sum_{a\in U}A_a^{\mathsf T}M A_{b-a}$. Its constant term,
+in units of $xL^2$, is $x m m_0/(\phi^2L^2)=\kappa m_0$.
+Its two linear terms sum to the expression just bounded. As $V\pm M$
+are positive semidefinite, the operator $V^{-1/2}MV^{-1/2}$ has
+operator norm at most one. The absolute quadratic term is therefore at
+most $\sum_{a\in U}\|E_a\|_V\|E_{b-a}\|_V\le\sum_a^*\|E_a\|_V^2$.
+If no suitable pair with distinct primes has sum below $x$, the positive
+contributions to $P$ have the form $p+p$ with $2p\equiv b\pmod q$.
+This congruence has at most two classes, each with at most $1+x/q$
+integers up to $x$. Their total contribution in units of $xL^2$ is at
+most $2(1+x/q)144(5L/4)^2/(xL^2)\le900/q<1/10000$.
+Equation~\eqref{eq:third-vector} now contradicts
+\[
+ \kappa m_0-
+ \left[(7/8+1/10000+1/300)^2+3/200+1/10000\right]
+ =\frac{115622755732751}{20042064900000000}>0.
+\]
+This proves the assertion for $q\ge2^{56}$.
+
+For $1024\le q<2^{56}$ use the elementary CRT construction of
+Section~\ref{sec:effective-all}, in the following ranges.
+\[
+\begin{array}{c|c|c|c}
+ q\text{ range} & n\le & r< & \log q> \\ \hline
+ [1024,10^4)&13(q+2)&5&20/3\\
+ {}[10^4,10^6)&19(q+2)&6&9\\
+ {}[10^6,10^{12})&37(q+2)&8&27/2\\
+ {}[10^{12},2^{56})&47(q+2)&8&27
+\end{array}
+\]
+In each row the primorial ending at the displayed prime $p$ exceeds
+the right endpoint of the modulus range; the product of $p'/(p'-1)$
+over smaller primes $p'$ is less than the displayed upper bound for
+$r$. The elementary inequality $1+2/q\le1+2/q_{\min}$ gives
+$(n/q)r/(\log q)^2<37/20$ in each row. The four rational comparisons
+and $47(Q+2)<4\cdot10^{18}$ are verified in the appendix certificate.
+The composite half of $n$ and the published finite theorem
+\cite{OHPbounded} provide distinct odd summands.
+
+For $7\le q<1024$ the certificate enumerates all 392945 admissible
+classes. Every even integer from 8 through 2056 is checked as a sum
+of distinct odd primes. The largest upper bound obtained after replacing
+$\log q$ by its rational lower bound from Section~\ref{sec:second-extremum}
+is $289/324$, attained at $q=9,b=6$ with least sum 24. In the residual
+moduli $3,4,5,6$ the five pairs named in the statement have normalized
+values, in order,
+\[
+ \frac6{(\log3)^2},\quad\frac5{(\log4)^2},\quad
+ \frac4{(\log4)^2},\quad\frac{5}{2(\log3)^2},\quad
+ \frac6{(\log6)^2}.
+\]
+The rational logarithm enclosures in the appendix certify strict order,
+place the fifth value above $37/20$, and place every other class
+of these four moduli below $37/20$. This completes the proof.
+\end{proof}
+
+\begin{corollary}\label{cor:third-many}
+For $q\ge2^{56}$, under Dirichlet GRH, put $x=(37/20)q(\log q)^2/r$.
+There are more than $x/81000$ unordered pairs of distinct odd primes
+whose sum is below $x$ and belongs to the given class. More than
+$x/135000$ such pairs have both primes above $2^{-32}x$.
+At least one integer $n<x$ in that class has more than $q/140000$
+representations by these latter unordered pairs.
+\end{corollary}
+\begin{proof}
+The final positive margin in the proof of
+Theorem~\ref{thm:third-extremum} exceeds $1/180$. Hence the part of the
+signed mass coming from distinct pairs with sum below $x$ exceeds
+$xL^2/180$. Each ordered pair contributes at most
+$12^2(5L/4)^2=225L^2$, and every unordered pair is counted twice.
+
+For the lower cutoff put $\lambda=2^{-28}$ and $y=\lambda x\ge2^{28}$.
+For $t\le2^{-32}$ one has $\log(\lambda/t)\ge4\log2$ and therefore
+\[
+ w_0(t)=\lambda^c\left(1+\frac{\log(1/\lambda)}{\log(\lambda/t)}\right)
+                  w_0(t/\lambda)\le (24/5)w_0(t/\lambda),
+\]
+since $8\lambda^c=8\cdot2^{-7/8}<24/5$. In each compatible residue
+the small prime sum is at most $24/5$ times the full nonnegative
+$\Lambda$-sum with $w_0(n/y)$. The character RMS of the error of
+this latter sum is at most $\sqrt{y}L/(2d)+\sqrt{x}L/50000$.
+In fact the bound on $\mathbb EH_d^2$ is independent of the cutoff;
+the explicit-formula remainder at $y$ is bounded as in the proof above,
+using $2\le y\le x$, $y^{-c}\le1$ and $\log y\le\log x$.
+After restoring the principal mean in the restricted residue space,
+its Euclidean norm costs $yv_0\sqrt m/\phi=\lambda v_0\sqrt\kappa\sqrt{x}L
+<2\lambda\sqrt{x}L$. At the full cutoff the first coordinate of any vector
+$a$ is bounded by $\sqrt z\|a\|_V$ and the principal mean has size
+$v_0\sqrt\kappa\sqrt{x}L$. Equation~\eqref{eq:third-vector} therefore
+bounds the Euclidean norm of the scalar odd-prime sums on the compatible
+residues by $3\sqrt{x}L$. On positive pairs the kernel is bounded by
+$w_0(t)w_0(u)$. Cauchy in the compatible residues thus bounds the mass
+of pairs with either summand at most $2^{-32}x$, in units of $xL^2$, by
+\[
+ 2\cdot3\cdot(24/5)\{2^{-14}/(2d)+1/50000+2^{-27}\}.
+\]
+Subtracting this from the exact positive margin leaves more than
+$1/300$. Division by $2\cdot225L^2$ gives the asserted count. Finally
+$x/q\ge (37/20)L^2/(2(1+L))>34$ at $L\ge38$. There are fewer than
+$(35/34)x/q$ possible integers in the class below $x$. One integer
+therefore receives more than $34q/(35\cdot135000)>q/140000$ of the
+balanced unordered pairs.
+\end{proof}

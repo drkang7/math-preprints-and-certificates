@@ -1,0 +1,24 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{reduction}
+{nisbenz}, \emph{An exact integer {M}\"obius--von {M}angoldt divisor-cutoff
+  reduction of {G}oldbach's conjecture}, 2026, Left to Solve, reduction 2,
+  hypothesis 3, merged November 28,
+  \href{https://github.com/lefttosolve2/open-math-agents/pull/12835}{pull
+  request 12835}.
+
+\bibitem{oshp}
+Tom\'as Oliveira~e Silva, Siegfried Herzog, and Silvio Pardi, \emph{Empirical
+  verification of the even {G}oldbach conjecture and computation of prime gaps
+  up to {$4\cdot10^{18}$}}, Mathematics of Computation \textbf{83} (2014),
+  no.~288, 2033--2060,
+  \href{https://doi.org/10.1090/S0025-5718-2013-02787-1}{doi:10.1090/S0025-5718-2013-02787-1}.
+
+\end{thebibliography}

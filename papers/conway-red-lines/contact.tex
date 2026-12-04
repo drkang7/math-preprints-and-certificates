@@ -1,0 +1,53 @@
+\section{Every line on four grids meets or contacts every red line}
+Say that two lines are silent when they have no common point and no
+edge joins them.
+\begin{lemma}\label{lem:no-silent-four}
+A red line \(W\) cannot be silent to a line \(T\) contained in at
+least four grids.
+\end{lemma}
+\begin{proof}
+Choose four distinct grids on \(T\). In any one of them, \(X\), each
+point on either parallel line other than \(T\) has a neighbor on \(T\).
+Thus \(W\) is disjoint from \(X\). Each of its three points has a
+unique neighbor in \(X\), and those neighbors are distinct: a point
+of \(X\) adjacent to two points of \(W\) would give their edge a
+second triangle tip. None of the three neighbors lies on \(T\).
+Two of them therefore lie on the same one \(B_X\) of the other two
+parallel lines in \(X\). The two-contact prism property at the red
+line \(W\) shows that \(B_X\) is perfectly matched to \(W\).
+It is also perfectly matched to \(T\) inside \(X\).
+
+Distinct grids on \(T\) give distinct prism components of the graph
+on its exterior neighbors. Their four chosen faces are therefore
+pairwise disjoint. Lemma~\ref{lem:four} forbids four such intermediates.
+\end{proof}
+
+\begin{theorem}\label{th:complete-red}
+Every connected component of the contact graph on the red
+lines is a single vertex, an edge, or a triangle.
+\end{theorem}
+\begin{proof}
+Fix a red line \(T\). Every perfectly matched red neighbor is a
+triangle face of one of the six components of the graph on \(N(T)\).
+Faces from different prisms are disjoint and silent, which
+Lemma~\ref{lem:no-silent-four} forbids for two red lines. Hence if
+\(T\) has any strong neighbors, they all lie in one prism. There
+are only two triangle faces there, and they are perfectly matched
+to one another. Every vertex in the contact graph therefore has
+degree at most two, and the neighbors of every degree-two vertex
+are adjacent. A connected component containing such a vertex is
+a triangle because all three of its vertices already have degree
+two. Each remaining component is an edge or a single vertex.
+\end{proof}
+
+\begin{corollary}
+Suppose a red line \(T\) has a perfectly matched red neighbor \(U\).
+For each of the five other grids on \(T\), each of its two lines
+parallel to \(T\) belongs to at most three grids.
+\end{corollary}
+\begin{proof}
+Those ten lines lie in components of the graph on \(N(T)\) different
+from the prism containing \(U\). They are silent to \(U\), so apply
+Lemma~\ref{lem:no-silent-four}.
+\end{proof}
+

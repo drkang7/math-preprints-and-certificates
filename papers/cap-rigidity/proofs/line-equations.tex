@@ -1,0 +1,89 @@
+\subsection{Line equations on signed supports}
+Let \(\mathcal H\) be a hypergraph on \([d]\) whose edges are
+three-element sets. An isolated vertex counts as a connected component.
+Let \(Z_{\mathcal H}\subseteq\F^d\) consist of the \(2d\) signed
+coordinate vectors \(\pm e_i\), together with all signed vectors
+having support exactly \(T\) for any \(T\in\mathcal H\). For a vector
+space \(V\) over \(\F\), consider functions \(f:Z_{\mathcal H}\to V\)
+satisfying
+\begin{equation}\label{eq:lines}
+ f(x)+f(y)+f(z)=0\quad\text{whenever }x,y,z\text{ are distinct
+ and }x+y+z=0.
+\end{equation}
+\begin{proposition}\label{prop:line-rank}
+The functions satisfying \eqref{eq:lines} are exactly the restrictions
+of one affine map on the coordinate subspace of each connected component
+of \(\mathcal H\), with the affine maps chosen independently.
+For \(V=\F\) the solution space has dimension \(d+c\), where \(c\)
+is the number of components. The incidence matrix of the lines contained
+in \(Z_{\mathcal H}\) consequently has rank \(d+8|\mathcal H|-c\)
+over \(\F\).
+\end{proposition}
+\begin{proof}
+Fix an edge \(\{i,j,k\}\). Its eight signed vectors form two sets of
+four according to the product of their three nonzero entries. Within
+each set of four, any two distinct vectors agree in one coordinate
+and are opposite in the other two. If they agree in coordinate \(i\)
+with value \(a\in\{\pm1\}\), then the third point on their line is
+\(ae_i\). Pairing the four points first by the sign of coordinate
+\(i\), then by the sign of coordinate \(j\), and then by that of
+\(k\), shows that the sum of their \(f\)-values equals each of
+\[
+ -f(e_i)-f(-e_i),\qquad
+ -f(e_j)-f(-e_j),\qquad
+ -f(e_k)-f(-e_k).
+\]
+It follows along intersecting edges that
+\((f(e_i)+f(-e_i))/2\) has a common value \(b_C\) throughout a
+component \(C\). For an isolated vertex, define \(b_C\) by the
+same formula. On the coordinate subspace indexed by \(C\) set
+\[
+ L_C\!\left(\sum_{i\in C}t_i e_i\right)
+       =b_C+\sum_{i\in C}t_i\bigl(f(e_i)-b_C\bigr).
+\]
+This affine map agrees with \(f\) at both signs of every coordinate
+vector in \(C\). Since \(3b_C=0\), it satisfies the line equations.
+Subtract \(L_C\) from \(f\) on this component. For two distinct
+points of one of the four-point sign classes above, the sum of the
+two residual values is zero, because the third point is a coordinate
+vector. Pick three points from this class. If one residual value is
+\(w\), the other two are both \(-w\),
+so \(2w=0\). In characteristic three this gives \(w=0\).
+This holds for every point of both sign classes, which proves \(f=L_C\)
+on the component using just the twelve pair equations from each edge.
+
+A zero-sum triple cannot meet more than one component. If it did,
+one component would supply exactly one of its three nonzero vectors,
+whose projection onto that coordinate subspace could not sum to zero.
+Thus the affine maps can be chosen independently. Their values at
+\(\pm e_i\) determine the constant and all linear coefficients in each
+component. The scalar dimension is \(\sum_C(1+|C|)=d+c\).
+The matrix has \(2d+8|\mathcal H|\) columns, so rank--nullity gives
+the stated rank.
+\end{proof}
+
+\begin{proposition}\label{prop:odd}
+For \(d\ge3\), let \(Z\subseteq\F^d\) contain precisely the vectors of
+odd support size. Every \(f:Z\to V\) satisfying \eqref{eq:lines} is
+the restriction of a unique affine map on \(\F^d\). The rank of its
+line incidence matrix over \(\F\) is
+\[
+ \frac{3^d-(-1)^d}{2}-d-1 .
+\]
+\end{proposition}
+\begin{proof}
+Take all three-element subsets as the edges of \(\mathcal H\). This
+hypergraph is connected, so Proposition~\ref{prop:line-rank}
+determines an affine map agreeing with \(f\) on support sizes one
+and three. Let \(x\) have odd support size \(k\ge5\). Pick three
+distinct support coordinates \(i,j,h\). Choose \(u,v\) supported,
+respectively, on \(\{i,j,h\}\) and
+\(\operatorname{supp}(x)\setminus\{i,j\}\). Give both vectors entry
+\(x_h\) at \(h\), and give each remaining occupied coordinate the
+negative of the corresponding entry of \(x\). Then \(u+v+x=0\),
+the three vectors are distinct, and \(u,v\) have support sizes three
+and \(k-2\). Induction gives the claimed agreement at \(x\).
+Uniqueness follows from the signed coordinate vectors. Finally \(Z\)
+has \(\sum_{k\text{ odd}}\binom dk2^k=(3^d-(-1)^d)/2\) elements.
+The kernel consists of \(d+1\) affine coefficients, giving the rank.
+\end{proof}

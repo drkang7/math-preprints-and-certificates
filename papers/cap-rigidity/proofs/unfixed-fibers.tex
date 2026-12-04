@@ -1,0 +1,216 @@
+\section{The 1104-cap without a prescribed outer layer}\label{sec:unfixed}
+
+In this section the address is \(z\in\F^4\) and the fiber coordinate is
+\(x=(t,v)\in\F^5\). At every signed unit address, Holden's cap has the
+same 40-point fiber \(P\). At every address in \(Z_j\), in the notation
+of Section~\ref{sec:split-units}, it has the same fiber \(T_j\). Their
+sizes in order are \(25,25,24,24\). We use their point sets as given in
+Holden's coordinates~\cite{coordinates}.
+
+Write \(x=(t,u,w)\in\F\times\F^2\times\F^2\). Let \(E\) be the four
+signed unit vectors in \(\F^2\) and \(D\) the four vectors with both
+coordinates nonzero. In the slices \(t=0,1,-1\) the point sets of \(P\)
+are respectively
+\[
+ (E\times\{0\})\cup(\{0\}\times E),\qquad D\times E,\qquad E\times D.
+\]
+Both planar factors are caps. In \(E\) an opposite pair has third
+point zero, and points on different axes have a nonaxial third point.
+In \(D\) a zero sum of three signs in either coordinate requires all
+three signs to be equal.
+
+\begin{proposition}\label{prop:near-center}
+If an affine automorphism \(g\) of \(\F^5\) satisfies \(|P\cap gP|\ge36\),
+then \(gP=P\). The stabilizer of \(P\) has order 128. It is generated
+by independent signed coordinate permutations in \(u,w\) and by
+\((t,u,w)\mapsto(-t,w,u)\).
+\end{proposition}
+
+\begin{proof}
+For a vector \(d\) put \(N(d)=|\{p\in P:p+d\in P\}|\). When \(d\ne0\)
+these pairs use disjoint endpoints, since a line parallel to \(d\)
+has at most two points of \(P\). In a two-point line section, exactly
+one of the two ordered differences is \(d\). Removing four points
+lowers each such count by at most four. Applying this observation
+to \(P\cap gP\) in both caps shows that the counts of \(P\) and of
+\(gP\) differ by at most four in each nonzero direction.
+
+The row records the type of \(d_u\) and the column that of \(d_w\).
+Both use the order \(0,E,D\). For \(d_t=0\) and \(d_t\ne0\) the counts
+\(N(d)\) are respectively
+\[
+ \begin{pmatrix}40&13&14\\13&6&5\\14&5&4\end{pmatrix},\qquad
+ \begin{pmatrix}0&0&4\\0&8&7\\4&7&8\end{pmatrix}.
+\]
+One obtains each entry by summing the indicator of \(p+d\in P\) over
+the three displayed slices of \(P\). Signed coordinate permutations
+inside either plane preserve each type of \(d\), and \(N(-d)=N(d)\).
+The verifier also checks all 243 vectors directly. The directions
+with count at least 13 are precisely the projective points on the
+two lines corresponding to the \(u\)- and \(w\)-planes. Every other
+nonzero direction has count at most eight. The linear part of \(g\)
+therefore preserves this union. A line through one point of each
+projective line has two further points with both components nonzero.
+The union consequently contains only the two original full lines. Thus \(g\)
+preserves or interchanges the two planes. Compose with
+\((t,u,w)\mapsto(-t,w,u)\), which preserves \(P\), to assume it
+preserves them individually. Then \(t\) is sent to \(\epsilon t+b\),
+with \(\epsilon\in\{1,-1\}\). If \(b\ne0\), the three slices have
+total overlap at most \(8+8+16=32\), since the unique eight-point
+slice is moved. Hence \(b=0\).
+
+On \(t=0\) the transformation has the form
+\((u,w)\mapsto(Uu+p,Ww+q)\), with \(U,W\) invertible. If \(p,q\)
+are both nonzero, at most one point from each of the two four-point
+parts can land on the other coordinate plane, and none can land on
+its original plane. If exactly one shift is nonzero, say \(p\), only
+the translated \(U E\) can meet the small slice. An overlap of four
+would give \(U E+p=E\). A nonempty cap cannot have two centers of
+symmetry. Composing the two reflections would preserve it by a
+nonzero translation and hence include an entire affine line.
+Thus \(p=0\) in that equality. Interchanging the two planes gives
+the argument when \(q\ne0\). The small slice must have overlap at
+least four, so \(p=q=0\).
+
+On the two thick slices the remaining translations in the planar
+coordinates are \(\pm p_1,\pm q_1\). Each overlap is the product of
+two integers at most four. A thick slice which is not mapped onto
+its target has overlap at most twelve. Both overlaps cannot be at
+most twelve, since \(8+12+12<36\). The equality of the factors at a
+full slice gives \(p_1=q_1=0\) by uniqueness of their centers. If
+\(\epsilon=-1\), the two linear maps must each interchange \(D\) and
+\(E\), since these sets partition the nonzero vectors in each plane.
+The small slice would have zero overlap. Hence \(\epsilon=1\), and
+both \(U\) and \(W\) preserve \(E\). Such a map permutes the two
+coordinate axes with independent signs, giving eight possibilities
+on either plane. Every one of these maps, and the initial plane
+interchange, preserves \(P\). Their total number is \(2\cdot8^2=128\).
+\end{proof}
+
+\begin{theorem}\label{thm:unfixed}
+Let \(S'\subseteq\F^4\times\F^5\) be a cap supported at the eight
+signed units and the four sets \(Z_i\). For each \(i\), choose a
+template \(T\in\{T_1,T_2,T_3,T_4\}\), a subset \(A_i\subseteq T\),
+and \(L_i\in\mathrm{GL}(5,3)\). At each \(z\in Z_i\) take the fiber
+to be \(L_iA_i+b_z\), with \(b_z\in\F^5\) chosen independently for
+each of the 32 regular addresses. The eight unit fibers are arbitrary.
+Then \(|S'|\le1104\). Every cap attaining equality is affinely
+equivalent to Holden's cap.
+\end{theorem}
+
+\begin{proof}
+Write \(U_y\) for a unit fiber and \(H(B)=\F^5\setminus(-B-B)\).
+For each signed unit \(y=\pm e_i\) and \(j\ne i\), there are
+distinct \(z,w\in Z_j\) with \(z+w+y=0\), as shown in
+Section~\ref{sec:split-units}. In particular
+\[
+                  U_y\subseteq L_jH(A_j)-b_z-b_w.          \tag{3}
+\]
+The two regular addresses can carry the same internal template point
+in this constraint. For three distinct regular indices \(i,j,k\)
+there is an address line meeting all three supports. If their
+untranslated shapes have full triple sum, every choice of their
+translations puts a zero-sum triple in the cap. We use these two
+consequences of the address lines.
+
+For either 25-point template one has \(H(T_j)=P\).
+For either 24-point template, and for each of the fifty sets obtained
+by deleting one point from a 25-point template, \(P\) is the unique
+largest cap in \(H(A)\). Compute \(-A-A\) by all pairs with
+repetitions. Across the 52 sets in the last statement, \(|H(A)|\) is
+48 in 34 cases, 49 in two, and 50 in sixteen. Each contains \(P\).
+Given a nonempty \(J\subseteq H(A)\setminus P\), discard it if it
+contains a line. Every old point that completes a line with two
+points of \(J\) must be deleted. Let \(D_J\) be the set of these
+compulsory deletions. For each \(x\in J\) form the pairs of old
+points summing to \(-x\) and discard those already met by \(D_J\).
+To retain at least forty points one must cover the remaining pairs
+by at most \(|J|-|D_J|\) further old points. For an uncovered pair
+the checker branches on its two endpoints, reducing the budget by
+one. A negative budget fails, and disjoint pairs give a lower bound
+at every stage. All 26060 nonempty choices of \(J\) surviving the
+line test fail the cover test. The checker also verifies that the
+128 maps of Proposition~\ref{prop:near-center} permute \(T_1,T_2\)
+among themselves and \(T_3,T_4\) among themselves.
+
+Set \(d_j=25-|A_j|\) and \(d=\sum_j d_j\). The regular contribution
+is \(8(100-d)\). Each unit fiber is a five-dimensional cap of size
+at most 45~\cite{edel-five}. If \(d\ge8\) the total is at most
+\(8\cdot92+8\cdot45=1096\). If \(4\le d\le7\), some regular
+set has size at least 24. Its translated hole in (3) bounds six
+unit fibers by 40, giving at most \(8\cdot96+6\cdot40+2\cdot45=1098\).
+If \(d=3\), two regular sets have size at least 24, so every unit
+fiber is bounded by 40 and the total is at most \(8\cdot97+8\cdot40=1096\).
+
+Suppose now that \(|S'|\ge1104\). Then \(d\le2\), and at least
+two regular sets are full 25-point templates. Each unit fiber lies in
+a translate of the 40-cap arising from at least one of them. Its
+deficit \(40-|U_y|\) is nonnegative, and the sum of these eight
+deficits is at most \(16-8d\).
+Take any two full 25-point templates at indices \(i,j\). There are
+four unit addresses \(y\) whose index is different from both.
+At least one has \(|U_y|\ge36\), since four deficits of five would
+sum to twenty. By (3), translates of \(L_iP\) and \(L_jP\) overlap in
+at least 36 points. Proposition~\ref{prop:near-center} makes those
+translates equal. Moreover, the stabilizer in that proposition fixes
+the origin. Thus if \(L_iP+c=L_jP+c'\), the transformation
+\(x\mapsto L_i^{-1}L_jx+L_i^{-1}(c'-c)\) has zero translation part.
+In particular \(L_iP=L_jP\).
+
+Apply one linear change in the five internal coordinates to make this
+common linear image \(P\). The full-size shapes \(L_iA_i\) now belong
+to \(\{T_1,T_2\}\). We record the two finite sum tests needed below.
+For all twenty unordered triples of the four full templates, allowing
+repetitions, one has
+\[
+ T_a+T_b+T_c=
+ \begin{cases}
+   \F^5\setminus\{0\},&a,b,c\ \text{pairwise distinct},\\
+   \F^5,&\text{otherwise}.
+ \end{cases}                                                   \tag{4}
+\]
+One also has \(T_1+T_2+(T_j\setminus\{p\})=\F^5\) for \(j=1,2\)
+and every \(p\in T_j\). Finally,
+\(\max_b |T_j\cap(P+b)|=8\) for each of the four templates.
+The checker enumerates every pair sum, adds every vector of the
+third set, and compares the result with all 243 five-vectors.
+It evaluates the translated intersections for all 243 shifts.
+
+Three full 25-point shapes would repeat a template and give a full
+sum by (4), which rules them out regardless of the translations.
+Consequently \(d=2\), the regular sizes are \(25,25,24,24\), and
+all eight unit fibers have size 40. Write them \(U_y=P+c_y\) using
+(3). At each remaining regular index \(j\), its defining template
+subset of size 24 is \(T_3,T_4\) or a deletion from \(T_1,T_2\).
+Its hole has unique maximum cap \(P\). For any unit index different
+from \(j\), equality in (3) at the level of cap sizes forces a
+translate of \(L_jP\) to equal \(P+c_y\). The same stabilizer
+argument gives \(L_jP=P\). After applying \(L_j\), its 24-point
+shape is therefore still one of these full templates or deletions.
+
+If the two 25-point shapes were both \(T\), any third shape of size
+24 would lie in some translate of \(H(T)=P\). Each potential shape
+is a subset of one of the four templates, each of which meets every
+translate of \(P\) in at most eight points. Hence both 25-point
+templates occur. The fifty deletion sum tests now exclude a deleted
+25-point template at either remaining index. The two 24-point shapes
+cannot coincide by (4). Thus all four full shapes occur once.
+
+For \(z\) a regular address set \(f(z)=b_z\); for a signed unit
+set \(f(y)=c_y\). The latter translation is unique, since the
+40-cap admits no nonzero translation. If a line has three distinct
+regular addresses, their missing indices are distinct and (4) forces
+the three values of \(f\) to sum to zero. A line through a unit and
+two regular addresses uses one regular shape \(T\) twice. In (3)
+the translated \(P\) is a maximum cap in the translated \(H(T)\).
+The uniqueness of that cap gives \(P+c_y=P-b_z-b_w\), hence
+\(c_y+b_z+b_w=0\). Section~\ref{sec:split-units} lists all the
+address-line types. Proposition~\ref{prop:odd}, applied to each of
+the five coordinates of \(f\), now gives \(f(z)=Mz+b\) on all
+forty addresses for one linear map \(M:\F^4\to\F^5\) and one \(b\).
+The affine change \((z,x)\mapsto(z,x-Mz-b)\) removes all the
+translations. A permutation of the four address coordinates restores
+the original order of the templates and therefore recovers Holden's
+cap. Conversely, Holden's cap gives equality with every shift zero.
+\end{proof}
+

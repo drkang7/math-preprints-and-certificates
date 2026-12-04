@@ -1,0 +1,20 @@
+\begin{corollary}[Explicit zero-line hypothesis]\label{cor:rh}
+Assume the Riemann hypothesis for the ordinary Riemann zeta
+function, so that \(\Theta=1/2\). Then
+\[
+ \limsup_{\substack{n\to\infty\\2\mid n}}
+ \frac{\log(1+D(n)\Delta_n(D(n)))}{\log\log D(n)}=2.
+\]
+The same value holds when \(n=2^k p\) and \(p\) is an odd prime.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:exponent} on each of its two domains and
+substitute \(1/(1-1/2)=2\).
+\end{proof}
+
+Alp\"oge's external Lean development and the independent checks of
+its zero-line theorem are documented in \cite{alpoge,rubinstein}.
+Corollary~\ref{cor:rh} uses RH as an explicit mathematical
+hypothesis. The source of the corollary is the displayed
+substitution in the general theorem.
+

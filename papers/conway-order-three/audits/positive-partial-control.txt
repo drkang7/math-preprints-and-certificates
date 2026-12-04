@@ -1,0 +1,11 @@
+Positive cutoff-4 instance 24 54 explicit rows 4 Gram submatrices 27
+R 23 1 2 0 0 2 0 0 0 0 0 1 0 0 0 0 0 0 1 0 0 0 1 0 0 0 1 0
+
+R 24 0 0 0 1 0 0 0 2 0 2 0 0 0 0 0 0 0 0 0 1 1 1 0 0 0 0 0
+
+R 25 0 0 1 0 0 2 0 0 0 0 0 1 0 1 0 0 2 0 0 0 0 0 0 1 0 0 0
+
+R 26 0 0 0 0 0 0 0 0 2 0 1 0 1 0 1 1 0 0 2 0 0 0 0 0 0 0 0
+
+
+Reverse-column independent no-time-limit exclusion at cutoff 3: 54 3 157

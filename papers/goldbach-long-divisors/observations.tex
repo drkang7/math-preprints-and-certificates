@@ -1,0 +1,675 @@
+\section{Perturbations preserving the short progression counts}
+\label{sec:observations}
+
+Fix even \(n>50000\) and the integer cutoff \eqref{eq:literal-d}.
+All weights in this section are supported on the same set
+\(\mathcal P_n=\{p\le n-2:p\text{ prime},\ p\nmid n\}\).
+Put \(w_p=\log p\) and
+\[
+ L_D(k)=-\sum_{\substack{d\mid k\\d\le D}}\mu(d)\log d,
+ \qquad T_n(v)=\sum_{p\in\mathcal P_n}v_p
+                         \{L_D(n-p)-\Lambda(n-p)\}.
+\]
+In particular, \(T_n(w)=T_D(n)\). We call \(v\) admissible at
+radius \(\eta\in[0,1]\) if \(|v_p-w_p|\le\eta w_p\) for every
+\(p\), its total mass equals that of \(w\), and it preserves the sums
+\begin{equation}\label{eq:observation-constraints}
+ \sum_{\substack{p\in\mathcal P_n,\ p\le t\\p\equiv n\pmod d}}v_p
+ =
+ \sum_{\substack{p\in\mathcal P_n,\ p\le t\\p\equiv n\pmod d}}w_p
+ \qquad(2\le d\le D,\ t\in\mathbb R).
+\end{equation}
+Thus the total mass is prescribed at the last endpoint, and every
+nontrivial target progression is prescribed at every endpoint.
+Weights may depend on \(n\).
+
+\begin{proposition}\label{prop:observation-median}
+Let \(I_n\) consist of those \(p\in\mathcal P_n\) for which
+\(n-p\) has no prime divisor at most \(D\). For every radius \(\eta\)
+the greatest and least possible values of \(T_n(v)\) are
+\(T_D(n)+\eta V(n)\) and \(T_D(n)-\eta V(n)\), respectively, where
+\[
+ V(n)=\min_{m\in\mathbb R}\sum_{p\in I_n}
+                    w_p|\Lambda(n-p)-m|.
+\]
+\end{proposition}
+
+\begin{proof}
+For \(p\notin I_n\), take a prime \(d\le D\) dividing \(n-p\) and
+subtract \eqref{eq:observation-constraints} at \(t=p-1\) from
+the same identity at \(t=p\). It follows that \(v_p=w_p\).
+For \(p\in I_n\) none of the progression sums contains \(p\),
+and \(L_D(n-p)=0\), since its divisor \(d=1\) has weight zero.
+If \(\eta=0\) or \(I_n\) is empty the assertion follows directly.
+Otherwise put \(s_p=(v_p-w_p)/(\eta w_p)\) on \(I_n\).
+The remaining constraints are \(|s_p|\le1\) and \(\sum_{I_n}w_ps_p=0\).
+Writing \(C_p=\Lambda(n-p)\), one obtains, for each real \(m\),
+\[
+ \frac{T_n(v)-T_D(n)}\eta
+   =-\sum_{p\in I_n}w_p s_p(C_p-m)
+   \le\sum_{p\in I_n}w_p|C_p-m|.
+\]
+Order the \(C_p\) increasingly and take \(m\) at the first value
+where the cumulative mass reaches half the total. The masses
+\(l,h\) strictly below and strictly above \(m\) are each at most
+half the total. The mass \(b\) at \(m\) is positive.
+Set \(s_p=1\) below \(m\), \(s_p=-1\) above it and
+\(s_p=(h-l)/b\) at \(m\). The two half-mass inequalities imply
+\(|h-l|\le b\), and the signed mass is zero. Every term now
+attains equality. This construction also proves that the displayed
+sum is minimized at \(m\), since each other \(m\) supplied an upper
+bound for the same attainable value. Reversing all \(s_p\) gives
+the minimum.
+\end{proof}
+
+\begin{theorem}\label{thm:observation-radius}
+Assume Dirichlet GRH and put \(J=\log(5/3)\).
+For each \(\varepsilon>0\), outside \(O_\varepsilon(X^{3/4+\varepsilon})\)
+even targets \(X\le n\le2X\),
+\begin{align}
+ V(n)&=n\mathfrak S(n)
+       \left(J+O\left(\frac{\log\log X}{\log X}\right)\right),
+       \label{eq:observation-typical}\\
+ \inf\{\eta\in[0,1]:\exists\,v\text{ admissible},\
+                      T_n(v)>n/2\}
+   &=\frac{1+O(\log\log X/\log X)}{2J\mathfrak S(n)}.
+       \label{eq:observation-radius}
+\end{align}
+For any fixed \(\eta>0\) in \((0,1)\), a positive lower proportion
+of even \(n\) satisfy \(T_D(n)<n/2\) yet admit \(v\) of radius
+\(\eta\) for which \(T_n(v)>n/2\).
+\end{theorem}
+
+The following estimate counts a prime and a product of two distinct
+large primes. We give the analytic details because the restriction
+on the two factors determines \(J\). Write \(L=\log(2X)\),
+\(a=3/8,\ z=cX^a\) for fixed \(c>0\), and let
+\[
+ B_z(t)=\sum_{\substack{z<r\le\sqrt t\\r\ {\rm prime}}}
+               \{\operatorname{Li}(t/r)-\operatorname{Li}(r)\},
+ \qquad
+ H_z(n)=\sum_{\substack{p\in\mathcal P_n\\
+                n-p=rs,\ z<r<s,\ r,s\ {\rm prime}}}\log p .
+\]
+Here \(\operatorname{Li}(x)=\int_2^x dv/\log v\) for \(x\ge2\).
+
+\begin{lemma}\label{lem:observation-e2}
+Under Dirichlet GRH,
+\[
+ \sum_{\substack{X\le n\le2X\\2\mid n}}
+       |H_z(n)-\mathfrak S(n)B_z(n)|^2
+       \ll_{c,\varepsilon}X^{11/4+\varepsilon}.
+\]
+Uniformly for \(X\le t\le2X\),
+\( B_z(t)=t\{J+O_c(1/L)\}/\log t\).
+\end{lemma}
+
+\begin{proof}
+Use \(P=X^{1/8}\), \(e(t)=e^{2\pi it}\), and the sums
+\[
+ S(\alpha)=\sum_{k\ge1}\Lambda(k)e^{-k/X}e(k\alpha),\qquad
+ U(\alpha)=\sum_{\substack{rs\le2X,\ z<r<s\\r,s\ {\rm prime}}}
+                      e^{-rs/X}e(rs\alpha).
+\]
+Each product in \(U\) has a unique such factorization. At \(n\le2X\)
+the Fourier coefficient of \(SU\) equals \(e^{-n/X}\) times its
+von Mangoldt convolution. Replacing the first variable by a prime
+costs \(O(\sqrt X L^2)\), since at most \(\sqrt{2X}\log_2(2X)\)
+proper prime powers occur. Removing first primes dividing \(n\)
+costs at most \(\sum_{p\mid n}\log p\le L\); the complement
+is at least two. These errors contribute \(O(X^2L^4)\) in
+squared norm.
+
+On the major arcs write \(\alpha=b/q+\beta\), with
+\((b,q)=1,\ q\le P,\ |\beta|\le P/(qX)\), and
+\(Z(\beta)=X^{-1}-2\pi i\beta\). These arcs are disjoint for
+large \(X\). In each Farey cell of order \(\lfloor\sqrt X\rfloor\)
+with center \(b/q\), Lemma~6 of \cite{lang-zacc} gives
+\[
+ |S(b/q+\beta)-\mu(q)/(\varphi(q)Z(\beta))|
+       \ll (X\sqrt{q|\beta|}+\sqrt{qX})L .
+\]
+The cell lies in \(|\beta|\le1/(q\lfloor\sqrt X\rfloor)\) and
+contains \(|\beta|\le1/(2q\lfloor\sqrt X\rfloor)\), by the
+neighbor-denominator formula. Thus its error is \(O(X^{3/4}L)\).
+Outside the major arcs, its principal term is \(O(XL/P)\). Indeed,
+if \(q>P\) use \(|Z|^{-1}\le X\), and otherwise use
+\(|\beta|>P/(qX)\); in each case \(q/\varphi(q)\ll L\).
+Since \(\int_0^1|U|^2\le2X\), the minor-arc product has squared norm
+\(O(X^3L^2/P^2)\). On the major arcs the same lemma gives error
+\(O(\sqrt{XP}L)\), contributing \(O(X^2PL^2)\) in squared norm
+after multiplication by \(U\).
+
+For \(q\le P\) and a reduced residue \(v\bmod q\), fix the smaller
+prime \(r\in(z,\sqrt t]\). For large \(X\), \(r>q\).
+The larger primes \(s\) in the product residue \(v\) have count
+\(\pi(t/r;q,v/r)-\pi(r;q,v/r)\), where \(v/r\) uses the
+multiplicative inverse modulo \(q\). The GRH prime number theorem
+and partial summation approximate this by
+\(\{\operatorname{Li}(t/r)-\operatorname{Li}(r)\}/\varphi(q)\)
+with error \(O(\sqrt{t/r}\,L^2)\). Summing
+\(\sum_{r\le\sqrt{2X}}r^{-1/2}\ll X^{1/4}\) therefore yields the
+uniform progression count \(B_z(t)/\varphi(q)+O(X^{3/4}L^2)\).
+All products being counted are units modulo \(q\).
+
+Multiply this count by \(e^{-t/X}e(\beta t)\) by partial summation.
+The endpoint size and the integral of its absolute derivative
+sum to \(O(1+X|\beta|)\). On summing over the reduced numerators
+in the product variable, \(\sum_{v\bmod q}^*e(bv/q)=\mu(q)\).
+Since \(q(1+X|\beta|)\le2P\) on the major arcs, we get
+\[
+ U(b/q+\beta)=\frac{\mu(q)}{\varphi(q)}W(\beta)
+         +O(PX^{3/4}L^2),\qquad
+ W(\beta)=\int_0^{2X} e^{-t/X}e(\beta t)\,dB_z(t).
+\]
+The squared norm over the major arcs of the principal term of \(S\)
+is \(O(XL)\), by integration of \(|Z|^{-2}\) and the Euler-product
+bound \(\sum_{q\le P}\mu(q)^2/\varphi(q)\ll\log(2P)\).
+Consequently this replacement for \(U\) costs \(O(P^2X^{5/2}L^5)\)
+in the squared norm of the product.
+
+The continuous function \(B_z\) has piecewise derivative
+\(\sum_{z<r\le\sqrt t}1/(r\log(t/r))\). Each summand enters at
+\(t=r^2\) with value \(1/(r\log r)\) and subsequently decreases.
+The sum of its entry values is \(O_c(1/L)\), since
+\(\sum_{z<r\le\sqrt{2X}}1/r=O_c(1)\) by Mertens' estimate for
+prime reciprocals. Both the maximum and total variation of the
+derivative are \(O_c(1/L)\). The same bounds hold after multiplying
+by the exponential weight and truncating at \(2X\). Partial
+integration gives
+\(|W(\beta)|\ll_c L^{-1}\min(X,|\beta|^{-1})\).
+
+Sum over the numerators of each common symmetric major arc
+before extending the arc to the real line. The coefficient left
+at denominator \(q\) is \(\mu(q)^2c_q(n)/\varphi(q)^2\), where
+\(c_q\) is the Ramanujan sum. The missing integral of
+\(Z^{-1}W(\beta)e(-n\beta)\) is \(O_c(qX/(PL))\) by the preceding
+decay estimate. On the full line this integral is \(e^{-n/X}B_z(n)\):
+it is the convolution of the one-sided exponential with
+\(e^{-t/X}B'_z(t){\bf1}_{[0,2X]}(t)\) evaluated at \(n\le2X\).
+For squarefree \(q=dj\), \(d=(q,n)\), one has
+\(|c_q(n)|=\varphi(d)\). The two bounds needed for completion are
+\begin{align*}
+ \sum_{q\le P}\frac{q\mu(q)^2|c_q(n)|}{\varphi(q)^2}
+ &\le\sum_{d\mid n}\frac d{\varphi(d)}
+                   \sum_{j\le P/d}\frac j{\varphi(j)^2}
+     \ll_\varepsilon X^\varepsilon,\\
+ \sum_{q>P}\frac{\mu(q)^2|c_q(n)|}{\varphi(q)^2}
+ &\le P^{-v}\sum_{d\mid n}\frac{d^v}{\varphi(d)}
+                    \sum_{j\ge1}\frac{j^v}{\varphi(j)^2}
+     \ll_{v,\varepsilon}P^{-v}X^\varepsilon\qquad(0<v<1).
+\end{align*}
+The divisor bound and \(j/\varphi(j)\ll\log\log(3j)\) suffice for
+both estimates. Take \(v\) close enough to one and reduce the
+intermediate \(\varepsilon\). As \(B_z(n)\ll X\), the pointwise
+completion error is \(O_{c,\varepsilon}(X^{1+\varepsilon}/P)\).
+The full series sums to \(\mathfrak S(n)\) at even targets, by
+the Euler product. Squaring and summing this last error and applying
+Parseval to the two replacement errors and the minor arcs gives
+\[
+ \ll_{c,\varepsilon}
+ X^{3+\varepsilon}P^{-2}+X^{2+\varepsilon}P+
+                         X^{5/2+\varepsilon}P^2 .
+\]
+Here \(e^{-n/X}\ge e^{-2}\). Substitution of \(P=X^{1/8}\)
+proves the first assertion.
+
+For the second assertion, the subtraction of \(\operatorname{Li}(r)\)
+in \(B_z(t)\) has magnitude \(O(X/L^2)\) by the prime upper bound.
+Expansion of \(\operatorname{Li}(t/r)\) as
+\((t/r)/\log(t/r)+O((t/r)/L^2)\) costs \(O_c(X/L^2)\) in total.
+For \(f(v)=1/(v\log(t/v))\) on \([z,\sqrt t]\) one has
+\(|f'(v)|\ll 1/(v^2L)\). Partial summation with
+\(\pi(v)-\operatorname{Li}(v)=O(\sqrt v\,L^2)\)
+therefore contributes \(O(XL/\sqrt z)=o(X/L^2)\) to the sum of
+the principal terms. The resulting integral is \(t\) times
+\[
+ \int_z^{\sqrt t}\frac{dv}{v\log v\log(t/v)}
+ =\frac1{\log t}\log\frac{1-\xi}{\xi},
+ \qquad \xi=\frac{\log z}{\log t}=a+O_c(1/L).
+\]
+This gives \(J=\log((1-a)/a)\) and finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:observation-radius}]
+The literal cutoff lies between \(X^a/2\) and \(2(2X)^a\) on the
+given dyadic interval for large \(X\). Apply
+Lemma~\ref{lem:observation-e2} to both constants \(c\) and discard
+errors larger than \(X/L^2\) by Chebyshev's inequality. The total
+number discarded is \(O_\varepsilon(X^{3/4+\varepsilon})\), after
+absorbing logarithms with a smaller intermediate exponent.
+Positivity sandwiches \(H=H_{D(n)}(n)\) between the two estimates.
+For even \(n\), \(\mathfrak S(n)\ge1\), so on the remaining targets
+\begin{equation}\label{eq:observation-reservoir}
+ H=\frac{n\mathfrak S(n)}{\log n}\{J+O(1/L)\}.
+\end{equation}
+The classical second moment \eqref{eq:hl-square}, together with the
+prime-power and coprimality comparison of \(G(n)\) with \(R(n)\),
+also gives \(R(n)=n\mathfrak S(n)+O(X/L^2)\) outside
+\(O_\varepsilon(X^{1/2+\varepsilon})\) even targets.
+Theorem~\ref{thm:variance} gives \(|T_D(n)|\le X/L^2\) outside
+\(O_\varepsilon(X^{5/8+\varepsilon})\) targets. Both exceptional
+sets can be included in the previous bound.
+
+Every \(n-p\) with \(p\in I_n\) is a prime power
+\(\ell^k,\ \ell>D\), or a product of two distinct primes exceeding
+\(D\). Indeed \(n-p\ge2\) and \((D+1)^3>n\). Write \(M\) for
+the sum of \(w_p\) on the first part; on the second it is precisely
+\(H\). Put \(R_I=\sum_{p\in I_n}w_p\Lambda(n-p)\). Prime powers
+of smaller base cost at most
+\[
+ 0\le R(n)-R_I\le \pi(D)L^2 .
+\]
+For each base \(\ell\le D\), the total von Mangoldt weight of all
+its powers up to \(n\) is at most \(\log n\), and the first prime
+has logarithm at most \(L\). Thus \(R_I=n\mathfrak S(n)+O(X/L^2)\)
+on the same good set. Moreover
+\[
+ 0\le M\log n-R_I\ll M\log L+X/L^2.
+\]
+For prime complements \(n-p\ge n/L^5\) use
+\(\log(n/(n-p))\le5\log L\). There are \(O(X/L^5)\) smaller
+complements, and at most \(O(\sqrt X L)\) proper prime powers,
+each costing \(O(L^2)\). It follows that
+\(M=(n\mathfrak S(n)/\log n)(1+O(\log L/L))\).
+Since \(J<1\), we have \(M>H\) for sufficiently large good \(n\).
+
+Replace each nonzero cost \(\Lambda(n-p)\) on \(I_n\) by \(\log n\).
+The absolute change in \(V(n)\) is at most \(M\log n-R_I\):
+this bounds the change in every weighted absolute deviation,
+uniformly in its center. For the two costs \(0,\log n\) the
+least deviation is \(\min(M,H)\log n\). Formula
+\eqref{eq:observation-reservoir} now proves
+\eqref{eq:observation-typical}.
+
+The radius from Proposition~\ref{prop:observation-median} is
+\((n/2-T_D(n))/V(n)\) when this quantity lies in \((0,1)\).
+The product \(\prod_{k\ge2}(1-k^{-2})=1/2\) gives
+\(\mathfrak S(n)\ge9/8\): the prime indices \(k=\ell-1\)
+for odd \(\ell\) omit \(3\), and the product with just \(k=3\)
+removed equals \(9/16\). Also \(J=\int_3^5dt/t>1/2\) by strict
+convexity. Thus the ratio does belong to \((0,1)\) on the good set
+once \(X\) is sufficiently large; this proves
+\eqref{eq:observation-radius}. Write
+\(C_2=\prod_{\ell>2}(1-(\ell-1)^{-2})\), over primes.
+Given fixed \(\eta>0\), choose a finite odd primorial \(W\) for which
+\(2C_2\prod_{\ell\mid W}(\ell-1)/(\ell-2)>1/(2J\eta)\).
+Such products are unbounded by the divergence of the reciprocals of
+the primes. Every even multiple of \(W\) has singular series at
+least this large. There are \(X/(2W)+O(1)\) of them in the interval.
+Removing the exceptional set with \(\varepsilon=1/8\) still leaves a
+positive lower proportion, as asserted.
+\end{proof}
+
+\begin{theorem}\label{thm:observation-unconditional}
+For every fixed \(A>0\), \eqref{eq:observation-typical} and
+\eqref{eq:observation-radius} hold outside
+\(O_A(X/(\log X)^A)\) even targets in \([X,2X]\), without a
+hypothesis on zeros. The positive lower proportion in
+Theorem~\ref{thm:observation-radius} also holds unconditionally.
+\end{theorem}
+
+\begin{proof}
+We first establish, for either fixed cutoff \(z=cX^{3/8}\) used in
+the sandwich, that
+\begin{equation}\label{eq:observation-log-second}
+ \sum_{\substack{X\le n\le2X\\2\mid n}}
+ \left\{|H_z(n)-\mathfrak S(n)B_z(n)|^2
+             +|G(n)-n\mathfrak S(n)|^2\right\}
+    \ll_{A,c} X^3L^{-A}
+\end{equation}
+for every fixed \(A>0\), where \(L=\log(2X)\).
+Use the unsmoothed sums \(S_0(\alpha)=\sum_{k\le2X}\Lambda(k)e(k\alpha)\)
+and \(U_0(\alpha)=\sum_{z<r<s,\ rs\le2X}e(rs\alpha)\) over prime
+factors \(r,s\). Their product gives the same convolution as in
+Lemma~\ref{lem:observation-e2}, now without its exponential weight.
+Its replacement by \(H_z\) retains the \(O(\sqrt X L^2)\) error
+at each target. The Fourier coefficient of \(S_0^2\) at \(n\le2X\)
+is \(G(n)\).
+
+Take \(P=L^B,\ Q_0=\lfloor X/P\rfloor\), with \(B\) a fixed
+large constant to be chosen in terms of \(A\). Use the disjoint
+arcs \(q\le P,\ |\alpha-b/q|\le1/(qQ_0)\) at reduced centers.
+On their complement Dirichlet approximation supplies a reduced
+\(b/q\) with \(P<q\le Q_0\) and
+\(|\alpha-b/q|\le1/(qQ_0)\le q^{-2}\). Vaughan's bound for the
+prime exponential sum is
+\[
+ |S_0(\alpha)|\ll
+   \bigl(Xq^{-1/2}+X^{4/5}+(qX)^{1/2}\bigr)L^4
+   \ll XL^4 P^{-1/2}.
+\]
+See Theorem~3.1 of \cite{vaughan-method}. Parseval gives
+\(\int|U_0|^2\le2X\) and \(\int|S_0|^2\ll XL\) by Chebyshev.
+Both minor-arc products therefore contribute \(O(X^3L^9/P)\)
+in squared norm.
+
+On the major arcs, for each fixed \(C>0\) the Siegel--Walfisz
+theorem gives the two approximations, writing \(\beta=\alpha-b/q\),
+\begin{align*}
+ S_0(b/q+\beta)&=\frac{\mu(q)}{\varphi(q)}J_1(\beta)
+                         +O_{B,C}(XL^{-C}),&
+ J_1(\beta)&=\int_0^{2X}e(t\beta)\,dt,\\
+ U_0(b/q+\beta)&=\frac{\mu(q)}{\varphi(q)}J_2(\beta)
+                         +O_{B,C,c}(XL^{-C}),&
+ J_2(\beta)&=\int_0^{2X}e(t\beta)\,dB_z(t).
+\end{align*}
+For the first estimate apply the theorem in each reduced class,
+uniformly to endpoints \(t\le2X\), first treating \(t<\sqrt X\)
+by the trivial bound. Nonunit prime powers have total weight
+at most \(\omega(q)L\). For the second use
+the two endpoint counts with \(r\) fixed from the proof of
+Lemma~\ref{lem:observation-e2}. At all contributing endpoints
+\(z<r\le t/r\le2X\), so the error per \(r\) is
+\(O_{B,C'}((t/r)L^{-C'})\) for every \(C'\).
+The sum of the reciprocals of these primes is \(O_c(1)\).
+Summing over the reduced classes and integrating the phase costs
+at most \(O(P)\) in each estimate, absorbed by increasing \(C'\).
+We use the customary Siegel--Walfisz and Bombieri--Vinogradov
+estimates as stated in \cite{iwaniec-kowalski}.
+
+The squared norm of the principal part of \(S_0\) on these arcs
+is \(O(XL)\), by \(|J_1(\beta)|\ll\min(X,|\beta|^{-1})\) and the
+bound for \(\sum\mu(q)^2/\varphi(q)\) used above. Expanding each
+product error one factor at a time gives \(O_{B,C,c}(X^3L^{1-2C})\)
+in squared norm for both products. On completion the two
+archimedean integrals are \(B_z(n)\) and \(n\), respectively.
+For the former use \(|J_2(\beta)|\ll_c
+L^{-1}\min(X,|\beta|^{-1})\), by the bounded variation calculation;
+for the latter use \(J_1\) twice. The second asymptotic in
+Lemma~\ref{lem:observation-e2} for \(B_z\) also holds
+unconditionally. In its final partial summation use
+\(\pi(v)-\operatorname{Li}(v)\ll_C v/\log^C v\);
+throughout \([z,\sqrt t]\) one has \(\log v\asymp L\), so the
+error after multiplication by \(t\) is \(O_{C,c}(XL^{-C})\).
+
+Here \(P\) is a power of a logarithm, so we bound the two
+completion errors on average. Put
+\(b_q(n)=\mu(q)^2|c_q(n)|/\varphi(q)^2\). The Euler product gives
+\[
+ \sum_{q\ge1} b_q(n)
+ \le \prod_{\ell\mid n}(1+1/(\ell-1))
+      \prod_{\ell}(1+1/(\ell-1)^2)
+ \ll \log\log(3n).
+\]
+For \(q\le P\), summing over complete residue systems uses
+\(\sum_{v\bmod q}|c_q(v)|=2^{\omega(q)}\varphi(q)\) at squarefree
+\(q\), the product of the corresponding prime identities. As
+\(q\le2X\), this gives
+\[
+ \sum_{n\le2X}\sum_{q\le P}q b_q(n)
+ \ll X\sum_{q\le P}\frac{2^{\omega(q)}\mu(q)^2}{\varphi(q)}
+ \ll X\log^2(2P)
+\]
+by Mertens' product. For any \(0<v<1\) the decomposition \(q=dj\),
+\(d=(q,n)\), and \(\sum_{n\le2X,\ d\mid n}1\le2X/d\) give
+\[
+ \sum_{n\le2X}\sum_{q>P}b_q(n)
+ \le 2XP^{-v}
+ \left(\sum_{d\ge1}\frac{d^{v-1}}{\varphi(d)}\right)
+ \left(\sum_{j\ge1}\frac{j^v}{\varphi(j)^2}\right)
+ \ll_v XP^{-v}.
+\]
+Both series converge by \(m/\varphi(m)\ll\log\log(3m)\).
+The errors in either coefficient are bounded by
+\[
+ O_c\left(\frac XP\sum_{q\le P}q b_q(n)
+                         +X\sum_{q>P}b_q(n)\right).
+\]
+The first term uses the \(O(qQ_0)\) absolute tail of the arc
+integral; the second uses \(B_z(n)\ll X\) or \(n\le 2X\).
+Their maximum is \(O_c(X\log L)\) by the absolute Euler product.
+Multiplying the maximum by the preceding first-moment bounds
+controls the sum of their squares by
+\(O_{c,v}(X^3\log L(\log^2(2P)/P+P^{-v}))\).
+Choose \(v=1/2\), then \(B\) and \(C\) sufficiently large in
+terms of \(A\). This proves \eqref{eq:observation-log-second}.
+
+For completeness, the short sum itself has the unconditional
+estimate \(S_D(n)=n\mathfrak S(n)+O_A(n/\log^A(2n))\).
+Indeed \(D\asymp n^{3/8}\le\sqrt n/\log^B(2n)\) for each fixed
+\(B\) and large \(n\). Multiplying the Bombieri--Vinogradov
+progression errors by \(\log d\) costs a logarithm. Deleting primes
+dividing \(n\) and changing the upper endpoints from \(n\) to \(n-2\)
+costs \(O(D\log^2(2n))\), since the deleted primes have total
+weight \(O(\log(2n))\) per modulus. Only reduced classes enter.
+The resulting main term is \(nF_n(D)\) in the notation of
+Lemma~\ref{lem:uniform-euler}.
+
+In that lemma's convolution write \(\lambda=1/\sqrt{\log n}\).
+For all sufficiently large even \(n\),
+\(\sum_j|g_n(j)|j^\lambda\ll(\log n)^{C_0}\) with an absolute
+\(C_0\). The factors for primes \(\ell\nmid n\) are
+\(1+O(\ell^{-2+\lambda})\) and have bounded product.
+For \(\ell\mid n,\ \ell\le\exp(\sqrt{\log n})\), the logarithm of
+each factor is \(O(1/\ell)\), since \(\ell^\lambda\le e\)
+and the finitely many small primes are bounded separately.
+The other primes dividing \(n\) number at most \(\sqrt{\log n}\),
+and each logarithm is \(O(\exp(1-\sqrt{\log n}))\).
+This proves the moment estimate by Mertens' theorem.
+The mass above \(\sqrt D\) is consequently
+\(O((\log n)^{C_0}D^{-\lambda/2})\).
+For \(j\le\sqrt D\) the ordinary zero-free-region bound for
+the Mertens function and partial summation give
+\[
+ \left|\sum_{r\le D/j}\frac{\mu(r)}r\right|
+ +\left|\sum_{r\le D/j}\frac{\mu(r)}r\log((D/j)/r)-1\right|
+ \ll_B (\log(2n))^{-B}
+\]
+for every fixed \(B\). The constant 1 is the derivative
+of \(1/\zeta\) at \(1\). In the convolution for \(F_n(D)\) the
+first sum is multiplied by \(-\log D\); the second is added
+with coefficient one. For \(\sqrt D<j\le D\), elementary absolute
+summation bounds both weighted contributions by
+\(O(\log^2(2n))\). Using the mass above \(\sqrt D\) also to
+complete \(\sum_jg_n(j)=\mathfrak S(n)\) gives
+\(F_n(D)-\mathfrak S(n)\ll_A\log^{-A}(2n)\).
+
+Chebyshev's inequality at threshold \(X/L^2\) in
+\eqref{eq:observation-log-second}, with \(A\) increased by four,
+now supplies \eqref{eq:observation-reservoir},
+\(R(n)=n\mathfrak S(n)+O(X/L^2)\), and \(T_D(n)=O(X/L^2)\)
+outside \(O_A(X/L^A)\) even targets. The comparisons of small and
+large complementary prime powers, the median estimate, and the
+positive-proportion deduction in the proof of
+Theorem~\ref{thm:observation-radius} apply to precisely these
+three statements. They establish the unconditional conclusions.
+\end{proof}
+
+\subsection{One additional parity sum}
+Write \(\lambda(m)=(-1)^{\Omega(m)}\) for the Liouville function,
+where \(\Omega\) counts prime factors with multiplicity. In addition
+to \eqref{eq:observation-constraints} and the total mass, prescribe
+the single number
+\[
+                    \sum_{p\in I_n}v_p\lambda(n-p).
+\]
+Its value is required to equal that for \(v=w\). Denote the
+resulting maximal change in \(T_n(v)\) at radius one by \(V_\lambda(n)\).
+
+\begin{theorem}\label{thm:observation-parity}
+For every even \(n>50000\),
+\[
+ V_\lambda(n)\ll \frac{n\mathfrak S(n)}{\log n}=o(n).
+\]
+For each fixed \(A>0\), outside \(O_A(X/(\log X)^A)\) even
+targets in \([X,2X]\),
+\[
+ V_\lambda(n)=\frac{n\mathfrak S(n)}{\log n}
+                    \{\log2+O(1/\log X)\}.
+\]
+Under Dirichlet GRH the exceptional set for this last estimate is
+\(O_\varepsilon(X^{1/2+\varepsilon})\) for every \(\varepsilon>0\).
+\end{theorem}
+
+\begin{proof}
+For large \(n\), \((D+1)^3>n\). The members of \(I_n\) split into
+\(I_-\), those whose complement is prime, and \(I_+\), those whose
+complement has two prime factors counting repetitions. The two
+sum constraints fix the mass of each set separately. Applying the
+median construction to each set gives the sum of their two least
+absolute deviations. On \(I_+\) use the center zero. Only prime
+squares contribute, at a total cost \(O(\sqrt n\log^2(2n))\).
+
+For \(1\le y\le n\), let \(W_n(y)\) be the sum of \(\log p\) over
+prime pairs \(p+r=n,\ r\le y\). We have
+\begin{equation}\label{eq:observation-sieve}
+ W_n(y)\ll y\mathfrak S(n)/\log n\qquad(\sqrt n\le y\le n).
+\end{equation}
+Here are details of the sieve bound needed uniformly in \(n\).
+Take \(z_0=y^{1/20}\), \(Q=\lfloor\sqrt y\rfloor\). Apart from
+\(O(z_0)\) possibilities with \(p\) or \(r\le z_0\), the integers
+\(r\le y\) avoid the residues \(0,n\bmod\ell\) for each prime
+\(\ell\le z_0\). Their number of distinct forbidden classes is
+\(\omega_\ell=1\) if \(\ell\mid n\) and 2 otherwise. In particular,
+\(\omega_2=1\). Write \(E\) for the sifted set and
+\(b_\ell=\omega_\ell/(\ell-\omega_\ell)\).
+The arithmetic large sieve gives
+\[
+ |E|\sum_{\substack{d\le Q,\ \mu(d)^2=1\\
+                    \ell\mid d\Rightarrow\ell\le z_0}}
+          \prod_{\ell\mid d}b_\ell\le y+Q^2 .
+\]
+To see the deduction from the large-sieve inequality
+\cite{iwaniec-kowalski}, take the mean-zero function equal to
+\(b_\ell\) on the allowed residues and \(-1\) on forbidden ones.
+Its normalized squared Fourier norm on \(\mathbb Z/\ell\mathbb Z\)
+is \(b_\ell\). For squarefree \(d\) the product of these functions
+has Fourier support on reduced numerators modulo \(d\), squared
+norm \(\prod_{\ell\mid d}b_\ell\), and constant value
+\(\prod_{\ell\mid d}b_\ell\) on \(E\). Cauchy's inequality bounds
+\(|E|^2\prod_{\ell\mid d}b_\ell\) by
+\(\sum_{j\bmod d}^*|\sum_{t\in E}e(jt/d)|^2\). Sum over \(d\)
+and apply the usual large sieve; the empty \(E\) needs no division.
+
+In the full Euler product \(\prod_{\ell\le z_0}(1+b_\ell)\), view
+the summands as masses proportional to \(\prod_{\ell\mid d}b_\ell\).
+The mean of \(\log d\) is
+\(\sum_{\ell\le z_0}(\omega_\ell/\ell)\log\ell
+\le2\log z_0+O(1)\) by Mertens' estimate. Markov's inequality
+puts at least half the mass at \(d\le Q\) for large \(y\).
+Furthermore
+\[
+ \prod_{\ell\le z_0}(1+b_\ell)^{-1}
+     =\prod_{\ell\le z_0}(1-\omega_\ell/\ell)
+     \ll\frac{\mathfrak S(n)}{\log^2(2z_0)} .
+\]
+After division by \(\prod_{\ell\le z_0}(1-1/\ell)^2\) the
+left side is the truncated singular series. Its ratio to the
+full one is bounded because the omitted factors below one have
+convergent product bounded away from zero. This proves a pair
+count \(O(y\mathfrak S(n)/\log^2 y)\), including the small primes.
+Multiplying by \(\log n\asymp\log y\) gives
+\eqref{eq:observation-sieve}.
+
+Choose \(\log n\) as center for \(I_-\). The resulting deviation
+is at most \(\int_1^n W_n(y)\,dy/y\). For \(y<\sqrt n\) use
+\(W_n(y)\le y\log n\); for \(y\ge\sqrt n\) use
+\eqref{eq:observation-sieve}. The stated uniform upper bound follows,
+including the square contribution and the finitely many small \(n\)
+after enlargement of its constant. Finally
+\(\mathfrak S(n)\le n/\varphi(n)\ll\log\log(3n)\).
+
+For the typical constant, define \(G_t^*(n)\) to be the sum
+of \(\log p\log r\) over \(p+r=n,\ p,r\) prime, \(p\nmid n\),
+and \(r\le t\). For each fixed \(C>0\),
+\begin{equation}\label{eq:observation-uniform-cut}
+ \sup_{0\le t\le n}|G_t^*(n)-t\mathfrak S(n)|
+                                 \ll_C X L^{-C}
+\end{equation}
+outside the exceptional sets claimed in the theorem. We verify
+the uniformity in this extra prefix. In the proof of
+\eqref{eq:observation-log-second}, replace the second copy of \(S_0\)
+by \(\sum_{m\le v}\Lambda(m)e(m\alpha)\), \(0\le v\le2X\).
+Its squared norm remains \(O(XL)\). The reduced-progression
+approximation by Siegel--Walfisz has the same error at every real
+endpoint \(t\le v\); the new principal factor is \(\int_0^v e(t\beta)dt\),
+bounded by \(\min(2X,1/(\pi|\beta|))\). The completed convolution
+is \(\min(v,n)\). All minor-arc, major-arc, and Ramanujan-tail bounds
+in that proof thus give
+\[
+ \sum_{\substack{X\le n\le2X\\2\mid n}}
+ |G_v^*(n)-\min(v,n)\mathfrak S(n)|^2\ll_A X^3L^{-A}
+\]
+uniformly in \(v\). Restricting either coordinate to primes and
+discarding \(p\mid n\) costs \(O(\sqrt X L^3)\) per target,
+uniformly in \(v\).
+
+Under Dirichlet GRH instead take \(P=X^{1/4}\) in the exponentially
+weighted proof of Lemma~\ref{lem:observation-e2}, and let its second
+factor be \(\sum_{m\le v}\Lambda(m)e^{-m/X}e(m\alpha)\).
+The minor-arc supremum of \(S\) is \(O(X^{3/4}L)\), so its product
+costs \(O(X^{5/2}L^3)\) in squared norm. In the major-arc replacement
+for the second factor the error in each reduced residue is now
+\(O(\sqrt X L^2)\), hence \(O(P\sqrt X L^2)\) after combining
+residues and integrating the phase. Multiplication by the first
+principal factor costs \(O(X^2P^2L^5)\) in squared norm. The
+first-factor replacement costs \(O(X^2PL^3)\) by the pointwise
+estimate of \cite[Lemma~6]{lang-zacc}. Completion gives
+the main term \(e^{-n/X}\min(n,v)\mathfrak S(n)\), with
+\(O_\varepsilon(X^{1+\varepsilon}/P)\) error in each coefficient
+by the two Ramanujan bounds in that proof. These costs prove a
+uniform squared norm \(O_\varepsilon(X^{5/2+\varepsilon})\).
+
+Take a grid in \([0,2X]\) of mesh \(X/L^{C+2}\), including both
+endpoints. At each of its \(O_C(L^{C+2})\) points apply Chebyshev's
+inequality with threshold \(X/L^C\). Absorb the grid size and
+threshold losses by increasing the logarithmic power or decreasing
+the input \(\varepsilon\), respectively. Between consecutive grid
+points \(G_v^*(n)\) is nondecreasing, and the model changes by at
+most \(X\mathfrak S(n)/L^{C+2}=O(X/L^C)\). This proves
+\eqref{eq:observation-uniform-cut}.
+
+For each center \(m\in[\log D,\log n]\), integrate
+\(f_m(t)=|\log t-m|/\log t\) against \(dG_t^*(n)\) over \(D<t\le n\).
+Its supremum and total variation there are bounded uniformly in
+\(m,n\): \(f_m(t)=|1-m/\log t|\), with at most one change of
+monotonicity and \(\log D\asymp\log n\).
+Consequently \eqref{eq:observation-uniform-cut} and partial
+summation approximate the weighted deviation over \(I_-\) by
+\(\mathfrak S(n)\int_D^n f_m(t)\,dt+O_C(X/L^C)\).
+Taking minima over this common interval of possible centers
+costs the same error.
+
+The minimizing center of the integral is the logarithm of a median
+for the measure \(dt/\log t\) on \([D,n]\). This median lies in
+\([n/3,2n/3]\) for large \(n\), by
+\(\operatorname{Li}(bn)\sim bn/\log n\) at \(b=1/3,2/3,1\) and
+\(\operatorname{Li}(D)=o(n/\log n)\).
+For \(m=\log n+s\) in the corresponding bounded range of \(s\),
+put \(u=t/n\) and replace \(1/\log(nu)\) by \(1/\log n\).
+The error in the integral is \(O(n/\log^2 n)\), since
+\(\log(nu)\gg\log n\) on the integration interval and
+\(\int_0^1|\log u-s||\log u|\,du\) is bounded uniformly there.
+Extending the resulting integral down to \(u=0\) costs \(O(D)\).
+For uniform measure on \([0,1]\) the median of \(\log u\) is
+\(\log(1/2)\). Integrating on both sides of this point gives
+\(\int_0^1|\log(2u)|du=\log2\). Hence the continuous minimum is
+\((n/\log n)(\log2+O(1/\log n))\).
+Take \(C=3\) in the approximation to the discrete deviations.
+The \(I_+\) contribution \(O(\sqrt n\log^2 n)\) fits in the stated
+error, proving the typical constant.
+\end{proof}
+
+For a finite illustration at \(n=58354\), \(D=62\). The free set
+contains 714 prime-power and 258 distinct-semiprime complements.
+One weighted median is \(\log 16223\). Integer intervals give
+\[
+ 0.44538010\le T_D(n)/n\le0.44538034,\qquad
+ 0.51629723\le V(n)/n\le0.51629731 .
+\]
+The infimum in \eqref{eq:observation-radius} at this specific target
+lies between \(0.10579111\) and \(0.10579157\). An explicit
+nonoptimal redistribution with \(\eta=1/5\) multiplies the
+prime-power weights by \(1-\eta H/M\) and the distinct-semiprime
+weights by \(1+\eta\). The resulting ratio \(T_n(v)/n\) lies
+between \(0.52857588\) and \(0.52857613\).
+These bounds use \(0.34839597\le H/M\le0.34839600\); the two changes
+cancel in total mass. The stated decimals are outward enclosures
+from integer division in the first twelve terms of
+\(\log((1+x)/(1-x))=2\sum_{j\ge0}x^{2j+1}/(2j+1)\).
+For each prime logarithm first remove an integral power of 2 so
+that \(0\le x\le1/3\). At scale \(10^9\) the omitted tail then
+costs less than one integer unit. Thus all proof bounds use the
+original prime logarithms. The computed crossing uses modified
+weights; the original weights satisfy the proposed inequality here.

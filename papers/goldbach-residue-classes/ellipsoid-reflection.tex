@@ -1,0 +1,235 @@
+\section{The character ellipsoid and a reflected triangular test}
+\label{sec:ellipsoid-reflection}
+We continue to assume Dirichlet GRH. For any real or complex function
+\(F\) on the real line put \(I(F)=(2\pi)^{-1}\int_{\mathbb R}F(t)\,dt\)
+whenever the integral exists.
+
+\begin{lemma}\label{lem:shifted-poisson}
+Let \(F\) be a continuous real function for which \((1+t^2)F(t)\)
+extends continuously to the one-point compactification of the real line.
+For every primitive character of conductor \(f\le q\), and also for
+zeta at \(f=1\),
+\[
+ \sum_{\gamma\in\Gamma_\chi}F(\gamma)
+           =(\log f)I(F)+o_F(\log q)
+\]
+uniformly as \(q\to\infty\), with no parity assumption on \(F\).
+\end{lemma}
+\begin{proof}
+For \(d>1/2,\ s_0\in\mathbb R\), the real-part Hadamard formula used for
+Lemma~\ref{lem:poisson}, evaluated at \(1/2+d+is_0\), gives
+\[
+ \sum_{\gamma\in\Gamma_\chi}
+       \frac{2d}{d^2+(\gamma-s_0)^2}=\log f+O_{d,s_0}(1).
+\]
+The gamma term is bounded at this fixed argument, and the Euler
+logarithmic derivative is bounded uniformly by its absolutely
+convergent majorant at \(1/2+d>1\). The real part of the constant in
+the Hadamard product has the same cancellation for every evaluation
+point. For zeta the factors \(s(s-1)\) cost \(O_{d,s_0}(1)\).
+The normalized integral of the displayed kernel is one. Its special
+case \(d=1,s_0=0\) bounds
+\(\sum_\gamma(1+\gamma^2)^{-1}\) by \(O(\log(2q))\).
+
+Write \(y=(1+t^2)^{-1}\), \(z=t/(1+t^2)\). After multiplying by
+\(1+t^2\) and dividing by \(2d\), the shifted kernels become
+\((1+Ay+Bz)^{-1}\) with \(A=d^2+s_0^2-1,\ B=-2s_0\).
+These parameters include an open neighborhood of \((0,0)\):
+for \(A,B\) sufficiently small take \(s_0=-B/2\) and
+\(d=\sqrt{1+A-B^2/4}>1/2\).
+For any nonnegative integers \(j,k\), mixed difference quotients in
+\(A,B\) at zero converge uniformly on the compactified line to
+\((-1)^{j+k}(j+k)!\,y^j z^k\). Indeed the geometric power series
+converges with all derivatives uniform on a smaller neighborhood of zero,
+since \(0\le y\le1\) and \(|z|\le1/2\). The real algebra of the two
+coordinate functions contains the constants and separates points:
+\(y>0,\ t=z/y\) at finite points, whereas \(y=z=0\) at infinity.
+Stone--Weierstrass proves density. Approximate \((1+t^2)F(t)\)
+uniformly to accuracy \(\epsilon\) by a fixed linear combination of
+the multiplied kernels. Dividing back by \(1+t^2\) costs
+\(O(\epsilon\log(2q))\) in the zero sum and \(O(\epsilon)\) in the
+integral. First let \(q\to\infty\), then \(\epsilon\downarrow0\).
+\end{proof}
+
+\begin{proposition}\label{prop:character-ellipsoid}
+Let \(w=(w_1,\ldots,w_J)^{\mathrm T}\) be a fixed vector of real
+smooth weights of compact support in \((0,1)\), and let \(W(s)\)
+be their Mellin transforms. Suppose their Gram matrix
+\[
+ G_{ij}=\int_0^1 t^2w_i'(t)w_j'(t)\,dt
+\]
+is positive definite. Put \(v=W(1)\) and let \(M\) be real symmetric.
+For \(x=\kappa q(\log q)^2/r(q,b)\) with fixed \(\kappa>0\),
+the signed pair sum in Proposition~\ref{prop:kernel} is at least
+\begin{equation}\label{eq:ellipse-mass}
+ x\log^2q\big\{\kappa v^{\mathrm T}Mv-
+                 \|G^{1/2}MG^{1/2}\|_{\mathrm{op}}-o(1)\big\}.
+\end{equation}
+The error tends to zero uniformly over the admissible \(b\bmod q\).
+The same inequality holds after deleting pairs of equal primes.
+\end{proposition}
+\begin{proof}
+For a primitive character inducing \(\chi\bmod q\), put
+\(\rho_\gamma=1/2+i\gamma\) and
+\(Z_\chi=\sum_\gamma x^{i\gamma} W(\rho_\gamma)\).
+Cauchy's inequality applied in an arbitrary \emph{complex}
+direction \(h\in\mathbb C^J\) gives the Hermitian matrix inequality
+\[
+ Z_\chi Z_\chi^*
+ \preceq \left(\sum_\gamma|\rho_\gamma|^{-2}\right)
+          \left(\sum_\gamma|\rho_\gamma|^2
+                    W(\rho_\gamma)W(\rho_\gamma)^*\right).
+\]
+The meaning of \(\preceq\) is nonnegativity of the difference in every
+complex quadratic form. Lemma~\ref{lem:shifted-poisson} applies to
+the first sum, where \(I(|1/2+it|^{-2})=1\), and to the real and
+imaginary parts of every entry of the second sum. The latter functions
+decay rapidly because the weights are smooth and compactly supported.
+Integration by parts gives
+\(\rho W_i(\rho)=-\int_0^1 t^{\rho-1}t w_i'(t)\,dt\).
+Mellin Plancherel on \(\Re\rho=1/2\) therefore identifies the matrix of
+normalized integrals in the second factor with \(G\); in particular all
+its imaginary parts integrate to zero. Since the dimension is fixed and
+\(0\le\log f\le\log q\), the matrix inequality implies
+\[
+ Z_\chi Z_\chi^*\preceq (\log q)^2G+o((\log q)^2)I_J
+\]
+uniformly in the character. Conjugate by \(G^{-1/2}\). The sole possible
+nonzero eigenvalue on the left is \(Z_\chi^*G^{-1}Z_\chi\), so
+\[
+ Z_\chi^*G^{-1}Z_\chi\le (1+o(1))(\log q)^2 .
+\]
+The prime sum minus its principal mean in \eqref{eq:cov} equals
+\(-\sqrt x Z_\chi+o_w(\sqrt x\log q)\) by \eqref{eq:weights}.
+The fixed matrix \(G^{-1/2}\) preserves this error order.
+Set \(D=\|G^{1/2}MG^{1/2}\|_{\mathrm{op}}\) and \(V=DG^{-1}\).
+Conjugating \(V\pm M\) by \(G^{1/2}\) shows these matrices are
+positive semidefinite. Applying the preceding bound to each character
+\emph{before} the average in \eqref{eq:cov} bounds its right side by
+\(x\log^2 q(D+o(1))\). The constant and linear terms of the pair sum
+and its deleted diagonal are exactly those in the proof of
+Proposition~\ref{prop:kernel}, giving \eqref{eq:ellipse-mass}.
+\end{proof}
+
+\begin{theorem}\label{thm:linnik-unit}
+Under Dirichlet GRH,
+\[
+ \limsup_{q\to\infty}\max_{b\ {\rm admissible}}
+   \frac{r(q,b)g(q,b)}{q(\log q)^2}\le1 .
+\]
+Both prime summands may be required to be distinct.
+\end{theorem}
+\begin{proof}
+We give witnesses with a positive margin, also used in the density
+statement below. Fix \(C>1\), and set
+\[
+ \epsilon=\frac{\min(C-1,1)}{16},\quad
+ k=\lceil1/\epsilon\rceil,\quad \Delta=1/k,\quad
+ \lambda=1+\Delta,\quad \alpha=\epsilon\Delta/100 .
+\]
+On \(I_j=((j-1)\Delta,j\Delta)\), \(2\le j\le k-1\), choose a real
+smooth function \(\varphi_j\) with compact support in \(I_j\),
+\(0\le\varphi_j\le1\), and integral at least
+\((1-\epsilon/4)\Delta\). Such a function exists by taking a compact
+plateau with arbitrarily short transition intervals. Choose a smooth
+\(\chi\) equal to zero below \(\alpha\), one above \(2\alpha\), with
+\(0\le\chi\le1\) and \(|\chi'|\le2/\alpha\). For instance convolve the
+indicator of a slightly shorter interval inside \((\alpha,2\alpha)\)
+with a compactly supported nonnegative smooth mollifier, normalize its
+integral to one, and integrate from the left; take the shorter interval
+of length greater than \(\alpha/2\). Set
+\[
+ w_j(t)=\chi(t)\int_{a\in I_j,\,a\ge t}\frac{\varphi_j(a)}a\,da,
+ \qquad c_j=\int_{I_j}\frac{\varphi_j(a)}a\,da.
+\]
+These weights are smooth and compactly supported in \((0,j\Delta)\);
+they vanish for \(t\le\alpha\).
+Let \(J\) denote the reversal permutation \(j\leftrightarrow k+1-j\),
+and set \(M=J/\Delta\). The kernel \(P(t,u)=w(t)^{\mathrm T}Mw(u)\)
+is nonnegative, and a nonzero term requires
+\(t<j\Delta,\ u<(k+1-j)\Delta\), hence \(t+u<\lambda\).
+
+The derivative on \(I_j\) is \(-\varphi_j(t)/t\), and on the common
+transition interval \((\alpha,2\alpha)\) it is \(c_j\chi'(t)\).
+These intervals are disjoint since \(2\alpha<\Delta\).
+Consequently
+\[
+ G=\operatorname{diag}\left(\int_{I_j}\varphi_j^2\right)
+       + e\,c c^{\mathrm T},\qquad
+ 0\le e=\int_\alpha^{2\alpha}t^2\chi'(t)^2\,dt\le16\alpha.
+\]
+Each diagonal integral is positive, so \(G\) is positive definite.
+Also \(c_j\le1/(j-1)\), whence \(\sum_j c_j^2\le
+1+\int_1^\infty u^{-2}du=2\). From \(\|M\|_{\mathrm{op}}=1/\Delta\)
+we get
+\[
+ \|G^{1/2}MG^{1/2}\|_{\mathrm{op}}
+      \le(\Delta+32\alpha)/\Delta\le1+\epsilon .
+\]
+For the mean let \(m_j=\int_{I_j}\varphi_j\). Fubini gives
+\(v_j=m_j-\theta c_j\), with
+\(\theta=\int_0^{2\alpha}(1-\chi(t))dt\le2\alpha\).
+Every entry of \(M\) is nonnegative and \(m_j\le\Delta\), so
+\[
+ v^{\mathrm T}Mv
+ \ge(1-\epsilon/4)^2(1-2\Delta)-4\alpha\sum_j c_j
+ \ge 1-3\epsilon .
+\]
+Indeed the first term is at least \(1-2\Delta-\epsilon/2\) and
+\(\sum_j c_j\le\sum_j\log(j/(j-1))=\log(k-1)\le k\);
+therefore the last loss is at most \(\epsilon/25\).
+
+Take \(Y=Cq\log^2q/r(q,b)\) and \(x=Y/\lambda\). Divide
+\eqref{eq:ellipse-mass}, with its diagonal deleted, by \(x^2r(q,b)/q\).
+The lower bound becomes
+\[
+ 1-3\epsilon-\frac{\lambda(1+\epsilon)}{C}-o_C(1)
+ \ge\frac{11\epsilon-49\epsilon^2}{1+16\epsilon}-o_C(1).
+\]
+Here \(0<\epsilon\le1/16,\ \lambda\le1+\epsilon\) and
+\(C\ge1+16\epsilon\). The displayed fraction exceeds \(3\epsilon\).
+For large \(q\) the weighted ordered pair mass is therefore at least
+\(2\epsilon x^2r(q,b)/q\), and hence at least
+\(\epsilon Y^2r(q,b)/q\), since \(\lambda^2<2\).
+It is positive, consists of distinct odd-prime pairs, and is supported
+on \(p+p'<Y\). Since \(C>1\) was arbitrary the theorem follows.
+\end{proof}
+
+The underlying uncut partition identity also explains the value of the
+constant. Include all \(k\) bins and take
+\(w_j(t)=\int_{I_j\cap[t,1]} da/a\). Then \(G=\Delta I\),
+\(v=\Delta {\bf1}\), \(v^{\mathrm T}Mv=1\), and
+\(\|G^{1/2}MG^{1/2}\|_{\mathrm{op}}=1\). In the limiting derivative
+space \(L^2(0,1)\), the reversal is \(f(a)\mapsto f(1-a)\).
+Its nonnegative pair kernel is zero for \(t+u\ge1\), and otherwise
+equals \(\int_t^{1-u}(a(1-a))^{-1}\,da\).
+The preceding proof used compact witnesses at fixed \(C\), so it involves
+no exchange of a growing dimension and a growing modulus.
+
+\begin{proposition}\label{prop:positive-boundary}
+For a smooth finite-rank kernel \(P(t,u)=w(t)^{\mathrm T}Mw(u)\)
+which is nonnegative everywhere and nonpositive when \(t+u\ge\lambda\),
+the energy-ellipsoid criterion \eqref{eq:ellipse-mass} cannot give a
+normalized constant below one.
+\end{proposition}
+\begin{proof}
+Define \(L:\mathbb R^J\to L^2(0,\infty)\) by
+\(Lz=\sum_j z_j t w_j'(t)\). Then \(L^*L=G\) and the integral
+operator \(T=LML^*\) has kernel
+\(ab\,\partial_a\partial_bP(a,b)\).
+Taking the polar decomposition of \(L\) on the range of \(G\) gives
+\(\|T\|_{\mathrm{op}}=\|G^{1/2}MG^{1/2}\|_{\mathrm{op}}\).
+The assumptions on \(P\) force it to vanish when \(a>\lambda\) or
+\(b>\lambda\). Its mixed derivative vanishes there too, so the
+operator kernel is supported in \([0,\lambda]^2\).
+Integrating by parts once in each variable, with vanishing boundary
+terms from compact support, now gives
+\[
+ v^{\mathrm T}Mv=
+ \langle{\bf1}_{[0,\lambda]},T{\bf1}_{[0,\lambda]}\rangle
+ \le \lambda\|G^{1/2}MG^{1/2}\|_{\mathrm{op}} .
+\]
+The normalized constant in \eqref{eq:ellipse-mass} is
+\(\lambda\|G^{1/2}MG^{1/2}\|_{\mathrm{op}}/(v^{\mathrm T}Mv)\),
+proving the claim whenever the denominator is positive.
+\end{proof}

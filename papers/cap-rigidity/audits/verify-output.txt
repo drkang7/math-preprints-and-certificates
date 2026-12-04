@@ -1,0 +1,115 @@
+{
+  "cap_size": 1104,
+  "total_affine_hyperplanes": 29523,
+  "empty_candidate_hyperplanes": 23228,
+  "matching_verified": 6287,
+  "local_LP_transfers_verified": 8,
+  "rational_upper_bounds": [
+    [
+      336000000369,
+      1000000000
+    ],
+    [
+      332000000327,
+      1000000000
+    ]
+  ],
+  "largest_cap_equal_to_source_off_any_one_hyperplane": 1104
+}
+{
+  "verified": true,
+  "radius": 31,
+  "known_cap_size": 1104,
+  "exterior_points": 18579,
+  "eligible_at_most_16": 428,
+  "eligible_at_most_31": 9708,
+  "orbit_representatives": 48,
+  "largest_reconstructed_conditional_pool": 494,
+  "conditional_rows_checked": 6615,
+  "source_sha256": "5a5077411a9123d4e013c3f808bc159649e2acaeac153d271eba54c7617bd791"
+}
+Multiple-anchor deletions: {'radius': 35, 'eligible': 11820, 'orbits': 61, 'matchings': 26228, 'matched_edges': 590174, 'largest_pool': 485, 'one': 44, 'two_roots': 17, 'two_cases': 17143, 'disjoint': 19146882, 'collinear': 1316, 'three_cases': 11315}
+Hill secants verified on all 617 exterior points.
+Line-incidence ranks checked on 34 support hypergraphs and all odd-support sets in dimensions 3 to 6.
+completed first projective cap 6 139539 {'second_pass': 41370, 'third': 129324}
+completed first projective cap 6 139795 {'second_pass': 52878, 'third': 155470, 'fourth': 6}
+completed first projective cap 7 8528147 {'second_pass': 52878, 'third': 155470, 'fourth': 6}
+completed first projective cap 7 8528403 {'second_pass': 52890, 'third': 155470, 'fourth': 6}
+completed first projective cap 8 42082579 {'second_pass': 52890, 'third': 155470, 'fourth': 6}
+completed first projective cap 8 42215443 {'second_pass': 52893, 'third': 155470, 'fourth': 6}
+completed first projective cap 8 44052499 {'second_pass': 52893, 'third': 155470, 'fourth': 6}
+completed first projective cap 9 4632617491 {'second_pass': 52893, 'third': 155470, 'fourth': 6}
+completed first projective cap 10 22148030739 {'second_pass': 52893, 'third': 155470, 'fourth': 6}
+FunSearch equality: {'conditioned_maximum': 512, 'unique_projective_quartet': (82115, 139795, 11012147200, 309441071104), 'unit_holes': (774729891840, 774729891840, 774729891840, 774729891840), 'largest_fiber_classes': 9, 'statistics': {'second_pass': 52893, 'third': 155470, 'fourth': 6, 'zero_partial_second_calls': 1619}, 'verified': True}
+template cases 54 hole geometries {(25, 40): 2, (24, 49): 2, (24, 48): 34, (24, 50): 16} candidate nonempty sets 26060 alternative maxima 0
+Independently translated regular addresses: 112 lines, 16 full sums, 4 sums missing only zero, 50 full one-deletion sums, maximal translate intersections [8, 8, 8, 8]
+Independent labels: (24, 4) large and forced color classes; mixed hole (points, lines, cap bound) [(48, 64, 32), (59, 165, 39), (59, 165, 39), (59, 165, 39), (59, 165, 39), (49, 116, 32)]
+Independently trimmed templates: disjoint line counts {(57, 16): 16, (59, 17): 32}
+Four deletions and 45-cap sections: [(25, 2, 300, 15), (25, 4, 12650, 304), (24, 2, 276, 15), (24, 4, 10626, 262)]
+{
+  "verified": true,
+  "addresses": 40,
+  "ternary_constraints": 112,
+  "incidence_rank": 35,
+  "independent_affine_functions": 5,
+  "local_orientations": 30,
+  "good_unordered_local_triples": 72,
+  "admissible_full_colorings": 144,
+  "can_leave_80_centered_middle_points": 2,
+  "largest_centered_middle_for_survivors": 80,
+  "number_of_optimal_middle_caps_per_surviving_pair": 1,
+  "affine_classes_at_equality": 1
+}
+{
+  "shear_orbit_classes": 34,
+  "label_profiles": 144,
+  "raw_linear_shears_per_profile": 43046721,
+  "normalized_matrices_per_representative": 2825761,
+  "prefix_tests": [
+    1394,
+    57154,
+    2343314,
+    96075874
+  ],
+  "prefixes_retaining_80_positions": [
+    1394,
+    57154,
+    2343314,
+    2
+  ],
+  "final_survivors": [
+    [
+      [
+        0,
+        27,
+        29,
+        7,
+        6
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      92
+    ],
+    [
+      [
+        0,
+        29,
+        27,
+        6,
+        7
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      92
+    ]
+  ]
+}
+All exact cap-rigidity checks passed.

@@ -1,0 +1,172 @@
+\section{The zero boundary seen from either sign}\label{sec:spectrum}
+
+Write \(\Theta=\sup_\rho\Re\rho\) over the nontrivial zeros of \(\zeta\).
+The argument for the mean also gives an inverse statement. It uses any
+fixed zero-free half-plane \(\Theta<1\); the location of this boundary
+inside the strip is a variable in the theorem.
+
+\begin{theorem}\label{thm:spectrum}
+Suppose \(\Theta<1\). Fix \(0<a<1\) and a cutoff
+\(D(n)=n^a(1+O(n^{-\eta}))+O(1)\), with \(\eta>a(1-\Theta)\).
+For each sign \(\xi\in\{-1,1\}\), the cumulative tail satisfies
+\[
+ \limsup_{X\to\infty}
+    \frac{\log(1+[\xi A(X)]_+)}{\log X}=2-a(1-\Theta).
+\]
+Consequently, for any such fixed \(a\) and \(\eta>a/2\), a one-sided
+bound \(\xi A(X)\ll_\epsilon X^{2-a/2+\epsilon}\) for every
+\(\epsilon>0\) is equivalent to RH within the hypothesis \(\Theta<1\).
+\end{theorem}
+
+\begin{proof}
+Fix \(\Theta<\beta<1\). We first justify the two estimates
+\[
+ \sum_{d\le x}\mu(d)\ll_\beta x^\beta,\qquad
+ \sum_{d\le x}\Lambda(d)=x+O_\beta(x^\beta).
+\]
+Choose \(\Theta<b_0<b_1<b_2<b_3<\beta\). For \(|t|\ge4\), the disk
+of radius \(2-b_0\) about \(2+it\) has no zero or pole of \(\zeta\).
+The logarithm continued from its absolutely convergent Euler sum at
+the center has real part bounded above by \(O(\log(2+|t|))\) on the disk, since
+\[
+ \zeta(s)=\frac{s}{s-1}-s\int_1^\infty\{v\}v^{-s-1}\,dv
+              \ll_{b_0}1+|t|.
+\]
+On the concentric disk with radius \(2-b_1\) the Borel--Carath\'eodory
+inequality gives the same estimate on the modulus of the logarithm.
+On the concentric disk of radius \(1/2\) its modulus is bounded
+absolutely by the Euler sum. The three-circles theorem at radius
+\(2-b_2\) bounds the modulus by \(O((\log(2+|t|))^\lambda)\) for
+some fixed \(\lambda<1\). Thus \(1/\zeta(s)\ll_v(2+|t|)^v\) for
+every \(v>0\) on \(b_2\le\Re s\le2\). Cauchy's derivative bound
+applied in the smaller strip \(b_3\le\Re s\le2\), with the Euler
+series used to its right, yields the same bound for \(\zeta'/\zeta\)
+at \(|t|\ge5\).
+
+For half-integers \(x\ge3\), take \(c=1+1/\log x\) and \(T=x^2\).
+The truncated Perron integrals of \(1/\zeta(s)\) and
+\(-\zeta'(s)/\zeta(s)\) on \(\Re s=c\), with the factor \(x^s/s\),
+give the two sums with errors \(O(x\log^2(2x)/T)\).
+Indeed the step-function inversion tail for integer \(j\) is
+\(O((x/j)^c/(T|\log(x/j)|))\), by integration by parts.
+Outside \([x/2,2x]\) the sum is bounded using
+\(\sum_{j\ge1}(1+\log j)j^{-c}\ll(\log x)^2\). Inside this interval
+\(|\log(x/j)|\ge |x-j|/(2x)\), and the sum of \(1/|x-j|\) there is
+\(O(\log x)\). Shift the contour to \(\Re s=b_3\). The pole at one
+of \(-\zeta'/\zeta\) contributes \(x\). The reciprocal has no pole
+in the rectangle. The vertical integral is \(O_v(x^{b_3}T^v)\);
+the horizontal integrals are \(O_v(x^c T^{v-1})\). Choose
+\(0<v<(\beta-b_3)/2\). Replacing a real \(x\) by
+\(\lfloor x\rfloor+1/2\) proves both estimates for all \(x\ge3\).
+The total weight of the proper prime powers up to \(x\) is
+\(O(\sqrt x\log^2(2x))\), so the same error \(O_\beta(x^\beta)\)
+applies to the odd prime logarithm and to the odd von Mangoldt sum.
+
+Use these bounds in the divisor and prime summation in
+Lemma~\ref{lem:moving-average}. Each interval of primes now has error
+\(O(X^\beta)\). There are \(O(X\log^2(2X))\) such intervals counted
+with the absolute divisor weight. In the two rounding sums of
+\eqref{eq:tent}, \(M_{\rm odd}(u)\ll_\beta u^\beta\). Integration
+against the same derivatives bounds both remainders by
+\[
+ O_{a,\beta}\big((Z^{1+\beta}+XZ^\beta+Z^{\beta+1/a})\log(2X)\big),
+ \qquad Z=X^a.
+\]
+This is \(O_{a,\beta}(X^{1+a\beta}\log(2X))\). In the average of
+\(R(n)\), replacing the inner odd von Mangoldt sum by its argument
+costs \(O_\beta(X^{1+\beta})\), and the remaining integral of the
+odd prime logarithm has the same error. The cutoff comparison is
+unchanged, giving
+\begin{align}
+ A(X)&=\tfrac14 X^2\{K_h(X^a)-2\}\notag\\
+ &\quad+O_{a,\beta,\epsilon}\big(
+   X^{1+\beta+\epsilon}+X^{2-\min(a,\eta)+\epsilon}\big).
+ \label{eq:spectrum-comparison}
+\end{align}
+By partial summation, the tail of
+\(-\sum_{2\nmid d}\mu(d)\log d/d\) beyond \(y\) is
+\(O_\beta(y^{\beta-1}\log(2y))\). The integral formula for \(K_h\)
+in Lemma~\ref{lem:scalar-poles} gives
+\(K_h(y)-2=O_{a,\beta}(y^{\beta-1}\log(2y))\).
+
+It follows that each limsup is at most \(2-a(1-\Theta)\), on letting
+\(\beta\downarrow\Theta\). The two error exponents in
+\eqref{eq:spectrum-comparison} can both be taken strictly below this
+number: at \(\beta=\Theta\) the first gap is
+\((1-a)(1-\Theta)>0\), and the second gap is
+\(\min(a,\eta)-a(1-\Theta)>0\).
+If one of the two limsups were strictly smaller, choose \(\beta\) and
+\(\epsilon\) with both gaps still positive. For some
+\(1-\Theta<b<1\), \eqref{eq:spectrum-comparison} would imply
+\(\xi(K_h(y)-2)\le C y^{-b}\) for all large \(y\). The parameter
+\(X\) is real, so every sufficiently large \(y=X^a\) occurs.
+
+Consider \(U(y)=Cy^{-b}-\xi(K_h(y)-2)\ge0\) for \(y\ge Y\).
+Equation~\eqref{eq:transform} gives its Mellin transform there as
+\[
+ \frac{C}{s+b}-
+ \xi\left(\frac{hJ'(s)}{s(s+h)}-\frac2s\right)+E(s),
+\]
+where \(E\) is entire. This expression is holomorphic at each
+real point of \((-b,\infty)\). At zero the pole is removable by
+\(J'(0)=2\); for \(-b<s<0\), \(\zeta(1+s)\ne0\) by the alternating
+eta series. As \(b>1-\Theta\), some nonreal zero \(\rho\) satisfies
+\(\Re(\rho-1)>-b\). The factor \(1-2^{-\rho}\ne0\) since
+\(\Re\rho>0\); hence \(J'\) has a genuine pole at \(s=\rho-1\).
+The abscissa of convergence of the nonnegative Mellin integral
+would lie between \(\Re(\rho-1)\) and zero. A finite real abscissa
+of such an integral is a singularity. To verify this last fact,
+write \(y=e^v\). If the transform extended across its real
+abscissa, one could take a real \(s_1\) to its right so near that the
+Taylor disk at \(s_1\) extended to a point on its left. The Taylor
+series at that point sums integrals of nonnegative terms
+\(e^{-s_1v}v^k(s_1-s)^k/k!\) against \(U(e^v)\,dv\), so monotone
+convergence would give convergence of the defining integral there.
+This contradicts the abscissa. The asserted smaller limsup is
+impossible for either sign.
+\end{proof}
+
+\begin{corollary}\label{cor:multiple}
+Assume RH and the hypotheses of Theorem~\ref{thm:mean}. A nontrivial
+zero \(\rho=1/2+i\gamma\) of multiplicity \(m\ge1\) forces, for
+\(s_0=\rho-1\) and each sign \(\xi\),
+\[
+ \limsup_{X\to\infty}
+ \frac{\xi A(X)}{X^{2-a/2}(\log X)^m}
+ \ \ge\
+ \frac{a^m m h}
+ {4|s_0(s_0+h)(1-2^{-\rho})\zeta^{(m)}(\rho)|}>0.
+\]
+In particular, a one-sided upper bound
+\(\xi A(X)\ll X^{2-a/2}\log X\) excludes every multiple nontrivial
+zero. For \(0<a\le1/2\) the same exclusion follows from
+\(\sum_{X<n\le2X,\,2\mid n}[\xi T_D(n)]_+^2\ll X^{3-a}\log^2 X\).
+\end{corollary}
+\begin{proof}
+At \(s=s_0\) the leading coefficient of \(J(s)\) at order \(-m\)
+is \(m!/((1-2^{-\rho})\zeta^{(m)}(\rho))\). Thus the pole of the
+right side of \eqref{eq:transform} has order \(m+1\) and
+leading coefficient
+\[
+ B=-\frac{m\,m!\,h}
+ {s_0(s_0+h)(1-2^{-\rho})\zeta^{(m)}(\rho)} .
+\]
+If the limsup of \(\xi(K_h(y)-2)/(y^{-1/2}(\log y)^m)\) were
+smaller than \(|B|/m!\), choose \(0<c<|B|/m!\) larger than the
+limsup and use the nonnegative tail with majorant
+\(c y^{-1/2}(\log y)^m\). Its full majorant transform is
+\(c\,m!/(s+1/2)^{m+1}\), obtained by integrating
+\(v^m e^{-(s+1/2)v}\) for \(v=\log y\).
+Compare the absolute transform at \(\sigma+i\gamma\) with its value
+at \(\sigma\), multiply by \((\sigma+1/2)^{m+1}\), and send
+\(\sigma\downarrow-1/2\). Holomorphy of \eqref{eq:transform} at the
+real boundary gives \(|B|\le c m!\), a contradiction. Substitute
+\(y=X^a\) into \eqref{eq:mean}; its errors have a strict power
+saving at the stated scale. This gives the displayed lower bound.
+The squared-sum upper bound gives by Cauchy--Schwarz
+\(\xi\sum_{X<n\le2X}T_D(n)\ll X^{2-a/2}\log X\), restricted
+throughout to even \(n\). Summing over the dyadic intervals below
+\(X\) gives the one-sided cumulative upper bound by a convergent
+geometric series. For \(m\ge2\) this would contradict the display.
+\end{proof}
+

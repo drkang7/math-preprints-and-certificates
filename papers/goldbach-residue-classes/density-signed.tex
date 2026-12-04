@@ -1,0 +1,44 @@
+\begin{corollary}\label{cor:signed-density}
+Assume Dirichlet GRH. For each fixed \(C\ge\MatrixCap\) there are
+\(\delta,c_1,c_2>0\) and \(q_0\) such that the following holds for
+every \(q\ge q_0\) and every admissible class \(b\bmod q\). Put
+\(Y=Cq(\log q)^2/r(q,b)\). At least \(c_1Y/q\) even integers
+\(n\le Y\) in this class have at least
+\(c_2 n\mathfrak S(n)/(\log n)^2\) ordered representations by
+distinct odd primes, each at least \(\delta n\).
+\end{corollary}
+\begin{proof}
+The strict norm inequality in \eqref{eq:matrix-norm} allows the
+finite partition size, the cutoff at zero and the mollifier width in
+the proof of Theorem~\ref{thm:subunit-certified} to be fixed so that
+the resulting smooth kernel \(K\) has mean \(m>0\), boundary of sign
+\(\lambda>0\), and energy operator norm \(d\) with
+\(\lambda d/m<C\). All its weights vanish below a common
+\(\alpha>0\). Write \(K_+=\max(K,0)\) and \(M_0=\sup K_+>0\),
+finite by compactness. With \(x=Y/\lambda\), the signed mass of
+the distinct prime pairs in Proposition~\ref{prop:character-ellipsoid}
+is at least
+\[
+ x(\log q)^2\{Cm/\lambda-d-o(1)\}.
+\]
+Discarding terms on which \(K\le0\) increases this lower bound.
+A remaining ordered pair satisfies \(p,p'\ge\alpha x\) and
+\(p+p'\le Y\). For \(q\) sufficiently large, division by \(M_0\)
+gives a sum of logarithmic pair weights at least
+\(d_0Y(Y/q)r(q,b)\), where
+\(d_0=(Cm/\lambda-d)/(2C\lambda M_0)>0\).
+All its even targets satisfy \(2\alpha x\le n\le Y\) and both primes
+are at least \((\alpha/\lambda)n\).
+
+Put \(L=Y/q\). The first and second singular-series bounds in
+the proof of Theorem~\ref{thm:unit-density} use only that \(C>0\)
+is fixed. They give \(64Lr(q,b)\) and \(2000Lr(q,b)^2\),
+respectively. Targets with balanced logarithmic pair weight less
+than \(d_0n\mathfrak S(n)/128\) contribute at most
+\(d_0 YLr(q,b)/2\). On the other targets the upper sieve gives
+weight at most \(8Y\mathfrak S(n)\). Cauchy's inequality shows
+that their number is at least \(d_0^2 L/512000\).
+Since each individual pair weight is at most \((\log n)^2\),
+the choices \(\delta=\alpha/\lambda,\ c_1=d_0^2/512000\) and
+\(c_2=d_0/128\) suffice.
+\end{proof}

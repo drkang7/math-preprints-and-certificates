@@ -1,0 +1,220 @@
+\section{Fluctuations conditional on a large totient ratio}
+For a tuple \(\HH\), with \(\kappa=|\HH|/2\), keep the finite
+set \(\mathcal E\) of the preceding section and define
+\[
+ \mu_\HH(s)=\sum_{p\notin\mathcal E}s d_p(1-q_p),\qquad
+ B_{\HH,s}(n)=\frac{L\sqrt y}{\kappa}
+       \left(s\log\frac{E(n)}{F_\HH(n)}-\mu_\HH(s)\right).
+\]
+Enlarging \(\mathcal E\) changes the centering by
+\(O_\HH(se^{-c_\HH s})\). Since the earlier remainder
+\(O(L^{-3})\) exceeds the scale \(1/(L\sqrt y)\), we retain
+the convergent prime sum in the centering.
+
+\begin{theorem}\label{thm:gaussian-deficit}
+Under the sampling and thresholds of Theorem~\ref{thm:joint},
+conditional on \(E(n)>t\),
+\[
+ \left(s\log\frac{E(n)}{t},\, B_{\HH_1,s}(n),\ldots,
+       B_{\HH_m,s}(n)\right)
+     \ \Longrightarrow\ (W,G,\ldots,G).
+\]
+Here \(W\) has the exponential distribution of mean one,
+\(G\) has the normal distribution of mean zero and variance
+\(\pi^2/3\), and \(W,G\) are independent. In the Goldbach
+ranges one may replace \(F_{\{0,1\}}\) by \(R_{pp}(n)/n\).
+\end{theorem}
+
+\begin{proof}
+Use the totient tilt throughout. Enlarge the exceptional sets to
+one common finite set \(\mathcal E\). Write \(U=s(Z_0-\EE_0 Z_0)\).
+For tuple \(j\), let \(D_j\) be its variable \(D_s\) from the
+preceding section and introduce the centered variable
+\[
+ W_j=\frac{L\sqrt y}{\kappa_j}
+             (D_j-\mu_{\HH_j}(s)+\kappa_j U/y).
+\]
+It is a sum of centered Bernoulli terms \(c_{j,p}(I_p-q_p)\).
+For \(p\notin\mathcal E\),
+\begin{equation}\label{eq:regression}
+ c_{j,p}=L\sqrt y\left(\frac{t_p}{y}-\frac{s d_{j,p}}{\kappa_j}\right);
+\end{equation}
+at \(p\in\mathcal E\) the second summand is zero. The coefficients
+of \(U/\sqrt y\) are \(b_p^*=t_p/\sqrt y\).
+
+Consider \(v=(p/y-1)L\) for \(y/2\le p\le2y\). Uniformly in this
+range, \eqref{eq:local-defect} and \(b_p=1/p+O(1/p^2)\) give
+\[
+ \frac{t_p}{y}-\frac{s d_{j,p}}{\kappa_j}
+    =\frac{s(p-y)}{yp^2}+O(L/y^2)
+    =\frac{v}{y(1+v/L)^2}+O(L/y^2).
+\]
+It follows that \(c_{j,p}=O(L(1+|v|)/\sqrt y)\) and
+\(b_p^*=O(L/\sqrt y)\). On every fixed compact interval of
+\(v\), uniformly as \(y\to\infty\),
+\[
+ \frac{\sqrt y}{L}\,b_p^*\to1,\qquad
+ \frac{\sqrt y}{L}\,c_{j,p}-v\to0,\qquad
+ q_p(1-q_p)-g(v)\to0,\quad g(v)=\frac{e^v}{(1+e^v)^2}.
+\]
+For the last limit use
+\(t_p-\log(p-1)=-v+O((1+v^2)/L+L/y)\) on compact sets.
+For every fixed interval of \(v\)-coordinates of length \(d>0\)
+the number of primes is \((d+o(1))y/L^2\) by the prime number
+theorem. Approximating a continuous function on a compact
+interval by constant upper and lower bounds on a finite partition
+therefore turns the covariance sums there into the corresponding
+integrals with weight \(g\).
+
+Here are uniform bounds for extending that calculation. For
+\(j'=2,3\), a centered Bernoulli factor of coefficient \(c\)
+has absolute \(j'\)-th moment at most
+\(2|c|^{j'}q_p(1-q_p)\). For \(p\le y/10\), both
+\(|b_p^*|\) and \(|c_{j,p}|\) are at most
+\(C L\sqrt y\,s(1/(yp)+1/p^2)\); the finitely many exceptional
+coefficients satisfy this bound as well. The factor
+\(q_p(1-q_p)\) is at most \(p y^{-10}\). Summing over integers
+in this range, even the bound
+\[
+ O\big((L\sqrt y\,s)^{j'}y^{-10}
+               \textstyle\sum_{m\le y}m\big)=o(1)
+\]
+suffices. For \(y/10<p\le y/2\), both coefficient bounds are
+\(O(L^2/\sqrt y)\), and \(q_p(1-q_p)\le p y^{-2}\le1/y\).
+These moments again total \(o(1)\). For \(p\ge2y\), both
+coefficients are \(O(\sqrt y L^2/p)\) and
+\(q_p(1-q_p)\ll \sqrt y/p\). The outside contribution there
+is \(O(L^{2j'}y^{(1-j')/2})=o(1)\).
+
+In the middle range \(q_p(1-q_p)\ll e^{-c|v|}\), and each
+unit \(v\)-interval contains \(O(y/L^2)\) primes. The
+variance sum for any one of the coordinates over \(|v|>V\)
+is thus \(O(\sum_{h\ge\lfloor V\rfloor}(1+h)^2e^{-ch})\).
+Cross terms obey the same bound by Cauchy's inequality.
+The third absolute centered moments summed over the full
+middle range are \(O(L/\sqrt y)\). We obtain
+\begin{align}
+ \Var_0(U/\sqrt y)&\longrightarrow\int_{\mathbb R}g(v)\,dv=1,\notag\\
+ \operatorname{Cov}_0(U/\sqrt y,W_j)&\longrightarrow
+                  \int_{\mathbb R}v g(v)\,dv=0,\label{eq:cov-limit}\\
+ \operatorname{Cov}_0(W_i,W_j)&\longrightarrow
+                  \int_{\mathbb R}v^2g(v)\,dv=\pi^2/3.\notag
+\end{align}
+The first integral follows by integrating the logistic derivative
+and the second by parity. For \(v>0\), expand
+\(g(v)=\sum_{h\ge1}(-1)^{h-1}h e^{-hv}\).
+Multiplication by \(v^2\) makes the integrals of the absolute
+terms summable, with integral \(2/h^2\) for term \(h\).
+Doubling the alternating sum gives \(4(1-2^{-1})\zeta(2)=\pi^2/3\).
+
+Fix a real vector \(\tau=(\tau_j)_{j\le m}\), write
+\(W_\tau=\sum_j\tau_jW_j\), and put
+\(\varphi_\tau(t)=\EE_0 e^{itU+i W_\tau}\).
+For each fixed real \(v\), the centered summands in
+\(vU/\sqrt y+W_\tau\) have total third absolute moment \(o(1)\)
+by the estimates above and the finiteness of \(m\). Their maximum
+variance is \(o(1)\) by the moment inequality
+\((\EE |Z|^2)^{3/2}\le\EE|Z|^3\). Their total variance is bounded.
+Expanding the characteristic factors through second order and
+then taking logarithms, as in Lemma~\ref{lem:transform}, gives
+\begin{equation}\label{eq:joint-cf-limit}
+ \varphi_\tau(v/\sqrt y)\longrightarrow
+ \exp\!\left(-\frac{v^2}{2}
+             -\frac{\pi^2}{6}\Big(\sum_j\tau_j\Big)^2\right).
+\end{equation}
+
+To condition at the scale of \(U\) rather than \(U/\sqrt y\),
+we also need decay off the center. For \(|t|\le1/(2L)\) use
+the primes with \(0\le(p/y-1)L\le1\). For these, \(q_p(1-q_p)\gg1\),
+\(|t t_p|\le 3/4\) for large \(y\), and
+\(|\sum_j\tau_j c_{j,p}|\ll_\tau L/\sqrt y\). If \(a=t t_p\)
+and \(b=\sum_j\tau_j c_{j,p}\), then
+\(1-\cos(a+b)\ge c a^2-C b^2\), using
+\(|a+b|\le1\) and \((a+b)^2\ge a^2/2-b^2\).
+On this band \(\sum a^2\gg yt^2\), while \(\sum b^2\ll_\tau1\).
+Applying the Bernoulli factor formula shows
+\[
+ |\varphi_\tau(t)|\ll_\tau e^{-c y t^2}.
+\]
+For any fixed \(P>0\) and \(1/(2L)\le|t|\le L^P\), use the two
+narrow bands from Lemma~\ref{lem:transform}. The perturbation
+\(b\) there is \(O_\tau(L/\sqrt y)=o_P(|t|L^{-P})\). The lower
+bound on the distance of at least one band from a multiple of
+\(2\pi\) survives; thus
+\(|\varphi_\tau(t)|\le\exp(-c_{\tau,P}y/L^{4+3P})\).
+
+Use the smoothed \(h*K_A\) from Lemma~\ref{lem:inversion} with
+\(A=L^2\). The error in replacing \(h\) by \(h*K_A\) is still
+\(o(1/\sqrt y)\) in the presence of \(e^{iW_\tau}\), since this
+multiplier has modulus one and the proof there bounds the
+expected absolute difference. Insert \eqref{eq:joint-cf-limit}
+in Fourier inversion and change variables \(t=v/\sqrt y\).
+The small-frequency integrand is dominated by a constant times
+\(e^{-c v^2}\); the frequencies \(1/(2L)\le |t|\le A\) make a
+negligible contribution. For every bounded real shift \(r\),
+the phases \(e^{-itr}\) tend to one at fixed \(v\). This proves
+\[
+ \sqrt{2\pi y}\,\EE_0[e^{i W_\tau}h(U-r)]
+     \longrightarrow \exp\!\left(-\frac{\pi^2}{6}
+                                         \Big(\sum_j\tau_j\Big)^2\right).
+\]
+For \(r\ge0\), undoing the tilt shows that the expectation of
+\(e^{iW_\tau}{\bf1}_{U>r}\) conditional on \(U>0\) tends to
+\(e^{-r}\) times that limit. The characteristic function at
+\(r=0\) identifies the vector \((G,\ldots,G)\). At each
+\(r>0\), the same uniqueness theorem applied to the finite
+measure restricted by \(U>r\) identifies the product with the
+exponential law; differences of these half-lines determine the
+joint law. By \eqref{eq:excess}, \(U=O_{\PP}(1)\) under this
+conditioning, so \(L U/\sqrt y\to0\) in probability. Removing
+that term from every \(W_j\) gives \(B_{\HH_j,s}\) except on
+the negligible finite-prime event. This proves the natural-density
+assertion.
+
+For the interval version, first condition on \(Z_{0,z}>u\).
+Truncation preserves all the transition bands below \(z\).
+The absolute moments above \(2y\) were already \(o(1)\) in
+each normalized coordinate, so the local Fourier calculation
+applies to the independent truncated model.
+Now the centered variable is \(U_z=s(Z_{0,z}-\EE_{z,s}Z_{0,z})\),
+and the conditioning threshold is \(r_z=s(u-\EE_{z,s}Z_{0,z})=o(1)\)
+by \eqref{eq:trunc-s}. The shifts \(r_z\) and \(r+r_z\) in the
+last Fourier calculation are bounded and \(e^{-r_z}\to1\),
+so it gives the same joint law. All truncated variables are
+functions of the residue modulo \(P\); replacing their joint law
+by its arithmetic counterpart costs \(O(P/H)=o(B(t))\) on
+every event.
+
+It remains to restore the large-prime terms on this conditioning
+event. Lemma~\ref{lem:residue} and
+\(2sQ\le e^{2sQ}-1\) show \(sQ=o_{\PP}(1)\) uniformly even
+after restricting to any union of small-prime classes. For
+the deficit, let \(D_{j,z}\) be the sum up to \(z\) and
+\(\mu_{j,z}=\EE_{z,s}D_{j,z}\). The absolute difference between
+\((D_j-\mu_{\HH_j}(s))\) and \((D_{j,z}-\mu_{j,z})\) is at most
+\[
+ s\sum_{p>z}d_{j,p}I_p+s\sum_{p>z}d_{j,p}q_p.
+\]
+The second sum is \(O_M(s/(z^2\log z))\) since \(q_p\ll_M1/p\).
+In any individual small residue class the expectation of the
+first sum is
+\[
+ \ll_M s\sum_{z<p\le2X}p^{-2}(p^{-1}+P/H)
+ \ll_M \frac{s}{z^2\log z}+\frac{sP}{Hz\log z}.
+\]
+The inequalities \(s\ll_M z\) and \(P/H\le X^{-7\theta/8}\),
+together with \(y=s/L\), make both bounds \(o(1/(L\sqrt y))\).
+Markov's inequality therefore restores the full scaled deficits.
+The event \(Z_{0,z}>u\) differs from \(Z_0>u\) on \(o(HB(t))\)
+integers by the argument in the preceding section, so the
+limiting conditional law is unchanged.
+
+For the Goldbach substitution restrict to the conditional event
+\(F_{\{0,1\}}>t/2\), whose probability tends to one. The exceptional
+targets of \eqref{eq:pp-good} are \(o(HB(t))\). On the remaining
+ones the change in \(B_{\{0,1\},s}\) is
+\(O(L\sqrt y\,s\,\ell_X^{-3}/t)=o(1)\) since \(s\ll_M\ell_X\).
+In the natural-density limit \(t,s\) are fixed during the
+arithmetic limit, so the Goldbach transfer proved above again
+applies. This completes the proof.
+\end{proof}

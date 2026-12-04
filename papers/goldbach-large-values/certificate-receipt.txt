@@ -1,0 +1,7 @@
+PASS: 23022 direct dilations in complete primorial periods.
+PASS: 135 exact raw Euler moments and their tilted moment quotients.
+PASS: finite local regimes exercised: {'zero': 9, 'equal': 7, 'above_one': 3}.
+PASS: 292 logarithmic defect coefficients for 2 <= k <= 74.
+PASS: 5400 exact squarefree-divisor counts in single small residue classes.
+PASS: 360 conditional product moments on finite intervals.
+PASS: 48 joint strict threshold cells, including boundary ties.

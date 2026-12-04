@@ -1,0 +1,344 @@
+\section{Polynomial root counts and arithmetic equivalence}
+\label{sec:polynomial-profiles}
+
+Let \(f_1,\ldots,f_v\in\mathbb Z[t]\) have the same degree \(k\ge2\),
+positive leading coefficients \(A_i\), and even values on the integers.
+Use the same cutoff \(D\) and the same \(a\) as in
+Theorem~\ref{thm:polynomial-cutoffs}, in its strict range
+\(0<a<2\vartheta_k/k\). Put \(u=1+1/k\), \(\kappa=u-a/2\), and
+\[
+ L_i(X)=(k+1)A_i^{1/k}
+       \sum_{\substack{m\ge1\\50000<f_i(m)\le X}}T_D(f_i(m)),
+ \qquad Z_i(X)=\frac{L_i(X)}{X^\kappa\log X}.
+\]
+The normalization removes the leading coefficient from the scalar
+Mellin model. The dimensions below concern the actual sums \(L_i\).
+
+Let \(\mathcal R_i\) be the set of distinct roots of \(f_i\) over
+\(\overline{\mathbb Q}\). Let \(E\) be the compositum of their
+splitting fields and \(G=\operatorname{Gal}(E/\mathbb Q)\). For a
+conjugacy class \(C\) of \(G\) define
+\[
+     x_i(C)=\#\{\alpha\in\mathcal R_i:g\alpha=\alpha\}-1,\qquad g\in C .
+\]
+Group indices into blocks \(B\) by equality of the vectors
+\((x_i(C))_C\). Let \(\mathcal S\) be a finite set containing 2,
+the primes ramified in \(E\), and all primes dividing the content
+of an \(f_i\), the leading coefficient of an \(f_i\), or the
+discriminant of its primitive squarefree part. Here the squarefree part
+is the product of the distinct primitive irreducible factors, with
+positive leading coefficient. Its discriminant is nonzero even when
+\(f_i\) has repeated factors. Write
+\(\rho_i(p)=\#\{t\bmod p:f_i(t)\equiv0\bmod p\}\). Define
+\begin{equation}\label{eq:polynomial-profile-gram}
+    K_B(i,j)=\prod_{p\in\mathcal S}
+          \bigl(1+(\rho_i(p)-1)(\rho_j(p)-1)\bigr),\qquad i,j\in B .
+\end{equation}
+Let \(K\) be the block diagonal matrix with these blocks in the
+original coordinates, and let \(V=(\ker K)^\perp\).
+
+\begin{theorem}\label{thm:polynomial-profile-rank}
+Under Dirichlet GRH and the cutoff hypotheses of
+Theorem~\ref{thm:polynomial-cutoffs}, the
+dimension of \(V\) is \(\sum_B\operatorname{rank}_{\mathbb Q} K_B\).
+There is a \(\delta>0\) depending on the fixed family and cutoff for
+which
+\[
+                  c\cdot L(X)=O_c(X^{\kappa-\delta})
+                  \qquad(c\in\ker K).
+\]
+For \(c\notin\ker K\) and each \(\xi\in\{-1,1\}\),
+\[
+    \limsup_{X\to\infty}
+    \frac{\log(1+\max\{0,\xi c\cdot L(X)\})}{\log X}=\kappa .
+\]
+There is a constant \(b>0\), depending on the finite family and
+cutoff, such that
+\[
+       \limsup_{X\to\infty}\xi c\cdot Z(X)\ge b|\pi_V c|
+       \qquad(c\in\mathbb R^v,\ \xi\in\{-1,1\}).
+\]
+The subsequence can depend on \(c\) and \(\xi\).
+\end{theorem}
+
+\begin{proof}
+Use the Euler factor \(H_i\) in \eqref{eq:polynomial-model}, and
+write \(H_i(s)=\sum_{n\ge1}h_i(n)n^{-s}\). Expansion of the local
+denominator \((1-p^{-1-s})^{-1}\) gives multiplicative coefficients
+with \(h_i(1)=1\) and
+\begin{equation}\label{eq:profile-coefficients}
+       h_i(p)=\frac{\rho_i(p)-1}{p(p-1)},\qquad
+       h_i(p^e)=p^{1-e}h_i(p)\quad(e\ge1).
+\end{equation}
+For \(p\notin\mathcal S\) the roots of the primitive squarefree part
+are integral at \(p\), since its leading coefficient is a \(p\)-unit.
+Their reductions remain distinct since its discriminant is a
+\(p\)-unit. Reduction thus identifies \(\mathcal R_i\) with the set
+of geometric roots modulo \(p\), with arithmetic Frobenius acting
+as \(z\mapsto z^p\). The content and leading coefficient of \(f_i\)
+are units at \(p\), so this set is also the set of distinct geometric
+roots of \(f_i\bmod p\). Its rational roots are precisely the fixed
+points. Therefore
+\[
+                 \rho_i(p)-1=x_i(\operatorname{Frob}_p).
+\]
+At such primes \(|\rho_i(p)-1|\le k\). For every \(\epsilon>0\),
+the good-prime contribution to the absolute Euler product for
+\(\sum |h_i(n)|n^{1-\epsilon}\) at \(p\), excluding the constant,
+is at most \(k p^{1-\epsilon}/[p(p-1)(1-p^{-\epsilon})]\).
+The sum over good primes is finite, and each of the finitely many
+other local series converges by \eqref{eq:profile-coefficients}.
+
+Let \(H_c=\sum_i c_iH_i\). For squarefree \(d\) supported on
+\(\mathcal S\), define \(w_B(d)=\sum_{i\in B}c_i h_i(d)\).
+We claim that
+\begin{equation}\label{eq:polynomial-profile-kernel}
+                  H_c=0\quad\Longleftrightarrow\quad
+                   w_B(d)=0\text{ for every }B,d .
+\end{equation}
+Suppose \(H_c=0\). Uniqueness of absolutely convergent Dirichlet
+series gives zero at every coefficient. Given any list of conjugacy
+classes \(C_1,\ldots,C_s\), Chebotarev's theorem gives distinct
+primes \(p_1,\ldots,p_s\) outside \(\mathcal S\) with
+\(\operatorname{Frob}_{p_j}=C_j\). Each class contains a positive
+density of Frobenius primes, so this choice allows repeated classes
+in the list \cite[Ch.~VII, Theorem~13.4]{neukirch-profiles}.
+The coefficient at \(d\prod_jp_j\), multiplied by
+\(\prod_j p_j(p_j-1)\), gives
+\[
+       \sum_B w_B(d)\prod_{j=1}^s x_B(C_j)=0 .
+\]
+The empty list gives the constant monomial. Thus every polynomial in
+the class coordinates can replace the product. Fix \(B\). For each
+\(B'\ne B\) choose a class \(C_{B'}\) separating the two vectors.
+The polynomial
+\[
+       \prod_{B'\ne B}
+       \frac{z(C_{B'})-x_{B'}(C_{B'})}
+            {x_B(C_{B'})-x_{B'}(C_{B'})}
+\]
+equals one at \(x_B\) and zero at all other listed vectors. This gives
+\(w_B(d)=0\). In particular, at most the number of blocks minus one
+good primes per coefficient are needed.
+
+Conversely write any \(n\) as \(d_0 e\), with \(d_0\) supported on
+\(\mathcal S\) and \(e\) coprime to every prime in \(\mathcal S\).
+Within \(B\), \(h_i(e)\) is independent of \(i\). Formula
+\eqref{eq:profile-coefficients} gives
+\[
+       h_i(d_0)=h_i(\operatorname{rad}d_0)
+                  \prod_{p^j\parallel d_0}p^{1-j}.
+\]
+The assumed vanishing at \(\operatorname{rad}d_0\) now kills the
+coefficient at \(n\), proving \eqref{eq:polynomial-profile-kernel}.
+Multiply the equation \(w_B(d)=0\) by \(\prod_{p\mid d}p(p-1)\).
+The resulting integer matrix \(U_B\), with rows \(d\) and columns
+\(i\in B\), has entries \(\prod_{p\mid d}(\rho_i(p)-1)\).
+Expanding the product in \eqref{eq:polynomial-profile-gram} gives
+\(K_B=U_B^{\mathsf T}U_B\). Hence \(\ker K_B=\ker U_B\) over the
+reals, and the rank of this integer matrix is its rational rank.
+We have proved \(H_c=0\) exactly for \(c\in\ker K\).
+
+For the analytic step put \(\lambda=u/a\). By
+\eqref{eq:polynomial-model}, \(X^{-u}L_i(X)=J_i(X^a)+
+O(X^{-a/2-\delta})\) for some \(\delta>0\), where the smallest of
+the individual gaps suffices for the family. The transform of \(J_c=\sum_i c_iJ_i\)
+is
+\[
+   \widehat J_c(s)=\frac{\lambda}{s(s+\lambda)}
+          \left(\frac{H_c(s)}{\zeta(1+s)}\right)'
+          -\frac{H_c(0)}s .
+\]
+When \(H_c=0\), uniqueness of the Mellin transform gives \(J_c=0\)
+on \(y>1\), using continuity of the smoothed sum. This proves the
+power saving.
+
+When \(H_c\ne0\), let \(n_0\) index its first nonzero coefficient.
+Choose a real \(\sigma_0\ge2\) so large that the sum of the absolute
+values of the later terms at \(\sigma_0\) is less than half the
+absolute value of its first term. This gives a positive lower bound
+for \(|H_c(\sigma_0+it)|\), independent of \(t\).
+The absolute series above bounds \(H_c\) in \(\Re s\ge-3/4\).
+Jensen's formula on circles centered at \(\sigma_0+iT\) now bounds
+by \(O_c(1)\) its zeros with multiplicity on the segment
+\(\Re s=-1/2,\ |\Im s-T|\le1/2\). Take outer radius
+\(\sigma_0+3/4\) and inner radius
+\(\sqrt{(\sigma_0+1/2)^2+1/4}\), which is strictly smaller.
+The Riemann--von Mangoldt count under RH places \(\asymp T\log T\)
+zeros of \(\zeta(1+s)\), counted with multiplicity, on that line
+between heights zero and \(T\). The numerator cancels at most
+\(O_c(1+T)\) of them. At every surviving zero the derivative
+increases the pole order by one, and \(\lambda/[s(s+\lambda)]\) is
+finite and nonzero there. The transform is regular at the real
+point \(-1/2\), since \(\zeta(1/2)\ne0\). The signed Mellin
+estimate \eqref{eq:qrank-pole-amplitude} applies, because the
+scalar theorem gives \(J_c(y)=O_{c,\epsilon}(y^{-1/2+\epsilon})\).
+In a direction with an order-\(\ell\) pole it gives, for each sign,
+a positive lower limsup on the scale
+\(y^{-1/2}(\log y)^{\ell-1}\), with \(\ell\ge2\).
+
+For uniformity on \(V\), take at each surviving pole the linear
+functionals giving the Laurent coefficients of orders at least two.
+Their joint kernel on \(V\) is zero. Select a finite list with this
+property by adding a functional nonzero on the remaining kernel
+until its dimension reaches zero. On the unit sphere in \(V\), the
+maximum of the absolute values in this finite list has a positive
+minimum. If a pole has order greater than two in a given direction,
+the signed lower limsups on \(y^{-1/2}\log y\) are infinite.
+Otherwise the selected coefficient above this minimum belongs to
+a double pole, and \eqref{eq:qrank-pole-amplitude} bounds each signed
+limsup below by that minimum. Since \(\log(X^a)=a\log X\), the
+model comparison gives the claimed \(b\) on \(V\). Adding a null
+direction contributes \(o(1)\) after normalization. The scalar
+upper estimate \(L_i(X)\ll_{i,\epsilon}X^{\kappa+\epsilon}\)
+then gives the asserted exponent in each sign.
+\end{proof}
+
+The number of distinct good primes used in interpolation is sharp.
+
+\begin{proposition}\label{prop:profile-arity}
+For every \(r\ge1\) there are \(r+1\) even-valued polynomials of
+degree \(2r\), with \(r+1\) different characters, for which all
+Dirichlet coefficients at integers supported on at most \(r-1\)
+distinct good primes, together with any bad primes, leave a
+nonzero common null direction.
+\end{proposition}
+
+\begin{proof}
+For \(0\le j\le r\) put
+\[
+  P_j(t)=\prod_{\ell=1}^{2(r-j)}(t-\ell)
+         \prod_{\ell=1}^{j}(t^2-2\ell^2).
+\]
+Choose an even \(M\) divisible by all primes in
+\(\bigcup_j\{p:p\mid\operatorname{disc}(P_j)\}\).
+Use the polynomials \(MP_j\) and take the bad primes to be the
+prime divisors of \(M\). Their common splitting field is
+\(\mathbb Q(\sqrt2)\). For a good split prime the value
+\(\rho_j-1=2r-1\) is independent of \(j\). For a good inert prime
+it is \(2r-2j-1\). These \(r+1\) character vectors are distinct.
+All bad-prime coefficients are independent of \(j\).
+By \eqref{eq:profile-coefficients}, the coefficient at an integer
+divisible by \(b\) distinct good inert primes is a constant times
+\((2r-2j-1)^b\), regardless of the exponents in that integer.
+Against \(c_j=(-1)^j\binom rj\), every polynomial in \(j\) of
+degree less than \(r\) sums to zero because the sum is \((-1)^r\) times
+its \(r\)-th forward difference at zero. At a product of \(r\)
+distinct good inert primes the same finite difference gives
+\(\sum_j c_j(2r-2j-1)^r=2^r r!\), which is nonzero.
+\end{proof}
+
+For \(r=2\), the example may be taken to be six times each of
+\[
+ \begin{aligned}
+ &(t-1)(t-2)(t-3)(t-4),\\
+ &(t-1)(t-2)(t^2-2),\\
+ &(t^2-2)(t^2-8).
+ \end{aligned}
+\]
+Their common splitting field is \(\mathbb Q(\sqrt2)\) and
+\(\mathcal S=\{2,3\}\) suffices. At the bad primes all the root
+counts are \(p\). The three values \(\rho_i-1\) are \((3,3,3)\)
+at a split good prime and \((3,1,-1)\) at an inert good prime.
+The constant and every one-prime row annihilate \((1,-2,1)\).
+The primes 5 and 11 are inert, and their product gives a row
+proportional to \((9,1,1)\), with dot product \(8\).
+The actual dimension is three.
+
+\begin{corollary}\label{cor:polynomial-arithmetic-equivalence}
+Let \(f,g\) be monic irreducible integer polynomials of the same
+degree \(k\ge2\), and let \(K_f,K_g\) be their root fields.
+There is a common positive even integer \(M\) for which \(Mf,Mg\)
+have joint dimension one if and only if
+\(\zeta_{K_f}=\zeta_{K_g}\). In that case put
+\[
+       \mathcal D=\{p:\rho_f(p)\ne\rho_g(p)\}.
+\]
+This set is supported on the prime divisors of
+\(\operatorname{disc}(f)\operatorname{disc}(g)\).
+For every positive \(M\) for which \(Mf,Mg\) are even-valued,
+the two normalized sums differ by \(O(X^{\kappa-\delta})\)
+exactly when every prime of \(\mathcal D\) divides \(M\).
+If the zeta functions differ, the dimension is two for every
+such \(M\).
+\end{corollary}
+
+\begin{proof}
+For a root \(\alpha\) of either polynomial, its conjugates form
+the coset set \(G/\operatorname{Gal}(E/\mathbb Q(\alpha))\).
+The two fixed-point characters agree
+exactly for arithmetically equivalent fields by the
+Gassmann--Perlis criterion
+\cite[Theorem~1.3]{mantilla-profiles}. Indeed at \(g_0\in C\)
+the coset action for a subgroup \(H\) has
+\(|C_G(g_0)|\,|C\cap H|/|H|\) fixed points, and the subgroups here
+have equal index. Multiplication by \(M\) preserves their root sets
+over \(\mathbb Q\). Different characters give two singleton blocks,
+both of rank one since their rows at \(d=1\) are nonzero.
+
+For equal characters, take a prime outside the two discriminants.
+The distinct roots modulo \(p\) lie in some finite residue extension.
+Hensel's lemma lifts each root in the corresponding finite unramified
+extension of \(\mathbb Q_p\). Thus \(p\) is unramified in both
+splitting fields. Frobenius then
+gives equal root counts there. At a prime dividing \(M\), both
+scaled polynomials vanish on all residues. At every other prime
+scaling preserves the original counts. If the counts now agree
+at all primes, the two columns coincide and the two models are
+equal. If they differ at some prime \(p\), the rows \(1,p\) are
+independent and the difference has exact signed exponent
+\(\kappa\) by Theorem~\ref{thm:polynomial-profile-rank}.
+Taking for \(M\) the product of the distinct primes in
+\(\{2\}\cup\mathcal D\) gives the required common even multiplier.
+\end{proof}
+
+The following septic pair exhibits a change in dimension at one
+prime. Mantilla-Soler \cite[Theorem~3.7]{mantilla-profiles}
+gives the nonisomorphic arithmetically equivalent root fields of
+\[
+ \begin{aligned}
+       f(t)&=t^7-7t^5-14t^4-7t^3-7t+2,\\
+       g(t)&=t^7-14t^3-14t^2+7t+22.
+ \end{aligned}
+\]
+Their polynomial discriminants are \(2^{20}7^8\) and
+\(2^8 7^8 643^2\), respectively. At 2 both have roots \(0,1\).
+At 7 their respective root sets are \(\{5\}\) and \(\{6\}\).
+At 643 the sets are \(\{282,468,577\}\) and \(\{96,490\}\).
+Consequently the pair is already even-valued and has dimension
+two. Multiplying both polynomials by 643 lowers the dimension
+to one. The smallest positive multiplier with that property is 643
+and the smallest even one is 1286.
+Here \(\vartheta_7=1/42\), so the theorem permits every \(0<a<1/147\),
+with visible signed exponent \(8/7-a/2\).
+
+For completeness the accompanying certificate checks the field
+theory of this example using integers and finite fields.
+Both septics divide \(z^{3^7}-z\) modulo 3 and have no linear
+factor there, so each is irreducible. Form the monic polynomial
+\[
+      R(z)=\operatorname{Res}_t(f(t),g(z-t))
+          =\prod_{f(\alpha)=0,\ g(\beta)=0}(z-\alpha-\beta).
+\]
+The certificate gives monic integral factors \(A,B\) of degrees
+21 and 28. To verify \(R=AB\), it evaluates the Sylvester
+determinant at \(z=0,\ldots,49\) and checks all 50 values against
+\(AB\). Both sides have degree 49. Modulo 3 one obtains
+\(\gcd(AB,(AB)')=1\). Thus the 49 pair sums are distinct, and
+the stabilizer in \(G\) of each sum is exactly the intersection
+of the two root stabilizers. It follows that
+\(\mathbb Q(\alpha+\beta)=\mathbb Q(\alpha,\beta)\) has degree
+at most 28. The prime-degree compositum criterion of Perlis
+\cite[Theorem~3.8]{mantilla-profiles} gives arithmetic equivalence.
+To check nonisomorphism, the certificate verifies that modulo 13,
+\(A\) divides \(z^{13^3}-z\) and is coprime to \(z^{13}-z\).
+All its irreducible factors there have degree three. Modulo 11,
+\(B\) divides \(z^{11^4}-z\) and is coprime to \(z^{11}-z\),
+so its factors there have degree two or four. An irreducible
+degree-seven factor of \(R\) over \(\mathbb Q\) would divide
+\(A\) or \(B\). Monicity preserves its degree on reduction.
+Neither factorization permits degree
+seven. An isomorphism of the two root fields would place a root
+of each in a common degree-seven field, giving a pair sum of
+degree seven by the stabilizer calculation. This rules out an
+isomorphism and completes the independent check.

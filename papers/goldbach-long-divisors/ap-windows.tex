@@ -1,0 +1,238 @@
+\section{Every short progression of even targets}\label{sec:ap-windows}
+
+For odd \(q\) and integer \(b\) define
+\[
+ B(q,b)=\prod_{p\mid(q,b)}\frac{p-1}{p-2}.
+\]
+For \(q=1\) the product is one. The next result permits \(q\) to
+grow with the center of the interval. Only the number of targets in
+the progression has a logarithmic lower cutoff.
+
+\begin{theorem}\label{thm:uniform-ap-window}
+Assume Dirichlet GRH, and fix a cutoff as in
+Theorem~\ref{thm:locally-good}, with \(0<a<1/2\).
+For every \(\lambda>0\) there exist \(C_\lambda,c_\lambda>0\)
+and \(N_0\) such that the following holds. For each integer \(N\ge N_0\),
+each odd positive \(q\), each integer \(b\) and each integer \(H\) with
+\[
+       C_\lambda q\log^2(2N)\le H\le N/3,
+\]
+at least \(c_\lambda H/(qB(q,b)^2)\) even targets \(n\equiv b\bmod q\)
+in \([N-H,N+H]\) satisfy \(T_D(n)<\lambda n\). The same lower bound
+holds for \(-T_D(n)<\lambda n\). For reduced \(b\), the positive
+proportion is uniform over all \(q,b,N,H\) in this range.
+
+On at least \(c_\lambda H/(qB(q,b)^2)\) such targets, after possibly
+decreasing \(c_\lambda\), the ordered prime-pair sum satisfies
+\[
+ \sum_{p+p'=n}\log p\log p'>n\{\mathfrak S(n)-\lambda\}.
+\]
+\end{theorem}
+
+We give the endpoint estimate for a character sum that will be
+needed in the triangular correlation. Write \(\ell=\log(2N)\),
+\(H\ge\ell^2\), \(H\le N/3\), \(q\le H\), and
+\(\psi(t,\chi)=\sum_{j\le t}\chi(j)\Lambda(j)\).
+Let \(\delta_\chi\) be one for the principal character and zero
+otherwise. Uniformly in characters modulo \(q\),
+\begin{equation}\label{eq:ap-prefix-mean}
+ \sum_{0\le j\le2H}
+ |\psi(j,\chi)-\delta_\chi j|^2\ll H^2\ell^2.
+\end{equation}
+Here and throughout, a prime-logarithm version has the same bound.
+To prove the assertion take \(T=(4N)^2\). The truncated explicit
+formula \cite[Theorem~12.12, eqs.~(12.14)--(12.16)]{montgomery-vaughan}
+gives, for \(2\le t\le3N\),
+\[
+ \psi(t,\chi)-\delta_\chi t
+     =-\sum_{|\gamma|\le T}\frac{t^{1/2+i\gamma}}{1/2+i\gamma}
+              +O(\ell^2)
+\]
+with the zeros of the inducing primitive character, counted with
+multiplicity. For the error: the truncation remainder there is
+\(O(\log t+(t/T)\log^2(tTq))\), and the other term has total
+variation \(O(\log^2(tq))\) from 2 to \(t\). At \(t=2\) this latter
+term is \(O(\ell^2)\) by the same formula and
+\(\sum_{|\gamma|\le T}|1/2+i\gamma|^{-1}\ll\ell^2\).
+The last bound follows by summing over unit intervals the
+classical zero count
+\(\#\{\gamma:u\le\gamma<u+1\}\ll\log(2q(|u|+2))\)
+\cite{davenport,montgomery-vaughan}.
+
+For any interval \(I\) of length \(\log2\) and coefficients \(z_\gamma\)
+at these ordinates,
+\[
+ \int_I\left|\sum z_\gamma e^{i\gamma v}\right|^2dv
+       \ll \ell\sum |z_\gamma|^2 .
+\]
+Indeed majorize the indicator by a translate of a fixed nonnegative
+smooth compactly supported function. Its Fourier transform is
+\(O((1+|u|)^{-2})\) by two integrations by parts. Each absolute
+row sum of the resulting Gram matrix is \(O(\ell)\) by the unit
+interval zero count. Apply \(2|z_i z_j|\le|z_i|^2+|z_j|^2\).
+Taking \(z_\gamma=1/(1/2+i\gamma)\) costs
+\(\sum|z_\gamma|^2\ll\ell\) by the same count. On \(Y\le t\le2Y\)
+set \(v=\log t\); the square of the factor \(t^{1/2}\), together
+with \(dt=t\,dv\), costs \(O(Y^2)\). Integrate the explicit formula
+in square and sum over dyadic \(Y\le 2H+1\). The result is
+\(O(H^2\ell^2+H\ell^4)\), within the claimed bound since
+\(H\ge\ell^2\). At \(t\in[j,j+1)\) the prime sum equals its value at
+\(j\) and the linear part changes by at most one. This proves the
+discrete version. Removing proper prime powers costs \(O(\sqrt H)\)
+per prefix by Chebyshev's bound, and preserves \eqref{eq:ap-prefix-mean}.
+
+For a reduced class \(r\bmod q\), write \(F_r(k)=\log k\) if \(k\)
+is a prime in that class and \(F_r(k)=0\) otherwise. Define
+\(u_r(k)=F_r(k)-1/\phi(q)\) for \(k\ge1\), extended by zero to
+\(k\le0\), and \(U_r(m)=\sum_{m<k\le m+H}u_r(k)\).
+We need
+\begin{equation}\label{eq:ap-allwin}
+       \sum_{1-H\le m\le N}\sum_{r\bmod q}^{*}|U_r(m)|^2
+                                \ll NH\ell^2 .
+\end{equation}
+For \(m< H\), express each window by the difference of its two
+prefixes at nonnegative endpoints. For a negative \(m\) only
+the upper prefix occurs. Orthogonality converts the sum over \(r\)
+of a squared centered prefix to the average over all characters
+of its squared modulus. Each prefix through \(2H\) occurs at most
+twice in this bound, up to an absolute factor from
+\(|u-v|^2\le2|u|^2+2|v|^2\). Equation~\eqref{eq:ap-prefix-mean}
+gives \(O(H^2\ell^2)\).
+For the remaining starting points split into
+\([Y,2Y)\), \(Y=H,2H,4H,\ldots\), up to \(N\).
+Prachar's GRH bound as stated in Goldston--Y{\i}ld{\i}r{\i}m
+\cite[eqs.~(1.1)--(1.4)]{goldston-yildirim-segments} gives
+\(O(YH\log^2(2qY))\) for the reduced-class variance of von Mangoldt
+counts on each block. Its two hypotheses \(q\le Y\), \(H\le Y\)
+hold here. For integer \(H,Y\) the integral is the sum over integer
+starting points. The proper-prime-power weights are nonnegative
+when grouped by reduced class; their total weight up to \(3N\)
+is \(O(\sqrt N)\). Each such weight can appear in at most \(H\)
+windows. Their aggregate squared cost is thus
+\(O(H(\sqrt N)^2)\). This proves \eqref{eq:ap-allwin} with an
+absolute constant, also for \(q=1\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniform-ap-window}]
+Put \(w(j)=(1-|j|/H)_+\) and
+\[
+ \mathcal R=\{r\bmod q:(r,q)=(b-r,q)=1\},\qquad m_0=|\mathcal R|.
+\]
+The restricted ordered prime-pair sequence with both primes
+coprime to \(q\) is
+\(\sum_{r\in\mathcal R}F_r*F_{b-r}\), supported on
+\(n\equiv b\bmod q\). The convolution is additive. For any two
+sequences \(u,v\) supported on the positive integers, the exact
+triangular identity is
+\[
+ \sum_n w(n-N)(u*v)(n)
+   =\frac1H\sum_m
+    \left(\sum_{m<k\le m+H}u(k)\right)
+    \left(\sum_{N-H-1-m<t\le N-1-m}v(t)\right).
+\]
+For fixed \(k+t=n\) the two windows on the right have
+\((H-|n-N|)_+\) compatible integer starting points: write
+\(k=m+i\), \(t=N-H-1-m+j\), \(1\le i,j\le H\).
+Apply this identity to the two centered sequences in each class.
+The common range of \(m\) is contained in \([1-H,N-2]\);
+reflection \(m\mapsto N-H-1-m\) preserves this interval.
+The map \(r\mapsto b-r\) permutes \(\mathcal R\).
+Cauchy--Schwarz on the product of these finite sets, followed by
+\eqref{eq:ap-allwin}, bounds the sum of all centered terms by
+\(O(N\ell^2)\). This estimate has no multiplicative factor \(q\).
+
+The constant part of the prime-pair average is
+\(H(N-1)m_0/\phi(q)^2\), since the triangular weight has mass
+\(H\) and first moment \(HN\). For the linear terms set
+\(q_0=\prod_{p\mid q,\ p\nmid b}p\).
+After summing over \(r\in\mathcal R\), each prefix satisfies
+\[
+ \sum_{r\in\mathcal R}\sum_{k\le t}u_r(k)
+    =O(2^{\omega(q)}\sqrt N\,\ell^2+\ell)
+                  \qquad(2\le t\le 2N).
+\]
+In fact, for a prime not dividing \(q\), membership in these
+classes is equivalent to \((k-b,q_0)=1\).
+Inclusion--exclusion gives
+\(\sum_{d\mid q_0}\mu(d)\vartheta(t;d,b)\) with error at most
+\(\sum_{p\mid q}\log p\le\log q\). Each of these progressions
+is reduced, so the GRH prime number theorem gives error
+\(O(\sqrt N\,\ell^2)\) per divisor. Its coefficient of \(t\) is
+\[
+ \prod_{p\mid q_0}\left(1-\frac1{p-1}\right)=m_0/\phi(q).
+\]
+This follows also by counting the allowed \(r\) prime by prime.
+Each linear convolution has a factor \(1/\phi(q)\). Its total
+triangular error, divided by \(HN/q\), is
+\(O(2^{\omega(q)}q\,\ell^2/(\phi(q)\sqrt N))=o(1)\) uniformly,
+since \(2^{\omega(q)}q/\phi(q)\ll_\epsilon q^\epsilon\) for every
+\(\epsilon>0\) and \(q\le N\).
+
+Write \(r(q,b)\) as in Section~\ref{sec:progressions}. Counting
+classes at prime powers gives \(m_0/\phi(q)^2=r(q,b)/q\):
+at \(p^j\) there are \(p^{j-1}(p-1)\) allowed classes if
+\(p\mid b\), and \(p^{j-1}(p-2)\) otherwise. Adding the missing
+pairs with a prime dividing \(q\) costs \(O(\ell^2)\) per eligible
+target. Odd targets have at most two terms with a prime 2.
+On the even targets the replacement of \(R_{pp}(n)\) by \(R(n)\)
+costs \(O(\sqrt N\,\ell^3)\) per target. There are
+\(O(1+H/q)\) targets in the full class. We have proved, with an
+absolute \(C_1\),
+\begin{equation}\label{eq:ap-loc-r}
+ \left|\sum_{\substack{2\mid n\\ n\equiv b\bmod q}}w(n-N)R(n)
+                   -\frac{HN}{q}r(q,b)\right|
+       \le C_1 N\ell^2+o(HN/q),
+\end{equation}
+with the little-oh uniform in the displayed ranges. Replacing
+\(N-1\) by \(N\) is permitted because \(r(q,b)\ll\log(2N)\).
+
+Use the positive local weights \(v,v_2\) in the proof of
+Theorem~\ref{thm:locally-good}. The conditions \(2d\mid n\),
+\(n\equiv b\bmod q\) are compatible precisely when \((d,q)\mid b\),
+and their common step is \(2dq/(d,q)\).
+The triangular weight \(n w(n-N)\) has total mass \(HN\) and
+total variation \(O(N)\) for \(H\le N/3\). Partial summation of
+the one-class count therefore gives its expected multiple sum
+with error \(O(N)\) per compatible \(d\). On summing \(v(d)\)
+up to \(2N\) the total error is \(O(N\ell)\).
+The omitted tail of the expected sum is at most
+\(O(HN\sum_{d>2N}v(d)/d)=O(H\ell)\).
+The complete main coefficient is
+\[
+ C_2\sum_{(d,q)\mid b}\frac{v(d)(d,q)}d=r(q,b).
+\]
+For a prime \(p\mid q\) the ratio of the local sum to its
+unrestricted value is \(1/(1+v(p)/p)\) if \(p\nmid b\),
+and \((1+v(p))/(1+v(p)/p)\) if \(p\mid b\).
+They give the two local factors in \(r(q,b)\).
+Together with \eqref{eq:local-bv}, this proves that the weighted
+sum of \(S_D\) in the same class differs from \(HN r(q,b)/q\) by
+\(O(N\ell)+o(HN/q)\) uniformly. Thus the signed triangular tail
+is at most \(C_2' N\ell^2+o(HN/q)\) in absolute value.
+
+For the second moment use the unweighted multiple count on the
+interval. The same calculation gives
+\[
+ \sum_{\substack{|n-N|\le H\\n\equiv b\bmod q}}s(n)^2
+        \ll \frac Hq B(q,b)^2+\ell^2 .
+\]
+Indeed the local factors outside \(q\) in
+\(\sum_{(d,q)\mid b}v_2(d)(d,q)/d\) have a convergent product.
+At \(p\mid(q,b)\) they equal
+\(1+v_2(p)=((p-1)/(p-2))^2\); at \(p\mid q,\ p\nmid b\) they
+equal one. The boundary errors sum to \(O(\ell^2)\).
+Choose \(C_\lambda\) large enough that \(C_2'/C_\lambda<\lambda/32\).
+On the even part of the class, the sum of \(n w(n-N)\) is
+\(HN/(2q)+O(N)\), by the same total-variation argument.
+It follows that the weighted sum of
+\(\lambda n-\xi T_D(n)\) is at least \(\lambda HN/(4q)\) for
+all large \(N\), uniformly and for each sign. Its positive part
+is supported on the desired targets. Cauchy--Schwarz and the
+uniform bound \(|T_D(n)|\ll n(1+s(n))\) from
+Theorem~\ref{thm:locally-good} give at least
+\(c_\lambda H/(qB(q,b)^2)\) such targets, since \(H/q\ge\ell^2\).
+Finally apply the proved statement with \(\lambda/2\), use
+\eqref{eq:local-bv}, and remove the \(O(\sqrt N\,\ell^3)\) difference
+between \(R\) and \(R_{pp}\). Enlarging \(C_\lambda,N_0\) if
+necessary proves the last assertion.
+\end{proof}
+

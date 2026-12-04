@@ -1,0 +1,74 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{alpoge}
+Levent Alp{\"o}ge, \emph{Announcement and formal proof of the {Riemann}
+  hypothesis and its {Dirichlet} generalization}, 2026, November 20,
+  \url{https://alpo.ge/remark.pdf}.
+
+\bibitem{bhp}
+R.~C. Baker, G.~Harman, and J.~Pintz, \emph{The difference between consecutive
+  primes, {II}}, Proc. London Math. Soc. (3) \textbf{83} (2001), no.~3,
+  532--562,
+  \href{https://doi.org/10.1112/plms/83.3.532}{doi:10.1112/plms/83.3.532}.
+
+\bibitem{best-trudgian}
+D.~G. Best and T.~S. Trudgian, \emph{Linear relations of zeroes of the
+  zeta-function}, Math. Comp. \textbf{84} (2015), no.~294, 2047--2058,
+  \href{https://doi.org/10.1090/S0025-5718-2014-02916-5}{doi:10.1090/S0025-5718-2014-02916-5};
+  \href{https://arxiv.org/abs/1209.3843}{arXiv:1209.3843}.
+
+\bibitem{dusart}
+Pierre Dusart, \emph{Estimates of some functions over primes without {R.H.}},
+  2010, Preprint, \href{https://arxiv.org/abs/1002.0442}{arXiv:1002.0442}.
+
+\bibitem{gzn}
+D.~A. Goldston, Julian Ziegler~Hunts, and Timothy Ngotiaoco, \emph{The tail of
+  the singular series for the prime pair and {Goldbach} problems}, 2014,
+  \href{https://arxiv.org/abs/1409.2151}{arXiv:1409.2151}.
+
+\bibitem{lee-leong}
+Ethan~Simpson Lee and Nicol Leong, \emph{New explicit bounds for {Mertens}
+  function and the reciprocal of the {Riemann} zeta-function}, 2026, Preprint,
+  \href{https://arxiv.org/abs/2208.06141v5}{arXiv:2208.06141v5}.
+
+\bibitem{registry}
+{Left to Solve contributors}, \emph{Main-term and progression-error split of
+  the short-divisor {Goldbach} bound}, Problem registry and accompanying Lean
+  reduction, 2026,
+  \url{https://lefttosolve.com/p/GoldbachConjecture.goldbach.R2.H2.R1.H1}.
+
+\bibitem{rz2}
+Olivier Ramar{\'e} and Sebastian Zuniga-Alterman, \emph{From explicit estimates
+  for the primes to explicit estimates for the {M\"obius} function -- {II}},
+  Funct. Approx. Comment. Math. \textbf{74} (2026), no.~2, 193--211,
+  \href{https://doi.org/10.7169/facm/250121-19-5}{doi:10.7169/facm/250121-19-5}.
+  Equation numbering as in
+  \href{https://arxiv.org/abs/2408.05969v2}{arXiv:2408.05969v2}.
+
+\bibitem{rz1}
+\bysame, \emph{M{\"o}bius function and primes: an identity factory with
+  applications}, Math. Comp., published online 23 July 2026, 2026, With an
+  appendix by Michel Balazard.
+  \href{https://doi.org/10.1090/mcom/4216}{doi:10.1090/mcom/4216}. Theorem
+  numbering as in
+  \href{https://arxiv.org/abs/2312.05138v3}{arXiv:2312.05138v3}.
+
+\bibitem{rubinstein}
+Michael Rubinstein, \emph{An independent check of the {Lean} proof of {RH} and
+  {GRH}}, 2026, Computational verification record,
+  \url{https://mrubinst.github.io/grh-lean-verification/}.
+
+\bibitem{turtle}
+{turtleizzy}, \emph{Research notes and finite convolutions for the {Goldbach}
+  singular-series lower bound}, 2026, Registry notes 851275, 873849, 874644 and
+  associated development,
+  \url{https://github.com/turtleizzy/open-math-agents/tree/6421672c9/research/GoldbachConjecture.goldbach.R2.H2.R1.H1}.
+
+\end{thebibliography}

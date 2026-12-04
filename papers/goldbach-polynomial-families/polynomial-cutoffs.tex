@@ -1,0 +1,254 @@
+\section{The complete convolution on polynomial inputs}
+\input{quadratic-complete}
+
+\begin{lemma}\label{lem:poly-complete}
+For each \(k\ge2\), under Dirichlet GRH, and every interval
+\(J\) of positive indices with \(X<f(m)\le2X\),
+\[
+ \sum_{m\in J}\{G(f(m))-f(m)\mathfrak S(f(m))\}
+           \ll_{f,\epsilon} X^{1+(1-\vartheta_k)/k+\epsilon}.
+\]
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:quadratic-complete} handles \(k=2\).
+Suppose \(k\ge3\), set \(M=X^{1/k}\), \(P=\lfloor M\rfloor\),
+\(\theta=\vartheta_k\), and
+\(K(\alpha)=\sum_{m\in J}e^{f(m)/X}e(-f(m)\alpha)\).
+Each index is \(O_f(M)\), and \(e^{f(m)/X}\) has bounded total
+variation on the increasing branch containing all large inputs.
+Take major arcs \(|\beta|=|\alpha-b/q|\le P/(qX)\) with
+\((b,q)=1,\ q\le P\); these are disjoint since \(2P^2<X\).
+The Weyl bounds in Theorems 4 and 5 of \cite{bourgain}, applied
+to the leading coefficient, imply
+\[
+ |K(\alpha)|\ll_{f,\epsilon}
+ \begin{cases}
+ M^{1+\epsilon}q^{-\theta} &\text{on a major arc of denominator }q,\\
+ M^{1-\theta+\epsilon} &\text{outside the major arcs}.
+ \end{cases}
+\]
+For the first bound reduce \(Ab/q\) to denominator
+\(r=q/(q,A)\). At sufficiently large \(X\),
+\(|A\beta|r^2\le A P^2/X\le1\); thus \(r\asymp_f q\) and
+\(r^{-1}+M^{-1}+rM^{-k}\ll_f q^{-1}\).
+For the second bound apply Dirichlet approximation to \(A\alpha\)
+with height \(T=\lceil X/P\rceil\), obtaining
+\(|A\alpha-v/r|\le1/(rT)\), \(r\le T\), in lowest terms.
+If \(r\le P/A\), reduction of \(v/(Ar)\) gives a rational centre
+of denominator \(q\le Ar\le P\). Its distance to \(\alpha\)
+is at most \(1/(ArT)\le P/(qX)\), contrary to the minor-arc
+condition. Hence \(P/A<r\le T\), and the three-term Weyl
+factor is \(O_f(M^{-1})\). This approximation meets
+\(|A\alpha-v/r|\le r^{-2}\). For prefixes of length \(U\le C_f M\)
+the Weyl bound is initially in \(U\). The three summands after
+distributing its power are increasing functions of \(U\), because
+\(1-k\theta\ge0\). Bounding each at \(C_fM\), taking a difference
+of prefixes and applying partial summation gives the asserted bounds.
+
+Write \(H=1+X|\beta|\), \(L=\log(2X)\),
+\(B_q(\beta)=\mu(q)/(\phi(q)z)\), and \(U=F_X-B_q\) on a major arc.
+By \eqref{eq:fourth-char}, \(\sum_b^*|U|^2\ll qXHL^4\) and
+\(\sum_b^*|U|\ll q\sqrt{XH}L^2\).
+Also \(|B_q|\ll X/(\phi(q)H)\). Integrating the mixed term of
+\(F_X^2-B_q^2\) against \(K\) therefore costs
+\[
+ \ll_\epsilon M^{1+\epsilon}\sqrt X\,P^{1/2}L^2
+       \sum_{q\le P}(q/\phi(q))q^{-\theta-1/2}
+ \ll_{f,\epsilon} M\sqrt X\,P^{1-\theta} X^\epsilon ,
+\]
+where \(\theta<1/2\). For the quadratic error integrate
+\(\sum_b^*|U|^2|K|\), obtaining
+\[
+ \ll M^{1+\epsilon}L^4
+       \sum_{q\le P}q^{-\theta}(P+P^2/q)
+ \ll_{f,\epsilon}MP^2 X^\epsilon .
+\]
+For the minor arcs apply Parseval in the form
+\[
+ \int_{\mathbb T}|F_X|^2=\sum_j\Lambda(j)^2e^{-2j/X}
+                          \ll X\log^2(2X).
+\]
+The resulting contribution is
+\(O_{f,\epsilon}(XM^{1-\theta+\epsilon}\log^2(2X))\).
+The main coefficient on the equal-width arcs is
+\(e^{-n/X}n\mathfrak S(n)+O_\epsilon(X^{1+\epsilon}/P)\)
+for even \(X<n\le2X\), by the Ramanujan sum and integral
+calculation in the proof of Lemma~\ref{lem:quadratic-complete}.
+Its accumulated error is \(O_{f,\epsilon}(XM X^\epsilon/P)\).
+The identity \(\int_{\mathbb T}F_X^2K=\sum_{m\in J}G(f(m))\)
+follows from absolute convergence. Since \(P\asymp M\),
+\(M\le\sqrt X\) and \(M^{2+\theta}\le X\) for \(k\ge3\),
+all four error bounds lie within the assertion.
+\end{proof}
+
+\section{Root counts in the divisor average}
+For squarefree \(d\), put
+\(\rho_f(d)=\#\{t\bmod d:f(t)=0\bmod d\}\), \(\rho_f(1)=1\).
+For every \(\epsilon>0\), \(\rho_f(d)\ll_{f,\epsilon}d^\epsilon\).
+In fact the Chinese remainder theorem gives multiplicativity;
+primes not dividing \(A\) give at most \(k\) roots, and the
+finitely many other primes contribute a bounded additional factor.
+For each residue \(u\bmod d\) the same bound holds for \(f(t)-u\),
+uniformly in \(u\), by the same leading-coefficient condition.
+Put
+\[
+ a_f(d)=\prod_{p\mid d}(1-\rho_f(p)/p),\quad
+ c_f(d)=-\frac{\mu(d)\log d}{\phi(d)}a_f(d),\qquad
+ C_f=2C_2\prod_{p>2}\left(1+\frac{\rho_f(p)}{p(p-2)}\right),
+\]
+and let \(c_f\) vanish off the squarefree integers. Write
+\(h=(1+1/k)/a,\ J_f(y)=\sum_{d\le y}c_f(d)(1-(d/y)^h)-C_f\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:polynomial-cutoffs}]
+For \(n=f(m)\) in a dyadic interval write \(Q=\lceil C X^a\rceil\)
+with \(C\) large enough to cover \(D(n)\). Apart from primes
+dividing \(n\), the short sum for each \(d\) is the progression
+\(p\equiv n\bmod d\) with \((n,d)=1\). If \((d,n)>1\) then a
+prime in that progression divides \(n\) and is excluded already.
+For \(d>1\), \(p=n-1\) cannot lie in it, and \(p=n\) is
+composite. Removing primes dividing \(n\) costs
+\(O(Q\log^2(2X))\) per index, since their logarithms sum
+to at most \(\log n\). The term \(d=1\) has weight zero.
+
+There are \(O_f(M)\) indices, \(M=X^{1/k}\), and a fixed class
+of \(f(m)\bmod d\) occurs \(O_{f,\epsilon}(d^\epsilon(1+M/d))\)
+times for squarefree \(d\). For a fixed \(d\le Q\), Cauchy's
+inequality, followed by Lemma~\ref{lem:poly-max}, bounds the sum
+over these indices of the absolute progression errors by
+\[
+ \ll_{f,\epsilon} X^{1/2+\epsilon}\sqrt M\,(1+M/d)^{1/2}.
+\]
+Taking fewer indices when \(d>D(n)\) can only decrease this
+absolute upper bound. Summing with weights at most \(\log(2Q)\)
+gives
+\[
+ \sum_{X<f(m)\le2X}|S_D(f(m))-f(m)F_{f(m)}(D(f(m)))|
+ \ll_{f,\epsilon}X^{1/2+\epsilon}\sqrt M\,(Q+\sqrt{MQ}).
+\]
+The removed primes also fit this estimate. Since
+\(a<2\theta/k\le1/k\) and \(a/2+\theta/k\le1/2\),
+the right side is \(O(X^{1+1/k-\theta/k+\epsilon})\), in
+which \(\theta=\vartheta_k\). Changing \(G(n)\) to \(R(n)\)
+costs \(O(\sqrt X\log^3(2X))\) per index: proper prime powers
+in the first slot number \(O(\sqrt X\log(2X))\), and the excluded
+primes and endpoints cost \(O(\log^2(2X))\).
+The cutoff replacement costs
+\(O_\epsilon(X^{1-\min(a,\eta)+\epsilon})\) per index. Indeed
+there are \(O(1+X^{a-\eta})\) changed \(d\asymp X^a\), each
+with divisor weight \(O_\epsilon(X^{-a+\epsilon})\).
+Apply Lemma~\ref{lem:poly-complete}, use \(T_D=S_D-R\), and
+sum the dyadic intervals. With \(b=\min(\theta/k,a,\eta)>a/2\),
+the resulting error is \(O_{f,a,D,\epsilon}(X^{1+1/k-b+\epsilon})\).
+
+On the increasing branch the right inverse of \(f\) is
+\((Y/A)^{1/k}+O_f(1)\) as \(Y\to\infty\), by comparison of
+\(f(t)\) with \(A(t\pm c_f')^k\) for a sufficiently large
+constant \(c_f'\). In an interval of indices the count of
+\((d,f(m))=1\) is its length times \(a_f(d)\) plus
+\(O(\sum_{e\mid d}\rho_f(e))=O_{f,\epsilon}(d^\epsilon)\),
+by inclusion--exclusion and counting the roots modulo \(e\).
+Partial summation gives, for squarefree \(d\),
+\[
+ \sum_{\substack{0<f(m)\le Y\\(f(m),d)=1}} f(m)
+ =\frac{a_f(d)Y^{1+1/k}}{(k+1)A^{1/k}}
+                         +O_{f,\epsilon}((1+Y)d^\epsilon).
+\]
+A level \(Y\) has at most \(k\) inverse images, so the error also
+covers either endpoint convention. Interchange \(d,m\) and
+apply this formula on \(d^{1/a}\le f(m)\le X\).
+Summing the errors with \(\log(2d)/\phi(d)\) costs
+\(O_{f,\epsilon}(X^{1+\epsilon})\) because
+\(\phi(d)^{-1}\ll_\delta d^{-1+\delta}\).
+For the singular series use its expansion over odd squarefree
+\(d\mid f(m)\) with coefficient \(2C_2\prod_{p\mid d}(p-2)^{-1}\).
+Each such product is \(O_\epsilon(d^{-1+\epsilon})\);
+the density of its indices is \(\rho_f(d)/d\) with discrepancy
+\(O(\rho_f(d))\). The accumulated endpoint errors are
+\(O_{f,\epsilon}(X^{1+\epsilon})\), and completing \(d>X\)
+in the density sum costs
+\(O_{f,\epsilon}(X^{1+1/k}X^{-1+\epsilon})\).
+Its Euler product is \(C_f\). Removing the finitely many
+positive targets below the fixed lower cutoff changes the sum
+by a constant. We obtain
+\begin{equation}\label{eq:polynomial-model}
+ V_f(X)=\frac{X^{1+1/k}}{(k+1)A^{1/k}}J_f(X^a)
+                +O_{f,a,D,\epsilon}(X^{1+1/k-b+\epsilon}).
+\end{equation}
+
+Set
+\[
+ H_f(s)=\prod_p\frac{1-[(p-\rho_f(p))/(p-1)]p^{-1-s}}
+                          {1-p^{-1-s}}.
+\]
+Outside finitely many primes the ratio differs from one by
+\(O_{f,\delta}(p^{-2-\Re s})\) for \(\Re s\ge-1+\delta\).
+Thus the product is holomorphic there and its Dirichlet
+coefficients \(h_f(r)\) satisfy \(\sum|h_f(r)|r^v<\infty\)
+for \(0\le v<1\). The \(p=2\) numerator is one since \(f\)
+is even-valued. At every odd prime the coefficient
+\((p-\rho_f(p))/(p-1)\) belongs to \([0,p/(p-1)]\) and
+\(p/(p-1)<\sqrt p\), so \(H_f\) is nonzero on \(\Re s\ge-1/2\).
+Its value at zero equals \(C_f\), by multiplication of the
+local factors. Write \(Z_f(s)=H_f(s)/\zeta(1+s)\).
+In \(\Re s>0\) its coefficients are \(\mu(d)a_f(d)/\phi(d)\).
+Consequently \(Z_f'(s)=\sum c_f(d)d^{-s}\).
+
+Here is the upper bound for the sharp partial sums.
+Under RH, partial summation of the classical estimate
+\(\sum_{m\le t}\mu(m)\ll_\epsilon t^{1/2+\epsilon}\)
+gives \(\sum_{m\le t}\mu(m)/m=O_v(t^{-v})\) for \(0<v<1/2\):
+the full sum is zero by the limit of \(1/\zeta(1+s)\) at zero.
+Write \(M_1(t)\) for this harmonic partial sum.
+Its logarithmic integral \(B_1(t)=\sum_{m\le t}(\mu(m)/m)\log(t/m)\)
+equals \(\int_1^t M_1(u)\,du/u\). The integral to infinity is
+one by dominated convergence applied to
+\(1/(s\zeta(1+s))\) as \(s\downarrow0\).
+Therefore \(B_1(t)-1=O_v(t^{-v})\);
+both bounds apply on \(0<t<1\) with the sums empty.
+Convolution with \(h_f\) gives
+\[
+ \sum_{d\le y}c_f(d)-C_f
+ =\sum_rh_f(r)\{B_1(y/r)-1-(\log y)M_1(y/r)\}
+ \ll_{f,v}(1+\log y)y^{-v}.
+\]
+Integrating the last partial sum against \(h t^{h-1}/y^h\)
+from \(1\) to \(y\) and including the term \(-C_f y^{-h}\)
+gives \(J_f(y)\ll_\epsilon y^{-1/2+\epsilon}\).
+For \(\Re s>0\) termwise integration yields
+\[
+ \int_1^\infty J_f(y)y^{-s-1}\,dy
+      =\frac{h Z_f'(s)}{s(s+h)}-\frac{C_f}{s}.
+\]
+Continuation gives the identity to the right of the critical
+boundary. The apparent pole at zero cancels because \(Z_f'(0)=C_f\).
+The transform is regular at \(-1/2\): the alternating zeta
+series gives \(\zeta(1/2)\ne0\). At \(s_0=\rho-1\), for any
+nonreal zero of multiplicity \(j\), it has a pole of order \(j+1\)
+with nonzero leading coefficient \(B\).
+
+Suppose a signed limsup of \(J_f(y)/(y^{-1/2}(\log y)^j)\) were
+strictly less than \(|B|/j!\). Choose a positive \(c\) above
+that limsup and below \(|B|/j!\). On deleting an initial bounded
+interval, \(cy^{-1/2}(\log y)^j-\xi J_f(y)\) is nonnegative.
+The modulus of its Mellin transform at \(s_0+u\) is bounded by
+its value at \(-1/2+u\) for positive real \(u\). Multiply by
+\(u^{j+1}\) and let \(u\downarrow0\). The bounded deletion gives
+an entire function. In the nonreal limit only the pole contributes,
+giving \(|B|\); in the real limit only the model term contributes,
+giving \(c j!\). This contradicts the choice of \(c\).
+Let \(J\) be a real linear combination of the model functions.
+The argument above requires a nonreal pole of its transform and
+regularity at the corresponding real point. If the pole has order
+\(\ell\ge2\) and leading coefficient \(B_\ell\), each sign therefore satisfies
+\begin{equation}\label{eq:qrank-pole-amplitude}
+ \limsup_{y\to\infty}
+ \frac{\xi J(y)}{y^{-1/2}(\log y)^{\ell-1}}
+             \ge \frac{|B_\ell|}{(\ell-1)!}.
+\end{equation}
+Equation~\eqref{eq:polynomial-model} and \(b>a/2\) now transfer
+the upper bound and both signed lower bounds to \(V_f\).
+If all large individual values of one sign were at most
+\(c'f(m)^{1-a/2}(\log f(m))^j\), their sum over
+\(O_f(X^{1/k})\) indices would contradict the corresponding
+positive limsup for small enough \(c'>0\).
+\end{proof}

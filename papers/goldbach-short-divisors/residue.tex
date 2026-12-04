@@ -1,0 +1,212 @@
+\section{Boundary residues and an explicit limiting constant}\label{sec:residue}
+
+For each integer \(d\ge1\), define
+\[
+ L_d=\limsup_{y\to\infty}\frac{\sqrt y\,[A(y)]_+}{(\log y)^{d-1}}.
+\]
+The value \(+\infty\) is allowed. We retain the literal Goldbach
+cutoff \(D=D(n)\) in this section.
+
+\begin{proposition}\label{prop:loglog-endpoint}
+For every integer \(d\ge1\),
+\begin{equation}\label{eq:loglog-endpoint}
+ \limsup_{\substack{n\to\infty\\2\mid n}}
+ \frac{D\Delta_n(D)}{(\log D)^2(\log\log D)^{2d-2}}
+ =\frac{2^{2d-2}}{2S_0}L_d^2.
+\end{equation}
+If \(\rho=1/2+i\tau\) is a zeta zero of multiplicity \(d\), then
+\begin{equation}\label{eq:residue-endpoint}
+ L_d\ \ge\left|\frac{d G(\rho-1)}{(\rho-1)\zeta^{(d)}(\rho)}\right|>0.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Put \(k=d-1\). First suppose \(L_d<\infty\), and take
+\(0<\epsilon<S_0\). For sufficiently large \(y\),
+\(A(y)\le(L_d+\epsilon)(\log y)^k/\sqrt y\) and
+\(B(y)>S_0-\epsilon\). By the prime-counting step in the proof of
+Theorem~\ref{thm:variational}, at most two individual positive
+terms need be retained. Write \(y=D/p\). For bounded \(y\) their
+total contribution divided by \((\log D)^2\) is
+\(O(1/\log D)\), with a constant depending on the bound for \(y\).
+For larger \(y\), positivity requires
+\[
+ (S_0-\epsilon)\sqrt y < (L_d+\epsilon)(\log D)(\log y)^k.
+\]
+Writing \(u=\log y\), we obtain
+\(u/2\le\log\log D+k\log u+O_{d,\epsilon,L_d}(1)\).
+Given \(h>0\), take \(u\) sufficiently large that the last two
+terms apart from \(\log\log D\) are at most
+\((1/2-1/(2+h))u\). Then \(u\le(2+h)\log\log D\).
+The bounded remaining range of \(u\) contributes zero to the
+limsup. The scalar maximum in Theorem~\ref{thm:variational} at
+\(r=2\) bounds each surviving normalized term by
+\[
+ (1+o(1))\frac{(L_d+\epsilon)^2(2+h)^{2k}}{4(S_0-\epsilon)}.
+\]
+Let \(h\) and \(\epsilon\) tend to zero. This proves the upper
+bound, including \(L_d=0\). For \(L_d=\infty\) the upper bound
+is automatic.
+
+For the reverse inequality, when \(L_d>0\) choose integers
+\(y\to\infty\) for which \(A(y)>0\) and
+\(\sqrt y A(y)/(\log y)^k\to L_d\). Passing to integers preserves
+the limit because \(A\) is constant between consecutive integers.
+The two-prime construction in Theorem~\ref{thm:variational}, with
+\(T=2B(y)/A(y)\), provides even \(n\) with \(\log D\sim T\) and
+\[
+ \frac{D\Delta_n(D)}{(\log D)^2}
+ =(1+o(1))\frac{y A(y)^2}{2S_0}.
+\]
+If \(L_d\) is finite and positive, then
+\(\log\log D=-\log A(y)+O(1)
+=\tfrac12\log y-k\log\log y+O(1)\). This gives the lower
+bound in~\eqref{eq:loglog-endpoint}. If \(L_d=\infty\), the
+chosen sequence eventually satisfies \(A(y)\ge(\log y)^k/\sqrt y\).
+Thus \(\log\log D\le\tfrac12\log y+O(1)\), and the same normalized
+quotient tends to infinity. Nonnegativity covers \(L_d=0\).
+
+We prove~\eqref{eq:residue-endpoint}. If \(\Theta>1/2\), choose
+\(1-\Theta<b<1/2\). By Lemma~\ref{lem:one-sided}, no fixed \(C\)
+satisfies \(A(y)\le C y^{-b}\) for all large \(y\). A finite value
+of \(L_d\) would imply that bound since
+\((\log y)^k=o(y^{1/2-b})\). Hence \(L_d=\infty\) in this case.
+Now let \(\Theta=1/2\). It suffices to consider \(L_d<\infty\).
+For any \(C>L_d\) the function
+\(U(y)=Cy^{-1/2}(\log y)^k-A(y)\) is nonnegative on a tail
+\([Y,\infty)\). Its Mellin transform \(J(s)\) there converges for
+\(\Re s>-1/2\) by Lemma~\ref{lem:base-est}. By~\eqref{eq:mellin},
+\[
+ J(s)=\frac{Ck!}{(s+1/2)^d}-\frac{G(s)}{s\zeta(1+s)}+E(s)
+\]
+with an entire function \(E\) accounting for \([1,Y]\).
+The coefficient of \((s-(\rho-1))^{-d}\) in
+\(G(s)/(s\zeta(1+s))\) is
+\(c=d!G(\rho-1)/((\rho-1)\zeta^{(d)}(\rho))\). It is nonzero
+by the Euler product in Section~\ref{sec:mellin}. The same
+function is holomorphic at the real point \(-1/2\). Positivity
+gives \(|J(\sigma+i\tau)|\le J(\sigma)\) for real \(\sigma>-1/2\).
+Multiply by \((\sigma+1/2)^d\) and let \(\sigma\downarrow-1/2\).
+This gives \(|c|\le Ck!\). Taking \(C\downarrow L_d\) proves the
+second formula.
+\end{proof}
+
+\begin{corollary}\label{cor:explicit-residue}
+For the Goldbach cutoff,
+\[
+ \limsup_{\substack{n\to\infty\\2\mid n}}
+     \frac{D\Delta_n(D)}{(\log D)^2}>\frac1{600}.
+\]
+\end{corollary}
+
+\begin{proof}
+Put \(T=14.1347251417\), \(s_*=1/2+iT\), and \(v=10^{-6}\).
+We certify a unique simple critical-line zero \(\rho\) in
+\(|s-s_*|<v\) and bound its residue. All decimals below denote
+exact rationals.
+
+For \(|s-s_*|\le v\), write \(\sigma=\Re s\). Differentiating
+\(\zeta(s)=s/(s-1)-s\int_1^\infty\{x\}x^{-s-1}\,dx\) twice gives
+\[
+ |\zeta''(s)|\le\frac{2}{|s-1|^3}+\frac{2}{\sigma^2}
+                         +\frac{2|s|}{\sigma^3}<300.
+\]
+The integral and its first two derivatives converge absolutely
+and locally uniformly for \(\sigma>0\). On the specified disk,
+\(\sigma>0.49\), \(|s-1|>13\) and \(|s|<16\), which give the
+numerical bound. For \(h=10^{-6}\), integration of the derivative
+along the vertical segment proves
+\[
+ \left|\frac{\zeta(s_*+ih)-\zeta(s_*-ih)}{2ih}-\zeta'(s_*)\right|
+ \le 150h.
+\]
+
+For each of the three zeta values, take \(N=64\) and let
+\((s)_j=\prod_{i=0}^{j-1}(s+i)\). Euler--Maclaurin summation gives
+\begin{align*}
+ \zeta(s)={}&\sum_{1\le n<N}n^{-s}
+ +N^{-s}\left\{\frac N{s-1}+\frac12+
+ \sum_{j=1}^{6}\frac{B_{2j}(s)_{2j-1}}{(2j)!N^{2j-1}}\right\}
+ +R(s),\\
+ |R(s)|\le{}&\frac{4\,27^{12}\,8\cdot2}{6^{12}64^{12}\,23}.
+\end{align*}
+Indeed, the periodic Bernoulli factor in the integral remainder
+has absolute value at most \(2\zeta(12)/(2\pi)^{12}<4/6^{12}\)
+after division by \(12!\), by its Fourier series. Each of the
+twelve factors in \((s)_{12}\) is bounded by 27. The remaining
+integral is \(\int_{64}^\infty x^{-25/2}\,dx
+=8\cdot2/(64^{12}\cdot23)\). The coefficients are
+\[
+ (B_2,B_4,B_6,B_8,B_{10},B_{12})
+ =\left(\frac16,-\frac1{30},\frac1{42},-\frac1{30},
+         \frac5{66},-\frac{691}{2730}\right).
+\]
+
+The rational interval calculation in
+\texttt{certificates/residue\_certificate.py} gives
+\[
+ |\zeta(s_*)|<10^{-8},\qquad
+ \frac34<|\zeta'(s_*)|<\frac{799}{1000}.
+\]
+On \(|s-s_*|=v\), the difference between \(\zeta(s)\) and
+\(\zeta'(s_*)(s-s_*)\) is at most
+\(10^{-8}+150v^2<3v/4\). Rouch\'e's theorem gives one zero
+counted with multiplicity. Reflection \(s\mapsto1-\overline{s}\)
+preserves this disk and its zeta zeros by the functional equation.
+The unique zero \(\rho\) is therefore simple and has real part
+\(1/2\). The derivative bound gives
+\(|\zeta'(\rho)|<799/1000+300v<4/5\). Also
+\(|\rho-1|^2\le1/4+(T+v)^2<(283/20)^2\).
+
+For completeness we give the enclosure rules used for the special
+functions and the Euler factors. The endpoints are multiples of
+\(2^{-100}\), rounded outwards after each arithmetic operation.
+For an integer \(n\), enclose \(\sqrt n\) with
+\(2^{-100}\lfloor\sqrt{2^{200}n}\rfloor\) and the next grid point.
+Write \(n=2^e u\), \(1\le u<2\), and
+\(z=(u-1)/(u+1)\). Compute \(\log u\) from
+\(2\sum_{j=0}^{36}z^{2j+1}/(2j+1)\). Its omitted tail has
+absolute value at most \((9/4)3^{-75}\), by the geometric
+series. The same formula at \(z=1/3\) encloses \(\log2\).
+Machin's identity and 28 terms of the alternating arctangent
+series at \(1/5\) and \(1/239\) enclose \(\pi\), using the first
+omitted term at each argument. After subtracting an integer
+multiple of \(2\pi\), each trigonometric argument lies in
+\([-4,4]\). Taylor polynomials of degrees 52 and 53 for cosine and
+sine have errors at most \(4^{53}/53!\) and \(4^{54}/54!\),
+respectively. The program uses these intervals in
+\(n^{-1/2-it}=n^{-1/2}(\cos(t\log n)-i\sin(t\log n))\).
+
+At \(s=\rho-1\), the square modulus of an odd Euler factor of
+\(G(s)\) is
+\[
+ \frac{1+a^2-2a c}{1+b^2-2b c},\qquad
+ a=\frac{\sqrt p}{p-1},\quad b=\frac1{\sqrt p},\quad
+ c=\cos((\Im\rho)\log p).
+\]
+The factor at 2 has square modulus \((1+b^2-2bc)^{-1}\).
+Since \(|\Im\rho-T|<v\), enlarging the interval for
+\(\cos(T\log p)\) by \(v\log p\) at both ends encloses \(c\).
+The program multiplies these positive factors through \(P=2500\).
+For each remaining prime, the distance of its factor from 1 is at
+most \(1/((p-1)(\sqrt p-1))\). The sum of these distances is at
+most
+\[
+ e_P=\frac{2}{\sqrt P(1-1/P)(1-1/\sqrt P)},
+\]
+because \(\sum_{k>P}k^{-3/2}\le2/\sqrt P\). The tail product
+therefore has modulus at least \(1-e_P\), by
+\(\prod(1-u_i)\ge1-\sum u_i\) for \(0\le u_i\le1\).
+Multiply the lower endpoint of the finite square-modulus product
+by \((1-e_P)^2\). The verified result is greater than
+\((39/50)^2\). Dropping all factors above \(P\) in the product
+for \(S_0\) gives a verified upper bound below \(4/3\).
+
+Use this simple zero in~\eqref{eq:residue-endpoint} and take
+\(d=1\) in~\eqref{eq:loglog-endpoint}. The limiting constant is
+strictly greater than
+\[
+ \frac38\left(\frac{39/50}{(283/20)(4/5)}\right)^2
+ =\frac{4563}{2562848}>\frac1{600}.
+\]
+\end{proof}

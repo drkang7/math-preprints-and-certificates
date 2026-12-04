@@ -1,0 +1,137 @@
+\section{A signed kernel for a bound on the sum}\label{sec:criterion}
+
+Let \(w_0,\ldots,w_k\) be real functions in \(C_c^\infty(0,1)\),
+let \(w(t)\) be their column vector, and write \(W(s)\) for the
+vector of their Mellin integrals. Put \(v=W(1)\).
+For a real symmetric matrix \(M\), take a real symmetric matrix
+\(V\) such that \(V-M,V+M\) are positive semidefinite. Then
+\(V\) is positive semidefinite. Define
+\[
+ I(V,w)=\frac1{2\pi}\int_{-\infty}^{\infty}
+          \sqrt{W(1/2+it)^*V W(1/2+it)}\,dt .
+\]
+
+\begin{proposition}\label{prop:kernel}
+Suppose \(v^{\mathsf T}Mv>0\) and \(\lambda>0\). If
+\[
+        w(t)^{\mathsf T}M w(u)\le0
+                    \qquad(0<t,u<1,\ t+u\ge\lambda),
+\]
+then under Dirichlet GRH
+\begin{equation}\label{eq:linnik-opt}
+ \limsup_{q\to\infty}\max_{b\ {\rm admissible}}
+ \frac{g(q,b)r(q,b)}{q(\log q)^2}
+ \ \le\frac{\lambda\, I(V,w)^2}{v^{\mathsf T}Mv}.
+\end{equation}
+The assertion also holds when the two odd primes must be distinct.
+\end{proposition}
+
+\begin{proof}
+For a given admissible \(q,b\) let \(\mathcal R\) be the reduced
+residues \(r\bmod q\) such that \(b-r\) is reduced too, and
+\(m=|\mathcal R|\). At \(p^j\Vert q\) the number of permitted
+residues is \(p^{j-1}(p-2+{\bf1}_{p\mid b})\).
+The Chinese remainder theorem gives \(qm/\phi(q)^2=r(q,b)\).
+The infimum of this factor over admissible pairs is positive
+because the product of \(1-(p-1)^{-2}\) over odd primes converges
+to a positive number. The factor at two, when present, is 2.
+Also \(r(q,b)\le q/\phi(q)=q^{o(1)}\); both bounds are uniform.
+
+Choose \(x=Cq(\log q)^2/r(q,b)\) with \(C>0\) fixed. For each
+reduced residue \(r\) define
+\[
+ A_r=\sum_{\substack{p>2\\p\equiv r\bmod q}}w(p/x)\log p,
+ \qquad E_r=A_r-\frac{x}{\phi(q)}v .
+\]
+The normalized Fourier coefficients under the finite character
+transform have the following energy in the quadratic form \(V\):
+\begin{equation}\label{eq:cov}
+ \sum_{r\bmod q}^{*}E_r^{\mathsf T}VE_r
+ =\frac1{\phi(q)}\sum_{\chi\bmod q}
+   \left\|V^{1/2}\left(
+       \sum_{p>2}w(p/x)\chi(p)\log p-\delta_\chi x v\right)\right\|_2^2 .
+\end{equation}
+This is Parseval on the group of units, applied after multiplying
+the vector by \(V^{1/2}\). The norm of the zero sum for any character
+in \eqref{eq:weights} is at most
+\(\sum_{\gamma}\|V^{1/2}W(1/2+i\gamma)\|_2\), by the triangle
+inequality. The integrand is a continuous even function since
+the weights and \(V\) are real, and it has rapid decay.
+Lemma~\ref{lem:poisson} bounds the last sum by
+\((I(V,w)+o(1))\log q\), uniformly. Since \(x=q^{1+o(1)}\),
+the errors in \eqref{eq:weights}, divided by \(\sqrt x\log q\),
+tend to zero. Equation~\eqref{eq:cov} is therefore at most
+\((I(V,w)^2+o(1))x\log^2 q\).
+
+We evaluate \(\sum_{r\in\mathcal R}A_r^{\mathsf T}M A_{b-r}\).
+Its constant term is \(x^2r(q,b)v^{\mathsf T}Mv/q\).
+We next justify the cancellation needed for its two linear terms.
+Set \(q_0=\prod_{p\mid q,\,p\nmid b}p\). For an odd prime not
+dividing \(q\), the residue is in \(\mathcal R\) precisely when
+\((p-b,q_0)=1\). Inclusion--exclusion expresses the sum over
+such primes as the alternating sum of prime logarithms in the
+classes \(b\bmod d\) over \(d\mid q_0\), with the primes dividing
+\(2q\) removed. Each of these classes is reduced. The ordinary
+GRH prime number theorem for progressions, followed by partial
+summation against each fixed smooth weight, gives an error
+\(O_w(\sqrt x\log^2(2qx))\) per divisor. The removed primes cost
+\(O_w(\log(2q))\). The coefficient of the main term is
+\[
+ \sum_{d\mid q_0}\frac{\mu(d)}{\phi(d)}
+   =\prod_{p\mid q_0}\left(1-\frac1{p-1}\right)=m/\phi(q).
+\]
+The product contains no 2 for an admissible even modulus.
+We obtain \(\|\sum_{r\in\mathcal R}E_r\|_2
+ \ll_w 2^{\omega(q)}\sqrt x\log^2(2qx)+\log(2q)\).
+The sum of the two linear terms is bounded by a constant times
+\(x/\phi(q)\) times this norm. The result is \(o(x^2r(q,b)/q)\)
+uniformly: \(2^{\omega(q)}q/\phi(q)\ll_\epsilon q^\epsilon\)
+for each \(\epsilon>0\), as follows by bounding each large local
+factor by \(p^\epsilon\), and \(r(q,b)\) is bounded below.
+
+For any two real vectors \(u,z\),
+\[
+             2|u^{\mathsf T}Mz|\le u^{\mathsf T}Vu+z^{\mathsf T}Vz .
+\]
+Indeed the quadratic forms \(V\pm M\) on \(u+z,u-z\) are
+nonnegative. Add them with opposite choices of sign and divide
+by two to obtain each of the two inequalities. Apply this to
+\(E_r,E_{b-r}\). Reflection permutes \(\mathcal R\); hence the
+absolute quadratic contribution is at most the left side of
+\eqref{eq:cov}. Combining all terms gives
+\[
+ \sum_{r\in\mathcal R}A_r^{\mathsf T}M A_{b-r}
+ \ge x\log^2 q\,\{C v^{\mathsf T}Mv-I(V,w)^2-o(1)\}.
+\]
+If distinct primes are required, remove the diagonal \(p=p'\).
+Its residues satisfy \(2p\equiv b\bmod q\) and comprise at most
+two classes. The absolute cost is \(O_{w,M}((1+x/q)\log^2 x)\),
+which is \(o(x\log^2 q)\). For any
+\(C>I(V,w)^2/(v^{\mathsf T}Mv)\), the remaining weighted sum
+is positive uniformly for all large \(q\).
+A positive term has \(p+p'<\lambda x\) by the sign assumption;
+both primes are odd and their sum lies in the prescribed class.
+Letting \(C\) decrease to the threshold proves \eqref{eq:linnik-opt}.
+\end{proof}
+
+The constant two for a scalar rectangular test has a short
+explanation. If \(w\) is real and smooth with compact support in
+\((0,1)\), Mellin inversion and Fourier inversion at the endpoint
+give, on \(\rho=1/2+it\),
+\[
+ W(1)=\frac1{2\pi}\int_\mathbb R
+       \frac{W(\rho)}{1-\rho}\,dt,\qquad
+ 0=w(1)=\frac1{2\pi}\int_\mathbb R W(\rho)\,dt .
+\]
+For the first identity insert the inverse Fourier transform of
+\(e^{-u/2}w(e^{-u})\) in the integral against \(e^{-u/2}\) on
+\(u>0\); smooth compact support justifies Fubini.
+Subtract the identities. Since
+\(|\rho/(1-\rho)|=1\), this shows
+\(|W(1)|\le I(|W(1/2+i\,\cdot)|)\). Equality is achieved in the
+limit by \(w(t)=\log(1/t)\), \(W(s)=1/s^2\), using the
+approximation below. Thus the scalar triangle estimate for
+a rectangle with equal side cutoffs gives precisely the
+constant two for their sum. Proposition~\ref{prop:kernel} permits
+a test that uses their sum directly.
+

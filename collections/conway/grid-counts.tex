@@ -1,0 +1,1415 @@
+\section{Grids and squares}
+
+Conway's 99-graph problem \cite{line-conway} asks for a strongly regular graph with
+parameters $(99,14,1,2)$.  Such a graph would have 99 vertices, valency
+14, one common neighbour for each adjacent pair and two for each
+nonadjacent pair. Write $G$ for a graph with these parameters. A
+\emph{grid} is an induced $K_3\mathbin\square K_3$, and a \emph{line}
+is a triangle of $G$.  Every edge belongs to a unique line. Counting
+the edges at a point in pairs gives seven lines there and $99\cdot7/3=231$
+lines in total. Write $g$ for the number of grids and $r_T$ for the
+number containing a line $T$.
+
+Ibrahim, LaFayette and McCall bounded $g$ by 231 in their work on
+two-neighbour percolation \cite[Theorem~4.19]{line-ilm}. Davis obtained the
+public bound 120 by counting the squares arising at the intersections
+of grids \cite{grid-DavisGrid}. We use the same crossing construction. We
+keep the directions of the two opposite sides used in each grid, and
+bound the grid multiplicities of lines that occur together in one
+parallel class.
+
+The local coordinate description obtained by fixing one vertex
+also occurs in work of Thakkar and Severini \cite{grid-thakkar}. In
+Theorem~\ref{grid:th:fourteen} we use the signed four-point blocks of this
+description to bound the number of grids at that fixed vertex.
+
+\begin{theorem}\label{grid:th:main}
+One has $g\le107$.
+\end{theorem}
+
+For two-neighbour bootstrap percolation, start with a set of vertices
+and repeatedly add each vertex that has at least two neighbours in
+the set. A nonadjacent pair in $G$ generates its grid or all of $G$
+\cite[Lemma~4.9 and Theorem~4.19]{line-ilm}. A grid contains eighteen
+nonadjacent pairs. By the uniqueness below, the total number of
+percolating nonadjacent pairs is $4158-18g$. Theorem~\ref{grid:th:main}
+therefore gives the lower bound $2232$.
+
+\begin{lemma}\label{grid:lem:grid}
+Each point outside a grid has exactly one neighbour in it. A nonadjacent
+pair belongs to at most one grid. Different grids meet in the empty
+set, a single point, or a line.
+\end{lemma}
+\begin{proof}
+Two adjacent grid points have a common neighbour in the grid, and two
+nonadjacent grid points have both their common neighbours there. Thus
+an exterior point sees at most one grid point. There are $9(14-4)=90$
+edges leaving a grid and $99-9=90$ exterior points. Each sees one.
+
+In a grid write $x_{ij}$ for the point in row $i$ and column $j$.
+From $x_{11},x_{22}$ the two common neighbours give $x_{12},x_{21}$
+up to exchange. The unique triangle tips on the four sides of this
+square give $x_{13},x_{23},x_{31},x_{32}$. The points $x_{13}$ and
+$x_{31}$ have common neighbours $x_{11}$ and $x_{33}$, determining
+the last point. Every nonadjacent grid pair can be labelled
+$x_{11},x_{22}$.  If two grids share an adjacent pair, both contain
+the unique line on that edge. A further common point makes a
+nonadjacent pair with a member of the line, so the grids coincide.
+\end{proof}
+
+At $p$, let $D_p$ be the graph on the seven lines through $p$, with
+two vertices joined when the corresponding lines are in a common
+grid. A point of either line other than $p$ is nonadjacent to each
+point of the other line other than $p$, since an edge between them
+would yield a second triangle on a line edge at $p$. By
+Lemma~\ref{grid:lem:grid} this nonadjacent pair determines the grid.
+The edges of $D_p$ correspond to
+the grids through $p$. Write $e_p=|E(D_p)|$. The vertex for $T$
+has degree $r_T$. Thus $r_T\le6$ and $\sum_p e_p=9g$.
+
+\begin{lemma}\label{grid:lem:prism}
+For a line $T$, its exterior neighbours separate into three fibres of
+size twelve, one per point of $T$. In each fibre the edges form a
+perfect matching. The edges between each two fibres form a perfect
+matching. Every grid through $T$ uses one six-point triangular prism
+that is a full connected component of this near graph. One has
+$r_T\in\{0,1,2,3,4,6\}$.
+\end{lemma}
+\begin{proof}
+An exterior neighbour $u$ attaches to one point $t$ of $T$, since
+each edge of $T$ already has its unique triangle tip. The edge $ut$
+has one tip, in the fibre of $t$. For $t'\in T\setminus\{t\}$,
+the pair $u,t'$ has the common neighbour $t$ and exactly one further
+common neighbour, necessarily in the fibre of $t'$. This proves the
+matching assertions. The six points off $T$ in a grid containing it
+form two triangles with a matching between them. Each already has
+three neighbours in this prism, its full degree in the near graph.
+Different such grids have disjoint prisms by Lemma~\ref{grid:lem:grid}.
+
+Five prisms would leave two points in each fibre. The three cross-fibre
+matchings on the six points form either two triangles or a six-cycle,
+according as their composition fixes or interchanges the two starting
+points. In the six-cycle case its opposite pairs
+are the two points in each fibre. The intra-fibre edges then complete
+$K_{3,3}$, whose two points in one part have three common neighbours.
+In the two-triangle case the intra-fibre edges match the triangles,
+and with $T$ the two triangles give another grid. This excludes five.
+\end{proof}
+
+The $99\cdot84/2=4158$ nonedges are the diagonals of $2079$ induced
+squares. The two common neighbours of a nonedge are nonadjacent,
+since an edge between them would have both endpoints of the nonedge
+as triangle tips. Each grid contains nine squares, one for
+each choice of two rows and two columns. Each belongs to just one
+grid by Lemma~\ref{grid:lem:grid}. We call the remaining $2079-9g$
+squares \emph{free}.
+
+A given edge $xy$ lies in twelve induced squares. Choose one of the
+twelve neighbours $z$ of $x$ other than $y$ and the triangle tip of
+$xy$.  The pair $z,y$ is nonadjacent and its second common neighbour
+completes the square. Its diagonals are nonedges by the preceding
+argument. The neighbour of $x$ on the other side of a square recovers
+$z$. A grid on the line $T$ of $xy$ uses two of these squares. The
+number of free squares on $xy$ is therefore $12-2r_T$.
+
+\section{Crossings at a common point}
+
+Let grids $C,D$ meet only at $p$. In each, the four points nonadjacent
+to $p$ induce a square. A point of the square in $C$ already has its
+two common neighbours with $p$ inside $C$. Thus its unique neighbour
+in $D$ is on the square there. The same argument interchanging the
+grids gives a matching between the squares. Two four-cycles on the
+same four points are complements of perfect matchings in $K_4$. If
+the perfect matchings coincide, all four cycle sides correspond. If
+they differ, the common two sides are opposite. Each corresponding
+pair of sides forms an induced crossing square. Its two internal sides
+have triangle tips on different lines through $p$, hence the tips are
+nonadjacent. In a grid the tips of opposite square sides are adjacent.
+The crossing square is therefore free.
+
+Fix a free square and specify two of its opposite sides, on lines
+$T,U$. Let $h$ count the unordered grid pairs producing this crossing
+with these sides. A common tip on the two sides would give a third
+common neighbour for a diagonal of the square, so the tips are distinct.
+A witness point is a common neighbour of the tips, giving at most
+two choices. It and either endpoint of a side form a nonadjacent pair
+and determine the grid on that side. Alternatively, fixing the grid
+on $T$ determines the witness point because the other tip is outside
+that grid and has just one neighbour there. The same argument with
+$U$ in place of $T$ gives
+\begin{equation}
+ h\le k_T,\ k_U,\qquad k_T=\min(2,r_T).                    \label{grid:eq:witness}
+\end{equation}
+
+For $p_{ij}$ in a grid with row multiplicities $r_i$ and column
+multiplicities $s_j$, the number of other grids meeting it at
+$p_{ij}$ alone is
+\[
+       L_{ij}=e_{p_{ij}}-r_i-s_j+1.
+\]
+This counts the edges of $D_{p_{ij}}$ disjoint from the edge of the
+chosen grid. For a fixed grid $C$, every such other grid uses at least
+two sides of a free crossing square in $C$, counted with their squares.
+For a prescribed side of $C$ and a prescribed free square containing
+it, the opposite side determines the witness and second grid as above.
+Consequently
+\[
+ 2\sum_{p\in C}e_p-6\sum_{T\subset C}r_T+18
+    \le 3\sum_{T\subset C}(12-2r_T)=216-6\sum_{T\subset C}r_T.
+\]
+We obtain $\sum_{p\in C}e_p\le99$. Summing over $C$ and applying
+Cauchy's inequality gives $(9g)^2\le99\sum_p e_p^2\le99^2g$,
+so $g\le121$. For $m=121-g$ and $d_p=11-e_p$ this gives
+$\sum_p d_p=9m$.
+
+Write $H_{ij}$ for the number of grids meeting $C$ only at $p_{ij}$
+and giving the two crossings on the horizontal sides of the remote
+square of $C$. Use $V_{ij}$ for the vertical sides. A grid giving
+four crossings is counted in both. Hence
+\begin{equation}
+ 0\le H_{ij},V_{ij}\le L_{ij},\qquad
+ \beta_{ij}=H_{ij}+V_{ij}-L_{ij}\ge0 .                      \label{grid:eq:cell}
+\end{equation}
+For the vertical edge in column $j$ opposite row $i$, the two
+possible roots in $C$ are the other two points of row $i$. For
+the horizontal edge in row $i$ opposite column $j$, they are the
+other two points in column $j$. The free-square counts give
+\begin{equation}
+ \sum_{l\ne j} V_{il}\le12-2s_j,\qquad
+ \sum_{a\ne i} H_{aj}\le12-2r_i.                             \label{grid:eq:direction}
+\end{equation}
+Let $U(C)$ be the sum of these unused capacities (right side minus
+left side) over sides whose line has multiplicity one or two.
+
+For a point graph with degrees $a_1,\ldots,a_7$ and $e$ edges define
+\begin{align*}
+ M_p&=\pairs e-\sum_i\pairs{a_i},\\
+ w_p&=4(M_p-5e+35)+\sum_i(2-a_i)_+(12-2a_i).
+\end{align*}
+Here $M_p$ counts pairs of disjoint edges of $D_p$. Write
+$M=\sum_p M_p$ for the number of unordered pairs of grids meeting
+at one point.
+
+\begin{lemma}\label{grid:lem:budget}
+One has
+\[
+ \sum_p w_p+\sum_C\left[U(C)+2\sum_{i,j}\beta_{ij}\right]\le252m.
+\]
+\end{lemma}
+\begin{proof}
+Let $B$ count grid pairs giving four crossings. Summing $h$ over free
+squares and their two opposite-side choices gives $2M+2B$.  The sum
+of $k_T+k_U$ over the same objects equals $3\sum_T k_T(12-2r_T)$.
+The total number of free-square sides is both $4(2079-9g)$ and
+$3\sum_T(12-2r_T)$. Substituting $k_T=2-(2-r_T)_+$ and
+$\sum_p e_p=9g$ in the definition of $w_p$ therefore gives
+\[
+ 252m-\sum_p w_p=4B+\sum_{\text{square, opposite sides}}
+                         [(k_T-h)+(k_U-h)].
+\]
+The $\beta_{ij}$ sum to $2B$, once for either choice of base grid.
+For a fixed free square and side on a line of multiplicity at most
+two, the term $k_T-h$ equals the number of its $r_T$ base grids unused
+with this side and its opposite, since each base grid contributes at
+most one witness. Summing these terms gives $\sum_C U(C)$. All other terms
+are nonnegative by \eqref{grid:eq:witness}.
+\end{proof}
+
+\section{Parallel lines through a grid}
+
+Call two lines \emph{partners} when they are parallel lines in some
+grid. A line $T$ has exactly $2r_T$ partners. Two different grids on
+$T$ have different partners by Lemma~\ref{grid:lem:grid}.
+
+\begin{lemma}\label{grid:lem:four}
+Suppose two disjoint triangles $T,V$ have no edge between them.
+There cannot be four further pairwise disjoint triangles, disjoint
+from $T,V$, each joined by a perfect matching to both $T$ and $V$.
+\end{lemma}
+\begin{proof}
+Let $A$ be the adjacency matrix. Counting two-step walks gives
+$A^2=12I-A+2J$, where $J=\one\one^{\mathsf T}$. On the orthogonal
+complement of $\one$, $A$ has eigenvalues in $\{3,-4\}$. For any
+real vector $x$, with $s=\one^{\mathsf T}x$, put
+$f=(A-3I)x-(s/9)\one$. Since $(A-3I)\one=11\one$ and $99=9\cdot11$,
+this is $(A-3I)(x-(s/99)\one)$. On $\one^\perp$ one has
+$(A-3I)^2=7(3I-A)$. Hence
+\[
+      \|f\|^2=7\bigl(3\|x\|^2-x^{\mathsf T}Ax+s^2/9\bigr).
+\]
+Give weight two to $T\cup V$, weight one to the twelve points of the
+four intermediate triangles, and zero elsewhere. Then $s=24$ and
+$\|x\|^2=36$. The six endpoint-triangle edges, twelve intermediate
+triangle edges, and twenty-four matching edges contribute
+$2(6\cdot4+12+24\cdot2)=168$ to $x^{\mathsf T}Ax$. All additional
+edges have nonnegative contribution, so $\|f\|^2\le28$.
+
+The vector $j=(A-3I)x-2\one$ is integral and has sum $11\cdot24-198=66$.
+As $f=j-(2/3)\one$, we get $\sum_y j_y(j_y-1)=\|f\|^2-22\le6$.
+The nine pairs across $T,V$ require eighteen common-neighbour
+incidences. No point of $T\cup V$ supplies one. The twelve
+intermediate points supply twelve. An exterior point sees at most one
+point on either triangle, so six further distinct points $y$ are
+needed. At each, $x_y=0$ and $(Ax)_y\ge4$, giving $j_y\ge2$.
+They alone contribute at least twelve to the sum, and every other
+integer term $j_y(j_y-1)$ is nonnegative. This contradicts the upper
+bound of six.
+\end{proof}
+
+\begin{lemma}\label{grid:lem:load}
+For every line $T$,
+\[
+                 \sum_{U\text{ a partner of }T} r_U\le48-r_T.
+\]
+\end{lemma}
+\begin{proof}
+Of the 231 lines, $1+3\cdot6=19$ meet $T$. For $0\le j\le3$, let
+$n_j$ count the disjoint lines joined to $T$ by $j$ edges. These edges
+form a matching, as an exterior point sees at most one point of a
+line.  One has $\sum n_j=212$ and $\sum jn_j=36\cdot6=216$, since
+each exterior neighbour of $T$ lies on exactly one line meeting $T$.
+There are 36 edges between different attachment fibres, by
+Lemma~\ref{grid:lem:prism}. Each belongs to a line disjoint from $T$ and
+counts a pair of its points adjacent to $T$. Such a pair in the same
+fibre cannot lie on a line disjoint from $T$, since its triangle tip is
+the point of attachment. Thus $\sum\pairs j n_j=36$. Subtracting the
+first moment from the zeroth and adding this last number gives
+$n_0+n_3=32$. All partners of $T$ are counted by $n_3$, so
+$n_0\le32-2r_T$.
+
+For a partner $U$ of $T$, the other $r_U-1$ grids on $U$ supply
+$2r_U-2$ partners of $U$ having no contact with $T$. Their prisms
+and the prism containing $T$ are different connected components at
+$U$. Fix such a zero-contact line $V$.  All common partners of $T,V$
+are disjoint from both and matched to both. They are pairwise
+disjoint, since the partner triangles of $T$ lie in its disjoint
+prisms. By Lemma~\ref{grid:lem:four} there are at most three. Consequently
+\[
+             \sum_{U\text{ a partner of }T}(2r_U-2)
+                  \le3(32-2r_T).
+\]
+There are $2r_T$ terms, giving the asserted sum.
+\end{proof}
+
+Call a line red if $r_T=6$, and write $R$ for the number of red lines.
+In particular the sum of partner multiplicities over the twelve
+partners of a red line is at most 42.
+
+\section{The integer certificate}
+
+Suppose that $g=108+t$ with $t\ge0$.  We describe the finite system
+whose variables such a graph supplies. All variables are nonnegative.
+A point type consists of the sorted degrees of $D_p$ and the counts
+$n_{rs}$ of edges with unordered endpoint degrees $r,s$. Its variable
+is the number of points of that type. For each possible type use its
+$e=\tfrac12\sum_i a_i$, its number $u$ of degree-six vertices, and
+the weight $w$ just defined.  All simple graphs on seven vertices with
+degrees in $\{0,1,2,3,4,6\}$ are permitted.
+
+A grid type consists of the two sorted triples of row and column
+multiplicities. Transpose to place the lexicographically later triple
+first, and let $Y$ count grids of this type. For each degree value
+$r$ among its rows and $s$ among its columns, let $N_{rs}$ be the
+product of their frequencies. For each such cell class introduce
+$H,V,E$. On one grid, take the averages of the horizontal count,
+vertical count and $e_p$ over the $N_{rs}$ cells. Sum each average
+over the $Y$ grids to obtain its variable. If the two triples
+are equal, either transposition can be chosen for a particular grid.
+All equations below hold for either choice.
+
+The counts of each unordered cell type obtained from point and grid
+types agree, both unweighted and weighted by $e_p$. On the point side
+the contributions are $n_{rs}$ and $e n_{rs}$ times the point count.
+On the grid side they are $N_{rs}Y$ and $N_{rs}E$, with both orders
+pooled when $r\ne s$. The variable $E$ is between $Y$ times the
+least and greatest possible $e$ of a local graph with an edge of this
+type. If no local graph has the required edge, the grid type is omitted.
+
+Equations \eqref{grid:eq:cell} and \eqref{grid:eq:direction} hold after
+summing the cell averages, replacing $L_{ij}$ by $E-(r+s-1)Y$.
+For instance, when the columns have multiplicities $s'$ of frequencies
+$c_{s'}$, the contribution opposite a column of multiplicity $s$ is
+$\sum_{s'}(c_{s'}-[s'=s])V_{r,s'}$. This follows by summing over all
+cells of the class and dividing by its size. Use these contributions,
+repeated $N_{rs}$ times, in Lemma~\ref{grid:lem:budget}. Include also
+$\sum_p w_p\le252m$, which follows there by nonnegativity.
+
+There are 99 points, $g$ grids, and $\sum_p(11-e_p)=9m$. The sum of
+the numbers $u$ at the points is $3R$. If a grid has $a$ red rows and
+$b$ red columns, the sums of $a+b$ and $ab$ over all grids are $6R$
+and $\sum_p\pairs u$, respectively. Indeed every pair of red vertices
+of $D_p$ forms an edge and so gives one grid.  Finally, for a grid
+with row triple $\rho$ and column triple $\sigma$ the total
+contribution to the partner sums of its red lines is
+\[
+     a\left(\sum_i\rho_i-6\right)
+       +b\left(\sum_j\sigma_j-6\right).
+\]
+Every red line and each of its partners appear together in a unique
+parallel class. The sum of these contributions over grids is at most
+$42R$ by Lemma~\ref{grid:lem:load}.
+
+Apply two further inequalities separately for each positive line
+multiplicity $d$. Write $n_d$ for the number of lines of multiplicity
+$d$. Three times $n_d$ is the total frequency of $d$ in the point
+degree sequences. The partner sum over lines of multiplicity $d$ is
+at most $(48-d)n_d$. Its contribution from a parallel class with
+multiplicities $(d_1,d_2,d_3)$ is
+$\#\{i:d_i=d\}(d_1+d_2+d_3-d)$, since a line is paired there with
+the other two. For the second inequality, sum the left sides of
+\eqref{grid:eq:direction} over all bases and all their sides whose line
+has multiplicity $d$. This counts witnesses on the three sides of
+each such line. Each side has $12-2d$ free squares and at most
+$\min(2,d)$ witnesses for each, by \eqref{grid:eq:witness}. The sum is
+at most $3n_d\min(2,d)(12-2d)$. Impose also the inequalities
+$\sum_{p\in C}e_p\le99$ for each base type summed over its grids,
+and $\sum_pe_p^2\le99g$, both proved in Section~2.
+
+The final constraints keep the distribution of $e_p$ inside each
+cell class. For an actual cell in row $i$ and column $j$, put
+\[
+ h_0=12-2\max_{k\ne i}r_k,\qquad
+ v_0=12-2\max_{l\ne j}s_l,\qquad
+ l=e_p-r_i-s_j+1.
+\]
+Each horizontal crossing uses a side on both other rows, so
+$H_{ij}\le h_0$. Each vertical crossing uses a side on both other
+columns, giving $V_{ij}\le v_0$. Combining with \eqref{grid:eq:cell}
+gives $0\le l\le h_0+v_0$ and
+\begin{align*}
+ \max(0,l-v_0)&\le H_{ij}\le\min(l,h_0),\\
+ \max(0,l-h_0)&\le V_{ij}\le\min(l,v_0).
+\end{align*}
+These inequalities are imposed before averaging. For a base type and
+cell class $(r,s)$ let $Z_{e,u}$ be the number of its cell occurrences
+with $e_p=e$ and $u$ red vertices in $D_p$, divided by $N_{rs}$.
+Take only point types actually having an edge of the given unordered
+degree pair. Omit impossible values of $l$ and any $u$ smaller than
+the number of red axes through the cell. Then
+$\sum Z_{e,u}=Y$ and $\sum e Z_{e,u}=E$. Summing the displayed bounds
+against $Z_{e,u}$ bounds the variables $H,V$ for that cell class.
+Finally, for fixed unordered pair, $e$ and $u$, the sum of
+$N_{rs}Z_{e,u}$ is the number of root-graph edges of precisely this
+description, as counted from the point types. This completes the system.
+
+The verifier in the supplementary files enumerates the local graphs
+as follows. For each sorted even-sum degree sequence process vertices
+in decreasing degree order. Choose every subset of later vertices
+of positive residual degree, of size the current residual degree,
+and subtract one from those degrees. Discard a branch if any remaining
+degree exceeds the number of other unprocessed vertices. The optional
+preliminary top-$k$ test compares the sum of the largest $k$ degrees
+with $k(k-1)+\sum_{i>k}\min(k,a_i)$, by counting incidences at those
+$k$ vertices. Every graph realizing a sorted sequence occurs in this
+recursion, since each edge is decided at its earlier endpoint. Equal
+records can be identified. There are 393 point types, 630 grid types,
+38,579 equality or upper-bound rows and 37,489 nonnegative variables,
+including $R$ and $t$.
+
+\begin{proof}[Proof of Theorem~\ref{grid:th:main}]
+Every variable of this system is at most 3,000.  The point and grid
+counts are at most 121, the number of lines is 231, and $0\le t\le13$.
+The three cell-class variables are at most $21g\le2541$ because
+$D_p$ has seven vertices. Each $Z_{e,u}$ is at most its base count
+$Y\le121$. The supplied integer combination uses
+15,535 rows, with nonnegative multipliers on upper bounds. For each
+negative resulting column coefficient $-c$, it adds $c$ times the
+valid bound on that variable. The corrections have sum $13712$. After
+correction the combined left side has nonnegative coefficients and
+the right side is $-972948477$. The verifier rebuilds all rows from
+the rules above and computes those products by integer arithmetic.
+This contradicts the existence of the nonnegative variables if
+$g\ge108$, proving the theorem.
+\end{proof}
+
+
+\section{A vertex cannot be contained in all twenty-one grids}
+\label{grid:sec:grid}
+Let \(G\) be a finite simple graph with parameters
+\(\operatorname{srg}(99,14,1,2)\). Its adjacency matrix \(A\) satisfies
+\begin{equation}\label{grid:eq:square}
+ A^2+A=12I+2J .
+\end{equation}
+Here \(J\) has every entry equal to one. We call a triangle a line and
+an induced copy of \(K_3\mathbin{\square}K_3\) a grid.
+
+\begin{theorem}\label{grid:th:saturated}
+At every vertex of \(G\) there are two incident lines that do not belong
+to a common grid.
+\end{theorem}
+
+\begin{proof}
+Fix a vertex \(o\). Every neighbor has one neighbor inside \(N(o)\),
+so \(N(o)\) consists of seven disjoint edges. Index these edges by
+\([7]=\{0,\ldots,6\}\) and write their endpoints as \(i^+,i^-\).
+Every vertex at distance two from \(o\) has exactly two neighbors in
+\(N(o)\). They lie on different lines, since \(o\) already completes
+the unique triangle on \(i^+i^-\). Conversely, two neighbors of \(o\)
+on different lines have exactly one further common neighbor. This gives
+one block \(Y_e\) of four vertices for each two-element subset
+\(e=\{i,j\}\) of \([7]\). A vertex in this block is specified by its
+two signs at \(i\) and \(j\).
+
+Assume every two incident lines belong to a grid. The four corners of
+their grid are forced by the preceding common-neighbor rule. Thus \(Y_e\)
+induces the square on its sign pairs, with adjacency given by changing
+one sign. Any vertex outside one of the nine-vertex grids has at most one
+neighbor in it: inside the grid every pair already has the entire
+allowance of one or two common neighbors. There are \(9(14-4)=90\)
+edges out of the grid and exactly 90 outside vertices. Each outside
+vertex therefore has one neighbor in it.
+
+If \(e,f\) meet in one index, a vertex in \(Y_e\) already meets the grid
+of \(f\) in its neighbor with the specified sign at that index. Hence
+there are no edges between \(Y_e,Y_f\). If \(e,f\) are disjoint, the
+unique neighbor in that grid belongs to \(Y_f\). Applying the same fact
+from \(Y_f\) gives a perfect matching. The graph of block matchings is
+therefore the Kneser graph \(K=KG(7,2)\). It has 21 vertices, 105 edges
+and 105 triangles. Each edge belongs to three triangles, indexed by
+the two-element subsets of the three unused ground indices.
+
+\paragraph{The three permutations around an edge.}
+Use the four sign pairs as coordinates in \(\mathbb F_2^2\).
+Every permutation of these four points is affine: translations
+send the image of zero to zero, and each permutation fixing zero
+permutes its three nonzero points. Every such permutation preserves
+the sum of two distinct nonzero points, which is the third point.
+The quotient of the affine permutation group by its four translations
+is \(S_3\). It permutes the three nonzero directions and, equivalently,
+the three nonconstant characters. Indeed, each direction spans the
+kernel of one nonzero binary linear functional, and these kernels
+are carried to kernels by each invertible linear map.
+
+Denote the block from the rows of \(Y_e\) to the columns of \(Y_f\)
+by \(M_{ef}\). On an edge of \(K\) this is a permutation matrix
+and \(M_{fe}=M_{ef}^{-1}\). Write \(P_e\) for the permutation exchanging
+the opposite corners of \(Y_e\); its square-adjacency matrix is
+\(J_4-I_4-P_e\). For \(e,f\) disjoint there is no length-two path
+through \(N(o)\) from \(Y_e\) to \(Y_f\). Substituting the two square
+matrices in the \(e,f\) block of \eqref{grid:eq:square} and multiplying on
+the right by \(M_{fe}\) gives
+\begin{equation}\label{grid:eq:three}
+ \sum_{g\sim e,\,g\sim f} M_{eg}M_{gf}M_{fe}
+       = I_4+P_e+M_{ef}P_fM_{fe}.
+\end{equation}
+The last two summands are double transpositions \(P,Q\).
+If \(P=Q\), each summand on the left preserves the two pairs of \(P\).
+Each pair is exchanged by exactly two of the three summands. In the
+action on the three directions the two individual pair swaps induce
+the same transposition, whereas their product induces the identity.
+The total of four individual pair swaps forces an even number of
+transpositions among the three images.
+
+If \(P\ne Q\), their product \(R=PQ\) is the remaining nonidentity
+translation and \(I+P+Q=J_4-R\). The three permutations on the left
+complete \(R\) to four pairwise disjoint permutations. Compose all four
+with \(R^{-1}\). The three other permutations are now derangements.
+If they are all double transpositions their images in \(S_3\) are
+trivial. If one is a 4-cycle \(c\), relabel the four points cyclically.
+A permutation disjoint from \(I,c\) is a perfect matching in the
+union of \(c^2,c^3\). That union is a single eight-cycle as a bipartite
+graph, so its only perfect matchings are \(c^2,c^3\). The images of
+\(c,c^2,c^3\) are a transposition, the identity and the same
+transposition. Composing with \(R\) again does not change their images.
+We have proved that the three projected triangle permutations at every
+edge are either all identities or two equal transpositions and an
+identity. Traversing a triangle in reverse inverts its permutation;
+either of these possible permutations equals its inverse.
+
+\paragraph{Enumeration of projected matchings.}
+Give the three directions in each block labels in \(\mathbb F_3\).
+Each oriented edge map takes the form \(x\mapsto s_{ef}x+b_{ef}\)
+with \(s_{ef}\in\{1,-1\}\). The reverse has the same sign and
+intercept \(-s_{ef}b_{ef}\). A triangle is odd if the product of its
+three edge signs is negative. Identify a negative sign with \(1\)
+in \(\mathbb F_2\). Let \(D\) be the binary edge-by-triangle incidence
+matrix of \(K\). The odd-face vector \(w\) belongs to
+\(\operatorname{im}D^{\mathsf T}\), since it is the sum of the edge
+bits on each face. Equation~\eqref{grid:eq:three} gives \(Dw=0\).
+
+Choose an arbitrary spanning tree. Relabel the fibers successively
+from its root so that the induced maps on its 20 edges are the identity.
+For a prescribed \(w\), solve \(D^{\mathsf T}s=w\) for the binary
+edge signs with those tree bits zero. For each resulting sign assignment,
+solve linear equations over \(\mathbb F_3\) for the intercepts.
+The intercept of the composition around each even triangle is zero.
+For the two odd triangles at an edge, base both compositions at the same
+endpoint and equate their intercepts. Each composition has linear part
+\(-1\), so this is precisely equality of the two transpositions. Set
+all tree intercepts to zero. If some sign is negative, translate all
+fiber labels by the same constant to make the intercept of the first
+negative edge zero. This change adds twice that constant at a negative
+edge and preserves the tree normalization.
+
+The table counts tree-normalized edge signs by the number of odd
+faces. Its third column is the dimension of the ternary space of
+intercepts. A second calculation works directly with the 85 off-tree
+bits without identifying sign patterns under permutations of \([7]\).
+\[
+\begin{array}{c|r|r|c}
+ \text{Odd faces}&\text{Sign patterns}
+ &\text{Dimension}&\text{Action on labels}\\ \hline
+ 0&1&1& \text{translations of }\mathbb F_3\\
+ 48&105&0& x\mapsto x\text{ or }-x\\
+ 56&150&0& x\mapsto x\text{ or }-x
+\end{array}
+\]
+In the first line the zero parameter gives identity maps. The two
+nonzero parameters give the last case below. The finite steps can
+be reproduced as follows. List all two-subsets and then all edges and
+triangles lexicographically. Row reduction of \(D\) gives a 20-vector
+basis of \(\ker D\). Restrict their binary dot product to this basis.
+The nullspace has dimension eight, giving all \(2^8\) possible \(w\).
+For each of these \(w\), the tree-normalized sign system has one solution.
+For a directed path of three edges in traversal order, its intercept is
+\(s_3s_2 b_1+s_3 b_2+b_3\), using the reverse-edge convention above.
+These coefficients give the ternary linear systems in the table.
+The accompanying verifier implements both field eliminations using
+integer arithmetic.
+
+\paragraph{The seven pairs of signed neighbors of \(o\).}
+For a ground index \(k\), record in each of the six fibers \(Y_{\{k,l\}}\)
+the nonconstant character that reads its sign at \(k\). The characters
+reading the two different ground indices of a fiber must be distinct.
+At a fiber \(Y_e\) with \(k\notin e\), exactly four neighboring fibers
+have index \(k\), those with \(l\notin e\cup\{k\}\). For every \(x\in Y_e\)
+two of its four matched vertices must have positive sign at \(k\) and
+two negative sign. Indeed, \(k^+\) and \(k^-\) are both nonadjacent
+to \(x\), with two common neighbors each, and all these common neighbors
+lie in the indicated four fibers. Pulling their four sign functions
+back to \(Y_e\) gives a sum of four signed characters that vanishes
+identically. The three nonconstant characters are linearly independent
+over \(\mathbb R\). Hence each pulled-back character occurs an even
+number of times.
+
+This leaves only \(3^6\) trials per ground index and set of projected maps.
+For the all-identity maps the six labels at \(k\) must be constant:
+two four-subsets of the six partners differing in one entry must give
+the same parity in every character. Distinct ground indices must then
+use distinct constant labels at their common fiber, impossible for
+seven indices. In each of the 255 nonzero sign assignments, at least
+two ground indices are forced to use label \(0\) in all six incident
+fibers. To check this last entry, for each of the \(3^6\) tuples and
+each two-subset \(e\) of the other six ground indices, transport
+the four indicated entries to \(e\) and reject the tuple if any
+label occurs oddly. In the three \(S_7\)-orbits of sizes \(105,30,120\)
+the sorted counts of surviving tuples at the seven indices are,
+respectively, \((1,1,1,1,1,1,3)\), \((1,1,1,1,1,1,1)\) and
+\((1,1,1,1,1,1,1)\). At every singleton the surviving tuple is zero.
+At the fiber shared by two such indices the two axes would coincide.
+
+\paragraph{The two remaining covers.}
+Take \(e=\{0,1\}\) and \(f=\{0,2\}\). They have six common neighbors
+in \(K\). In either nonzero translation solution from the first row of
+the table, the six two-step projected maps from \(e\) to \(f\) consist
+of each of the three cyclic permutations twice (including the identity).
+This is obtained by composing the six pairs of edge maps output by
+the ternary elimination. It holds for every intersecting pair in either
+cover. These three permutations have disjoint supports as \(3\)-by-\(3\)
+permutation matrices.
+
+The fibers \(Y_e,Y_f\) have no edges between them. The paths through
+the first layer contribute the matrix \(C\) with an entry 1 when the
+two signs at index 0 agree and an entry 0 when they disagree. By
+\eqref{grid:eq:square} the other two-step paths must sum to \(2J_4-C\).
+On the nonconstant character spaces this target has just one nonzero
+matrix entry: in sign coordinates \(C=(J_4+\chi_e\chi_f^{\mathsf T})/2\),
+where \(\chi_e,\chi_f\) read the shared coordinate.
+
+Two affine maps having the same projected action differ by a translation.
+If its displacement is nonzero, one nontrivial character has that
+displacement in its kernel; if it is zero, all three do. On at least
+one character the two real signs therefore agree. Their sum has at least
+one nonzero entry on the support of their common projected permutation.
+Each of the three pairs of paths supplies such an entry, and the three
+supports are disjoint. At least three entries remain. This contradicts
+the single entry required by \(2J_4-C\), completing the proof.
+\end{proof}
+
+\section{An edge gap on every nine vertices}
+\label{grid:sec:nine}
+\begin{theorem}\label{grid:th:nine}
+Every nine vertices of \(G\) span at most sixteen edges or induce a
+grid with eighteen edges.
+\end{theorem}
+
+\begin{proof}
+Let \(S\) be a nine-element set, \(z=\mathbf1_S\), \(m\) its number
+of edges and \(f=(A-3I)z-\mathbf1\). The degree 14 and \(|S|=9\)
+give \(\langle f,\mathbf1\rangle=11\cdot9-99=0\).
+By \eqref{grid:eq:square}, \((A+4I)(A-3I)=2J\), so \(Af=-4f\).
+Using \((A-3I)^2=-7(A-3I)+2J\) and \(z^{\mathsf T}Az=2m\) gives
+\[
+ \|f\|^2=-7(2m-27)+2\cdot81-2\cdot99+99=14(18-m).
+\]
+In particular \(m\le18\). If \(m=18\), \(f=0\), so \(G[S]\) is
+4-regular. At a vertex the 12 nonreturning two-step walks have four
+possible adjacent endpoints of capacity one and four nonadjacent
+endpoints of capacity two. Every capacity is used. The induced graph
+has parameters \((9,4,1,2)\). To identify it, the neighborhood of any
+one vertex consists of two edges. The four remaining vertices are the
+four ways to choose an endpoint from each edge. At each endpoint its
+two such neighbors are adjacent, since its other two neighbors form an
+edge and its neighborhood is a matching. This forces the four side
+edges of the square and fills all degrees, giving the grid.
+
+Suppose \(m=17\). Then \(f\) is an integral vector of squared norm 14.
+Its positive and negative masses are equal and at most 7 because
+\(\sum_x |f(x)|\le\sum_x f(x)^2\). A coordinate of absolute value at
+least 2 would require at least 8 mass of the opposite sign among its
+neighbors, since \(Af=-4f\). Thus \(f\) consists of seven \(+1\)'s,
+seven \(-1\)'s and zeros. Each positive vertex has at least four
+negative neighbors. Counting pairs of negative neighbors over the
+seven positive vertices gives at least \(7\binom42=42\). The upper
+bound is \(2\binom72=42\), using the common-neighbor bounds.
+Equality forces every positive vertex to have four negative
+neighbors. Each pair of negative vertices is nonadjacent and its
+two common neighbors are positive. In particular a zero vertex sees
+at most one negative vertex.
+
+Write \(l,h\) for the numbers of negative and positive vertices
+inside \(S\). The identity \(f(x)=d_S(x)-4\) there gives \(l-h=2\).
+Outside \(S\), \(f(x)=d_S(x)-1\); hence a negative vertex outside
+has no neighbor in \(S\). All four negative neighbors of each
+positive vertex of \(S\) lie in \(S\).
+The degrees in \(S\) of its negative vertices sum to \(3l\).
+There are \(4h\) edges to the positive vertices and at most
+\(9-l-h\) to the zero vertices. Thus
+\(3l\le4(l-2)+11-2l\), which gives \(l\le3\).
+If \(h>0\) there would have to be four negative vertices in \(S\).
+Therefore \(h=0\), \(l=2\).
+
+The two negative vertices in \(S\) have disjoint triples \(B,C\)
+of neighbors in \(S\), all zero vertices. Let \(v\) be the seventh
+zero vertex. Its four neighbors in \(S\) belong to \(B\cup C\).
+No vertex in \(C\cup\{v\}\) sees three vertices of \(B\), since
+it would then share three neighbors with the negative vertex on \(B\).
+The corresponding assertion holds for \(C\). Thus \(v\) sees two
+vertices in each triple. Within a triple there is at most one edge,
+since the neighbors of any vertex form a matching. Let \(s_B,s_C\)
+count these edges, and \(t\) the edges between the triples. Each
+member of \(B\) has three neighbors among the seven zero vertices,
+so \(9=2s_B+t+2\); counting from \(C\) gives \(9=2s_C+t+2\).
+If \(s_B=0\) then \(t=7\), whereas each vertex of \(C\) sees at
+most two of \(B\). Hence \(s_B=s_C=1\).
+
+Label the edge in \(B\) as \(b_1b_2\) and the remaining member \(b_3\).
+The edge already has a common negative neighbor, so \(v\) cannot
+see both endpoints. Choose the indexing so that \(v\) sees \(b_1,b_3\).
+The numbers of neighbors in \(C\) of \(b_1,b_2,b_3\) are now
+\(1,2,2\). The neighbors in \(C\) of \(b_1\) and \(b_2\) are disjoint,
+since their edge already has a common neighbor. The neighbors in
+\(C\) of \(b_1,b_3\) are also disjoint: those vertices share \(v\)
+and their negative neighbor. Both \(b_2\) and \(b_3\) must therefore
+see the same remaining two vertices of \(C\). They share those two
+vertices and their negative neighbor, contradicting \(\mu=2\).
+\end{proof}
+
+\section{The blocks that fail to be grids}\label{grid:sec:defects}
+For the root \(o\) and the two-subsets \(e=\{i,j\}\) from the proof
+of Theorem~\ref{grid:th:saturated}, let
+\[
+ S_e=\{o,i^+,i^-,j^+,j^-\}\cup Y_e,\qquad
+ f_e=(A-3I)\mathbf1_{S_e}-\mathbf1 .
+\]
+Call \(e\) good if \(S_e\) induces a grid. Write \(H\) for the simple
+graph on the seven ground indices whose edges are the remaining
+two-subsets. The definition places no symmetry assumption on \(G\).
+
+\begin{proposition}\label{grid:prop:rank}
+The family \((f_e)\) spans a subspace of dimension at least two.
+Every nonisolated vertex of \(H\) has degree at least two.
+\end{proposition}
+
+\begin{proof}
+Each \(f_e\) is an integral \((-4)\)-eigenvector or zero, by the
+calculation in Theorem~\ref{grid:th:nine}. Let \(D=(f_e(x))_{x,e}\).
+Every column vanishes on \(o\) and \(N(o)\). For example, a signed
+neighbor on a line of \(e\) sees the root, its mate and exactly two
+corners in \(S_e\). A signed neighbor on another line sees only \(o\).
+For an outer vertex \(x\in Y_b\), the entry is
+\begin{equation}\label{grid:eq:deviation}
+ f_e(x)=|N(x)\cap Y_e|-2\mathbf1_{\{b=e\}}
+                         -\mathbf1_{\{b\cap e=\varnothing\}} .
+\end{equation}
+The formula follows by counting the signed neighbors of \(x\) in
+\(S_e\), which number \(|b\cap e|\), and subtracting
+\(3\mathbf1_{\{b=e\}}+1\).
+For \(x\in Y_e\), put \(s_x=|N(x)\cap Y_e|\). Each of the four
+signed vertices on the two lines of \(e\) occurs once as an index
+of an outer neighbor of \(x\). In fact a signed neighbor of \(x\)
+on its own line has one common neighbor with \(x\), in the outer
+layer. Its opposite sign has two common neighbors with \(x\), one of
+which is the first signed vertex. These four occurrences bound
+\(s_x\le2\). If \(s_x=2\), both occurrences with the same sign as
+\(x\) must come from its two internal neighbors, one for each
+coordinate, so those two neighbors are the side flips of \(x\).
+
+Write \(T_{be}=\sum_{x\in Y_b} f_e(x)\). Since \(f_e\) vanishes on
+the first layer and has sum zero,
+\[
+ \langle f_b,f_e\rangle
+   =\langle\mathbf1_{S_b},(A-3I)f_e\rangle=-7T_{be}.
+\]
+Thus \(D^{\mathsf T}D=-7T\). In particular \(T\) is symmetric
+negative semidefinite. Its zero columns correspond precisely to the
+good blocks: by Theorem~\ref{grid:th:nine}, equality in the nine-point edge
+bound gives a grid, and a grid gives \(f_e=0\).
+If \(m_e\) counts the edges in \(Y_e\), let \(\delta_e=-T_{ee}=8-2m_e\).
+The other parts of \(S_e\) contribute 14 edges, so
+Theorem~\ref{grid:th:nine} gives \(\delta_e\in\{4,6,8\}\) for a bad block.
+
+For each ground index \(i\), we have \(\sum_{e\ni i}f_e=0\).
+To see this in row \(x\in Y_b\), the actual outer-neighbor occurrences
+at index \(i\) number two if \(i\in b\), as above. If \(i\notin b\),
+both signed vertices at \(i\) have two common neighbors with \(x\),
+all in the outer layer, giving four. The subtracted terms in
+\eqref{grid:eq:deviation} sum to two in the former case and four in the
+latter. It follows that \(H\) cannot have a vertex of degree one,
+since its only nonzero summand at that vertex would have to vanish.
+
+Rank zero would make every block good, contrary to
+Theorem~\ref{grid:th:saturated}. Suppose the rank is one. At every ground
+vertex the nonzero incident columns sum to zero. Any two different such
+columns have nonpositive inner product: the corresponding supports
+intersect in one point, so \(T_{be}\) counts edges between their
+disjoint blocks and is nonnegative. In a one-dimensional space at
+most two nonzero vectors can have pairwise nonpositive inner products.
+Consequently \(H\) is a disjoint union of cycles, and on each cycle
+the columns alternate between a vector and its negative. All cycles
+have even length. There are only seven indices, so there is one cycle
+of length \(r=4\) or \(6\). Write \(f_e=\epsilon_e k\) on that cycle,
+with alternating \(\epsilon_e\in\{1,-1\}\) and a common vector \(k\).
+Let \(\delta=\|k\|^2/7\).
+
+For each cycle edge \(e\), another cycle edge \(b\) of the same sign is
+disjoint from \(e\). On \(Y_e\) one therefore has
+\(-1\le f_b(x)=f_e(x)=s_x-2\le0\), using \eqref{grid:eq:deviation}
+for \(b\). Summing shows \(\delta\le4\). The bad-block alternatives
+above force \(\delta=4\), so \(k=-\epsilon_e\) on all of \(Y_e\)
+and \(\|k\|^2=28\).
+If a good block \(b\) meets the cycle in a ground index, choose a
+cycle edge \(e\) meeting \(b\). Every point of \(Y_e\) meets the grid
+\(S_b\) in a signed root neighbor, and therefore cannot meet \(Y_b\).
+Equation~\eqref{grid:eq:deviation} gives \(f_e=0\) on \(Y_b\). Thus \(k\)
+is supported on the cycle blocks and the blocks with both indices
+outside the cycle. On the latter blocks, using bad columns of each sign
+in \eqref{grid:eq:deviation} gives \(-1\le k\le1\).
+For \(r=6\) there are no such blocks and \(\|k\|^2=24\), impossible.
+
+For \(r=4\) there are three blocks on the three unused indices, each
+good. Their twelve entries of \(k\) must all have absolute value one
+to bring the squared norm from 16 to 28. The sum in each block is zero
+because its row of \(T\) vanishes. A vertex \(x\) in one of these
+three squares has \(1+\epsilon_e k(x)\) neighbors in each bad \(Y_e\).
+Its four neighbors in the bad blocks all have \(k=-k(x)\). The three
+good blocks in question pairwise share an index, hence have no edges
+between them. All other blocks carry zero. The equation \(Ak=-4k\)
+requires the two neighbors of \(x\) in its square to have opposite
+values of \(k\). On a square this says that at each pair of diagonally
+opposite vertices the values are opposite. The resulting sign
+function is, up to a factor of \(-1\), one of the two coordinate sign
+functions. Mark the ground index of that coordinate in each square.
+At the positive root neighbor of any unused index \(i\), the same
+eigenvector equation requires the sum of \(k\) to be zero. Each
+incident square marked at \(i\) contributes \(2\) or \(-2\), and each
+incident square marked at its other index contributes zero. Thus
+the number of marks at each unused index is even. There are three
+marks in total, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{grid:cor:fifteen}
+Each vertex belongs to at most fifteen grids. If it belongs to fifteen,
+the six bad line pairs form \(K_4\) or \(K_{2,3}\) on the seven indices,
+with the remaining vertices isolated.
+\end{corollary}
+\begin{proof}
+Let \(C_H\) be the unsigned incidence matrix of \(H\). Every row of
+\(D\), restricted to the bad columns, belongs to \(\ker C_H\).
+Proposition~\ref{grid:prop:rank} gives nullity at least two. In a connected
+component on \(v\) vertices, the rank of the unsigned incidence matrix
+over the reals is \(v-1\) if it is bipartite and \(v\) otherwise:
+the equations for a left null vector require opposite values across
+each edge, leaving one choice up to scale in the bipartite case and
+forcing zero along an odd cycle. A component of positive nullity has
+at least four edges. If \(H\) has at most six edges, all the nullity
+must come from one component. In the bipartite case it must have at
+least \(v+1\) edges, which requires \(v\ge5\) since a bipartite graph
+on four or fewer vertices has at most \(\lfloor v^2/4\rfloor\) edges.
+Six edges thus require \(v=5\) and the complete bipartite graph
+\(K_{2,3}\). In the nonbipartite case it needs at least \(v+2\)
+edges, possible at six or fewer edges only on four vertices with all
+six edges present. Hence there are at least six bad pairs and the
+two cases stated are the only possibilities at equality.
+Each pair of lines determines at most one grid through the root,
+since the four other vertices in it are forced. The result follows.
+\end{proof}
+
+\begin{proposition}\label{grid:prop:tetra}
+The six edges of a copy of \(K_4\) cannot constitute the bad pairs at a
+vertex. Consequently, a vertex in fifteen grids must have defect
+graph \(K_{2,3}\).
+\end{proposition}
+\begin{proof}
+Suppose the four ground indices of the complete graph are \(1,2,3,4\).
+The three opposite-edge classes of its six edges are denoted by
+\(1',2',3'\). The sum of the four incidence equations at the ground
+indices is twice the sum of all six columns, so this latter sum is zero.
+Subtract the equations at the two ends of an edge from the total
+six-column sum. The result says that its column equals the opposite
+column. We denote the three resulting functions by \(v_1,v_2,v_3\).
+The equation at any of the four indices becomes \(v_1+v_2+v_3=0\).
+
+At a vertex in a bad block of class \(i\), the column \(v_i\) is at
+most zero when evaluated via its own block, and at least \(-1\) when
+evaluated via the opposite edge. Its four entries sum to
+\(-\delta_e\le-4\), so they are all \(-1\). For each of the other two
+classes, a representative edge meets the given block, yielding a
+nonnegative entry by \eqref{grid:eq:deviation}. The other two entries must
+therefore be 1 and 0. For distinct \(i,j\), write \(c_{ij}\) for the
+sum of \(v_j\) over one of the two blocks of class \(i\). This is
+independent of the choice of block because \(T\) is symmetric and the
+columns of \(D\) in an opposite pair agree. The same symmetry gives
+\(c_{ij}=c_{ji}\). Each of the three row sums of the off-diagonal
+\(c_{ij}\) is four. Solving the three equations gives
+\(c_{12}=c_{13}=c_{23}=2\). Thus the two blocks in class \(i\)
+contribute eight to \(\|v_i\|^2\), and the four other bad blocks
+contribute eight in total. The norm is \(7\delta_e=28\), leaving
+twelve for each column.
+
+If a good block \(Y_b\) has an index among \(1,2,3,4\), at least one
+edge of each class meets it. No vertex of the corresponding bad block
+meets \(Y_b\), since it already meets the grid \(S_b\) in a signed
+neighbor of the root. Thus all three columns vanish on this good
+block. Denote the remaining indices by \(p,q,r\). For each of their
+three pairs \(uv\) the four values of \((v_1,v_2,v_3)\) on \(Y_{uv}\)
+sum to zero by the vanishing of the corresponding row of \(T\). Each
+coordinate is at least \(-1\), since all six bad pairs are disjoint
+from \(uv\). The coordinate sum in each row is zero, hence each entry
+is at most two. The three signed-neighbor equations
+\((Av_i)(u^+)=0\) require the two positive-sign slices at each index
+\(u\in\{p,q,r\}\) to cancel.
+
+We give the full finite count for these conditions. Let
+\(L=\{(a,b,-a-b):-1\le a,b,-a-b\le2,\ a,b\in\mathbb Z\}\).
+Loop over \((a,b,c)\in L^3\), retaining the ordered square
+\((a,b,c,d)\), in sign order \(++,+-,-+,--\), precisely when
+\(d=-a-b-c\in L\). For each square record \(U=a+b\), \(V=a+c\)
+and the triple \(N_j=a_j^2+b_j^2+c_j^2+d_j^2\).
+There are ten elements of \(L\) and 415 retained squares, counted with
+their ordering. Loop over these squares for \(pq,pr,qr\), retaining
+the triple precisely when
+\[
+ U_{pq}+U_{pr}=V_{pq}+U_{qr}=V_{pr}+V_{qr}=0 .
+\]
+There are 24,349 retained triples. For those whose three
+coordinate norms total 36, the sorted triples and their multiplicities
+are
+\[
+\begin{array}{c|rrr}
+ \text{norms}&(6,12,18)&(8,14,14)&(10,12,14)\\ \hline
+ \text{multiplicity}&192&144&1152 .
+\end{array}
+\]
+The loops above use only integer additions, squaring and comparisons.
+The accompanying verifier implements them without symmetry reduction.
+The required triple \((12,12,12)\) does not occur.
+\end{proof}
+
+\section{Fourteen grids at a vertex}\label{grid:sec:fourteen}
+\begin{theorem}\label{grid:th:fourteen}
+No vertex belongs to more than fourteen grids.
+\end{theorem}
+\begin{proof}
+By Corollary~\ref{grid:cor:fifteen} and Proposition~\ref{grid:prop:tetra} the
+only remaining case has defective graph \(K_{2,3}\). Label its two
+top indices \(a,b\), its three bottom indices \(1,2,3\), and the
+two unused indices \(u,v\). Write \(f_i=f_{ai}\) and
+\(F(x)=(f_1(x),f_2(x),f_3(x))\). The incidence equations at the
+bottom and top indices give \(f_{bi}=-f_i\) and \(\sum_i f_i=0\).
+Let \(\delta_i=\|f_i\|^2/7\). On a bad block \(Y_{ai}\), for
+\(\{i,j,k\}=\{1,2,3\}\), every row is of the form
+\[
+         (f_i,f_j,f_k)=(-h-l,h,l),\qquad h,l\in\{0,1\}.
+\]
+The column \(f_j=f_{aj}\) counts edges to \(Y_{aj}\) there and
+is nonnegative. Its negative \(f_{bj}\) is at least \(-1\) by
+\eqref{grid:eq:deviation}, proving the two bounds for \(h\).
+The same argument applies to \(l\). On \(Y_{bi}\) negate this row.
+
+Put \(c_{ij}=\sum_{x\in Y_{ai}}f_j(x)\) for \(i\ne j\).
+Symmetry of \(T\) gives \(c_{ij}=c_{ji}\). Since the two bad
+columns at \(i\) are negatives of one another and the rows of \(T\)
+are their Gram products up to the factor \(-1/7\), the sums of
+\(-f_j\) on \(Y_{bi}\) are also \(c_{ij}\). Summing the two
+off-diagonal entries on \(Y_{ai}\) gives \(\delta_i\). Thus
+\[
+             c_{ij}=(\delta_i+\delta_j-\delta_k)/2.
+\]
+If a good block meets an index of a bad pair, its corners have no
+edges to the corners of that bad block. Indeed each corner of the
+bad block already sees a signed root neighbor of the good nine-point
+grid. Applying this to \(f_{ai}\) and \(f_{bi}\) shows that on a
+good block containing \(a\), \(b\), or \(i\), the column \(f_i\)
+vanishes. A good block on two bottom indices consequently has all
+entries zero. The remaining good blocks are \(Y_{iu},Y_{iv}\) and
+\(Y_{uv}\). On the first two the \(i\)-th coordinate is zero. On
+each of the seven every coordinate lies in \([-1,1]\), since the
+two opposite columns are at least \(-1\) by
+\eqref{grid:eq:deviation}. Each block has vector sum zero by its zero
+row in \(T\).
+
+We first exclude \(\delta_i=8\). On the two bad blocks at \(i\)
+the entries of \(f_i\) are constantly \(-2\) and \(2\).
+Both off-diagonal sums on \(Y_{ai}\) are four. By the symmetry just
+proved, \(f_i\) is constantly \(1\) on \(Y_{aj},Y_{ak}\) and
+constantly \(-1\) on \(Y_{bj},Y_{bk}\).
+These six blocks contribute \(48\) to its square norm \(56\).
+Consequently the good blocks contain four positive entries and four
+negative entries. For a point \(x\) in a good block with \(f_i(x)=1\)
+or \(-1\), the contribution from the six bad blocks to
+\((Af_i)(x)\) is \(-6f_i(x)\). To check this, subtract the
+counts of neighbors in the two blocks at each bottom index \(j\).
+Their two disjointness indicators agree because the good block has
+neither top index. The difference is \(2f_j(x)\). The weights in
+the top-\(a\) blocks are \(-2\) for \(i\) and \(1\) for the other
+indices, and the top-\(b\) weights are their negatives.
+The total is \(-4f_i(x)+2\sum_{j\ne i}f_j(x)=-6f_i(x)\).
+
+As \(Af_i=-4f_i\), each positive good vertex has at least two
+positive good neighbors. The four positive vertices induce a square.
+Indeed a graph on four vertices of minimum degree two either is
+a square or, if it contains a triangle, its fourth vertex meets at
+least two points of that triangle and gives an edge a second triangle
+tip. Only the square is possible here. The five good blocks on which
+\(f_i\) could be nonzero are \(Y_{ju},Y_{jv},Y_{ku},Y_{kv},Y_{uv}\).
+Two good blocks with an index in common have no connecting edges.
+Disjoint good blocks have a perfect matching between them by
+\eqref{grid:eq:deviation}. Thus \(Y_{uv}\) stands alone among these five,
+and the other four come in two disjoint matched pairs of squares.
+No one square can contain all four positive vertices since its sum
+is zero. Their four-cycle must therefore use two adjacent vertices
+in each of a matched pair. A vertex in one block has just one
+neighbor in the other, ruling out a split into one and three.
+In each of the two blocks the other two entries must be negative.
+The signs on that block then depend on one ground index alone.
+The two blocks have disjoint indices. At the positive signed root
+neighbor of the index on which the first block depends, its two
+incident corners contribute \(2\) or \(-2\). The other block makes
+no contribution. The bad blocks make total contribution zero there,
+since their entries are constant and the sum of their whole-block
+contributions at each index is zero. This last statement follows
+at \(a,b\) from \(-2+1+1=0\), and at a bottom index from the
+opposite signs in its two bad blocks. We have contradicted the
+equation \(Af_i=-4f_i\) at that signed root neighbor.
+
+It remains to consider the sorted triples with \(\delta_i\in\{4,6\}\).
+The following finite calculation keeps all four vertices in each
+of the thirteen potentially nonzero blocks. We give the domains,
+constraints and elimination counts to specify the calculation.
+
+In a bad block let \(h\) denote the number of rows whose two
+off-diagonal entries both have absolute value one. For \(\delta_i=4\)
+the internal graph has two edges by \(8-2m=\delta_i\). If they
+are disjoint there are no isolated points, and if they share an
+endpoint there is one. For \(\delta_i=6\) there is one edge with
+two isolated points. A row with both off-diagonal entries nonzero
+is precisely an isolated point, by \eqref{grid:eq:deviation}. Hence \(h\)
+is respectively zero or one in the first case and two in the second.
+In order of off-diagonal absolute entries \(00,10,01,11\), their
+multiplicities are
+\[
+ 4-\delta_i+h,\qquad c_{ij}-h,\qquad c_{ik}-h,\qquad h .
+\]
+The two top sides can have different values of \(h\).
+A block at \(i,u\) or \(i,v\) has \(b\) copies of each of
+\(\pm(e_j-e_k)\) and \(4-2b\) zero rows, for \(b=0,1,2\).
+The central block has any multiset of four rows in
+\(\{0\}\cup\{e_i-e_j:i\ne j\}\) with sum zero. Test the three
+square norms \(7\delta_i\). Relabel the bottom indices, swap the
+two top indices (negating all rows), and interchange \(u,v\).
+Keep the least member of each orbit. This gives the first numeric
+column of the table.
+\[
+\begin{array}{c|r|r|r}
+ (\delta_1,\delta_2,\delta_3)&\text{multisets}&
+ \text{individual good squares}&\text{signed margins}\\\hline
+ (4,4,4)&312&14&5\\
+ (4,4,6)&192&31&1\\
+ (4,6,6)&98&13&2\\
+ (6,6,6)&6&2&2
+\end{array}
+\]
+
+For a good block \(B\), choose one of the three opposite pairings
+of its four points so that the other four edges form its square.
+Each vertex of any disjoint block \(C\) has exactly one neighbor
+in \(B\). Assign the four rows of \(C\) to the four points of \(B\)
+with loads fixed by \eqref{grid:eq:deviation}. If \(C\) is good all
+loads are one. Sum the assigned vectors over the disjoint blocks
+and add the two neighbors within the square. At each \(x\in B\)
+the result must be \(-4F(x)\). All the other blocks have either no
+edges to \(B\) or zero rows. Enumerating the permutations of the
+four rows of each contributing block tests this equation. The two
+independent coordinates determine the third. The next column of
+the table requires a permissible opposite pairing in each good
+block. This step enlarges the domain by treating the seven squares
+independently.
+
+Assign the four signed labels \(00,01,10,11\) bijectively inside
+each block. In a good square the opposite labels must be diagonally
+opposite. In a bad block a degree-two point must see both signs of
+each coordinate, as in Section~\ref{grid:sec:defects}. At any positive
+signed root neighbor the sum of its incident rows is zero, because
+\(F\) vanishes there. This gives the final column. For each of these
+ten cases choose the internal edges with the prescribed degrees and
+signs, and for every two distinct blocks choose a binary four-by-four
+matrix with row and column sums prescribed by \eqref{grid:eq:deviation}.
+Use its transpose in the other direction. At every one of the 52
+points impose \(\sum_{y\sim x} F(y)=-4F(x)\). For each bad point
+and each index of its block exactly one of its outer neighbors
+uses the positive sign of that index. All such neighbors occur
+within the bad blocks since different overlapping blocks have
+no edges when either is good.
+Six cases already fail these conditions. For the remaining four,
+each pair \(x,y\) has at most \(2-\mathbf1_{xy}\) common neighbors.
+Count just the common signed root neighbors and the 52 points in
+the thirteen blocks. All four cases fail.
+
+For reproducibility the checker constructs the Boolean formulas
+from these data. Each admissible finite table has one selector per
+row, at least one selector must hold, and a selected row fixes its
+entries. For a weighted sum with bounds \([l,h]\), branch on one
+Boolean of weight \(w\), using bounds \([l,h]\) for zero and
+\([l-w,h-w]\) for one. The terminal gates test the resulting bounds
+on the empty sum. Sorting the actual labels of abstract points with
+the same row is a relabeling. One can also flip the signs at each
+ground index to place the smaller of two signed row-weight sums
+on its positive side in a fixed incident block. These choices are
+independent across ground indices. The supplied clause traces certify
+the 50 failed signed-margin cases and the ten failed joint cases.
+For each added clause, assume all its literals false and perform unit
+propagation on earlier clauses until a contradiction occurs. The
+terminal clause is empty. Each addition is therefore a logical
+consequence of the original finite tables. No satisfiability solver
+is required for replay. This exhausts the bipartite defect and proves
+the theorem.
+\end{proof}
+
+
+\section{A restriction on two disjoint grids}\label{grid:sec:transport}
+Let \(X,Y\) be disjoint grids. Each exterior point of a grid has a
+unique neighbor on it, so the edges between \(X\) and \(Y\) form a
+perfect matching. Call a line of \(X\) transported if a third grid
+contains both that line and a line of \(Y\). In this case the two lines
+in the third grid are parallel. The three edges of their matching
+are the edges of the \(X,Y\) matching on these lines. The tips of
+the three triangles on these three edges determine the entire third
+grid.
+
+\begin{theorem}\label{grid:th:transport}
+For any two disjoint grids at most three lines are transported.
+If three are transported, they are parallel.
+\end{theorem}
+\begin{proof}
+It suffices to rule out a pair of parallel transported lines and a
+third transported line transverse to them. Label the first grid by
+\((r,c)\), \(r,c\in\{0,1,2\}\), with rows 0 and 1 and column 0
+transported. Label the second grid by the preimages under the matching.
+The images of the first two rows are disjoint lines, so they are
+parallel; the remaining three points form the remaining row. The
+image of column 0 is a transverse line. Name the columns of \(Y\)
+using row 0 of \(X\). In rows 1 and 2 the order of the column names
+fixes 0, so it is either the identity or the transposition \((1\,2)\).
+Write \(\beta_1,\beta_2\in\{0,1\}\) for these two choices.
+
+For each matching edge let its tip be the third vertex of its unique
+triangle. These nine tips are distinct and belong to neither grid:
+a tip already sees one vertex of each grid. Name a tip by the same
+\((r,c)\) as its matching edge. We now know all edges among these
+27 points except those between two tips. In the two transported rows
+the corresponding tips form triangles. Each of the resulting
+nine-point row grids \(S_0,S_1\) meets the other in the empty set.
+Their matching on the three tips in each row is a bijection since
+these tips already have their prescribed neighbors in \(X,Y\).
+The three tips of column 0 also form a triangle. The row-to-row
+bijection of tips therefore fixes 0, leaving two possibilities
+\(\gamma\). Each tip in row 2 has precisely one neighbor tip in each
+of rows 0 and 1, by the exterior-neighbor property of \(S_0,S_1\).
+The two functions \(f,g:\{0,1,2\}\to\{0,1,2\}\) giving these
+neighbors both fix 0. We allow every subset of the three potential
+edges between the row-2 tips. The number of possible induced
+graphs in this parametrization is at most
+\(2^3\cdot3^4\cdot 2^3=5184\).
+
+Here are the complete tests for these graphs. Index a point by
+\(9h+3r+c\), where \(h=0,1,2\) specifies \(X,Y\), or the tips.
+Discard a graph if a point outside one of the five prescribed grids
+\(X,Y,S_0,S_1\) and the column-0 grid has other than one neighbor
+there. This leaves 1024 parameter choices. For distinct vertices
+\(a,b\) of the induced graph \(F\), put
+\[
+ d(a,b)=2-\mathbf1_{\{a\sim_F b\}}-|N_F(a)\cap N_F(b)|.
+\]
+Discard a choice with any negative entry; 32 choices remain.
+For a vertex \(p\) and a set \(U\) of other vertices, every embedding
+must satisfy
+\begin{equation}\label{grid:eq:transportwitness}
+  \sum_{u\in U}d(p,u)-
+    \#\{\{u,v\}\subset U:u\ne v,\ d(u,v)>0\}
+       \le 14-|N_F(p)|.
+\end{equation}
+Indeed each exterior neighbor \(z\) of \(p\) accounts for
+\(|U\cap N(z)|\) incidences. Counting 1 per such \(z\), plus one for
+each pair of these incident vertices, covers all the incidences since
+\(j\le1+\binom j2\). No pair is used twice, as that would give two
+exterior vertices three common neighbors including \(p\).
+
+For each of the 32 choices the file \texttt{mixed.json} specifies a
+vertex \(p\) and five distinct labels \(U\). In every case the left
+side of \eqref{grid:eq:transportwitness} is 9 and the right side is 8.
+The verifier enumerates all 5184 parameter choices described above,
+constructs every induced adjacency list, performs both discard tests,
+and checks the thirty-two inequalities. Thus a transverse triple is
+impossible. Any four of the six lines of \(X\) include two parallel
+lines and a transverse one, which proves the result.
+\end{proof}
+
+\section{Triangles contained in six grids}
+We prove two bounds on the total number \(R\) of red lines.
+The smaller one applies when two of these lines intersect.
+
+\begin{theorem}\label{grid:th:red-total}
+There are at most fourteen red lines. If two red lines meet, there
+are at most six.
+\end{theorem}
+
+Call two lines \emph{silent} if they are disjoint and no edge joins
+them. In the six prisms around a red line \(W\), an edge between
+points with different attachments lies in a triangular face. Its
+unique triangle is that face. Thus any disjoint line with at least
+two contacts to \(W\) is perfectly matched to it and is its partner.
+
+\begin{lemma}\label{grid:lem:silent-red}
+A line \(T\) silent to a red line \(W\) belongs to at most three grids.
+The graph of partner pairs on the red lines is a disjoint union of
+single vertices, edges and triangles.
+\end{lemma}
+\begin{proof}
+In any grid \(X\) on \(T\), each point off \(T\) has a neighbor on
+\(T\). Hence \(W\) misses \(X\). Its three points have distinct
+attachments in \(X\), since a common attachment would give an edge of
+\(W\) a second triangle tip. The attachments miss \(T\) and lie on
+its two parallel lines. One of those lines has at least two contacts
+with \(W\), making it a partner of both \(W\) and \(T\).
+Different grids on \(T\) meet only in \(T\). Four such grids would
+therefore supply four disjoint intermediate partners, contrary to
+Lemma~\ref{grid:lem:four}. In particular two red lines cannot be silent.
+The red partners of a red line must now all lie in the same prism,
+since different prisms have no connecting edges. One prism has only
+two triangular faces and they are partners. A vertex of strong degree
+two thus lies in a triangle component. The remaining degrees are
+zero or one.
+\end{proof}
+
+At most two red lines pass through any point. Three universal
+vertices in its seven-vertex graph \(D_p\) would give at least fifteen
+edges, contradicting Theorem~\ref{grid:th:fourteen}. In a grid \(X\) call
+the edge of \(D_p\) given by its two axes at \(p\) a \emph{cover}
+if it meets every edge. When each grid direction has a red line
+away from \(p\), this edge is a cover. Indeed a disjoint edge would
+give a grid meeting \(X\) just at \(p\). Its remote square gives
+two opposite free crossings in one of the two directions. A side
+of the red line in that direction must be used, whereas all twelve
+squares on a red edge lie in grids. Every cover contains every
+universal vertex, since a universal vertex outside its endpoints
+has neighbors outside them.
+
+Suppose \(X\) contains \(a\) red rows and \(b\) red columns, with
+\(a,b\ge1\). Every red line \(W\) disjoint from \(X\) is transported
+onto a line \(B\) of \(X\). To see this, take one of its three distinct
+attachment points \(x\) and its neighbor \(y\in W\). If the edge at
+\(x\) is a cover, let \(N\) be the triangle on \(xy\). In \(D_y\)
+the universal vertex \(W\) is joined to \(N\). The grid on these
+two lines gives at \(x\) an edge containing \(N\), so the cover
+forces it also to contain a line \(B\) of \(X\). The disjoint lines
+\(B,W\) in that grid are parallel. If none of the three points is a
+cover, then either one direction has a unique red line and all three
+points lie on it, or both directions have unique red lines and the
+three points lie on their union. In the latter case at least two lie
+on one of them. The two-contact property again gives \(B\).
+
+Choose a perpendicular red line \(K\) in \(X\). The point \(y\in W\)
+attached at \(x=B\cap K\) lies on a face \(U\) of a prism of \(K\).
+This face is parallel to \(K\) and disjoint from \(X\), since its
+grid with \(K\) differs from \(X\) and meets \(X\) only in \(K\).
+The lines \(W,U\) through \(y\) are different because their
+attachment lines are \(B,K\). The red vertex \(W\) in \(D_y\) gives
+a grid \(Y\) containing both. If \(z\in Y\cap X\), it lies off both
+\(W,U\), hence is nonadjacent to \(y\) in \(Y\) and has a distinct
+neighbor on each of \(W,U\). Their attachments put \(z\) in
+\(B\cap K\), so \(z=x\), contrary to \(x\sim y\). Thus \(X,Y\)
+are disjoint, and \(B,K\) are transported.
+
+Every red line of \(X\) transports to \(Y\). If two of its three
+inverse images under the \(X,Y\) matching are adjacent, their unique
+triangle in \(Y\) is a matched face of its prism. If there is no
+adjacent pair the images form an independent triple of \(Y\), meeting
+each row and column there. For a line of \(X\) parallel to \(B\) and
+distinct from it the images miss \(W\), and for one parallel to \(K\)
+and distinct from it they miss \(U\). Both exclude the independent
+triple. Theorem~\ref{grid:th:transport} now requires \(a=b=1\) and
+\(B\) red: three transported lines including the perpendicular
+\(B,K\) are forbidden.
+
+If \(a+b\ge4\), a red line meeting \(X\) lies in \(X\). For
+\(a,b\ge2\) every cell is a cover; in type \((1,3)\) and its
+transpose, points off the unique red line are covers and points
+on it already have two reds. There is no red line disjoint from
+\(X\) by the preceding paragraph, giving \(R\le6\). In type
+\((1,2)\) or its transpose the sole cell on the single red line
+off the other two may contain one additional red line, giving
+\(R\le4\). Assume from now on that \(R>6\). Every intersecting pair
+\(L,M\) of red lines gives a grid by universality in \(D_p\).
+Its type must be \((1,1)\). Any other red line is related to exactly
+one of \(L,M\) by intersection or partnership and has a single edge
+to the other. For a red line outside the grid this follows from its
+three attachments. A red line meeting the grid must meet exactly one
+of its two red lines, since the common cell has two and the four
+cells off both are covers. Its two other vertices attach at the
+intersection and give no further contact to the other red line.
+
+Form an intersection graph \(I\) on red lines and enlarge it to \(J'\)
+by adding the partner pairs. At the ends of every edge of \(I\)
+the open \(J'\)-neighborhoods are complementary. Hence a nontrivial
+component of \(I\) is bipartite: an odd closed walk would exchange
+a set with its complement. Let its parts be \(A,B\).
+Lines in a part have equal \(J'\)-neighborhoods, so all cross pairs
+are in \(J'\). Two lines in \(A\) have a single edge between them:
+choose an intersection neighbor of the first in \(B\). The second
+is \(J'\)-adjacent to this neighbor and the preceding pair property
+proves the assertion. The argument also applies to \(B\).
+It follows that no two members of a part can have a common red
+partner. Two faces near a given red line are partners if in the same
+prism and silent if in different prisms. Consequently \(I\) on these
+parts is complete bipartite with a matching removed. Each vertex
+has at most three intersections, so each part has size at most four.
+Every external red line is a partner of the entire one part and
+cannot meet the component.
+
+If both parts have size at least two, there is no external red
+line. If one part has size four, two members of the other have
+at least two common intersection neighbors. The resulting four
+intersection points are distinct, since at most two reds meet at
+a point. They form a square; a diagonal edge would have two
+triangle tips. Every square on a red edge is in a grid. The four
+edge lines of this square would lie together in a grid, already
+excluded for \(R>6\). Both parts therefore have size at most three.
+If one part is a singleton and the other has \(k\ge2\) members,
+the component is a star, so \(k\le3\), and every external line
+is a partner of its center. By Lemma~\ref{grid:lem:silent-red} there
+are at most two such partners. A component with one vertex
+in either part has at most four external lines, since they must
+be partners of an endpoint. All cases contradict \(R>6\).
+This proves the intersection assertion of Theorem~\ref{grid:th:red-total}.
+
+For \(R>6\), all red lines are now pairwise disjoint and the number
+in one grid is \(j\in\{0,1,2,3\}\), all parallel. Let \(G_j\)
+be the numbers of such grids. A two-red grid accounts for an edge
+component and a three-red grid for a triangle component by
+Lemma~\ref{grid:lem:silent-red}. Thus \(2G_2+3G_3\le R\), and in
+particular \(3G_2+6G_3\le2R\). Incidence counting gives
+\(6R=G_1+2G_2+3G_3\le g+G_2+2G_3\), whence \(g\ge16R/3\).
+Theorem~\ref{grid:th:main} gives \(R\le20\). 
+
+To exclude \(R\ge15\), suppose \(15\le R\le20\) and write
+\(g=80+t\), where \(0\le t\le27\). We augment the finite system
+of Section~4. Set every point type with more than fourteen edges
+to zero and every grid type with reds in both directions to zero.
+Include \(3G_2+6G_3\le2R\) and \(2G_2+3G_3\le R\).
+
+If a red line \(T\) has a red partner \(U\), its ten partners from
+the other five grids are silent to \(U\), being in different prisms
+at \(T\). Lemma~\ref{grid:lem:silent-red} gives multiplicity at most
+three for all ten. In each of these five grids the parallel class
+through \(T\) contains exactly one red axis and two axes of
+multiplicity at most three. There are \(2G_2+3G_3\) red lines
+with a partner. Their five additional classes are all distinct,
+since each has just one red. The number of classes of the stated
+type is at least \(5(2G_2+3G_3)\).
+
+For a nonred line \(K\), all its red partners belong to one grid
+on \(K\) if there are any. Two grids on \(K\) would put two red
+partners in distinct prism components of its exterior neighborhood,
+where they would be silent. Hence for each \(d=1,2,3,4\) the total
+number of appearances of nonred \(d\)-lines in parallel classes
+with a red axis is at most \(n_d\). There is also a pointed version.
+For each root with \(e\) incident grids and \(u\) incident red lines
+mark every nonred line of multiplicity \(d\) through that root
+whenever it is parallel to red in an incident grid. It is marked
+at most once. The number of marked occurrences within each
+\((e,u,d)\) is thus at most the number of such line incidences
+obtained from the point types. For a base type with a red row and
+no red columns, the left side uses exactly the cells in a row of
+degree \(d\); for a red column use the cells of a column of degree
+\(d\). An individual cell contributes \(N_{rs}Z_{e,u}\) in the
+notation of Section~4, where this quantity counts all equivalent
+cell positions of its class.
+
+Let \(j(C)\) be the number of red axes of a grid and \(h(C)\)
+the number of its points lying on any red line of the graph. Then
+\[
+ \sum_C j(C)h(C)=R(R+17)+4G_2+12G_3 .
+\]
+Indeed, fix a red line \(T\) of strong degree \(d_T\). Its six
+grids count the three points of \(T\) eighteen times in all.
+Their remaining points partition \(N(T)\). Of the other \(R-1\)
+red lines, each of the \(d_T\) partners has three points in
+\(N(T)\); all others have one, since there are no silent red
+pairs and two contacts force a partnership. Summing
+\(18+R-1+2d_T\) over red lines gives the identity because
+\(\sum d_T=2G_2+6G_3\). In the system \(j(C)\) is fixed by the
+base type. The contribution to \(h(C)\) comes from the variables
+\(N_{rs}Z_{e,u}\) with \(u>0\). Put
+\(F=\sum_C j(C)h(C)-4G_2-12G_3\). On the integer interval in
+question, the two inequalities
+\[
+             47R-225\ \le F\le\ 52R-300
+\]
+follow from \((R-15)^2\ge0\) and \((R-15)(R-20)\le0\).
+
+Split the system according as \(G_3\le4\) or \(G_3\ge5\).
+For a grid \(X\) whose three parallel lines are red, form a
+partition of the 99 points into 33 lines. Use its three red axes,
+together with the ten partner lines from the other five prisms at
+each red axis. A point outside \(X\) has a unique neighbor in
+\(X\), hence lies in exactly one of these thirty lines. Those lines
+have multiplicities one, two or three, by the first argument of
+this section using a second red axis of \(X\). The partitions from
+two different three-red grids share no line. A common nonred line
+would have red partners from different strong components, already
+excluded by the one-grid property for its red partners. The red
+axes themselves are in different components. Therefore if
+\(G_3\ge5\), every point belongs to at least
+\(5-\mathbf1_{\{u>0\}}\) lines with multiplicity one, two or three.
+All point types failing this bound are set to zero in this branch.
+
+
+The two integer certificates give the following results. The column
+count is 37,489 in each branch.
+\[
+\begin{array}{c|r r r}
+ &\text{rows}&\text{multipliers}&\text{correction}\\\hline
+ G_3\le4&38{,}866&13{,}713&18{,}544\\
+ G_3\ge5&38{,}988&14{,}504&11{,}925
+\end{array}
+\]
+In the first branch the combined right side is \(-1{,}641{,}568{,}925\);
+in the second it is \(-1{,}883{,}396{,}796\).
+The correction is the sum of absolute values of negative column
+coefficients. Adding the associated variable bounds of 3,000
+leaves nonnegative columns and right sides of \(-1{,}585{,}936{,}925\)
+and \(-1{,}847{,}621{,}796\) respectively. This excludes every
+\(R\ge15\) and proves Theorem~\ref{grid:th:red-total}. The supplementary
+Python and JavaScript checkers reconstruct the augmented rows and
+verify both certificates with integers.

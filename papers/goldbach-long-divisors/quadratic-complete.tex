@@ -1,0 +1,136 @@
+\begin{lemma}\label{lem:quadratic-complete}
+Assume GRH for Dirichlet $L$-functions. Let $f\in\mathbb Z[t]$
+be a fixed quadratic polynomial with positive leading coefficient and
+even values. If $J$ is an interval of positive integers $m$ satisfying
+$X<f(m)\le 2X$, then, for every $\epsilon>0$,
+\[
+ \left|\sum_{m\in J}\{G(f(m))-f(m)\mathfrak S(f(m))\}\right|
+       \ll_{f,\epsilon}X^{5/4+\epsilon}.
+\]
+The implied constant is uniform in the interval $J$.
+\end{lemma}
+
+\begin{proof}
+Write $f(m)=A m^2+B m+C$, $M_0=\sqrt X$, $L=\log(2X)$.
+For $X$ sufficiently large in terms of $f$, all admissible positive
+$m$ lie on its increasing branch and are comparable to $M_0$. Both
+$f'(m)$ and $f(m+1)-f(m)$ are between $c_1M_0$ and $c_2M_0$, for
+some $c_1,c_2>0$ depending only on $f$. Enlarge $c_2$ to cover
+one additional integer at each end. Fix $0<c<\min(1/4,1/(8c_2))$;
+put $P=\lfloor cM_0\rfloor$, and take $X$ large enough that
+$P\ge cM_0/2$. Use the arcs $|\alpha-a/q|\le P/(qX)$ modulo one
+at reduced fractions with $1\le q\le P$. Their interiors are
+disjoint because $2P^2<X$.
+
+We first bound the test polynomial
+\[
+ K(\alpha)=\sum_{m\in J}e^{f(m)/X}e(-f(m)\alpha).
+\]
+For any reduced fraction $a/q$ and $\alpha=a/q+\beta$ with
+$q|\beta|\le P/X$, put $H=1+X|\beta|$. Then
+\begin{equation}\label{eq:audit-quad-weights}
+ |K(a/q+\beta)|\ll_f
+       \frac{M_0}{\sqrt q H}+\sqrt q\log(2q).
+\end{equation}
+To prove this bound, expand $e(-af(m)/q)$ in the $q$ finite
+Fourier modes $e(km/q)$. The squared modulus of an unnormalised
+coefficient is at most $q(2A,q)$. In fact, expand the square,
+write its two indices as $t+h,t$, and sum $t\bmod q$ first. The
+sum over $t$ vanishes unless $q\mid 2Aah$; the remaining $(2A,q)$
+choices of $h$ each contribute at most $q$. Division by $q$ gives
+$O_f(q^{-1/2})$ for each normalised coefficient.
+
+For a subinterval $I\subseteq J$, consider the phase
+$g(m)=km/q-\beta f(m)$. Its successive increments are monotone.
+For $1\le k<q$ they stay at distance at least
+$\min(k,q-k)/(2q)$ from the nearest integer, since
+$q|\beta|\,|f(m+1)-f(m)|\le c c_2<1/8$. They stay between the same
+two consecutive integers. If real monotone increments $u_m$ lie in
+$[j+\delta,j+1-\delta]$, summing the identity
+\[
+ e(g(m))=\{e(g(m+1))-e(g(m))\}/\{e(u_m)-1\}
+\]
+by parts gives a bound $O(1/\delta)$. Indeed
+$(e(u)-1)^{-1}=-1/2-(i/2)\cot(\pi u)$ has endpoint magnitudes
+$O(1/\delta)$ and total variation $O(1/\delta)$ there. The nonzero
+mode sums are therefore $O(q/\min(k,q-k))$. For $k=0$ use either
+the length $O_f(M_0)$, or, when $\beta\ne0$, the bound
+$O_f(1/(|\beta|M_0))$ from the same increment argument. Their minimum
+is $O_f(M_0/H)$. These estimates hold for every subinterval, and
+$e^{f(m)/X}$ has bounded total variation and supremum at most $e^2$
+on $J$. Partial summation now proves \eqref{eq:audit-quad-weights}.
+
+On the major arcs $qH\le q+P\le2P$, so that
+$|K|\ll_f M_0L/(\sqrt q H)$. Every point of the complement has a
+reduced Dirichlet approximant with $q\le\lceil X/P\rceil$ and
+$|\beta|\le1/(q\lceil X/P\rceil)\le P/(qX)$. This approximant
+must have $q>P$. Its denominator is thus comparable to $M_0$ and
+\eqref{eq:audit-quad-weights} gives $|K|\ll_f X^{1/4}L$.
+
+Let $F(\alpha)=\sum_{j\ge1}\Lambda(j)e^{-j/X}e(j\alpha)$.
+Parseval and $0\le\Lambda(j)\le\log(2j)$ give
+$\int_{\mathbb T}|F|^2\ll XL^2$, whence
+$|\int_{\mathfrak m}F^2K|\ll_f X^{5/4}L^3$. On a major arc put
+$z=X^{-1}-2\pi i\beta$, $M=\mu(q)/(\phi(q)z)$ and
+$U_a=F(a/q+\beta)-M$. The GRH character estimate and Parseval over
+the reduced numerators give
+\[
+ \sum_{a\bmod q}^{*}|U_a|^2\ll qXHL^4,
+ \qquad |M|\ll X/(\phi(q)H).
+\]
+This is the argument for \eqref{eq:fourth-char} on the present
+arc widths. It uses only Dirichlet GRH. The primitive explicit formula
+\cite[Lem.~2 and proof of Lem.~6]{lang-zacc} gives
+$-\sum_\rho z^{-\rho}\Gamma(\rho)$ for the zero part. Under GRH
+each term is $O(|z|^{-1/2} e^{-c'|\Im\rho|/H})$ by Stirling's
+formula, and every unit-height band has $O(\log(2q(|\Im\rho|+2)))$
+zeros. This gives $O(\sqrt{XH}L^2)$ per character in the present
+range $q\ll\sqrt X$, $|\beta|\ll 1/(q\sqrt X)$. Removed prime
+powers with base dividing $q$ have total exponential weight $O(L^2)$.
+The arcs used here lie within the central $|\beta|\le1/(2qP)$
+of the order-$P$ Farey arcs in that reference because $2P^2<X$.
+Character orthogonality and the Gauss-sum bound $|\tau(\chi)|\le
+\sqrt q$ give the displayed squared bound, including $q=1$.
+
+Integrate with $t=X|\beta|$ and apply the major-arc estimate on $K$.
+The error-square contribution is at most
+\[
+  O_f\left(M_0L^5\sum_{q\le P}\sqrt q
+                        \int_0^{P/q}dt\right)
+  =O_f(M_0P^{3/2}L^5).
+\]
+For the mixed contribution use $\sum_a^*|U_a|\le
+\sqrt{\phi(q)qXH}\,O(L^2)$ and integrate $(1+t)^{-3/2}$ to obtain
+\[
+ \int_{\mathfrak M}|M U K|
+ \ll_f M_0\sqrt X L^3\sum_{q\le P}\phi(q)^{-1/2}
+ \ll_{f,\epsilon}M_0\sqrt{XP}\,X^\epsilon.
+\]
+Both errors are $O_{f,\epsilon}(X^{5/4+\epsilon})$.
+
+It remains to complete the coefficient of $M^2$, extended by zero
+outside the displayed arcs. The integration width for a fixed $q$
+is the same for all $a$. Taking the numerator sum first produces
+$c_q(n)=\sum_a^*e(-an/q)$. Fourier inversion gives
+$\int_{\mathbb R}z^{-2}e(-n\beta)d\beta=ne^{-n/X}$ for $n>0$.
+The omitted absolute integral is $O(qX/P)$. For $X<n\le2X$ use
+$|c_q(n)|\le(q,n)\le\sum_{d\mid(q,n)}d$ and
+$\phi(q)^{-2}\ll_\nu q^{-2+\nu}$. Setting $q=dj$ gives
+\[
+ \sum_{q\le P}\frac{q|c_q(n)|}{\phi(q)^2}
+     \ll_\nu P^\nu\tau(n),\qquad
+ \sum_{q>P}\frac{|c_q(n)|}{\phi(q)^2}
+     \ll_\nu P^{-1+\nu}\tau(n),\quad 0<\nu<1.
+\]
+In the second estimate split $d\mid n$ into $d\le P$ and $d>P$.
+For $d\le P$ the remaining sum over $j>P/d$ is
+$O_\nu((P/d)^{-1+\nu})$; for $d>P$ use the complete $j$-sum
+and $d^{-1+\nu}\le P^{-1+\nu}$. The Euler factors of the full
+$\sum\mu(q)^2c_q(n)/\phi(q)^2$ give $\mathfrak S(n)$ for even $n$.
+Thus the coefficient error is $O_\epsilon(X^{1+\epsilon}/P)$.
+There are $O_f(M_0)$ target indices, so the total completion error
+is $O_{f,\epsilon}(X^{1+\epsilon})$. Finally
+$\int_{\mathbb T}F^2K=\sum_{m\in J}G(f(m))$ by the exponential
+weights and absolute convergence. Subtracting the completed major
+term proves the lemma.
+\end{proof}

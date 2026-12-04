@@ -1,0 +1,35 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{ik-pointwise}
+Henryk Iwaniec and Emmanuel Kowalski, \emph{Analytic number theory}, American
+  Mathematical Society Colloquium Publications, vol.~53, American Mathematical
+  Society, Providence, RI, 2004,
+  \href{https://doi.org/10.1090/coll/053}{doi:10.1090/coll/053}.
+
+\bibitem{lichtman-pointwise}
+Jared~Duker Lichtman, \emph{Primes in arithmetic progressions to large moduli,
+  and {Goldbach} beyond the square-root barrier}, 2023, With an appendix by
+  Sary Drappeau and the author.
+  \href{https://arxiv.org/abs/2309.08522}{arXiv:2309.08522}, Theorem 1.2.
+
+\bibitem{reduction-pointwise}
+{nisbenz}, \emph{An exact integer {M}\"obius--von {M}angoldt divisor-cutoff
+  reduction of {Goldbach}'s conjecture}, 2026, Left to Solve, reduction 2,
+  hypothesis 3.
+  \href{https://github.com/lefttosolve2/open-math-agents/pull/12835}{Merged
+  reduction}.
+
+\bibitem{tao-reflection}
+Terence Tao, \emph{Heuristic limitations of the circle method}, 2012, 20 May
+  2012, Sections 2 and 4.
+  \href{https://terrytao.wordpress.com/2012/05/20/heuristic-limitations-of-the-circle-method/}{Author's
+  text}.
+
+\end{thebibliography}

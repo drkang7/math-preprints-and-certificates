@@ -1,0 +1,127 @@
+\section{The upper bound inside every logarithmic interval}\label{sec:log-windows}
+
+\begin{theorem}\label{thm:locally-good}
+Assume ordinary RH. Fix a cutoff from Theorem~\ref{thm:mean} with
+\(0<a<1/2\), and a real \(\lambda>0\). There are positive constants
+\(C_\lambda,c_\lambda\) such that for every sufficiently large
+real \(x\), the interval
+\([x,x+C_\lambda\log^2 x]\) contains at least
+\(c_\lambda\log^2 x\) even integers satisfying \(T_D(n)<\lambda n\).
+The same conclusion holds for \(-T_D(n)<\lambda n\), with the
+sets of integers allowed to depend on the sign.
+In particular the actual threshold \(T_D(n)\le n/2\) holds on a
+positive proportion of the even targets in every such interval.
+The constants and the threshold for \(x\) may depend on the fixed
+cutoff.
+\end{theorem}
+
+Goldston's triangular average and his local positive-proportion
+theorem for the existence of binary prime representations
+\cite[Theorem and Corollary~2]{goldston-short} give the underlying
+short-interval input. Here the tested inequality requires the
+weighted correlation to exceed the moving short sum minus
+\(\lambda n\).
+
+\begin{proof}
+First, uniformly over even integers tending to infinity,
+\begin{equation}\label{eq:local-bv}
+         S_D(n)=n\mathfrak S(n)+O_A(n/\log^A n)
+         \qquad(A>0).
+\end{equation}
+Indeed \(D(n)\ll n^a\) with \(a<1/2\). The Bombieri--Vinogradov
+theorem \cite{iwaniec-kowalski} gives an \(O_A(n/\log^{A+1}n)\)
+bound on the sum over \(d\le D(n)\) of the maximum absolute
+reduced-class von Mangoldt discrepancy. Its range includes \(n^a\)
+after multiplication by any fixed power of \(\log n\).
+The divisor weights \(|\mu(d)|\log d\) cost at most one logarithm.
+Replacing von Mangoldt by prime logarithms costs
+\(O(D\sqrt n\log n)\), since the proper prime powers up to \(n\)
+have total weight \(O(\sqrt n)\). Removing primes dividing \(n\)
+costs \(O(D\log^2 n)\). This gives the main term \(nF_n(D)\);
+Lemma~\ref{lem:uniform-euler} with \(D\asymp n^a\) makes its
+difference from \(n\mathfrak S(n)\) smaller than \(n/\log^A n\)
+for every fixed \(A\).
+
+Let \(N,H\) be integers, and \(w(j)=(1-|j|/H)_+\).
+We need only \(H=\lceil C\log^2 N\rceil\) for a fixed \(C>0\).
+For the ordered prime-pair sum
+\(R_{pp}(n)=\sum_{p+r=n}\log p\log r\), Goldston's theorem
+\cite[eq.~(6)]{goldston-short} gives
+\[
+ \left|\sum_j w(j) R_{pp}(N+j)-HN\right|
+ \le \frac{J(N,H)}{H}+O(N)+o(HN),
+\]
+where \(J(N,H)=\int_1^N(\vartheta(v+H)-\vartheta(v)-H)^2dv\).
+The constants in the \(O\) terms are absolute. Ordinary RH gives
+\(J(N,H)\ll HN\log^2 N\) \cite[eq.~(4)]{goldston-short}.
+Odd targets in this average contribute \(O(H\log N)\): one prime
+must be 2. For each even target the change from \(R_{pp}\) to \(R\)
+is \(O(\sqrt N\log^3 N)\) by the count of proper prime powers and
+the deleted diagonal primes. Thus, for a fixed absolute \(C_0\),
+\begin{equation}\label{eq:local-tri}
+ \left|\sum_{2\mid n}w(n-N)R(n)-HN\right|
+        \le C_0 N\log^2 N+o_C(HN).
+\end{equation}
+
+For even \(n\) write \(s(n)=\mathfrak S(n)\) and set \(s(n)=0\)
+for odd \(n\). Put \(C_2=\prod_{p>2}(1-(p-1)^{-2})\).
+For odd squarefree \(d\), let \(v(d)=\prod_{p\mid d}(p-2)^{-1}\),
+and \(v_2(d)=\prod_{p\mid d}((1+1/(p-2))^2-1)\); both functions
+are zero on other integers. Expansion of the Euler products gives
+\[
+ s(n)=2C_2\sum_{2d\mid n}v(d),\qquad
+ s(n)^2=(2C_2)^2\sum_{2d\mid n}v_2(d).
+\]
+For all \(Z\ge3\) we have
+\(\sum_{d\le Z}v(d)\ll\log Z\) and
+\(\sum_{d\le Z}v_2(d)\ll\log^2 Z\).
+Bound each sum by the product of its positive local factors up to
+\(Z\) and compare with Mertens' product over primes: the first
+factor is \(1+1/p+O(p^{-2})\), the second \(1+2/p+O(p^{-2})\).
+Furthermore
+\(C_2\sum_{d\ge1}v(d)/d=1\) by the identity
+\(1+1/(p(p-2))=(1-(p-1)^{-2})^{-1}\), and
+\(\sum_d v_2(d)/d<\infty\) by absolute convergence.
+Partial summation of the first size bound gives
+\(\sum_{d>Z}v(d)/d\ll\log(2Z)/Z\).
+The sum of \(w(n-N)\) over multiples of \(2d\) is \(H/(2d)+O(1)\),
+by partial summation of the progression count and the total
+variation two of the triangular weight. These facts yield
+\begin{align*}
+ \sum_n w(n-N)s(n)&=H+O(\log(2N)),\\
+ \sum_{|n-N|\le H}s(n)^2&\ll H+\log^2(2N).
+\end{align*}
+For the second bound the unweighted multiple count is
+\(O(1+H/d)\). In the first sum, replacing the factor \(n\) by \(N\)
+in \(\sum_n w(n-N)n s(n)\) costs \(O(H(H+\log(2N)))=o_C(HN)\).
+Apply \eqref{eq:local-bv} to conclude from \eqref{eq:local-tri} that
+\[
+ \left|\sum_{2\mid n}w(n-N)T_D(n)\right|
+       \le C_0 N\log^2 N+o_C(HN).
+\]
+
+For every sufficiently large even \(n\), the two-dimensional
+upper sieve for prime pairs gives \(R(n)\ll n\mathfrak S(n)\).
+For a proof see \eqref{eq:observation-sieve} below at \(y=n\);
+multiply its prime-pair bound by \(\log n\) for the second
+weight and include the \(O(\sqrt n\log^3 n)\) contribution of
+proper powers. By \eqref{eq:local-bv},
+\(|T_D(n)|\ll n(1+\mathfrak S(n))\).
+The preceding second moment of \(s(n)\) therefore gives
+\[
+ \sum_{2\mid n,\ |n-N|\le H}(\lambda n+|T_D(n)|)^2
+       \ll_\lambda N^2(H+\log^2(2N)).
+\]
+Choose \(C\) large enough that \(C_0/C<\lambda/16\).
+For both signs \(\xi\), the weighted sum of \(\lambda n-\xi T_D(n)\)
+over even targets is then at least \(\lambda HN/4\) for all
+sufficiently large \(N\). Here
+\(\sum_{2\mid n}w(n-N)=H/2+O(1)\) and \(H=o(N)\).
+Terms with \(\xi T_D(n)\ge\lambda n\) are nonpositive.
+On the remaining set the weight is at most one. Cauchy--Schwarz
+and the displayed squared bound show that this set has
+\(\gg_\lambda H\) elements. Finally choose \(N\) to be an integer
+nearest \(x+2C\log^2 x\). For large \(x\),
+\([N-H,N+H]\subset[x,x+4C\log^2 x]\), proving the assertion.
+\end{proof}
+

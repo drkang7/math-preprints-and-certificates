@@ -1,0 +1,62 @@
+\section{Euler factors and the even base}\label{sec:euler}
+
+For a positive even integer \(n\) and a real \(X\ge1\), write
+\[
+ a_n(d)={\bf1}_{(d,n)=1}\frac{\mu(d)}{\varphi(d)},\qquad
+ F_n(X)=-\sum_{d\le X}a_n(d)\log d .
+\]
+All logs are natural. Put \(u(k)=\mu(k)/k\). The multiplicative
+function \(g_n\) is specified by \(g_n(1)=1\) and, for every prime
+\(p\) and integer \(j\ge1\), by
+\begin{equation}\label{eq:g}
+ g_n(p^j)=
+ \begin{cases}p^{-j},&p\mid n,\\-p^{-j}/(p-1),&p\nmid n.\end{cases}
+\end{equation}
+Multiplication of Dirichlet series is used below only for absolutely
+convergent series. The convolution of arithmetic functions at a fixed
+integer is always a finite sum.
+
+\begin{lemma}\label{lem:convolution}
+For \(y>0\), let \(m(y)=\sum_{j\le y}\mu(j)/j\) and
+\(b(y)=\sum_{j\le y}(\mu(j)/j)\log(y/j)\), with empty sums equal to
+zero. For \(X\ge1\),
+\[
+ F_n(X)=\sum_{r\ge1} g_n(r)\{b(X/r)-\log X\,m(X/r)\}.
+\]
+\end{lemma}
+\begin{proof}
+At \(p\) the value of \(g_n*u\) is \(g_n(p)-1/p\), which is zero
+for \(p\mid n\) and \(-1/(p-1)\) for \(p\nmid n\). At \(p^j\)
+with \(j\ge2\) its value is \(g_n(p^j)-g_n(p^{j-1})/p=0\).
+Both \(a_n\) and \(g_n*u\) have value one at one. Multiplicativity
+now gives \(a_n=g_n*u\) on every integer. Substitute this identity
+in \(F_n(X)\), set \(d=rj\), and use
+\(-\log(rj)=\log((X/r)/j)-\log X\). No term with \(r>X\) survives.
+\end{proof}
+
+Write \(S_n=\sum_r g_n(r)\), \(J_n=\sum_r\sqrt r\,|g_n(r)|\) and
+\(V_n=S_n^{-1}\sum_r|g_n(r)|\). The quantities \(S_0,J_0\) in this
+section refer to the base \(n=2\). Define
+\[
+ s(p)=1-(p-1)^{-2},\quad
+ h(p)=1+\frac{1}{(p-1)(\sqrt p-1)},\quad
+ i(p)=(1-p^{-1/2})^{-1}.
+\]
+A local geometric series in \eqref{eq:g} gives
+\begin{align}
+ S_0&=2\prod_{p>2}s(p),&
+ S_n&=S_0\prod_{\substack{p\mid n\\p>2}}\frac{p-1}{p-2}, \label{eq:s}\\
+ J_0&=i(2)\prod_{p>2}h(p),&
+ J_n&=J_0\prod_{\substack{p\mid n\\p>2}}\frac{i(p)}{h(p)}. \label{eq:j}
+\end{align}
+For the factors outside \(n\) the absolute sums at exponent \(1/2\)
+converge, since \(h(p)-1=O(p^{-3/2})\) with an absolute constant.
+There are finitely many primes dividing \(n\), and their geometric
+series converge separately. This also justifies the products at
+exponent zero. At a prime dividing \(n\) the coefficient has constant
+sign. At a prime \(p\nmid n\) the local absolute mass divided by the
+local signed mass is \((1+(p-1)^{-2})/s(p)\). Thus
+\begin{equation}\label{eq:v}
+ V_n\le V:=\prod_{p>2}\frac{1+(p-1)^{-2}}{s(p)} .
+\end{equation}
+

@@ -1,0 +1,195 @@
+\section{The second moment}\label{sec:variance}
+For even \(n\) write
+\[
+ \mathfrak S(n)=2\prod_{p>2}(1-(p-1)^{-2})
+                \prod_{\substack{p\mid n\\p>2}}\frac{p-1}{p-2},
+ \qquad
+ F_n(z)=-\sum_{\substack{d\le z\\(d,n)=1}}\frac{\mu(d)\log d}{\varphi(d)} .
+\]
+We separate the deterministic truncation \(n(F_n(D)-\mathfrak S(n))\)
+from the errors made by replacing prime counts with their main terms.
+
+\begin{lemma}\label{lem:uniform-euler}
+Under RH, for \(n\ge4\) even, \(2\le z\le n\), and every
+\(\varepsilon>0\),
+\[
+  F_n(z)-\mathfrak S(n)\ll_\varepsilon z^{-1/2}n^\varepsilon .
+\]
+\end{lemma}
+\begin{proof}
+Let \(u(m)=\mu(m)/m\). The multiplicative function \(g_n\)
+has value one at one and, for \(j\ge1\), coefficients \(p^{-j}\)
+at \(p^j\) if \(p\mid n\) and \(-p^{-j}/(p-1)\) otherwise.
+Then \(g_n*u\) equals \({\bf1}_{(d,n)=1}\mu(d)/\varphi(d)\),
+by checking \(p\), \(p^j\) with \(j\ge2\), and one. Its local
+calculation gives \(\sum_r g_n(r)=\mathfrak S(n)\):
+the mass at \(p\mid n\) is \(p/(p-1)\), and at \(p\nmid n\) it
+is \(1-(p-1)^{-2}\).
+
+Let \(m(y)=\sum_{j\le y}\mu(j)/j\) and
+\(b(y)=\sum_{j\le y}(\mu(j)/j)\log(y/j)\).
+Under RH, for each \(0<v<1/2\),
+\[
+ |m(y)|+|b(y)-1|\ll_v y^{-v}\qquad(y>0).
+\]
+The bound for \(m\) follows by partial summation of
+\(M(t)=O_\delta(t^{1/2+\delta})\), with
+\(0<\delta<1/2-v\); the complete harmonic sum vanishes by the
+Abelian limit of \(1/\zeta(s)\). The identity
+\(b(y)=\int_1^y m(t)\,dt/t\) for \(y\ge1\), and
+\(\int_1^\infty m(t)\,dt/t=1\), give the second bound.
+The last integral is the limit at \(s=0\) of
+\(1/(s\zeta(1+s))\); the bound on \(m\) justifies dominated
+convergence. For \(0<y<1\) both sums are empty.
+
+Expanding the logarithm of a product in the convolution gives
+\[
+ F_n(z)-\mathfrak S(n)=
+   \sum_{r\ge1}g_n(r)\{b(z/r)-1-(\log z)m(z/r)\}.
+\]
+For fixed \(v\in(0,1/2)\), the moment
+\(J_v(n)=\sum_r|g_n(r)|r^v\) is \(O_{v,\delta}(n^\delta)\)
+for every \(\delta>0\). At primes outside \(n\) the factor
+is \(1+1/((p-1)(p^{1-v}-1))\); its product is bounded since
+the increments are \(O_v(p^{-2+v})\). For \(p\mid n\) its
+factor is \(1/(1-p^{v-1})\), so the logarithm of their product
+is \(O_v(\sum_{p\mid n}p^{v-1})=O_v((1+\omega(n))^v)\)
+by comparison with \(\sum_{j\le\omega(n)}j^{v-1}\).
+Since \(\omega(n)\le\log n/\log2\), this gives the stated
+moment bound. The displayed convolution is at most
+\(O_v((1+\log z)z^{-v}J_v(n))\) in absolute value. Choose
+\(1/2-v\) and \(\delta\) each less than \(\varepsilon/4\);
+\(z\le n\) absorbs both factors and the logarithm into
+\(n^\varepsilon\).
+\end{proof}
+
+\begin{lemma}\label{lem:short-square}
+Assume GRH for Dirichlet \(L\)-functions, including the ordinary
+zeta function. If \(D(n)\ll n^a\) for \(0<a\le1/2\), then
+\[
+ \sum_{\substack{X<n\le2X\\2\mid n}}
+       |S_D(n)-nF_n(D(n))|^2\ll_{\varepsilon,a} X^{2+a+\varepsilon}.
+\]
+The constant may also depend on the constant in the cutoff bound.
+\end{lemma}
+\begin{proof}
+Take \(Q=C X^a\) so that \(D(n)\le Q\) on the interval.
+Write \(\vartheta(Y;d,b)=\sum_{p\le Y,\ p\equiv b\bmod d}\log p\).
+In the short sum, \(d\ge2\) suffices because \(\log1=0\).
+At \(n\) even the coprime progressions have odd modulus.
+Passing to \(\vartheta(n;d,n)\) adds primes dividing \(n\)
+of total log-weight at most \(\log n\) for each \(d\).
+The endpoint \(p=n\) is composite for \(n>2\), and \(p=n-1\)
+can be in the progression only if \(d\mid1\).
+The total change per \(n\) is therefore \(O(Q\log^2(2X))\).
+Its squared sum is \(O(XQ^2\log^4(2X))\), within the claimed
+bound.
+
+Partition \((X,2X]\) into consecutive intervals of length at most
+\(H=\lceil\sqrt X\rceil\), taking all intervals except the last
+of that length. Denote an interval's left endpoint by \(Y\).
+For \(n\) in it and \((n,d)=1\), replacing \(n\) by \(Y\) as
+the upper limit and in the scalar term changes
+\(\vartheta(n;d,n)-n/\varphi(d)\) by at most
+\((1+H/d)\log(2X)+H/\varphi(d)\). After multiplication by
+\(|\mu(d)|\log d\) and summation over \(d\le Q\) the resulting
+pointwise error is \(O((Q+H)\log^3(2X))\).
+Here \(\sum_{d\le Q}1/\varphi(d)\ll\log(2Q)\): use
+\(d/\varphi(d)=\sum_{k\mid d}\mu(k)^2/\varphi(k)\),
+sum over \(d=kj\), and bound
+\(\sum_k\mu(k)^2/(k\varphi(k))\) by the convergent product
+\(\prod_p(1+1/(p(p-1)))\). Since \(Q\ll H\), the squared
+freezing error is \(O(X^2\log^6(2X))\).
+
+For \(b\) a reduced class modulo \(d\), put
+\(E_d(Y,b)=\vartheta(Y;d,b)-Y/\varphi(d)\).
+Character orthogonality gives
+\[
+ \sum_{b\bmod d}^{*}|E_d(Y,b)|^2
+  =\frac1{\varphi(d)}\sum_{\chi\bmod d}
+    \left|\sum_{p\le Y}\chi(p)\log p-{\bf1}_{\chi=\chi_0}Y\right|^2
+  \ll X\log^4(2Xd).
+\]
+We used the classical uniform GRH prime-number theorem for
+characters \cite{davenport}. Its von Mangoldt form has error
+\(O(\sqrt Y\log^2(2Yd))\). Removing prime powers changes
+the sum by \(O(\sqrt Y\log^2(2Y))\), since there are
+\(O(\sqrt Y\log(2Y))\) proper prime powers. For an imprimitive
+character the primes dividing the modulus add at most
+\(O((\log(2d))(\log(2Y)))\) in the von Mangoldt form, which is
+included here. This use of GRH is uniform in \(d\le Q\).
+
+Inside one interval each class occurs at most \(1+H/d\) times.
+Summing the preceding estimate across \(O(X/H)\) intervals,
+the squared norm of \(E_d(Y,n\bmod d)\) over the coprime
+inputs is \(O((X^2/d+X^2/H)\log^4(2XQ))\). Since
+\(d\le Q\ll H\), this is \(O(X^2d^{-1}\log^4(2XQ))\).
+Restricting to even \(n\) and to \(d\le D(n)\) can only decrease
+that norm. The triangle inequality in \(\ell^2\) now gives a
+norm for the frozen sum of at most
+\[
+  C X\log^2(2XQ)\sum_{d\le Q}\frac{\log(2d)}{\sqrt d}
+     \ll X\sqrt Q\log^3(2XQ).
+\]
+Squaring and adding the two errors proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:variance}]
+Let \(G(n)=\sum_{k=1}^{n-1}\Lambda(k)\Lambda(n-k)\).
+Hardy and Littlewood's second moment estimate for the binary
+Goldbach error, also obtainable from the character estimates
+of Languasco and Zaccagnini \cite{hardy-littlewood,lang-zacc}, is
+\begin{equation}\label{eq:hl-square}
+ \sum_{\substack{X<n\le2X\\2\mid n}}
+ |G(n)-n\mathfrak S(n)|^2\ll_\varepsilon X^{5/2+\varepsilon}
+ \quad\text{under Dirichlet GRH}.
+\end{equation}
+The change from \(G(n)\) to \(R(n)\) is
+\(O(\sqrt n\log^3(2n))\) pointwise. Indeed proper prime powers
+in the first slot number \(O(\sqrt n\log(2n))\); each product
+has size at most \(\log^2 n\). Deleting the first prime two
+and the primes dividing \(n\) costs \(O(\log^2(2n))\), as in
+Lemma~\ref{lem:moving-average}. Thus \eqref{eq:hl-square}
+also holds with \(R\). Combining it with Lemma~\ref{lem:short-square}
+gives
+\begin{equation}\label{eq:residual}
+ \sum_{\substack{X<n\le2X\\2\mid n}}
+ \left|T_D(n)-n(F_n(D(n))-\mathfrak S(n))\right|^2
+       \ll_{\varepsilon,a}X^{5/2+\varepsilon},
+\end{equation}
+since \(2+a\le5/2\).
+Lemma~\ref{lem:uniform-euler} and \eqref{eq:cut} bound the
+subtracted term pointwise by \(O_\varepsilon(X^{1-a/2+\varepsilon})\).
+Its squared sum is \(O_\varepsilon(X^{3-a+\varepsilon})\)
+after rescaling \(\varepsilon\). Since \(5/2\le3-a\), the
+same bound holds for \(T_D\).
+
+For a fixed sign, Theorem~\ref{thm:mean} gives an unbounded
+sequence of endpoints on which the signed cumulative sum exceeds
+\(cX^{2-a/2}\log X\), with \(c>0\). There are also unbounded
+\(X\) with the same lower bound with another positive constant
+for the signed sum on \((X,2X]\). Otherwise for any specified
+small \(c'>0\) that sum would be at most
+\(c'X^{2-a/2}\log X\) for all sufficiently large \(X\).
+Telescoping over \((X/2^{j+1},X/2^j]\) bounds the cumulative
+sum by \(O(1)+C_a c' X^{2-a/2}\log X\) because the powers of
+\(2^{-(2-a/2)}\) form a convergent geometric series.
+Taking \(c'<c/(2C_a)\) is impossible.
+
+In each of these intervals put \(b=1-a/2\). The inputs with
+signed \(T_D(n)\le c''X^b\log X\) contribute at most
+\(2c''X^{1+b}\log X\) to the signed sum. Choose \(c''>0\)
+so that this is at most half the established lower bound.
+The remaining set \(\mathcal V\) therefore satisfies
+\[
+ X^{2+2b}\log^2 X\ll
+       |\mathcal V|\sum_{n\in\mathcal V}|T_D(n)|^2 .
+\]
+The upper bound for the squared sum gives
+\(|\mathcal V|\gg_{\varepsilon,a}X^{1-\varepsilon}\) for
+each \(\varepsilon>0\) along these intervals. Conversely,
+\(|\mathcal V|\le 2X\) gives the lower squared sum
+\(\gg_a X^{3-a}\log^2 X\) for the specified sign. This proves
+the two limsup exponent identities and the asserted counts.
+\end{proof}
+

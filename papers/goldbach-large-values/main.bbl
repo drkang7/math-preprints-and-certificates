@@ -1,0 +1,50 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{bhowmik-halupczok}
+Gautami Bhowmik and Karin Halupczok, \emph{Asymptotics of {Goldbach}
+  representations}, Various Aspects of Multiple Zeta Functions, Advanced
+  Studies in Pure Mathematics, vol.~84, Mathematical Society of Japan, Tokyo,
+  2020, \href{https://doi.org/10.2969/aspm/08410001}{Digital edition},
+  \href{https://arxiv.org/abs/1809.06920}{arXiv:1809.06920}, pp.~1--21.
+
+\bibitem{hardy-littlewood}
+G.~H. Hardy and J.~E. Littlewood, \emph{Some problems of {Partitio numerorum}
+  ({V}): a further contribution to the study of {Goldbach}'s problem}, Proc.
+  London Math. Soc. (2) \textbf{22} (1924), no.~1, 46--56,
+  \href{https://doi.org/10.1112/plms/s2-22.1.46}{doi:10.1112/plms/s2-22.1.46}.
+
+\bibitem{kowalski}
+Emmanuel Kowalski, \emph{Averages of {Euler} products, distribution of singular
+  series and the ubiquity of {Poisson} distribution}, Acta Arith. \textbf{148}
+  (2011), no.~2, 153--187,
+  \href{https://doi.org/10.4064/aa148-2-4}{doi:10.4064/aa148-2-4},
+  \href{https://arxiv.org/abs/0805.4682}{arXiv:0805.4682}.
+
+\bibitem{mrt}
+Kaisa Matom{\"a}ki, Maksym Radziwi{\l}{\l}, and Terence Tao, \emph{Correlations
+  of the von {Mangoldt} and higher divisor functions {I}. {L}ong shift ranges},
+  Proc. Lond. Math. Soc. (3) \textbf{118} (2019), no.~2, 284--350,
+  \href{https://doi.org/10.1112/plms.12181}{doi:10.1112/plms.12181},
+  \href{https://arxiv.org/abs/1707.01315}{arXiv:1707.01315}.
+
+\bibitem{mv}
+Hugh~L. Montgomery and Robert~C. Vaughan, \emph{Multiplicative number theory
+  {I}. {C}lassical theory}, Cambridge Studies in Advanced Mathematics, vol.~97,
+  Cambridge University Press, Cambridge, 2006,
+  \href{https://doi.org/10.1017/CBO9780511618314}{Digital edition}.
+
+\bibitem{weingartner}
+Andreas Weingartner, \emph{The distribution functions of \(\sigma(n)/n\) and
+  \(n/\phi(n)\), {II}}, J. Number Theory \textbf{132} (2012), no.~12,
+  2907--2921,
+  \href{https://doi.org/10.1016/j.jnt.2012.06.001}{doi:10.1016/j.jnt.2012.06.001},
+  \href{https://arxiv.org/abs/1011.4262}{arXiv:1011.4262}.
+
+\end{thebibliography}

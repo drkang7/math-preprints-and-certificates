@@ -1,0 +1,117 @@
+\section{Evaluation of the moment quotient}
+At \(p\mid g\), the ratio of the two local moments is
+\(p A_p^s/(A_p^s+p-1)=p+O_\HH(e^{-c_\HH s})\).
+At a finite exceptional prime with \(C_p<A_p\), the ratio
+\((A_p^s+(p-1)C_p^s)/(A_p^s+p-1)\) is
+\(1+O_\HH(e^{-c_\HH s})\), including the zero case.
+At a nonexceptional prime it is \(1-w_p(1-e^{-u_p})\),
+where \(w_p=1-q_p\).
+
+\begin{lemma}\label{lem:ratio}
+For every fixed \(B>0\),
+\begin{equation}\label{eq:int-ratio}
+ \log\frac{M_1(s)}{\rad(g)M_0(s)}
+ =-\kappa s\int_2^\infty\frac{dx}{x^2\log x}
+                  \frac1{1+e^{s/x}/x}+O_B(L^{-B}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For nonexceptional \(p\le y/2\),
+\(w_p(1-e^{-u_p})\ll p e^{-s/p}s/p^2\).
+Their sum is \(O(sy^{-2}\log y)\); hence for large \(y\) each
+lies in \([0,1/2]\) and the sum of the logarithms is of that
+order too. For \(p\ge y/2\), \(u_p\ll L/y\), so
+\(\log(1-w_p(1-e^{-u_p}))=-w_pu_p+O(u_p^2)\), uniformly
+in \(0\le w_p\le1\). The total quadratic error is
+\(O(s^2\sum_{m\ge y/2}m^{-4})=O(L^2/y)\).
+In the linear term, replacing \(d_p\) by \(\kappa/p^2\)
+costs \(O(s/y^2)\). The arguments of the logistic factor
+change by \(O(s/p^2+1/p)\) on replacing \(b_p\) by \(1/p\)
+and \(p-1\) by \(p\). Its derivative is at most \(1/4\);
+after multiplication by \(s/p^2\) this costs \(O(L^2/y)\).
+
+Write \(w(x)=(1+e^{s/x}/x)^{-1}\), an increasing function
+between zero and one. To replace
+\(\sum_{p\ge y/2} s p^{-2}w(p)\) by the integral against
+\(dx/\log x\), integrate the prime number theorem's remainder
+\(O_D(x/\log^D x)\) by parts. The boundary terms are
+\(O_D(s/(yL^D))\); the variation term is bounded by
+\[
+ \ll_D L^{-D}s\left(\int_{y/2}^{\infty}\frac{dx}{x^2}
+                   +\int_{y/2}^{\infty}\frac{dw(x)}{x}\right)
+ \ll_D L^{1-D}.
+\]
+The integral on \(2\le x\le y/2\) contributes
+\(O(sy^{-2}\log y)\), using \(w(x)\le xe^{-s/x}\).
+Combining the estimates with the exceptional factors and choosing
+\(D>B+2\) proves \eqref{eq:int-ratio}.
+\end{proof}
+
+\begin{lemma}\label{lem:int-eval}
+The integral in \eqref{eq:int-ratio}, including its factor \(s\)
+and excluding \(\kappa\), equals
+\(1-L^{-1}+2L^{-2}+O(L^{-3})\).
+\end{lemma}
+\begin{proof}
+The change of variable \(v=s/x\) gives
+\[
+ I=\int_0^{s/2}\frac{dv}{\log(s/v)}\,\frac1{1+ve^v/s}.
+\]
+Inserting the step \({\bf1}_{v\le L}\) in place of the last
+factor and putting \(v=Le^{-u}\) produces
+\[
+ I_0=\int_0^\infty\frac{e^{-u}}{1+u/L}\,du
+       =1-L^{-1}+2L^{-2}+O(L^{-3}).
+\]
+The last remainder is at most \(L^{-3}\int_0^\infty u^3e^{-u}du\).
+For \(v=L+w\), \(|w|\le L/2\), put
+\(G(w)=(1+e^w)^{-1}\), \(\ell=\log(1+w/L)\). The difference
+integrand is \((G(w+\ell)-{\bf1}_{w\le0})/(L-\ell)\).
+Expanding \(\ell=w/L+O(w^2/L^2)\), using
+\(|G'(x)|+|G''(x)|\ll e^{-|x|}\), gives
+\begin{align*}
+ \frac{G(w+\ell)-{\bf1}_{w\le0}}{L-\ell}
+  ={}&\frac{G(w)-{\bf1}_{w\le0}}{L}+\frac{wG'(w)}{L^2}\\
+     &+O\left(\frac{(|w|+w^2)e^{-c|w|}}{L^3}\right).
+\end{align*}
+Both explicit summands are odd away from zero and integrate to
+zero over the symmetric interval. For \(0<v<L/2\), the deviation
+from the step is at most \(ve^v/s\le e^{-L/2}\).
+For \(3L/2<v<s/2\) it is at most \(s e^{-v}/v\).
+Since \(\log(s/v)\ge\log2\) in the full range, the two outside
+integrals are \(O(Le^{-L/2})\). Hence \(I-I_0=O(L^{-3})\).
+\end{proof}
+
+\begin{lemma}\label{lem:saddle}
+At the chosen saddle,
+\begin{equation}\label{eq:saddle}
+ \log t=\gamma+\log L+O(L^{-2}),\qquad
+       t=e^\gamma L+O(L^{-1}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The saddle equation is \(\log t=\sum_p b_p q_p\).
+For \(p\le y/2\), the replacement of \(q_p\) by one costs at most
+\(C\sum_{p\le y/2}e^{-s/p}=O(y^{-1})\).
+For \(p\ge2y\), the contribution is
+\(O(\sqrt y\sum_{p\ge2y}p^{-2})=O(y^{-1/2})\).
+In the middle interval the derivative bound used for
+Lemma~\ref{lem:moments} gives
+\[
+ |q_p-{\bf1}_{p\le y}|\ll \exp(-c|p-y|L/y).
+\]
+Splitting into intervals of length \(y/L\) as in that proof,
+and using \(b_p\ll 1/y\), costs \(O(L^{-2})\).
+Mertens' product estimate with the prime number theorem remainder
+gives \(\sum_{p\le y}\log(p/(p-1))=\log L+\gamma+O(L^{-2})\)
+\cite[Chs.~2, 6]{mv}. This proves both assertions.
+\end{proof}
+
+By Lemmas~\ref{lem:ratio} and \ref{lem:int-eval},
+\(\log(M_1/(\rad(g)M_0))
+=-\kappa+\kappa L^{-1}-2\kappa L^{-2}+O(L^{-3})\).
+Exponentiating yields the quadratic coefficient
+\(\kappa^2/2-2\kappa\).
+Now \(L^{-1}=e^\gamma/t+O(t^{-3})\) by \eqref{eq:saddle}.
+Substituting in \eqref{eq:tail-moment} proves
+Theorem~\ref{thm:dilation}.

@@ -1,0 +1,103 @@
+\section{A zero sum uniform in the conductor}\label{sec:zero}
+A nontrivial zero is counted with multiplicity and, on GRH, is
+written \(\rho=1/2+i\gamma\). For a primitive nonprincipal character
+of conductor \(f\) let \(\Gamma_\chi\) be the resulting multiset of
+real ordinates. At \(f=1\) use the zeta zeros. Write
+\(I(k)=(2\pi)^{-1}\int_{-\infty}^\infty k(t)\,dt\).
+
+\begin{lemma}\label{lem:poisson}
+Assume Dirichlet GRH. For each fixed continuous real even \(k\)
+such that \((1+t^2)k(t)\) has a finite limit as \(|t|\to\infty\),
+uniformly for primitive \(\chi\) of conductor \(f\le q\), as \(q\to\infty\),
+\[
+            \sum_{\gamma\in\Gamma_\chi} k(\gamma)
+                  =(\log f)I(k)+o_k(\log q).
+\]
+\end{lemma}
+\begin{proof}
+For \(d>1/2\) set \(h_d(t)=2d/(d^2+t^2)\). We first have
+\begin{equation}\label{eq:poisson}
+            \sum_{\gamma\in\Gamma_\chi}h_d(\gamma)
+                       =\log f+O_d(1),\qquad I(h_d)=1 .
+\end{equation}
+For a nonprincipal primitive character, use the Hadamard product
+of its entire completion
+\(\Lambda(s,\chi)=(f/\pi)^{(s+\kappa)/2}
+ \Gamma((s+\kappa)/2)L(s,\chi)\), \(\kappa\in\{0,1\}\).
+At \(s=1/2+d\), twice the real part of its logarithmic derivative
+is the sum of \(2\Re(1/(s-\rho))\); this is the usual real-part
+Hadamard formula \cite{davenport,mv}.
+For the cancellation of the real additive constant, evaluate the
+paired logarithmic derivative at \(1/2\) after subtracting any
+central zero term. The functional equation and conjugation make
+the finite constant at that point purely imaginary. On GRH every
+\(1/(1/2-\rho)\) away from the center is purely imaginary too;
+the real constants and real parts of \(1/\rho\) in the canonical
+product therefore sum to zero. The real parts converge absolutely
+by the unit-interval zero count \(O(\log(2f(|t|+2)))\).
+The gamma derivative at this fixed positive argument is \(O_d(1)\).
+The Euler logarithmic derivative satisfies
+\(|L'/L(s,\chi)|\le-\zeta'(s)/\zeta(s)=O_d(1)\).
+Expanding the conductor factor gives \eqref{eq:poisson}.
+When \(f=1\) the factors \(s(s-1)\) of the entire zeta completion
+give an additional \(O_d(1)\) term. The integral in
+\eqref{eq:poisson} follows from the arctangent.
+
+Divide \(k\) by \(h_1\), and use the coordinate
+\(y=(1+t^2)^{-1}\in[0,1]\), including \(y=0\) by the hypothesis
+at infinity. This gives a continuous function on \([0,1]\).
+In this coordinate \(h_d/h_1=d/(1+(d^2-1)y)\).
+The linear span of these ratios for \(d>1/2\) is dense in
+\(C[0,1]\). To verify this, write \(v=d^2-1\). At \(v=0\),
+the \(j\)-th derivative of \((1+vy)^{-1}\) is
+\((-1)^j j!y^j\); finite differences in \(v\) converge to this
+derivative uniformly for \(0\le y\le1\), by its uniformly
+convergent power series for \(|v|<1/2\). Every monomial
+lies in the closure, and Weierstrass approximation proves
+density. Given \(\epsilon>0\), choose a finite combination
+\(h\) with \(|k-h|\le\epsilon h_1\). The integral and zero sum
+errors in replacing \(k\) by \(h\) are bounded by \(\epsilon\)
+and \(\epsilon(\log f+O(1))\), respectively. For the fixed
+combination the difference between the zero sum and
+\((\log f)I(h)\) is \(O_h(1)\). Divide by \(\log q\), take the
+upper limit over \(q\), and send \(\epsilon\) to zero.
+\end{proof}
+
+For real \(w\in C_c^\infty(0,1)\), let
+\(W(s)=\int_0^1 w(t)t^{s-1}\,dt\). On any fixed vertical line
+\(W\) decreases faster than every inverse power, by repeated
+integration by parts after \(t=e^{-u}\).
+The following finite weighted sum runs over odd primes.
+For every character modulo \(q\) induced by a primitive character
+\(\chi^\star\), with \(\delta_\chi=1\) for the principal character
+and zero otherwise, one has
+\begin{equation}\label{eq:weights}
+ \sum_{p>2} w(p/x)(\log p)\chi(p)
+   =\delta_\chi xW(1)
+     -\sqrt x\sum_{\gamma\in\Gamma_{\chi^\star}}
+              x^{i\gamma}W(1/2+i\gamma)
+     +O_w(\sqrt x+\log^3(2qx)),
+\end{equation}
+uniformly when \(q^{1/2}\le x\le q^2\).
+We include the details controlling the dependence on \(q\).
+Use the truncated formula for \(\psi(t,\chi)\)
+\cite[Theorem~12.12]{mv} at height \(T=(4qx)^2\). For
+\(2\le t\le2x\) its error is \(O(\log^2(2qx))\) after writing
+the pole term and the nontrivial zeros of \(\chi^\star\).
+Indeed the bounded-variation error of that theorem has variation
+\(O(\log^2(2qx))\); its value at \(2\) has the same bound by the
+formula there and the unit-interval zero count summed with weight
+\(|1/2+i\gamma|^{-1}\) up to \(T\). Its other error is
+\(O(\log(2t)+(t/T)\log^2(2tqT))\).
+Integrating by parts in the Stieltjes integral with weight
+\(w(t/x)\) therefore contributes \(O_w(\log^2(2qx))\).
+For all large \(q\), the support of \(w(t/x)\) is inside
+\((2,2x)\), so this integration gives exactly the Mellin terms
+for the pole and each zero. The omitted high zeros contribute
+\(O_w(1)\) by rapid decay, the same zero count, and \(T=(4qx)^2\).
+The proper prime powers have total logarithmic weight \(O(\sqrt x)\):
+sum \(\vartheta(x^{1/j})\) over \(j\ge2\) and use
+\(\vartheta(t)\ll t\). Removing them and the prime 2 proves
+\eqref{eq:weights}; excluded prime divisors of imprimitive characters
+are already accounted for in the quoted formula.
+

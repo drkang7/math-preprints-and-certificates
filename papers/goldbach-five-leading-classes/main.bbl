@@ -1,0 +1,39 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{MVbounded}
+Hugh~L. Montgomery and Robert~C. Vaughan, \emph{Multiplicative number theory i.
+  classical theory}, Cambridge Studies in Advanced Mathematics, vol.~97,
+  Cambridge University Press, 2006,
+  \href{https://doi.org/10.1017/CBO9780511618314}{Publisher's original}.
+
+\bibitem{OHPbounded}
+Tom{\'a}s {Oliveira e Silva}, Siegfried Herzog, and Silvio Pardi,
+  \emph{Empirical verification of the even {Goldbach} conjecture and
+  computation of prime gaps up to {$4\cdot 10^{18}$}}, Math. Comp. \textbf{83}
+  (2014), no.~288, 2033--2060,
+  \href{https://doi.org/10.1090/S0025-5718-2013-02787-1}{Publisher's original}.
+
+\bibitem{pracharbounded}
+Karl Prachar, \emph{Bemerkungen {\"u}ber {Primzahlen} in kurzen {Reihen}}, Acta
+  Arith. \textbf{44} (1984), no.~2, 175--180,
+  \href{https://doi.org/10.4064/aa-44-2-175-180}{Publisher's original}.
+
+\bibitem{turanbounded}
+Paul Tur{\'a}n, \emph{{\"U}ber die {Primzahlen} der arithmetischen
+  {Progression}}, Acta Sci. Math. (Szeged) \textbf{8} (1937), 226--235,
+  \href{https://acta.bibl.u-szeged.hu/13483/1/math_008_226-235.pdf}{Szeged
+  archive}.
+
+\bibitem{vynobounded}
+Anton Vynohradov, \emph{{Goldbach} numbers in intervals of length {$\log^2 x$}
+  under the {Riemann} hypothesis}, 2026, Preprint, version 2,
+  \href{https://hexagonmath.org/2611.00885v2}{Hexagon 2611.00885v2}.
+
+\end{thebibliography}

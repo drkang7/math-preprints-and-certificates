@@ -1,0 +1,70 @@
+\begin{proposition}\label{prop:tetra}
+The six edges of a copy of \(K_4\) cannot constitute the bad pairs at a
+vertex. Consequently, a vertex in fifteen grids must have defect
+graph \(K_{2,3}\).
+\end{proposition}
+\begin{proof}
+Suppose the four ground indices of the complete graph are \(1,2,3,4\).
+The three opposite-edge classes of its six edges are denoted by
+\(1',2',3'\). The sum of the four incidence equations at the ground
+indices is twice the sum of all six columns, so this latter sum is zero.
+Subtract the equations at the two ends of an edge from the total
+six-column sum. The result says that its column equals the opposite
+column. We denote the three resulting functions by \(v_1,v_2,v_3\).
+The equation at any of the four indices becomes \(v_1+v_2+v_3=0\).
+
+At a vertex in a bad block of class \(i\), the column \(v_i\) is at
+most zero when evaluated via its own block, and at least \(-1\) when
+evaluated via the opposite edge. Its four entries sum to
+\(-\delta_e\le-4\), so they are all \(-1\). For each of the other two
+classes, a representative edge meets the given block, yielding a
+nonnegative entry by \eqref{eq:deviation}. The other two entries must
+therefore be 1 and 0. For distinct \(i,j\), write \(c_{ij}\) for the
+sum of \(v_j\) over one of the two blocks of class \(i\). This is
+independent of the choice of block because \(T\) is symmetric and the
+columns of \(D\) in an opposite pair agree. The same symmetry gives
+\(c_{ij}=c_{ji}\). Each of the three row sums of the off-diagonal
+\(c_{ij}\) is four. Solving the three equations gives
+\(c_{12}=c_{13}=c_{23}=2\). Thus the two blocks in class \(i\)
+contribute eight to \(\|v_i\|^2\), and the four other bad blocks
+contribute eight in total. The norm is \(7\delta_e=28\), leaving
+twelve for each column.
+
+If a good block \(Y_b\) has an index among \(1,2,3,4\), at least one
+edge of each class meets it. No vertex of the corresponding bad block
+meets \(Y_b\), since it already meets the grid \(S_b\) in a signed
+neighbor of the root. Thus all three columns vanish on this good
+block. Denote the remaining indices by \(p,q,r\). For each of their
+three pairs \(uv\) the four values of \((v_1,v_2,v_3)\) on \(Y_{uv}\)
+sum to zero by the vanishing of the corresponding row of \(T\). Each
+coordinate is at least \(-1\), since all six bad pairs are disjoint
+from \(uv\). The coordinate sum in each row is zero, hence each entry
+is at most two. The three signed-neighbor equations
+\((Av_i)(u^+)=0\) require the two positive-sign slices at each index
+\(u\in\{p,q,r\}\) to cancel.
+
+We give the full finite count for these conditions. Let
+\(L=\{(a,b,-a-b):-1\le a,b,-a-b\le2,\ a,b\in\mathbb Z\}\).
+Loop over \((a,b,c)\in L^3\), retaining the ordered square
+\((a,b,c,d)\), in sign order \(++,+-,-+,--\), precisely when
+\(d=-a-b-c\in L\). For each square record \(U=a+b\), \(V=a+c\)
+and the triple \(N_j=a_j^2+b_j^2+c_j^2+d_j^2\).
+There are ten elements of \(L\) and 415 retained squares, counted with
+their ordering. Loop over these squares for \(pq,pr,qr\), retaining
+the triple precisely when
+\[
+ U_{pq}+U_{pr}=V_{pq}+U_{qr}=V_{pr}+V_{qr}=0 .
+\]
+There are 24,349 retained triples. For those whose three
+coordinate norms total 36, the sorted triples and their multiplicities
+are
+\[
+\begin{array}{c|rrr}
+ \text{norms}&(6,12,18)&(8,14,14)&(10,12,14)\\ \hline
+ \text{multiplicity}&192&144&1152 .
+\end{array}
+\]
+The loops above use only integer additions, squaring and comparisons.
+The accompanying verifier implements them without symmetry reduction.
+The required triple \((12,12,12)\) does not occur.
+\end{proof}

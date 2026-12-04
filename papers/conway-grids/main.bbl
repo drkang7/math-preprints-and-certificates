@@ -1,0 +1,30 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{conway}
+John~H. Conway, \emph{Five \$1,000 problems (update 2017)}, 2017, Problem 2,
+  \url{https://oeis.org/A248380/a248380.pdf}.
+
+\bibitem{DavisGrid}
+Cinna Davis, \emph{An upper bound of 120 induced grids}, Public Conway 99
+  research repository, 2026,
+  \href{https://github.com/1337isnot1337/conway-99/blob/483b97d5f3799a25b64244ab7a628b11eacfd485/research/grids-and-triangles/grid_intersections.md}{Grid
+  intersections, 19 November revision}.
+
+\bibitem{ILM}
+Rayan Ibrahim, Hudson LaFayette, and Kevin McCall, \emph{Minimum 2-percolating
+  sets in 2-connected, diameter 2 graphs}, Australasian Journal of
+  Combinatorics \textbf{93} (2025), no.~1, 60--89.
+
+\bibitem{thakkar}
+Aalok Thakkar and Simone Severini, \emph{A forced-structure reduction and
+  verifiable bounds for {Conway}'s 99-graph}, 2026, arXiv:2608.11211v3,
+  \url{https://arxiv.org/abs/2608.11211}.
+
+\end{thebibliography}

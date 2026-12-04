@@ -1,0 +1,51 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{local-cccm}
+Emanuel Carneiro, Vorrapan Chandee, Andr{\'e}s Chirre, and Micah~B. Milinovich,
+  \emph{On {Montgomery}'s pair correlation conjecture: a tale of three
+  integrals}, J. Reine Angew. Math. \textbf{786} (2022), 205--243,
+  \href{https://doi.org/10.1515/crelle-2021-0084}{doi:10.1515/crelle-2021-0084},
+  \href{https://arxiv.org/abs/2108.09258}{arXiv:2108.09258}.
+
+\bibitem{local-ccm}
+Emanuel Carneiro, Vorrapan Chandee, and Micah~B. Milinovich, \emph{Bounding
+  {$S(t)$} and {$S_1(t)$} on the {Riemann} hypothesis}, Math. Ann. \textbf{356}
+  (2013), no.~3, 939--968,
+  \href{https://doi.org/10.1007/s00208-012-0876-z}{doi:10.1007/s00208-012-0876-z},
+  \href{https://arxiv.org/abs/1309.1526}{arXiv:1309.1526}.
+
+\bibitem{local-chirre-hagen}
+Andr{\'e}s Chirre and Markus~Val{\aa}s Hagen, \emph{On {Goldbach} numbers in
+  short intervals}, Res. Number Theory \textbf{12} (2026), no.~3, Article 82,
+  \href{https://doi.org/10.1007/s40993-026-00767-6}{doi:10.1007/s40993-026-00767-6}.
+
+\bibitem{goldston-short}
+Daniel~A. Goldston, \emph{Linnik's theorem on {Goldbach} numbers in short
+  intervals}, Glasgow Math. J. \textbf{32} (1990), no.~3, 285--297,
+  \href{https://doi.org/10.1017/S001708950000937X}{doi:10.1017/S001708950000937X}.
+
+\bibitem{iwaniec-kowalski}
+Henryk Iwaniec and Emmanuel Kowalski, \emph{Analytic number theory}, American
+  Mathematical Society Colloquium Publications, vol.~53, American Mathematical
+  Society, Providence, RI, 2004,
+  \href{https://doi.org/10.1090/coll/053}{doi:10.1090/coll/053}.
+
+\bibitem{registry}
+{Left to Solve contributors}, \emph{Short-divisor and long-divisor hypotheses
+  for strong {Goldbach}}, 2026, Reduction R2, third hypothesis,
+  \url{https://lefttosolve.com/p/GoldbachConjecture.goldbach.R2.H3}.
+
+\bibitem{montgomery-vaughan}
+Hugh~L. Montgomery and Robert~C. Vaughan, \emph{Multiplicative number theory
+  {I}. classical theory}, Cambridge Studies in Advanced Mathematics, vol.~97,
+  Cambridge University Press, 2006,
+  \href{https://doi.org/10.1017/CBO9780511618314}{doi:10.1017/CBO9780511618314}.
+
+\end{thebibliography}

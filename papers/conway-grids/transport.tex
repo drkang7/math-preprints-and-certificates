@@ -1,0 +1,77 @@
+\section{A restriction on two disjoint grids}\label{sec:transport}
+Let \(X,Y\) be disjoint grids. Each exterior point of a grid has a
+unique neighbor on it, so the edges between \(X\) and \(Y\) form a
+perfect matching. Call a line of \(X\) transported if a third grid
+contains both that line and a line of \(Y\). In this case the two lines
+in the third grid are parallel. The three edges of their matching
+are the edges of the \(X,Y\) matching on these lines. The tips of
+the three triangles on these three edges determine the entire third
+grid.
+
+\begin{theorem}\label{th:transport}
+For any two disjoint grids at most three lines are transported.
+If three are transported, they are parallel.
+\end{theorem}
+\begin{proof}
+It suffices to rule out a pair of parallel transported lines and a
+third transported line transverse to them. Label the first grid by
+\((r,c)\), \(r,c\in\{0,1,2\}\), with rows 0 and 1 and column 0
+transported. Label the second grid by the preimages under the matching.
+The images of the first two rows are disjoint lines, so they are
+parallel; the remaining three points form the remaining row. The
+image of column 0 is a transverse line. Name the columns of \(Y\)
+using row 0 of \(X\). In rows 1 and 2 the order of the column names
+fixes 0, so it is either the identity or the transposition \((1\,2)\).
+Write \(\beta_1,\beta_2\in\{0,1\}\) for these two choices.
+
+For each matching edge let its tip be the third vertex of its unique
+triangle. These nine tips are distinct and belong to neither grid:
+a tip already sees one vertex of each grid. Name a tip by the same
+\((r,c)\) as its matching edge. We now know all edges among these
+27 points except those between two tips. In the two transported rows
+the corresponding tips form triangles. Each of the resulting
+nine-point row grids \(S_0,S_1\) meets the other in the empty set.
+Their matching on the three tips in each row is a bijection since
+these tips already have their prescribed neighbors in \(X,Y\).
+The three tips of column 0 also form a triangle. The row-to-row
+bijection of tips therefore fixes 0, leaving two possibilities
+\(\gamma\). Each tip in row 2 has precisely one neighbor tip in each
+of rows 0 and 1, by the exterior-neighbor property of \(S_0,S_1\).
+The two functions \(f,g:\{0,1,2\}\to\{0,1,2\}\) giving these
+neighbors both fix 0. We allow every subset of the three potential
+edges between the row-2 tips. The number of possible induced
+graphs in this parametrization is at most
+\(2^3\cdot3^4\cdot 2^3=5184\).
+
+Here are the complete tests for these graphs. Index a point by
+\(9h+3r+c\), where \(h=0,1,2\) specifies \(X,Y\), or the tips.
+Discard a graph if a point outside one of the five prescribed grids
+\(X,Y,S_0,S_1\) and the column-0 grid has other than one neighbor
+there. This leaves 1024 parameter choices. For distinct vertices
+\(a,b\) of the induced graph \(F\), put
+\[
+ d(a,b)=2-\mathbf1_{\{a\sim_F b\}}-|N_F(a)\cap N_F(b)|.
+\]
+Discard a choice with any negative entry; 32 choices remain.
+For a vertex \(p\) and a set \(U\) of other vertices, every embedding
+must satisfy
+\begin{equation}\label{eq:transportwitness}
+  \sum_{u\in U}d(p,u)-
+    \#\{\{u,v\}\subset U:u\ne v,\ d(u,v)>0\}
+       \le 14-|N_F(p)|.
+\end{equation}
+Indeed each exterior neighbor \(z\) of \(p\) accounts for
+\(|U\cap N(z)|\) incidences. Counting 1 per such \(z\), plus one for
+each pair of these incident vertices, covers all the incidences since
+\(j\le1+\binom j2\). No pair is used twice, as that would give two
+exterior vertices three common neighbors including \(p\).
+
+For each of the 32 choices the file \texttt{mixed.json} specifies a
+vertex \(p\) and five distinct labels \(U\). In every case the left
+side of \eqref{eq:transportwitness} is 9 and the right side is 8.
+The verifier enumerates all 5184 parameter choices described above,
+constructs every induced adjacency list, performs both discard tests,
+and checks the thirty-two inequalities. Thus a transverse triple is
+impossible. Any four of the six lines of \(X\) include two parallel
+lines and a transverse one, which proves the result.
+\end{proof}

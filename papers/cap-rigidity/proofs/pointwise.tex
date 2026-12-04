@@ -1,0 +1,113 @@
+\begin{theorem}\label{thm:pointwise}
+For each regular address \(z\in Z_i\) choose an arbitrary subset
+\(A_z\subseteq T_i\) and a translation \(b_z\). Put the fiber
+\(A_z+b_z\) there and take arbitrary fibers \(U_y\) at the eight
+signed units. Set \(D=\sum_{i=1}^4\sum_{z\in Z_i}|T_i\setminus A_z|\).
+Then every such cap has size at most \(1104-\lceil D/2\rceil\).
+\end{theorem}
+
+\begin{proof}
+Take one template \(T\). Delete \(X\) from a copy at one regular
+address and \(Y\) from a copy at a second address with signed unit
+third point \(y\). Up to a translation, \(U_y\) is contained in
+\[
+          H_{X,Y}=\F^5\setminus\bigl(-(T\setminus X)-(T\setminus Y)\bigr).
+\]
+Write \(d=|X|+|Y|\) and \(h\) for the cap number of \(H_{X,Y}\).
+We prove \(h-40\le d\).
+
+For \(d=0\) the hole has a unique largest cap \(P\), of size 40.
+The coordinate table also gives
+\(P\cup\{-u-v:u,v\in P,\ u\ne v\}=\F^5\).
+Thus no point can be added to \(P\). In particular a cap that uses
+a newly eligible point can keep at most 39 points from \(H(T)\).
+
+Suppose first that \(X\cap Y=\varnothing\). For a sum of distinct
+elements to be lost, both orders must be destroyed. If neither
+summand is removed from both sides, this requires the pair to be
+contained wholly in \(X\) or wholly in \(Y\). A diagonal sum can be
+lost only at its removed point. The new hole points therefore belong
+to \((-X-X)\cup(-Y-Y)\).
+A singleton contributes at most one cap point and a two-element
+set contributes at most two, since its three negated sums form a
+line. For \(d\le2\) we obtain \(h\le40+d\). For \(d=3\) with a
+two--one split the same reasoning gives \(h\le43\). With all three
+deletions on one side, their negated sums lie in an affine plane.
+In a five-point cap each direction contains at most two of its ten
+pairs. The four directions of an affine plane over \(\F\) cannot
+account for all ten. The new cap points in that plane therefore
+number at most four. If any
+are present the cap keeps at most 39 points from the original hole,
+so \(h\le43\) here too.
+
+Now suppose \(d\le3\) and \(X\cap Y=\{p\}\). When only \(p\) is
+deleted from both copies of a 25-point template, the enlarged hole
+has cap number 40 by Theorem~\ref{thm:unfixed}. For a 24-point
+template the forty-eight choices of \(T,p\) have hole sizes 57 or 59.
+A disjoint line packing in each hole gives cap number at most 42.
+Here are full replay details. List the lines as triples of ascending
+point indices in the lexicographic order of the five-vectors. For a
+shift \(b=0,\ldots,242\), start with all lines and select a line
+minimizing the sum of its three current vertex degrees. Break ties
+by sorting the three residues \(x-b\bmod 243\) on the line and
+comparing the resulting triples lexicographically. Discard every
+line meeting the selected one and repeat. Stop at the first shift
+at which the hole size minus the packing size is at most 42.
+The sixteen holes of size 57 give sixteen disjoint lines each. The
+thirty-two of size 59 give seventeen each. Disjointness means each
+line requires a separate omission. With one additional deletion
+on one side, at most a single diagonal sum is newly lost relative
+to the two copies with \(p\) already removed, so \(h\le43\).
+This exhausts the cases with \(d\le3\).
+
+For \(d=4\) first suppose \(X,Y\) are disjoint and nonempty.
+A two--two split puts all new points on two lines, hence contributes
+at most four points to a cap. A three--one split puts them in a
+plane and a singleton, hence contributes at most five. A cap using
+such a new point keeps at most 39 old points, giving \(h\le44\).
+If \(X,Y\) share exactly one point \(p\), first omit \(p\) on both
+sides. The resulting hole has cap number at most 42. The two further
+deletions either occur on one side, when their new points lie on a
+line, or on different sides with distinct values, when only two
+diagonal sums can disappear. In both cases \(h\le44\).
+
+It remains to treat four deletions all on one side and two common
+deletions on both sides. We use the hyperplane sections of a
+45-cap. For every nonzero linear form, the sizes of its three
+sections on a 45-cap are \(15,15,15\) or a permutation of
+\(9,18,18\)~\cite[Lemma~4.2]{edel-five}. Neither type is possible
+in all directions for any of the remaining holes. To check this,
+list the 121 linear forms whose first nonzero coefficient is one.
+In each of its three sections bound the cap size by the section
+size minus a disjoint packing of its lines. Use the minimum-degree
+rule above with the lexicographic order at offset zero. A direction
+excludes a 45-cap if each of the four ordered section profiles
+exceeds at least one of its three bounds.
+
+For a template of size 25 or 24 the 128 transformations in
+Proposition~\ref{prop:near-center} include a map to the other
+template of that size, and 64 of these stabilize it. For each
+template size check one representative. Within it choose the first
+remaining deletion set, check that some direction excludes its hole,
+and mark all the images of this set under those 64 explicit maps.
+For two common deletions the numbers of sets checked before and
+after orbit reduction are \(300,15\) and \(276,15\), for templates
+of sizes 25 and 24 respectively. For four one-sided deletions they
+are \(12650,304\) and \(10626,262\). The verifier builds each hole
+from the surviving point sets and finds an excluding direction in
+every case. Thus \(h\le44\) for \(d=4\). For \(d\ge5\), the
+five-dimensional bound \(h\le45\) gives \(h\le40+d\).
+
+Each signed unit \(y=\pm e_i\) is the third point of six pairs of
+regular addresses. For each missing coordinate \(j\ne i\), the
+\(i\)-th sign of the pair is fixed by \(y\), and the other two signs
+are reversed. The four choices of these signs give two unordered
+pairs for this \(j\). A regular address belongs to three such pairs,
+one for each of its nonzero coordinates. Summing the bound at all
+48 pairs counts each regular deletion three times, so
+\[
+             6\sum_y(|U_y|-40)\le 3D .
+\]
+Adding \(784-D\) regular points and rounding down gives the theorem.
+\end{proof}
+

@@ -1,0 +1,148 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,hmargin=1.08in,vmargin=1.10in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title[Divisor bands above the square root]{Smooth divisor bands above the square root in the binary Goldbach convolution}
+\subjclass[2020]{Primary 11N13, 11P32; Secondary 11N25, 11N37}
+\keywords{Goldbach convolution, smooth moduli, Buchstab function, M\"obius function}
+\date{}
+\begin{document}
+\begin{abstract}
+We study the large divisors of a prime complement \(n-p\) in the
+binary Goldbach problem. For every fixed \(1/2<c<21/40\) we remove
+all divisors up to \(n^{1/2-o(1)}\) above the original cutoff
+and a positive proportion of the eligible moduli in every dyadic
+block between there and \(n^c\). Their combined signed contribution
+is \(O_A(n/(\log n)^A)\) for every \(A>0\), uniformly in the even
+target. One choice of the removed set works for every \(A\).
+It selects a bound on the largest prime factor using the moduli coprime
+to \(n\). The part still requiring an estimate consists of the
+moduli with a large prime factor and those above \(n^c\).
+The proof combines prime distribution to smooth moduli with a
+sign change in a dilation of an integral of Buchstab's function.
+We give two explicit fixed bands above the square root whose
+contributions have opposite signs for every sufficiently large
+even target. All results are unconditional.
+\end{abstract}
+\maketitle
+\section{The complementary divisor sum}
+Write \(P^+(d)\) for the largest prime factor of \(d>1\), with
+\(P^+(1)=1\). Let \(n>50000\) be an even integer. Put
+\[
+ D(n)=\left\lfloor\sqrt{\left\lfloor
+          n/\left\lfloor\sqrt{\lfloor\sqrt n\rfloor}\right\rfloor
+        \right\rfloor}\right\rfloor,\qquad
+ V_n(d)=\sum_{\substack{p\ {\rm prime},\ p\le n-2\\
+                  p\nmid n,\ d\mid n-p}}\log p .
+\]
+The integer cutoff is \(n^{3/8}(1+O(n^{-1/4}))+O(1)\), by the
+unit error at each floor. For a set of positive integers \(\mathcal D\)
+write
+\[
+ L_n(\mathcal D)=\sum_{d\in\mathcal D}\mu(d)\log d\,V_n(d),
+ \qquad T(n)=L_n(\{d>D(n)\}).
+\]
+All sums are finite since \(V_n(d)=0\) for \(d>n\).
+These are the weights and endpoints in the question \(T(n)\le n/2\)
+in the public reduction R2.H3 \cite{sm-registry}.
+If \(d\mid n-p\) contributes, then \((d,n)=1\), since a common prime
+factor would equal \(p\) and \(p\mid n\) is excluded.
+Writing \(k=(n-p)/d\), one has \((k,n)=1\), \(kd=n-p\),
+and \(d>D(n)\) precisely when \(p+kD(n)<n\).
+Thus either form of the public sum gives \(T(n)\).
+
+Define the integers
+\[
+ l=\lceil\log_2 n\rceil,\quad J=\lceil\log_2 l\rceil,\quad
+ Q(n)=\left\lfloor\frac{\lfloor\sqrt n\rfloor}{2^{J^2}}\right\rfloor .
+\]
+As \(n\) tends to infinity, \(Q=n^{1/2-o(1)}\) and
+\(Q\le\sqrt n/(\log n)^B\) eventually for each fixed \(B>0\).
+In fact \(J=(\log\log n)/\log 2+O(1)\). In particular \(D<Q\)
+for all sufficiently large \(n\).
+
+\begin{theorem}\label{sm-main}
+Fix \(1/2<c<21/40\). There exist rational numbers
+\(0<\delta_-<\delta_+\) and an integer bound \(Y(n)\) in
+\([n^{\delta_-}/2,\,2n^{\delta_+}]\), depending on \(c,n\) and
+computable from the divisor weights alone, with the following
+property. With \(Q=Q(n)\), let
+\[
+ \mathcal R_n=\{Q<d\le n^c:P^+(d)>Y(n)\}\ \cup\ \{d>n^c\}.
+\]
+For every \(A>0\), uniformly over all sufficiently large even integers,
+\[
+                   T(n)=L_n(\mathcal R_n)+O_{A,c}(n(\log n)^{-A}).
+\]
+The choice of \(Y(n)\) is independent of \(A\). In every block
+\((X,2X]\subseteq(Q,n^c]\), the removed squarefree moduli
+coprime to \(n\) number \(\gg_c X\phi(n)/n\).
+For a remaining \(d\) in the intervening range the original cofactor
+is \(k<n/Q=n^{1/2+o(1)}\). For \(d>n^c\) it satisfies
+\(k<n^{1-c}\).
+\end{theorem}
+
+We also give fixed bands. Put \(\delta=31/1000\). For
+\(1<U<V\) define
+\[
+ \mathcal B_n(U,V)=\{n^{\delta U}<d\le n^{\delta V}:
+                                      P^+(d)\le n^\delta\}.
+\]
+\begin{theorem}\label{sm-concrete}
+For all sufficiently large even \(n\), the contributions
+\(L_n(\mathcal B_n(517/32,259/16))\) and
+\(L_n(\mathcal B_n(519/32,65/4))\) are respectively negative and
+positive. Their quotients by \(n\mathfrak S(n)\) converge to constants
+of magnitude strictly between \(2.90\cdot10^{-26}\) and
+\(3.05\cdot10^{-26}\). Here \(\mathfrak S(n)\) is the binary
+singular series defined in Section~\ref{fr-section}.
+There is also a cutoff \(Z(n)\) between
+\(\lfloor n^{\delta(1037/64)}\rfloor\) and
+\(\lfloor n^{\delta(519/32)}\rfloor\) such that
+\[
+ L_n(\{n^{\delta(259/16)}<d\le Z(n):P^+(d)\le n^\delta\})
+                  =O_A(n(\log n)^{-A})\qquad(A>0).
+\]
+The same \(Z(n)\) works for all \(A\).
+\end{theorem}
+
+The distribution exponents for primes used here are due to
+Polymath and Stadlmann \cite{sm-polymath,sm-stadlmann}.
+The sharp friable M\"obius formula is due to de la Bret\`eche
+and Tenenbaum \cite{fr-dbt}. The signed cutoff in
+Theorem~\ref{sm-main} uses two choices of smoothness for the same
+prescribed annulus. An unrestricted prime-distribution estimate at
+level \(21/40\) would be a stronger input than either cited theorem.
+
+\input{distribution}
+\input{response}
+\input{calibration}
+\appendix
+\section{Reproducing the arithmetic certificates}
+Run \texttt{python verify.py} in the source directory. The
+standard-library verifier reconstructs the interval enclosures in
+Corollary~\ref{fr-windows} on two grids, checks the signs afresh
+by integrating the delay equation from the other end of each unit
+interval, and tests the divisor, cofactor and crossing conventions.
+All decisions about the four displayed constants use integer or
+rational arithmetic. The additional file
+\texttt{certificates/Crossing.lean} establishes the finite
+first-crossing selection principle for any path and its signed
+integer specialization. It was checked by Lean 4.33.1 with
+\texttt{import Std}. Its axiom report lists \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+The analytic estimates for primes and friable integers are used
+in their published forms.
+\section*{Research provenance}
+OpenAI Codex developed the mathematical arguments, wrote the manuscript, and produced the verification software in a human-directed research project. The cited results and data retain their original attributions.
+
+\bibliographystyle{amsplain}
+\begingroup\raggedright\bibliography{refs}\endgroup
+\end{document}

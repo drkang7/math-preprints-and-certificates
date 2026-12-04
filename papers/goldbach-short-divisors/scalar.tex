@@ -1,0 +1,81 @@
+\section{A sharp scalar progression error}\label{sec:scalar}
+
+There is a second uniform error term in the same Goldbach
+decomposition. If a Chebyshev sum in an arithmetic progression is
+first centered at \(\vartheta(n)/\varphi(d)\), changing its center
+to \(n/\varphi(d)\) costs at most \(n E(n)\) after taking absolute
+values and summing over the moduli, where
+\[
+ \vartheta(n)=\sum_{p\le n}\log p,\qquad
+ E(n)=\frac{|\vartheta(n)-n|}{n}
+      \sum_{\substack{d\le D(n)\\(d,n)=1}}
+      \frac{\mu(d)^2\log d}{\varphi(d)} .
+\]
+This scalar cost can be evaluated sharply without a prime number
+theorem uniform in the modulus.
+
+\begin{proposition}\label{prop:theta}
+The maximum of \(E(n)\) over even \(n>50000\) occurs only at \(69988\).
+It lies between \(0.030018708435\) and \(0.030018711166\).
+Every other eligible \(n\) satisfies \(E(n)\le0.03\).
+\end{proposition}
+\begin{proof}
+First take \(n\ge3594641\). Dusart's estimate
+\cite[Theorem~5.2, \(k=2\)]{dusart} gives
+\(|\vartheta(n)-n|\le n/(5\log^2 n)\).
+Since the conductor is even we may bound the positive sum by the
+sum over all odd \(d\le D\). The identity
+\(d/\varphi(d)=\sum_{k\mid d}\mu(k)^2/\varphi(k)\) follows
+by expanding \(\prod_{p\mid d}(1+1/(p-1))\).
+The sum of \(1/j\) over the odd \(j\le v\) is at most
+\(1+\frac12\log v\) for \(v\ge1\): for \(k\ge1\),
+\(1/(2k+1)\le\int_{k-1}^k (2t+1)^{-1}\,dt\).
+Thus
+\[
+ \sum_{\substack{d\le D\\d\ {\rm odd}}}
+ \frac{\mu(d)^2\log d}{\varphi(d)}
+ \le (\log D)(1+\tfrac12\log D)
+       \prod_{p>2}(1+1/(p(p-1))).
+\]
+Indeed, bound \(\mu(d)^2\) by one, replace \(\log d\) by
+\(\log D\), insert the divisor expansion, and write \(d=kj\).
+For primes \(p>100\) the sum of the positive increments in
+the product is at most \(\sum_{m>100}1/(m(m-1))=1/100\).
+Consequently the product is bounded by
+\((100/99)\prod_{3\le p\le100}(1+1/(p(p-1)))<33/25\),
+an integer-rational comparison in the verifier.
+We have \(\log n>14\), since \(n>2^{21}\) and \(\log2>2/3\).
+Also \(n^{1/4}\ge16\), so
+\(\lfloor n^{1/4}\rfloor\ge(15/16)n^{1/4}\).
+It follows that \(\log D\le(3/8)\log n+
+\frac12\log(16/15)<(19/50)\log n\).
+These estimates give
+\[
+ E(n)\le\frac{33}{125}\left(\frac{19}{50\cdot14}
+                   +\frac12\left(\frac{19}{50}\right)^2\right)
+       <0.027 .
+\]
+
+For the \(1772320\) even inputs in \([50002,3594640]\),
+the verifier sieves the primes and encloses \(\vartheta(n)\)
+by summing intervals from Section~\ref{sec:certificate}.
+For finer intervals put \(2^e\le z<2^{e+1}\),
+\(j=\lfloor K(z/2^e-1)\rfloor\), and
+\(u=Kz/(2^e(K+j))-1\). Then
+\[
+ \log z=e\log2+\log(1+j/K)+\log(1+u),
+ \qquad u-u^2/2\le\log(1+u)\le u .
+\]
+The last bounds follow by integrating
+\(1-v\le(1+v)^{-1}\le1\) for \(0\le v\le u\).
+The logarithmic sums are bounded outward in units of \(2^{-34}\).
+For every \(n\), first use all odd squarefree moduli through its
+exact integer cutoff to bound the positive sum from above.
+If the resulting upper estimate is greater than \(0.03\), recompute
+with the exact coprimality filter. Only \(n=69988\) retains an
+upper estimate exceeding \(0.03\). Its lower and upper estimates,
+rounded outward to twelve decimal places, are the two endpoints
+in the proposition. This separates the maximizer from every
+other input.
+\end{proof}
+

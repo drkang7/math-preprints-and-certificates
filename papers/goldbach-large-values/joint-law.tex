@@ -1,0 +1,94 @@
+\section{The common prime divisors}
+We first work under the model of the independent \(I_p\). The
+finite-dimensional truncation bound of Section~2 applies to
+each coordinate after conditioning on the finite zero states.
+It follows that the joint law of the arithmetic functions in
+natural density agrees with the model. In particular
+conditioning further on \(E>t\) is permitted since the boundary
+\(E=t\) has mass zero. We use \(E=e^{Z_0}\) in the model.
+
+For each fixed \(w\ge0\), Lemma~\ref{lem:inversion} applied at
+the original saddle with shifts \(0,w\) gives
+\begin{equation}\label{eq:excess}
+ \frac{\PP(Z_0>\log t+w/s)}{\PP(Z_0>\log t)}\longrightarrow e^{-w}.
+\end{equation}
+The factor \(e^{-w}\) comes from undoing the tilt. Since the
+unweighted normalization is
+\(\PP(Z_0>u)\asymp M_0(s)e^{-su}/\sqrt y\), every event \(A\)
+satisfies the comparison
+\begin{equation}\label{eq:tail-tilt}
+ \PP(A\mid Z_0>u)\ll\sqrt y\,\PP_0(A),
+\end{equation}
+where \(\PP_0\) is the tilted law. Indeed
+\(e^{-s(Z_0-u)}\le1\) on the conditioning event.
+
+Fix a tuple and let \(\mathcal E\) be the finite primes up to a
+bound large enough for \(\nu_p(\HH)=k\) and \(p>k\) beyond it.
+The probability under \(\PP_0\) that any prime in \(\mathcal E\)
+is absent is \(O_\HH(e^{-c_\HH s})\). Off this event,
+\[
+ s\log(E/F_\HH)=D_s,\qquad
+ D_s=\sum_{p\notin\mathcal E}s d_p(1-I_p).
+\]
+Under \(\PP_0\) the expectation of \(D_s\) is
+\(\kappa(1-L^{-1}+2L^{-2})+O(L^{-3})\). Indeed it is the
+sum of \(w_pu_p\) in the proof of Lemma~\ref{lem:ratio};
+the part \(p\le y/2\) is \(O(sy^{-2}\log y)\) by
+\(w_pu_p\ll se^{-s/p}/p\), and the remaining terms give the
+integral of Lemma~\ref{lem:int-eval}.
+Independence gives
+\[
+ \Var_0(D_s)=\sum_{p\notin\mathcal E}(s d_p)^2 q_p(1-q_p)
+         \ll L^2/y .
+\]
+For \(p\ge y/2\), bound this by \(Cs^2\sum_{m\ge y/2}m^{-4}\).
+For \(p\le y/4\), use \(1-q_p\le p e^{-s/p}\le p y^{-4}\)
+and \(\sum m^{-3}<\infty\). For \(y/4<p<y/2\) use
+\(1-q_p\le p y^{-2}\) and \(\sum_{m>y/4}m^{-3}\ll y^{-2}\).
+The two small ranges each cost \(O(s^2/y^4)\). It follows by
+Chebyshev's inequality and \eqref{eq:tail-tilt} that \(D_s\)
+converges in conditional probability to \(\kappa\). The
+exponentially small exceptional-prime probability remains
+negligible under the same comparison. Summing the exceptional
+probabilities over a fixed finite family and using \eqref{eq:excess}
+proves its joint convergence in the model.
+
+For sampling in \(I\), the events \(\{Z_{0,z}>u\}\) and
+\(\{Z_0>u\}\) differ on a set of probability \(o(B(t))\),
+by inclusion, \eqref{eq:cut-law}, the residue count, and
+\eqref{eq:arith-comparison}. On every integer,
+\[
+ 0\le D_s-D_{s,z}\ll s\sum_{p>z}p^{-2}\ll_M 1/\log z,\qquad
+ D_{s,z}=\sum_{\substack{p\le z\\p\notin\mathcal E}}s d_p(1-I_p).
+\]
+Small-prime events, including those involving \(D_{s,z}\), have
+probabilities agreeing with the finite independent model up to
+\(O(P/H)=o(B(t))\). In that model, conditional on \(Z_{0,z}>u\),
+the bound \eqref{eq:tail-tilt} still holds for the truncated
+tilt by \eqref{eq:cut-law}. The omitted contribution to the
+mean of \(D_s\) is at most \(O_M(1/\log z)\), and truncating
+decreases its tilted variance. Thus the conditional convergence
+of \(D_s\) and the finite-prime event estimate hold in \(I\).
+For a displacement \(w/s\) with fixed \(w\), the proof of
+\eqref{eq:arith-comparison} applies with \(Y=s(u+w/s-Z_z)\);
+the only change in \eqref{eq:cut-law} is the factor \(e^{-w}\)
+from tilting back. This proves \eqref{eq:excess} there.
+
+Finally, in the Goldbach ranges the number of exceptions to
+\eqref{eq:pp-good} is \(o(HB(t))\). With conditional probability
+tending to one, \(F_{\{0,1\}}\ge t/2\) by the convergence for
+the associated deficit. On this event \eqref{eq:pp-good} changes
+the scaled logarithm by \(O(s\ell_X^{-3}/t)=o(1)\). For natural
+density and each fixed \(t,s\), the Goldbach approximation in
+density, restricted to \(F_{\{0,1\}}>0\), gives the same limiting
+logarithm. When \(F_{\{0,1\}}=0\) one has odd \(n\) and
+\(R_{pp}(n)/n\to0\); the limiting extended logarithm is \(+\infty\).
+This proves Theorem~\ref{thm:joint}.
+
+As one consequence, among the integers satisfying \(E(n)>t\),
+the fraction also satisfying \(F_{\HH_j}(n)>t\) for every
+\(j\) tends to \(\exp(-\max_j k_j/2)\). Indeed the comparison
+is between the first coordinate in \eqref{eq:joint} and the
+maximum of the others; the limiting boundary has probability
+zero. In particular the fraction also satisfying
+\(R_{pp}(n)>tn\) tends to \(1/e\) in the stated Goldbach ranges.

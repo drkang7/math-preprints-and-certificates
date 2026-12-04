@@ -1,0 +1,134 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\title[Rigidity of the FunSearch and Holden caps]{Rigidity of the FunSearch and Holden caps}
+\date{}
+\subjclass[2020]{Primary 51E22; Secondary 05B40, 05C70}
+\keywords{affine cap, cap set, three-term progression, disjoint secants, finite geometry}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+We characterize the FunSearch 512-point cap among caps in
+\(\F^4\times\F^4\) supported above the forty odd-support addresses.
+At the eight signed unit addresses the fibers are arbitrary. On each
+of the four three-coordinate supports the fiber is constant across
+signs, and these four fibers have a common center of symmetry. Under
+these hypotheses 512 is the maximum and all equality cases are
+affinely equivalent. For Holden's 1104-point cap \(S\) in dimension
+nine, every larger cap omits at least 36 points of \(S\), and its
+symmetric difference with \(S\) affinely spans the space. Keeping one
+outer layer fixed, we also obtain a maximum of 1104 when each fiber
+in the opposite layer is independently chosen from the signed
+coordinate images of the original fibers and translated, with the
+middle layer unrestricted. Equality characterizes \(S\) up to affine
+equivalence. We obtain a second characterization of \(S\) without
+fixing either outer layer. In five internal coordinates, the four
+supports carry independently transformed subsets of the original
+templates. Each of their 32 addresses has its own translation, and
+all eight unit fibers are unrestricted. At equality one affine shear
+removes the translations. This follows from a rank formula for the
+line incidence matrix on the odd-support addresses.
+We also obtain uniqueness when the 32 regular addresses choose
+their complete templates and translations independently in the
+original five-coordinate system.
+If the original regular templates lose a total of \(D\) points
+independently at the 32 addresses, even with separate translations
+and free unit fibers the cap has at most \(1104-\lceil D/2\rceil\)
+points.
+The finite certificates have an integer verifier.
+\end{abstract}
+\maketitle
+
+\section{The cap and its perturbations}
+In a vector space over \(\F\), the third point on the line through distinct
+points \(a,b\) is \(-a-b\). A \emph{cap} meets each line in at most two
+points. Holden constructed a cap \(S\subset\F^9\) of size 1104 by lifting
+the 236-point cap of Calderbank and Fishburn~\cite{calderbank-fishburn,holden}.
+One coordinate \(t\) splits \(S\) into layers of sizes 512, 80 and 512.
+Both large layers are linearly equivalent to the eight-dimensional
+FunSearch cap~\cite{funsearch,holden}.
+
+For a second cap \(S'\), the deleted points form \(S\setminus S'\)
+and the inserted points form \(S'\setminus S\).
+Theorems~\ref{thm:local1104} and~\ref{thm:deletions}
+impose separate restrictions on such an exchange. If a cap
+\(S'\) is larger than \(S\), then
+\[
+ \operatorname{aff}(S\mathbin\triangle S')=\F^9,
+ \qquad |S\setminus S'|\ge36 .
+\]
+The first statement allows arbitrarily many deletions and insertions
+within a chosen hyperplane. The second allows changes anywhere in the
+space. In both proofs, an inserted point must break every secant of
+\(S\) passing through it. Several inserted points can force different
+deletions even when most of their secants share endpoints.
+
+Section~\ref{sec:oriented-fibers} treats a different way of varying
+\(S\). Keep one outer layer fixed, assign a four-dimensional fiber
+to each of forty addresses in the other, and then choose the entire
+middle layer. Theorem~\ref{thm:oriented} determines the maximum for
+the family of independently translated and reoriented fibers defined
+there. In dimension seven, an earlier computational report treats
+the middle positions allowed by two intact 112-point
+Calderbank--Fishburn layers under relative affine maps~\cite{exactmargin}.
+Section~\ref{sec:reflection} gives a classification-based bound for the
+preceding stage of Holden's lift. Section~\ref{sec:split-units}
+characterizes its 512-point layer in a wider class with four regular
+fibers of arbitrary shape and eight independently filled unit addresses.
+Section~\ref{sec:unfixed} permits independent affine changes in five
+internal coordinates and determines the unique 1104-point cap in that
+family.
+
+We use Holden's coordinate order \((t,z_1,\ldots,z_4,v_1,\ldots,v_4)\)
+and his published coordinate list~\cite{coordinates}. The proofs below
+specify the finite checks and the deductions they certify.
+Section~\ref{sec:verification} gives the input and replay conventions.
+
+\input{proofs/hyperplane}
+\input{proofs/deletions}
+\input{proofs/fibers}
+\input{proofs/reflections}
+\input{proofs/funsearch-characterization}
+\input{proofs/unfixed-fibers}
+\input{proofs/free-labels}
+\input{proofs/pointwise}
+
+\section{Verification}\label{sec:verification}
+The supplementary files run with Python 3.10 or newer. Starting at
+the directory containing this paper, execute \file{python -B verify.py}.
+The verifier uses the Python standard library and integer arithmetic.
+It checks the SHA-256 digest and the 608856 unordered pairs of the
+input cap before reading the local certificates. Rational dual
+inequalities are multiplied by their common denominator.
+
+In the secant and hyperplane calculations, a vector
+\((x_0,\ldots,x_8)\) has integer code \(\sum_{i=0}^8 3^i x_i\)
+with \(x_i\in\{0,1,2\}\). The coordinates of an old endpoint are
+retrieved by its zero-based row index in the supplied CSV file, omitting
+the header. In the separate fiber calculation, \(z\)- and \(v\)-vectors
+are ordered lexicographically. In this ordering, the five addresses
+with zero-based indices \(2,5,32,38,39\) form an affine basis.
+Starting there, the 35 successive triples in the supplementary
+chain each determine one new address. A separate Lean certificate
+checks that any two functions respecting these triples and agreeing
+at the five basis addresses agree everywhere. The two encodings meet only at the
+original coordinate list. The verifier checks every feasible labeling
+from its defining line constraints and generates its shear tests from
+those labelings.
+
+\section*{Research disclosure}
+OpenAI Codex developed the mathematical arguments, wrote the manuscript
+and implemented the computations in a human-directed research project.
+Additional AI agents reviewed the proofs and wrote independent checks.
+The coordinate data for the 1104-point cap are Matthew Holden's.
+The manuscript has not undergone human mathematical peer review.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\end{document}

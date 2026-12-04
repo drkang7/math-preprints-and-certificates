@@ -1,0 +1,113 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,hmargin=1.12in,vmargin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=2em
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\tr}{tr}
+\input{matrix-numbers}
+\title[A small Goldbach number in every admissible class]{A small Goldbach number in every admissible residue class}
+\subjclass[2020]{Primary 11P32; Secondary 11N13, 11M26}
+\keywords{Goldbach numbers, residue classes, Dirichlet characters, explicit formula}
+\date{}
+\begin{document}
+\begin{abstract}
+Let \(g(q,b)\) be the least sum of two distinct odd primes congruent to \(b\)
+modulo \(q\). Under Dirichlet GRH an estimate of order
+\(q\log^2 q/r(q,b)\) follows from Tur\'an's smoothed variance.
+After multiplication by the local factor \(r(q,b)\) and division by
+\(q\log^2 q\), the uniform limit superior is strictly below \(\MatrixCap\).
+A simultaneous bound for prime weights at each individual
+character lets us pair weights supported below reflected
+subintervals. A finite signed perturbation improves on the best
+nonnegative triangular test. For every \(C\ge\MatrixCap\), a positive proportion of the
+eligible targets below \(Cq\log^2 q/r(q,b)\) have many
+representations by distinct primes of comparable size.
+Over all moduli \(q\ge3\), the exact maximum of the normalized least
+sum is \(6/(\log 3)^2\), attained only in the zero class modulo three.
+The second largest value is \(5/(\log 4)^2\) in the class of two modulo four.
+\end{abstract}
+\maketitle
+\section{The least represented integer}
+A residue class \(b\bmod q\) is admissible here if \(q\) is odd or
+\(b\) is even. Let \(g(q,b)\) denote the least integer in this
+class represented by two distinct odd primes.
+For \(q>1\) put
+\[
+ r(q,b)=\prod_{p\mid q}\frac{p(p-2+{\bf 1}_{p\mid b})}{(p-1)^2}.
+\]
+This is positive for every admissible pair. Linnik studied the
+least Goldbach number in a progression under the extended Riemann
+hypothesis. Mikawa \cite{mikawa} obtained unconditional estimates
+for prime moduli.
+Tur\'an's estimate \cite[p.~231, eq.~(18)]{turan} for logarithmically
+smoothed prime powers already implies
+\(g(q,b)\ll q(\log q)^2/r(q,b)\).
+For this implication take \(x=Cq\log^2q/r(q,b)\).
+The map \(r\mapsto b-r\) permutes the \(m=\phi(q)^2r(q,b)/q\)
+reduced residues with reduced image. At most two are fixed.
+If there is no pair of distinct odd primes below \(x\) in
+complementary classes, at least \((m-2)/2\) of these classes
+contain no odd prime below \(x\). At most \(O(\sqrt x\log x)\)
+classes contain a proper prime power or 2 up to \(x\).
+This is \(o(m)\), since \(\phi(q)=q^{1-o(1)}\) and
+\(r(q,b)\gg1\). Each remaining empty class contributes
+\((x/\phi(q))^2\) to Tur\'an's variance, whose upper bound is
+\(O(x\log^2 q)\). For a sufficiently large absolute \(C\) these
+bounds are incompatible. Doubling \(x\) bounds the resulting sum.
+Prachar \cite[pp.~178--180]{prachar1984} proved a translated version
+under GRH, pairing residues \(a\) and \(N-a\). For \(q<N/(C_1\log^2N)\)
+and \(q\) odd or \(N\) even, a sum of primes occurs at
+\(N+mq\) with \(m\ll\log^2 N\prod_{p\mid(q,N)}(1-1/p)\).
+The numerical leading factor and the uniform abundance of
+balanced representations are the questions addressed here.
+We use the generalized
+Riemann hypothesis for primitive Dirichlet \(L\)-functions,
+including the classical Riemann hypothesis, as an explicit input.
+
+Theorem~\ref{thm:subunit-certified} gives
+\[
+ \limsup_{q\to\infty}
+ \max_{b\bmod q\ {\rm admissible}}
+ \frac{r(q,b)g(q,b)}{q(\log q)^2}<\MatrixCap .
+\]
+For each admissible pair the Chinese remainder theorem gives a
+reduced residue \(u\bmod q\) for which \(b-u\) is also reduced.
+Indeed at each prime divisor of \(q\) one can avoid \(0\) and \(b\);
+at two the admissibility hypothesis makes them the same residue.
+Dirichlet's theorem supplies distinct odd primes in these classes.
+Theorem~\ref{thm:effective-all} also includes the small moduli.
+
+The geometric constraint here is on the total of the two primes.
+A product of nonnegative weights supported on two separate
+intervals yields the constant two. A signed kernel can take
+negative values beyond a line of constant sum. Its positive
+weighted pair count then detects a prime pair on the required
+side of the line. We first establish a uniform formula for the
+mass of zeros of a primitive character against fixed real test
+functions.
+\input{spectral}
+\input{criterion}
+\input{ellipsoid-reflection}
+\input{signed-matrix}
+\input{density-unit}
+\input{density-signed}
+\input{cototients}
+\input{effective}
+\input{second-extremum}
+\input{third-extremum}
+\input{certificate}
+\section*{Research provenance}
+OpenAI Codex developed the mathematical arguments, wrote the manuscript, and produced the verification software in a human-directed research project. The cited results and data retain their original attributions.
+
+\bibliographystyle{amsplain}
+\begingroup\raggedright
+\bibliography{refs}
+\endgroup
+\end{document}
+

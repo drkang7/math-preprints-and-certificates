@@ -1,0 +1,24 @@
+\section{A small cototient in a residue class}
+For a positive integer \(m\), its cototient is \(m-\phi(m)\).
+Write \(K(q,a)\) for the least positive cototient in the class
+\(a\bmod q\). Friedlander and Shparlinski \cite[Section~5]{friedlander}
+connect this least value with Linnik's problem.
+
+\begin{corollary}
+Under Dirichlet GRH, uniformly for odd \(q\) or odd \(a\),
+\[
+ K(q,a)< \MatrixCap\,\frac{q(\log q)^2}{r(q,a+1)}
+                      \qquad(q\to\infty).
+\]
+A value within this bound is realized by a product of two distinct
+odd primes.
+\end{corollary}
+\begin{proof}
+The parity condition makes \(a+1\bmod q\) admissible.
+Choose distinct odd primes \(p,p'\) in the conclusion of
+Theorem~\ref{thm:subunit-certified}, with their sum in that class.
+Since \(\phi(pp')=(p-1)(p'-1)\),
+\(pp'-\phi(pp')=p+p'-1\) is a positive cototient in the
+required class. Subtraction of one preserves the displayed upper bound.
+\end{proof}
+

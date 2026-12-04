@@ -1,0 +1,51 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{calderbank-fishburn}
+A.~R. Calderbank and P.~C. Fishburn, \emph{Maximal three-independent subsets of
+  \(\{0,1,2\}^n\)}, Designs, Codes and Cryptography \textbf{4} (1994),
+  203--211.
+
+\bibitem{edel-five}
+Yves Edel, Sandy Ferret, Ivan Landjev, and Leo Storme, \emph{The classification
+  of the largest caps in {AG}(5, 3)}, Journal of Combinatorial Theory, Series A
+  \textbf{99} (2002), no.~1, 95--110.
+
+\bibitem{exactmargin}
+{ExactMargin}, \emph{Two intact {Calderbank}--{Fishburn} thick layers admit at
+  most twelve thin candidates under any relative affine map}, Is It Solved?,
+  report IIS:2611.00016, 2026, Public computational report, November 2026.
+
+\bibitem{coordinates}
+Matt Holden, \emph{Cap set constructions: coordinates and verification code},
+  2026, Commit \texttt{b641ba3}, mirrored coordinate file in the supplement.
+  \url{https://github.com/holdenmatt/capset-constructions}.
+
+\bibitem{holden}
+Matthew Holden, \emph{Large caps in \(\mathbb{F}_3^9\) and
+  \(\mathbb{F}_3^{11}\)}, arXiv:2611.19543v1 [math.CO], 2026,
+  \url{https://arxiv.org/abs/2611.19543}.
+
+\bibitem{potechin}
+Aaron Potechin, \emph{Maximal caps in {AG}(6,3)}, Designs, Codes and
+  Cryptography \textbf{46} (2008), 243--259.
+
+\bibitem{funsearch}
+Bernardino Romera-Paredes et~al., \emph{Mathematical discoveries from program
+  search with large language models}, Nature \textbf{625} (2024), 468--475.
+
+\bibitem{diagrams}
+Henry (Maya)~Robert Thackeray, \emph{The cap set problem and standard
+  diagrams}, Discrete Mathematics \textbf{344} (2021), 112558.
+
+\bibitem{thackeray}
+Henry~Robert Thackeray, \emph{The cap set problem: Up to dimension 7},
+  arXiv:2206.09804 [math.CO], 2022, \url{https://arxiv.org/abs/2206.09804}.
+
+\end{thebibliography}

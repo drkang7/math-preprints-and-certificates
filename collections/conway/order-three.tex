@@ -1,0 +1,636 @@
+\section{The triangle graph}
+Every edge of a strongly regular graph with parameters $(99,14,1,2)$
+lies in exactly one triangle. Behbahani and Lam proved that an
+automorphism of order three of such a graph fixes no vertex
+\cite{ord-behbahani-lam,ord-crnkovic-maksimovic}. Crnkovi\'c and Maksimovi\'c
+excluded automorphism groups of orders six and nine
+\cite[Theorems 7.2 and 7.3]{ord-crnkovic-maksimovic}. Cesarz and Woldar
+obtained further restrictions on the group \cite{ord-cesarz-woldar}.
+Ishida obtained the exact displacement count for a free action in
+Proposition~8.7 of \cite{ord-ishida}. Its eighteen displaced adjacent
+vertices form six invariant triangles. A later online note considered
+the triangle count modulo three \cite{ord-congruence-note}.
+
+\begin{theorem}\label{ord:th:no-three}
+A strongly regular graph with parameters \((99,14,1,2)\) has no
+automorphism of order three.
+\end{theorem}
+
+Together with the prime-order restriction of Behbahani and Lam and
+the even-order bound of Cesarz and Woldar, the theorem leaves the
+trivial group and the cyclic group of order two. Koval's public
+project \cite{ord-koval} announced the same order-three exclusion in its
+summary. Its revised account in Chapter~6 records the fixed-point-free
+case as unfinished. We give the enumeration and its complete replay data.
+
+\begin{proposition}\label{ord:th:main}
+Let $\sigma$ have order three in the automorphism group of a strongly
+regular graph with parameters $(99,14,1,2)$. Exactly six of its vertex
+orbits are triangles. No edge runs between different invariant
+triangles. Their union therefore induces $6K_3$.
+\end{proposition}
+
+Throughout the
+proof, $X$ denotes the graph on the six invariant triangles in which
+two are joined when an edge runs between them. The first
+assertion of Proposition~\ref{ord:th:main} follows from the characteristic-polynomial
+congruence for periodic graphs \cite[Theorem 1.1]{ord-chbili}. We include the
+short argument to identify the eigenspace used in the classification.
+
+\section{Two orbit matrices and their frame}
+Number the thirty-three vertex orbits and identify each with $\Z/3\Z$ so
+that $\sigma$ acts by addition of one. Let $A(z)_{ij}=\sum_{e}z^e$, where
+the sum runs over $e\in\{0,1,2\}$ such that $(i,0)$ is adjacent to $(j,e)$.
+Put $B=A(1)$ and $H=A(\exp(2\pi i/3))$. Write $I$ and $J$ for the identity
+and all-ones matrices of the size required by the equation.
+
+\begin{lemma}\label{ord:lem:frame}
+The symmetric matrix $B$ has eigenvalues $14,3,-4$ of multiplicities
+$1,18,14$. Six diagonal entries are two and the other twenty-seven are
+zero. Each row with diagonal two has twelve off-diagonal ones. Each row
+with diagonal zero has ten ones and two twos.
+\end{lemma}
+\begin{proof}
+The adjacency matrix $A$ of the original graph satisfies
+$A^2+A=12I+2J$ by the common-neighbour counts. On functions
+$(i,t)\mapsto x_i z^t$ its action is $A(z)$. The constant-character
+subspace gives $B^2+B=12I+6J$ and $B\one=14\one$. The nontrivial
+character gives $H^2+H=12I$. Let $T$ count diagonal twos of $B$.
+An orbit with that diagonal gives $-1$ on the diagonal of $H$, and
+an independent orbit gives zero. Writing $a$ and $b$ for the
+multiplicities of $3$ in $B$ and $H$, respectively, the traces give
+$7a=114+2T$ and $7b=132-T$. Modulo the ideal
+$(1-\exp(2\pi i/3))$ of the Eisenstein integers, $B$ and $H$ agree.
+The residue field has characteristic three. The eigenvalues $14,-4$
+have nonzero residues, so the orders of vanishing at zero of the
+reduced characteristic polynomials are $a$ and $b$. Thus $a=b=18$
+and $T=6$. For row $i$ the identity for $B$ gives
+$\sum_j B_{ij}(B_{ij}-1)=4-B_{ii}$ after subtracting its row sum.
+A diagonal two uses up the entire right side. A diagonal zero leaves
+four, which only two entries of two can supply. The row sum now gives
+the claimed numbers of ones. In particular, an edge of $X$ joins two
+triangles by a perfect matching, by cyclic invariance.
+\end{proof}
+
+The matrix $3I-B+J/3$ is seven times the orthogonal projector onto
+the $-4$ eigenspace. Choose column vectors $u_j\in\R^{14}$ with this
+Gram matrix. They satisfy
+\begin{equation}\label{ord:eq:frame}
+\sum_j u_j=0,\qquad \sum_j u_ju_j^{\mathsf T}=7I,\qquad
+\|u_j\|^2=\begin{cases}4/3& B_{jj}=2,\\10/3&B_{jj}=0.\end{cases}
+\end{equation}
+Call the six indices with diagonal two distinguished. Throughout,
+a short vector means a vector of squared length $4/3$ in the set
+$\mathcal C=\{\sum a_j u_j:a_j\in\Z,\ \sum a_j\equiv1\pmod3\}$.
+
+\begin{lemma}\label{ord:lem:short}
+For every short vector $v$, the integers
+$z_j=1/3-\ip{v}{u_j}$ consist of one $-1$, twelve ones and
+twenty zeros. For two distinct short vectors $v,w$, either
+$\ip vw=-2/3$, in which case $-v-w$ is short, or $\ip vw=1/3$,
+in which case the reflection in $(v-w)^\perp$ permutes the short vectors.
+\end{lemma}
+\begin{proof}
+The entries of the Gram matrix are congruent to $1/3$ modulo $\Z$,
+which proves integrality. Equation~\eqref{ord:eq:frame} yields
+$\sum z_j=11$, $\sum z_j^2=13$. The nonnegative even integers
+$z_j(z_j-1)$ therefore sum to two. Exactly one coordinate is $-1$ or
+$2$ and all others belong to $\{0,1\}$. Since
+$(B+4I)z=6\one$, a coordinate $2$ would give $(Bz)_j=-2$ with
+$B,z\ge0$. This leaves one $-1$ and twelve ones. For $v,w\in\mathcal C$,
+their scalar product belongs to $1/3+\Z$. By Cauchy--Schwarz and
+distinctness the only possibilities are $-2/3$ and $1/3$.
+In the first case $-v-w$ belongs to $\mathcal C$ and has squared norm
+$4/3$. In the second $r=v-w$ has squared norm two, and all products
+$\ip rx$ with $x\in\mathcal C$ are integers. The reflection
+$x\mapsto x-\ip xr r$ preserves norm and the residue of the coefficient
+sum. It is an involution.
+\end{proof}
+
+\section{Reducing the graph on six orbits}\label{ord:sec:finite}
+Use $X$ also for its adjacency matrix. The threefold Gram matrix on the
+distinguished indices is $K=J+3I-3X$. It is positive semidefinite. If
+$X_{ij}=1$, the $ij$ entry of $B^2$ equals five. The two diagonal
+contributions already account for four. Thus adjacent vertices of $X$
+have at most one common neighbour in $X$.
+
+An outside index has a binary word $y\in\{0,1\}^6$ recording its
+adjacencies to the distinguished indices. If $n_y$ counts the
+occurrences, the distinguished block of $B^2+B=12I+6J$ gives
+\begin{equation}\label{ord:eq:binary}
+ \sum_y n_y=27,\qquad \sum_y n_y yy^{\mathsf T}=6I+6J-5X-X^2 .
+\end{equation}
+Adjoin the column $\one-3y$, its transpose, and a seventh diagonal
+entry $10$ to $K$. The result is a Gram matrix and hence positive
+semidefinite.
+For each certified short vector $v=\sum_{i=1}^6 a_i u_i$ distinct
+from the six original vectors, Lemma~\ref{ord:lem:short} requires
+\begin{equation}\label{ord:eq:exception}
+ z(y)=(1-\textstyle\sum_i a_i)/3+a\cdot y\in\{-1,0,1\},\qquad
+ \sum_{y:\,z(y)=-1}n_y=1 .
+\end{equation}
+Indeed an exceptional distinguished index would have
+$\ip{v}{u_i}=4/3$ and thus $v=u_i$.
+
+\begin{proposition}\label{ord:prop:frequencies}
+The six-vertex graphs satisfying the edge and Gram conditions occupy
+38 isomorphism classes. Twelve are excluded by~\eqref{ord:eq:binary} and
+\eqref{ord:eq:exception}. The other twenty-six have integral nonnegative
+solutions to these two systems with the stored short vectors.
+\end{proposition}
+\begin{proof}
+Here and below the certificate labels an unordered pair of $\{0,\ldots,5\}$
+by its zero-based position in lexicographic order. The graph code sums
+$2^j$ over the positions of its edges. The verification enumerates all
+$2^{15}$ codes and all permutations of the six vertices. It verifies that
+exactly 6,899 codes satisfy the edge condition and $K\succeq0$ and
+that they constitute the 38 disjoint specified orbits. The semidefinite
+test deletes a zero pivot only if its row vanishes. At a positive pivot
+$d$ it continues with the lower-right block $dK'-bb^{\mathsf T}$.
+Completing a square proves this test by induction.
+
+For every supplied weight the verifier checks $\sum a_i\equiv1\pmod3$,
+$a^{\mathsf T}Ka=4$, and that $Ka$ is distinct from the other stored
+images and contains no entry four. For each word it then tests the
+augmented Gram matrix and the first condition in~\eqref{ord:eq:exception}.
+Writing the remaining integer system as $Fn=t$, the certificate for
+each excluded graph is an integer row $v$ with $vF\ge0$ and $vt<0$.
+The verifier checks these inequalities entry by entry. For each other
+graph it checks an explicit vector of counts $n\ge0$ against $Fn=t$.
+The complete data and integer checker accompany this paper.
+\end{proof}
+
+\section{Three sets of short vectors}\label{ord:sec:shells}
+Let $V$ be the span of the six distinguished vectors. Their Gram matrix
+determines their ordered configuration up to isometry. We use three
+coordinate models for $V$. If a model contains six points with the
+prescribed Gram, Lemma~\ref{ord:lem:short} may be applied to them inside
+the model. In the following cases this operation produces every point
+of the stated set. The certificate proves each instance by adjoining
+the negative sum of each eligible pair and reflecting every current
+point in each eligible difference, until the list remains unchanged.
+All coordinates and products are scaled to integers.
+
+\subsection{Pairs of six symbols}
+Put $a_i=e_i-\one/6$ in $\one^\perp\subset\R^6$ and take the fifteen
+points $a_i+a_j$ for $i<j$. Fifteen of the twenty-six graphs in
+Proposition~\ref{ord:prop:frequencies} generate this configuration. For the
+projection $x\in V$ of any actual index,
+$x_i+x_j\in\{-2/3,1/3,4/3\}$ by Lemma~\ref{ord:lem:short}. Hence
+$x_i=z_i+c$ with all $z_i\in\Z$ and $c=1/6$ or $-1/3$ modulo one.
+For the representative $c=1/6$, we have $\sum z_i=-1$,
+$\sum z_i^2=\|x\|^2+1/6\le7/2$. The integer sum of squares
+is one or three. Three requires two entries $-1$ and one entry $1$,
+whose two negative coordinates give a forbidden pair sum.
+Thus $x=-a_i$. For $c=-1/3$ the sum is two and the sum of squares
+is at most four. Squared sum two gives $a_i+a_j$. Squared sum four
+gives $2a_i$ or three ones and a minus one. The latter has a zero
+coordinate in $z$ and its pairing with the minus one is forbidden.
+
+The exceptional index of $a_i+a_j$ must project either to this very
+point or to $2a_i$ or $2a_j$. Two doubled coordinates would claim the
+same pair. With no doubled coordinate all fifteen pairs occur once.
+the other eighteen projections are $-a_i$ with multiplicities three
+by the zero sum in~\eqref{ord:eq:frame}, since the only dependence of the
+$a_i$ is $\sum a_i=0$. With $2a_i$ present, its five incident pairs
+are replaced by this single point. The remaining twenty-two negative
+singletons have multiplicities two at $i$ and four at the other symbols,
+again by the zero sum. The doubled coordinate can occur only when all
+six distinguished pairs avoid it. These rules give nineteen profiles.
+
+\subsection{Two orthogonal triangles}
+Take $a_i=e_i-\one/3$ in $\one^\perp\subset\R^3$ and another copy
+$b_j$ in an orthogonal plane. Four graphs generate the nine points
+$a_i+b_j$. For the two coordinate triples of an actual projection,
+all $x_i+y_j$ belong to $\{-2/3,1/3,4/3\}$. Each triple sums to zero
+and has integral differences. If both vary, each has range one, since
+their combined range is at most two. Each thus represents a positive
+or negative simplex vertex. The congruence on $x_i+y_j$ permits only
+$a_i+b_j$. If a triple is constant it vanishes. The other is a
+permutation of $(-2/3,1/3,1/3)$ or $(4/3,-2/3,-2/3)$, which gives
+one of $-a_i,2a_i,-b_j,2b_j$.
+
+A cell projection is exceptional only for its own cell. A doubled
+projection claims a full row or column of three exceptional cells.
+Six cells are already distinguished, so at most one row or column
+can be claimed. If no row or column is claimed, all nine cells occur
+once. The remaining negative singletons have uniform multiplicity in
+each plane. On either plane the cells contribute $3I$ to the frame
+and a full set of the three singleton directions contributes $I$.
+Thus the singleton multiplicity is four in each plane. If row $i$
+is claimed, the other six cells occur together with $2a_i$. Their
+first-plane sum is $-a_i$, so the negative singletons occur $x-1$
+times at $i$ and $x$ times at the other two symbols. The cells
+together with the doubled point contribute $3I+a_i a_i^{\mathsf T}$
+in the first plane, thus $x=4$. In the second plane the cells
+contribute $2I$ and each negative singleton occurs five times. The
+isometry interchanging the planes treats a claimed column. There are
+five profiles.
+
+\subsection{Orthogonal axes}
+Let $\|c\|^2=4/3$ and let $e_1,\ldots,e_m$ be orthonormal and
+orthogonal to $c$. The short vectors are
+\begin{equation}\label{ord:eq:axes}
+ c,\qquad -c/2+e_i,\quad -c/2-e_i\qquad (1\le i\le m).
+\end{equation}
+Codes $656$ and $671$ generate this set for $m=3$. Codes $36$ and
+$63$ give $m=4$, and codes $1$ and $31$ give $m=5$.
+Together with the previous nineteen
+graphs and the empty graph these exhaust the twenty-six.
+
+For a projected index $x$ let $l=\ip xc$. The two products of $x$
+with the signed points at axis $i$ sum to $-l$. If $l=4/3$, both
+products are $-2/3$ and $x=c$. The exceptional-index rule gives one
+such index. If $l=1/3$ they are $-2/3,1/3$, and
+$x=c/4+\sum s_i e_i/2$ with $s_i\in\{-1,1\}$. If $l=-2/3$ they are
+both $1/3$ or are $-2/3,4/3$, giving $x=-c/2+\sum b_i e_i$,
+$b_i\in\{-1,0,1\}$. At most three $b_i$ are nonzero by the norm
+bound $10/3$. Each signed endpoint occurs in precisely one such
+support. The zero sum in the $c$ direction gives twenty sign rows
+and twelve support rows. Summing their axis components and then using
+the off-diagonal entries of the frame gives
+\begin{equation}\label{ord:eq:spin}
+ \sum_{\rm sign}s_i=0,\qquad
+ \sum_{\rm sign}s_i s_j=-4\sum_{\rm support}b_i b_j\quad(i\ne j).
+\end{equation}
+
+For $m=3$ the six distinguished indices already supply either all the
+endpoints or five endpoints and the centre. Each remaining endpoint
+then has a singleton support. For every pair of sign coordinates,
+all four sign combinations occur five times. The eight cell counts
+are $u$ and $5-u$ on the two parities, $0\le u\le5$. Changing the
+sign of an axis whose two endpoints are distinguished interchanges
+the parities without changing the set of distinguished points. Such
+an axis exists in both graphs. This gives three profiles per graph.
+
+For code $36$, which represents two edges and two isolated vertices,
+there are two unused signed endpoints. They have either separate
+singleton supports or one common support. To enumerate the sign
+rows for either choice, take the first coordinate ten times positive
+and ten times negative. When adjoining coordinate $j$, split each
+existing cell of size $t$ into counts $v,t-v$, $0\le v\le t$.
+The positive counts sum to ten. Their sum over cells having positive
+$i$th sign is $5-\sum b_i b_j$ for each $i<j$, by~\eqref{ord:eq:spin}.
+These integer intervals enumerate every binary table with those
+margins by induction. They give $96$ and $92$ tables for the two
+support choices. Signed permutations of the axes preserving the six
+distinguished points and the support choice reduce them to $13$ and
+$16$ representatives.
+
+\subsection{A condition on the neighbours of an outside vertex}
+For code $63$, the four-axis star with one extra edge, the partitions
+of the three unused endpoints have sizes $(1,1,1)$, $(2,1)$ or $(3)$.
+The same splits of sign cells give $96,92,64$ tables, respectively.
+The stabilizers of the three partitions give $18,30,11$ representatives.
+The following observation eliminates the last forty-one.
+
+\begin{lemma}\label{ord:lem:matching}
+If the action comes from a graph, the subgraph $X[y]$ induced by the
+distinguished neighbours of any outside index has maximum degree at
+most one.
+\end{lemma}
+\begin{proof}
+An actual vertex $v$ in the outside orbit has one neighbour in each
+distinguished triangle selected by $y$. Suppose selected triangles
+$R,S$ are matched. Vertices $r\in R$ and $s\in S$ off the matching
+already have two common neighbours: the partner of $r$ in $S$ and
+the partner of $s$ in $R$. Hence the neighbours of $v$ in $R,S$
+must be matched. If a selected triangle $R$ had two neighbours
+$S,T$ in $X[y]$, the neighbours of $v$ in $S$ and $T$ would both
+be common neighbours of $v$ and its neighbour in $R$. This violates
+the one-common-neighbour condition on that edge.
+\end{proof}
+The certificate tests this lemma on all $27$ words in each of the
+59 profiles. Its eighteen survivors are precisely the profiles with
+three singleton supports.
+
+For the five-axis star (code $31$), the six distinguished points are
+the centre and one endpoint on each axis. The five opposite endpoints
+can be partitioned into blocks of at most three. Applying the same
+column-splitting rule and the permutations of the five axes gives
+the following counts. Each column refers to one support partition
+of the indicated shape. Permuting the
+five unused endpoints is transitive on partitions of each shape.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Block sizes & $1^5$ & $2,1,1,1$ & $3,1,1$ & $2,2,1$ & $3,2$\\
+Binary tables &10,752&8,720&5,064&7,422&4,296\\
+Inequivalent tables &162&902&510&1,043&425\\\bottomrule
+\end{tabular}
+\end{center}
+Among the 3,042 representatives, the test in Lemma~\ref{ord:lem:matching}
+retains the 162 of singleton type. One may also see this directly:
+every support row is joined to the centre, and a row containing
+two unused endpoints is joined to both opposite distinguished leaves.
+These three neighbours induce a two-edge path in the star.
+
+\subsection{The single-edge graph}
+For code $1$ the six distinguished points are two opposite endpoints
+on one axis and one endpoint on each of the four other axes. The centre
+is outside. Four endpoints are unused. The binary tables before and
+after the action of the permutations of those four axes are
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Block sizes&$1^4$&$2,1,1$&$3,1$&$2,2$\\
+Binary tables&10,752&8,720&5,064&7,422\\
+Inequivalent tables&302&1,189&452&533\\\bottomrule
+\end{tabular}
+\end{center}
+If an outside support has three endpoints, its projection $p_i$ has
+squared norm $1/3+3=10/3$. Therefore $u_i=p_i$. Its entire row in
+the outside block is fixed, with diagonal zero and other entries
+$1/3-\ip{p_i}{p_j}$. The row must have two twos and
+$10-\sum_jM_{ij}$ ones, where $M$ records the adjacencies to the six
+distinguished indices. It must also satisfy the first equation
+in~\eqref{ord:eq:complete} below. The certificate checks these equalities
+entry by entry. They reject 366 of the 452 profiles of type $(3,1)$.
+There remain 2,110 profiles in all.
+
+\section{Completion of the orbit matrix}
+For a profile above, write the known distinguished block as $S=2I+X$
+and the known $27$ by $6$ incidence matrix as $M$. The code obtains its
+entries as $1/3-\ip{p_i}{u_j}$ from the outside projections $p_i$.
+The remaining symmetric block $L$ has zero diagonal. Its $i$th row
+contains two twos and $10-\sum_j M_{ij}$ ones. The two unknown-block
+equations are
+\begin{equation}\label{ord:eq:complete}
+ LM=6J-M-MS,\qquad L^2+L=12I+6J-MM^{\mathsf T}.
+\end{equation}
+
+\begin{proposition}\label{ord:prop:completed}
+The nineteen pair profiles, the five double-triangle profiles, the six
+three-axis profiles and the twenty-nine four-axis profiles for code
+$36$ have no completion to an orbit matrix. The same holds for the
+eighteen profiles of code $63$ and the 162 profiles of code $31$
+passing Lemma~\ref{ord:lem:matching}, and for all 2,110 profiles of
+code $1$ passing the saturated-row test.
+\end{proposition}
+\begin{proof}
+For each $i$ enumerate the unordered positions of its two twos and
+all disjoint subsets of the prescribed size for its ones, omitting $i$.
+Keep the rows satisfying the $i$th row of the first equation in
+\eqref{ord:eq:complete}. The diagonal of the second equation holds by the
+prescribed counts. Candidate rows $v,w$ at distinct indices $i,j$
+are compatible precisely when $v_j=w_i$ and
+$v\cdot w=6-M_i\cdot M_j-v_j$. These conditions enforce symmetry
+and the remaining entries of the second equation. Select a row,
+discard incompatible candidates from other rows, and repeat until
+each assignment is complete or some domain is empty. This finite
+recursion tests every solution.
+
+The implementation identifies indices having the same word and the
+same entries to all previously committed rows. The words determine
+their projections because the distinguished points span $V$. Within
+such a class the free indices may be permuted, fixing the distinguished
+indices, previously committed rows and all constraints. After choosing
+the next index, order the proposed entries to the other members of
+each class. This retains a representative of every completion.
+
+Two more necessary tests reduce the running time. The residual vectors
+$r_i=u_i-p_i$ have diagonal Gram entries $10/3-\|p_i\|^2$ and
+off-diagonal entries $1/3-\ip{p_i}{p_j}-L_{ij}$. A candidate value
+must give a nonnegative two-point principal minor and, for each third
+index, admit two other values for which the three-point minor is
+nonnegative. Iterating these tests preserves every completion. After
+each assigned row, projection away from its residual sharpens the
+two-point test. With Gram entries scaled to integers and current
+positive principal determinant $D$, the residual entries are $e_{ij}/D$.
+At pivot $p$ with $e_{pp}>0$ replace each numerator by
+$(e_{pp}e_{ij}-e_{ip}e_{pj})/D$ and replace $D$ by $e_{pp}$.
+This is the Schur complement formula after clearing its denominator.
+A pivot of zero requires every known entry in its row to be zero.
+
+Finally, suppose $\|r_i\|^2=2$ and all its products $t_j=\ip{r_i}{u_j}$
+are integral. By~\eqref{ord:eq:frame}, $\sum t_j=0$, $\sum t_j^2=14$
+and $Bt=-4t$. Cauchy--Schwarz gives $|t_j|\le2$. If $h$ entries have
+absolute value two, then $h\le3$ and the negative and positive masses
+are both $7-h$. When $h=3$, a row at $+2$ must collect weight $-8$.
+There are only four negative units in all. A distinguished row has
+no off-diagonal double, and an outside row has two. Thus the latter
+must double two values $-2$. The sign-reversed argument then also
+requires two values $+2$, a contradiction. For $h=2$ with both signs
+the same, doubling two opposite units contributes at most two beyond
+the available opposite mass five, again less than eight. Consequently
+there is at most one coordinate $+2$ and at most one coordinate $-2$.
+The check applies when integrality holds for every candidate
+product. In this case $t_i=2$ and the distinguished coordinates are
+zero.
+
+The searches for codes $1$, $31$ and $63$ also use sums of three frame vectors as
+integral roots. For any triple $F$ of distinct indices, put
+$r_F=\sum_{i\in F}u_i$. Its products with the frame are
+\[
+       \ip{r_F}{u_j}=1+3\one_{\{j\in F\}}-\sum_{i\in F}B_{ij}.
+\]
+If $F$ consists of two joined distinguished indices and one outside
+index adjacent to both, its squared norm is
+$2(4/3)+10/3+2(1-3)=2$. If it consists of one distinguished index
+and two double neighbours with this common distinguished neighbour,
+its squared norm is $4/3+2(10/3)+2(1-4)=2$. Thus in either case
+all entries have absolute value at most two, and at most one is
+$-2$. For $j\notin F$, this forbids a sum of the three entries
+exceeding three and forbids more than one index having sum three.
+The implementation tests these two conditions whenever the relevant
+entries are known.
+
+Table~\ref{ord:tab:table} records the natural end of every search. The
+supplement specifies each input, reconstructs the projections and
+implements the recursion above using integer arithmetic.
+\end{proof}
+
+\begin{table}[ht]\centering
+\caption{Completed searches. Both star families use the local triangle test.}\label{ord:tab:table}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Projection model &Classes&Profiles&Completions\\\midrule
+Pairs of six symbols&15&19&0\\
+Two orthogonal triangles&4&5&0\\
+Three axes&2&6&0\\
+Four axes, two-edge graph&1&29&0\\
+Four axes, star with an extra edge&1&18&0\\
+Five axes, star&1&162&0\\
+Five axes, single edge&1&2,110&0\\\bottomrule
+\end{tabular}\end{table}
+
+\begin{proof}[Proof of Proposition~\ref{ord:th:main}]
+There are six distinguished indices by Lemma~\ref{ord:lem:frame}. The
+frequency test of Proposition~\ref{ord:prop:frequencies} leaves twenty-six graph classes.
+The disjoint families in Proposition~\ref{ord:prop:completed} remove
+twenty-five. The remaining code $0$ is the empty graph on six vertices.
+Each of the six orbits itself induces a triangle.
+\end{proof}
+
+\section{Incidences outside the six triangles}
+\begin{theorem}\label{ord:th:exceptions}
+Under the hypotheses of Proposition~\ref{ord:th:main}, let $k_i$ count the
+invariant triangles adjacent to the $i$th outside orbit. At least fifteen
+of the twenty-seven values $k_i$ belong to $\{0,2,3,5,6\}$.
+\end{theorem}
+\begin{proof}
+For $X=0$, each distinguished index has twelve outside neighbours
+and each pair has six common outside neighbours.
+Writing $n_j=\#\{i:k_i=j\}$ gives $\sum_i k_i=72$ and
+$\sum_i k_i^2=252$, so $\sum_i(k_i-1)(k_i-4)=0$.
+Expansion gives $n_2+n_3=2n_0+2n_5+5n_6$. Thus the number of
+exceptional values, those outside $\{1,4\}$, is
+$3u=3(n_0+n_5+2n_6)$.
+
+Treat $k$ as a column vector. From~\eqref{ord:eq:complete} and the row sums,
+$Lk=36\one-3k$ and $L\one=14\one-k$. If every $k_i$ were one or
+four, $L(k-\one)$ would have all entries divisible by three. Its
+value $22\one-2k$ has entries congruent to two modulo three. This
+excludes $u=0$.
+
+Fix the multiset $\mathcal E$ of exceptional words. Denote by $m_i$
+the number of its words containing $i$, by $c_{ij}$ the number
+containing $i,j$, and put
+\[
+       W_i=\sum_{Y\in\mathcal E:\,i\in Y}(|Y|-1),\qquad
+       C=\sum_{Y\in\mathcal E}\binom{|Y|}{2}.
+\]
+There must be $15-C/6$ ordinary four-subsets, since the fifteen
+pairs require ninety incidences. Of these four-subsets,
+$10-W_i/3$ contain $i$, by counting pair incidences at $i$.
+Exactly $2-m_i+W_i/3$ singleton rows are then $\{i\}$.
+Subtracting the numbers of four-subsets containing $i$ and $j$
+from the total and adding back the $6-c_{ij}$ containing both gives
+the number whose missing pair is $\{i,j\}$,
+\[
+                1-C/6+(W_i+W_j)/3-c_{ij}.
+\]
+These formulas reconstruct the whole multiset of twenty-seven words.
+All stated counts must be nonnegative integers.
+
+For each $u=1,2,3,4$, enumerate $0\le n_6\le\lfloor u/2\rfloor$
+and choose, with repetitions, $u-2n_6$ exceptional words of size
+zero or five and $2u+n_6$ words of size two or three. Add $n_6$
+copies of the full word. This enumerates every exceptional multiset
+by the formulas for $u$ and $n_2+n_3$. The program splits the sorted
+list of size-two and size-three words into two parts. It joins partial
+lists only when the six $W_i$ vanish modulo three and $C$ vanishes
+modulo six, and checks the reconstruction above. Quotienting by the
+permutations of the six indices leaves, respectively, $0$, $14$,
+$447$ and $6,753$ profiles. Before quotienting the counts are $0$,
+$2,442$, $225,695$ and $4,299,876$. For the last case the verifier
+also acts on each recorded multiset by all $6!$ permutations and
+checks that its orbit is disjoint from the other recorded orbits.
+
+For these profiles the distinguished Gram is $I+J/3$. Its inverse
+is $I-J/9$, giving exact projections of the binary words and the
+residual Gram matrix after scaling by nine. The row-completion
+recursion of Proposition~\ref{ord:prop:completed} exhausts each of the
+$14+447+6,753$ cases with no completion. Thus $3u\ge15$.
+\end{proof}
+
+For completeness, a second enumeration counts all incidence profiles
+before testing the outside block $L$. Starting with 27 empty words,
+append one column at a time. In each existing word class of size $n$,
+choose $v$ of its rows, $0\le v\le n$, to receive a one. The new
+column must contain twelve ones and meet each previous column in
+six positions. The program enumerates these choices on two disjoint
+sets of classes and matches the partial sums. It identifies tables
+under all permutations of the columns. It retains an extension only
+when its new column has a largest signature, which counts its
+incidences in rows of each weight. Any table can be produced in this
+order by deleting a largest-signature column, relabeling the shorter
+table and then restoring the deleted column. Induction therefore
+preserves every class.
+
+There are 154,087 six-column classes and 103,729,799 tables before
+quotienting by column permutations. The counts for $3u\le12$ agree
+with the preceding reconstruction. For $3u=15,18,21,24,27$ the
+numbers of classes are, respectively, 36,222, 66,729, 38,673, 5,162
+and 86.
+
+\section{Exhaustion of the empty triangle graph}
+\begin{proposition}\label{ord:prop:empty}
+None of the \(146{,}872\) remaining six-column incidence tables
+extends to the orbit matrix of an order-three action.
+\end{proposition}
+\begin{proof}
+Fix one such table. Number the outside indices \(0,\ldots,26\) in
+nondecreasing order of their binary words \(y_i\). Put \(k_i=|y_i|\).
+The \(i\)th row of \(L\) has zero diagonal, two twos, \(10-k_i\)
+ones, and zeros elsewhere. The six incidences in equation~\eqref{ord:eq:complete}
+require that the sum of the incident words with those row multiplicities
+equals \(6\one-3y_i\). For two selected rows the entries at each
+other's indices must agree, and their scalar product must equal
+\(6-|y_i\cap y_j|-L_{ij}\). These were the row constraints of
+Proposition~\ref{ord:prop:completed} for \(X=0\).
+
+For \(d=3,4\) retain the unknown rows with \(k_i\ge d\). Keep all
+twenty-seven columns. A completion necessarily restricts to this set
+of rows. The search chooses one retained row at a time. Its diagonal,
+multiplicities and six support sums are checked on the entire row.
+Each earlier selected row imposes symmetry and the required scalar
+product. The Gram tests keep every unselected index, even an index
+whose row will never be assigned. To give their initial entries
+explicitly, in units of \(1/9\) the residual product at \(i,j\) is
+\[
+  3+27\mathbf1_{i=j}-6+3(k_i+k_j)
+   -9|y_i\cap y_j|+(2-k_i)(2-k_j)-9L_{ij}.
+\]
+This follows by projecting onto the six distinguished vectors with
+inverse Gram \(I-J/9\). At the selection of a row its products
+with all the remaining indices are fixed. The Schur complement and
+integer-root tests are those proved in Proposition~\ref{ord:prop:completed}.
+The order test among equal words is valid for the restricted search:
+indices with equal words have the same \(k_i\). A permutation preserving
+all chosen rows and all words therefore also preserves the set of rows
+still to be assigned. The recursion stops successfully once all retained
+rows have been assigned. If its finite tree has no such leaf, there is
+no completion of the full matrix.
+
+The table gives the numbers of representative trees closed at each
+threshold. The last column counts ordered tables when the six
+distinguished indices are named.
+\[
+\begin{array}{r|rrr|r}
+ \text{exceptional}&\text{classes}&d=4&d=3&\text{labelled}\\\hline
+ 15&36{,}222&36{,}222&0&24{,}399{,}450\\
+ 18&66{,}729&66{,}728&1&45{,}558{,}742\\
+ 21&38{,}673&38{,}597&76&25{,}998{,}666\\
+ 24&5{,}162&4{,}903&259&3{,}223{,}407\\
+ 27&86&68&18&21{,}520
+\end{array}
+\]
+The two threshold columns sum to the number of classes in each
+line. No timeout contributes to either column. The compressed
+certificate records the word table, its threshold, the number of
+nodes of the exhausted tree and the digest of its input, for each
+representative in the six-column enumeration. The primary evaluation
+visited \(42{,}062{,}174\) nodes in the recorded trees.
+
+For the independent row construction, fix the two double positions
+and subtract twice the sum of their two words from \(6\one-3y_i\).
+Enumerate every subset of \(10-k_i\) of the twenty-seven indices
+by increasing positions. Compare its six-coordinate sum with the
+remaining target, and reject a match if the subset contains either
+double position or \(i\). This constructs every eligible row and
+only eligible rows, without splitting the set of indices in half.
+The independent replay lists each table's words in reverse order.
+All \(146{,}872\) reversed tables were exhausted. Their trees used
+\(41{,}921{,}277\) nodes and differed in size from the primary tree
+on \(82{,}884\) tables. Both replay commands run without a time limit.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ord:th:no-three}]
+Suppose there were an automorphism of order three. By
+Proposition~\ref{ord:th:main} the distinguished graph is empty. The
+incidence count in Theorem~\ref{ord:th:exceptions} leaves at least
+fifteen exceptional words. Their number is divisible by three and
+does not exceed twenty-seven. Each resulting table is excluded by
+Proposition~\ref{ord:prop:empty}. This contradiction proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{ord:cor:group}
+The automorphism group of a strongly regular graph with parameters
+\((99,14,1,2)\) has order at most two.
+\end{corollary}
+\begin{proof}
+Behbahani and Lam restricted the possible prime orders of
+automorphisms to two and three \cite{ord-behbahani-lam}. By
+Theorem~\ref{ord:th:no-three} and Cauchy's theorem an odd-order group
+must be trivial. If the group has even order, Cesarz and Woldar
+proved that its order divides six \cite{ord-cesarz-woldar}. The factor
+three has just been excluded, so its order is two.
+\end{proof}

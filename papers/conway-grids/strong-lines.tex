@@ -1,0 +1,116 @@
+\section{Common neighbors of lines of multiplicity six}
+Let \(\mathcal R\) be any family of pairwise vertex-disjoint red lines.
+Form a graph \(P\) on \(\mathcal R\) by joining two lines when all
+three vertices of one are matched to the other. Two neighbors of a
+red line lie among the twelve triangles parallel to it in its six
+prisms. Two of these triangles in different prisms have no edges
+between them. Two in the same prism are perfectly matched. It follows
+that every edge of \(P\) is in at most one triangle, and that two
+lines with a common neighbor in \(P\) have either zero or three
+edges between them in the original graph.
+
+\begin{proposition}\label{prop:strongcodegree}
+Two vertex-disjoint triangles with no edges between them have at
+most three pairwise disjoint triangles perfectly matched to both.
+In particular two nonadjacent vertices of \(P\) have at most three
+common neighbors in \(P\).
+\end{proposition}
+\begin{proof}
+Suppose \(T,U\) have no edges between them and \(L_1,\ldots,L_4\)
+are disjoint triangles perfectly matched to both. All six triangles
+are disjoint. Set
+\(x=2\) on \(T\cup U\), \(x=1\) on the twelve points of the
+\(L_i\), and \(x=0\) elsewhere. Then
+\(\sum x=24\), \(\|x\|^2=36\), and
+\[
+ x^\mathsf{T}Ax\ge 2(6\cdot4+12+24\cdot2)=168.
+\]
+The terms count the edges inside the two endpoint triangles, inside
+the four intermediate triangles, and in the eight matchings.
+Let \(f=(A-3I)x-(8/3)\mathbf1\). Since
+\((A-3I)^2=-7(A-3I)+2J\) and \((A-3I)\mathbf1=11\mathbf1\),
+\[
+ \|f\|^2
+ =7\bigl(3\|x\|^2-x^\mathsf{T}Ax+(\sum x)^2/9\bigr)\le28 .
+\]
+The integral vector \(j=f+(2/3)\mathbf1=(A-3I)x-2\mathbf1\)
+has sum \(11\cdot24-2\cdot99=66\), giving
+\(\sum_z j_z(j_z-1)=\|f\|^2-22\le6\).
+Each summand is nonnegative at an integer. The nine pairs in
+\(T\times U\) require eighteen common neighbors counted with
+multiplicity. A vertex outside one of the triangles can be adjacent
+to at most one of its members, since two would gain an extra common
+neighbor on their edge. The twelve intermediate vertices account
+for twelve distinct incidences, and no point of \(T\cup U\) accounts
+for one. At least six other vertices therefore meet both endpoint
+triangles. At each of them \(x=0\) and \(Ax\ge4\), so \(j\ge2\).
+Their six contributions already sum to at least twelve, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:nok33}
+The graph \(P\) contains no \(K_{3,3}\), even as a subgraph.
+\end{proposition}
+\begin{proof}
+Let \(T_1,T_2,T_3\) and \(U_1,U_2,U_3\) be its two classes.
+Two lines in the same class have three common neighbors in \(P\).
+They are not adjacent in \(P\), since an edge has at most one
+common neighbor. The prism observation gives no edges between them.
+For each \(i,j\), the lines \(T_i,U_j\) lie in a grid with third
+parallel line \(K_{ij}\). The three prisms of \(T_i\) involved for
+a fixed \(i\) are distinct because the three \(U_j\)'s have no
+edges between them. The same holds for the three prisms of each
+\(U_j\). Consequently \(K_{ij}\) has no edge to any \(T_k\)
+with \(k\ne i\) or any \(U_l\) with \(l\ne j\). The lines \(K_{ij}\)
+are pairwise disjoint. Those with a common index lie in different
+prisms at that index. If both indices change, a point in their
+intersection would have an edge to a second \(T_k\).
+With a common index there are no matching edges between the two
+\(K\)-lines. With both indices different, each point of \(K_{ij}\)
+must see a point of the grid \(T_k\cup U_l\cup K_{kl}\), necessarily
+in \(K_{kl}\). Applying this in both directions gives a matching.
+
+Label the resulting fifteen three-point fibers by two-element subsets
+of a six-element set \(A\cup B\), with \(A=\{a_1,a_2,a_3\}\),
+\(B=\{b_1,b_2,b_3\}\). Give \(T_i\) the label
+\(A\setminus\{a_i\}\), give \(U_j\) the label \(B\setminus\{b_j\}\),
+and give \(K_{ij}\) the label \(\{a_i,b_j\}\).
+Different fibers have a perfect matching precisely when their labels
+are disjoint, and otherwise have no connecting edges. Each point in
+their union \(S\) has two neighbors in its own fiber and one in each
+of the six disjointly labelled fibers.
+
+The 45-point set \(S\) has internal degree eight. The vector
+\(z=\mathbf1_S-(45/99)\mathbf1\) therefore attains the eigenvalue
+bound \(z^\mathsf{T}Az\le3z^\mathsf{T}z\), since
+\(8=3+45/9\). The difference \(3I-A\) is positive semidefinite on
+the space perpendicular to the constants, so equality gives
+\(Az=3z\). Thus every exterior point has five neighbors in \(S\).
+
+For an exterior point let \(t_i,u_j,k_{ij}\) indicate whether it sees
+the corresponding fiber. Each is zero or one. Unique domination of
+the nine grids says \(t_i+u_j+k_{ij}=1\). If any \(t_i\) is one,
+all \(u_j\) vanish and \(k_{ij}=1-t_i\). If \(a\) of the \(t_i\)
+are one, its five neighbors number \(a+3(3-a)\), giving \(a=2\).
+Their fiber labels are precisely the five pairs containing the
+remaining element of \(A\). If some \(u_j\) is one, the same
+equations give two chosen \(U\)-lines and the three \(K\)-lines
+in the remaining column, the five pairs through one element of \(B\).
+If all six indicators vanish there would be nine neighbors. Hence the
+exterior points split into six classes \(W_p\) by the center \(p\) of
+this five-pair star.
+
+Fix an exterior point \(y\in W_i\); such a point exists since
+\(99-45=54>0\). Write \(d_p=|N(y)\cap W_p|\).
+Summing the required numbers of common neighbors of \(y\) with
+the three points of the fiber labelled \(pq\) gives
+\(6-\mathbf1_{\{i\in\{p,q\}\}}\). If \(i\in\{p,q\}\), the neighbor
+of \(y\) in that fiber supplies two such incidences inside \(S\);
+its other four neighbors in \(S\) supply none because their labels
+meet \(pq\). If \(i\notin\{p,q\}\), exactly three pairs through
+\(i\) are disjoint from \(pq\), and their three neighbors of \(y\)
+each supply one. In either case the required exterior contribution
+is three. By the star description this contribution is \(d_p+d_q\).
+Thus \(d_p+d_q=3\) for every pair of distinct indices. Holding a
+third index fixed shows all six integers \(d_p\) are equal. Their
+pair sums cannot be odd.
+\end{proof}

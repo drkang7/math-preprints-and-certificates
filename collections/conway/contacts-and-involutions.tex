@@ -1,0 +1,510 @@
+\section{Triangles and grids}
+Let \(\Gr\) be a finite simple graph with parameters \((99,14,1,2)\).
+It is 14-regular, adjacent vertices have one common neighbor, and
+nonadjacent distinct vertices have two. Conway's question asks whether
+such a graph exists \cite{line-conway}. We use \emph{line} for a triangle
+and \emph{grid} for a copy of \(K_3\square K_3\). Rook grids in these
+parameters also occur in two-neighbor percolation \cite{line-ilm}.
+Call a line \emph{red} if it belongs to six distinct grids, and form
+a graph \(P\) on all red lines by joining disjoint lines when the
+edges between them form a perfect matching.
+
+A vertex off a line
+is adjacent to at most one of its vertices, since two would give an
+edge two triangle tips. A grid is induced since its nonadjacent
+pairs already have two common neighbors. A vertex outside a grid
+sees at most one of its points, as every pair has its full number
+of common neighbors within the grid. The grid has \(9(14-4)=90\)
+edges leaving it and there are 90 exterior points. Thus every
+exterior point sees exactly one grid point.
+
+Fix a line \(T\). Its 36 exterior neighbors split into three classes
+according to their neighbor in \(T\). A point \(p\) attached at \(t\)
+has one neighbor in its own class by the unique tip of \(pt\). For
+another \(u\in T\), the pair \(p,u\) is nonadjacent and has two
+common neighbors. One is \(t\), the other is in the class at \(u\).
+The graph on the 36 points is therefore cubic. Each grid on \(T\)
+contributes a connected triangular prism on six of them, already
+cubic and hence a component. Distinct grids give different prisms.
+For a red \(T\) there are six prisms, which exhaust all 36 points.
+Any disjoint triangle matched to \(T\) is one of the two triangle
+faces of one of these prisms. Two contacts between \(T\) and a
+disjoint line already give three. Indeed the two contacting points
+are adjacent and have distinct attachments. In a prism only edges in
+a triangle face can have distinct attachments. The unique triangle on
+their edge is that face.
+
+Let \(A\) be the adjacency matrix, \(J\) the all-ones matrix, and
+\(\mathbf1_T\) the indicator of \(T\). The common-neighbor parameters
+give \(A^2+A=12I+2J\). The graph is connected. On the space orthogonal
+to the constants the eigenvalues are \(3,-4\). Thus
+\(M=3I-A+J/9\) is positive semidefinite and kills the constants.
+\begin{lemma}\label{line:lem:four}
+Two disjoint lines with no connecting edges cannot have four
+pairwise disjoint lines perfectly matched to both.
+\end{lemma}
+\begin{proof}
+Take \(x\) equal to two on the two endpoint lines, one on four
+intermediate lines and zero elsewhere. The lines are disjoint since
+every intermediate line is perfectly matched to both endpoints.
+Then \(\sum x=24,\ \|x\|^2=36\) and
+\(x^\mathsf{T}Ax\ge2(24+12+48)=168\).
+For \(f=(A-3I)x-(8/3)\mathbf1\), the adjacency equation yields
+\[
+ \|f\|^2=7\bigl(3\|x\|^2-x^\mathsf{T}Ax+(\sum x)^2/9\bigr)\le28.
+\]
+This identity follows on expanding the square and substituting
+\((A-3I)^2=-7(A-3I)+2J\) and \((A-3I)\mathbf1=11\mathbf1\).
+The integer vector \(j=f+(2/3)\mathbf1\) has sum 66, giving
+\(\sum j(j-1)=\|f\|^2-22\le6\).
+The nine pairs across the endpoints need eighteen common neighbors
+counted with multiplicity. Each point outside the endpoints sees
+at most one on either line. Twelve intermediate points account for
+twelve occurrences, leaving at least six other points that see both
+endpoints. There \(x=0,\ Ax\ge4\) and \(j\ge2\). These six points
+alone give a sum of at least twelve. All the other integer summands
+are nonnegative, a contradiction.
+\end{proof}
+
+\section{Every line on four grids meets or contacts every red line}
+Say that two lines are silent when they have no common point and no
+edge joins them.
+\begin{lemma}\label{line:lem:no-silent-four}
+A red line \(W\) cannot be silent to a line \(T\) contained in at
+least four grids.
+\end{lemma}
+\begin{proof}
+Choose four distinct grids on \(T\). In any one of them, \(X\), each
+point on either parallel line other than \(T\) has a neighbor on \(T\).
+Thus \(W\) is disjoint from \(X\). Each of its three points has a
+unique neighbor in \(X\), and those neighbors are distinct: a point
+of \(X\) adjacent to two points of \(W\) would give their edge a
+second triangle tip. None of the three neighbors lies on \(T\).
+Two of them therefore lie on the same one \(B_X\) of the other two
+parallel lines in \(X\). The two-contact prism property at the red
+line \(W\) shows that \(B_X\) is perfectly matched to \(W\).
+It is also perfectly matched to \(T\) inside \(X\).
+
+Distinct grids on \(T\) give distinct prism components of the graph
+on its exterior neighbors. Their four chosen faces are therefore
+pairwise disjoint. Lemma~\ref{line:lem:four} forbids four such intermediates.
+\end{proof}
+
+\begin{theorem}\label{line:th:complete-red}
+Every connected component of the contact graph on the red
+lines is a single vertex, an edge, or a triangle.
+\end{theorem}
+\begin{proof}
+Fix a red line \(T\). Every perfectly matched red neighbor is a
+triangle face of one of the six components of the graph on \(N(T)\).
+Faces from different prisms are disjoint and silent, which
+Lemma~\ref{line:lem:no-silent-four} forbids for two red lines. Hence if
+\(T\) has any strong neighbors, they all lie in one prism. There
+are only two triangle faces there, and they are perfectly matched
+to one another. Every vertex in the contact graph therefore has
+degree at most two, and the neighbors of every degree-two vertex
+are adjacent. A connected component containing such a vertex is
+a triangle because all three of its vertices already have degree
+two. Each remaining component is an edge or a single vertex.
+\end{proof}
+
+\begin{corollary}
+Suppose a red line \(T\) has a perfectly matched red neighbor \(U\).
+For each of the five other grids on \(T\), each of its two lines
+parallel to \(T\) belongs to at most three grids.
+\end{corollary}
+\begin{proof}
+Those ten lines lie in components of the graph on \(N(T)\) different
+from the prism containing \(U\). They are silent to \(U\), so apply
+Lemma~\ref{line:lem:no-silent-four}.
+\end{proof}
+
+
+\section{Matchings between prisms}
+A pair of adjacent vertices of \(P\) also prescribes the shape of
+twenty-five matchings of size six. Let \(T,U\) be the corresponding
+red lines and let \(G\) be their grid. Write \(X_1,\ldots,X_5\) for
+the five prisms of \(T\) outside \(G\), and \(Y_1,\ldots,Y_5\) for
+those of \(U\) outside \(G\). These ten prisms are disjoint. A point
+in the first family sees \(T\), so its only contact with \(G\) avoids
+\(U\) and the third line of \(G\). Consequently it is external to
+the grid \(U\cup Y_j\) and sees one point of \(Y_j\). Applying the
+same argument to a point of \(Y_j\) proves that \(X_i,Y_j\) are
+joined by a perfect matching. A matching \emph{mixes the faces}
+when the image of one triangular face meets both faces of the
+other prism.
+
+\begin{theorem}\label{line:th:mix}
+At least twelve of the twenty-five matchings mix the faces. Each
+prism has at least two such matchings with the opposite family.
+\end{theorem}
+\begin{proof}
+Orient the two faces of each prism and let \(u\) be \(1/\sqrt6\)
+on one, \(-1/\sqrt6\) on the other, and zero elsewhere. These ten
+unit vectors are orthogonal to the constants. The adjacency matrix
+\(B\) of a prism acts on its face vector by \(Bu=u\).
+In this basis the restriction of the quadratic form of \(3I-A\)
+has diagonal blocks \(2I_5\) and cross block \(-S/3\). An entry
+\(s_{ij}\) of \(S\) is \(\pm3\) for a matching preserving the face
+partition and \(\pm1\) for a mixing matching. Indeed the two
+oriented triples intersect in zero, one, two or three points.
+Nonnegativity gives \(36I-SS^\mathsf{T}\succeq0\), and the transpose
+satisfies the same condition. If a row or column had at most one
+mixing matching its squared norm would be at least \(4\cdot9+1=37\).
+Each therefore has at least two.
+
+To exclude totals ten and eleven, enlarge the second family's
+subspace to all functions of zero sum on each of its five prisms.
+No two different prisms in that family are adjacent. On a single
+prism \(3I-B\) has eigenvalues \(2,3,5\) on this subspace. Namely
+vectors constant on each of the three matching edges with zero
+total have eigenvalue \(3\). Vectors opposite on these edges have
+eigenvalue \(2\) on the face direction and \(5\) on its two
+orthogonal directions. This follows by writing
+\(B=A(K_3)\otimes I_2+I_3\otimes A(K_2)\).
+For the image \(w\) of a face vector, the contribution to the
+diagonal of the Schur correction is
+\(w^\mathsf{T}(3I-B)^{-1}w\).
+It equals \(1/2\) for a face-preserving matching.
+For a mixing matching the squared face component is \(1/9\).
+If the positive triple contains one endpoint of each matching
+edge of the prism, its component constant on these edges is zero,
+and the contribution is \(1/18+(8/9)/5=7/30\).
+Otherwise it contains both endpoints of one edge and none of a
+second. Its squared component constant on these edges is \(2/3\),
+and the contribution is \(1/18+(2/3)/3+(2/9)/5=29/90\).
+
+Call a row \emph{tight} if it has two mixing entries. Its three
+face-preserving entries already contribute \(3/2\). If either
+mixing triple contained a whole matching edge, the full sum would
+be at least \(3/2+29/90+7/30>2\), violating nonnegativity of the
+Schur complement. Thus in each of the five target prisms a tight
+row gives opposite signs at the two ends of every matching edge.
+Describe its image in a target by the three signs \(f_k\) on the
+positive face of that target. Their sum is its entry \(s\).
+For another tight row with signs \(f'_k\) and sum \(s'\), the
+Schur correction from this target, multiplied by thirty, is
+\[
+          2\sum_{k=1}^3 f_k f'_k+ss'.
+\]
+This uses the inverse eigenvalues \(1/5\) off the constant direction
+of the three signs and \(1/2\) on it. The diagonal of the scaled
+Schur complement for each tight row is
+\(30(2-3/2-14/30)=1\). Its off-diagonal entries are odd integers
+since each of the five target contributions is odd. Positivity makes
+every such entry equal to \(1\) or \(-1\). Unit vectors with inner
+product of absolute value one are parallel, so all these entries have
+the form \(\epsilon_i\epsilon_j\).
+
+This gives the following short integer exhaustion. Mark a mixing
+entry by a one. List all unordered five-row multisets of five-bit
+rows of weight at least two, with column weights at least two and
+the prescribed total. Permute columns and reorder rows to remove
+repetitions. Each remaining signed matrix can have its first row
+and column made positive by reversing prism orientations. Enumerate
+the signs of the remaining sixteen entries. At each added row
+test \(36I-SS^\mathsf{T}\) on the assigned rows by rational Schur
+complements. A zero diagonal matrix in this test can be positive
+semidefinite only if its off-diagonal entries also vanish.
+
+For two tight rows the contribution of a column to the above
+formula is \(5ss'/3\) if either entry has absolute value three.
+If both have absolute value one, the exceptional sign in their
+three signs is either in the same position or in different positions.
+The two contributions are \(7ss'\) and \(-ss'\). Sum all choices
+over the five columns, negating the sum to obtain the off-diagonal
+entry of the Schur complement. Test whether there exist signs
+\(\epsilon_i\) with the pairwise products so obtained. Repeat for
+the transpose. Allowing the pairwise choices independently can only
+enlarge the set tested. The counts are
+\[
+\begin{array}{c|rr}
+\text{mixing entries}&10&11\\\hline
+\text{support representatives}&2&7\\
+\text{normalized matrices passing the first spectral test}&2&10\\
+\text{passing both tight-row tests}&0&0 .
+\end{array}
+\]
+The program \texttt{verify\_mixing.py} implements these loops over
+integers. All smaller totals were excluded by the row norms.
+\end{proof}
+
+
+\section{The other thirty points}
+\begin{theorem}\label{line:th:majority}
+In the two families of Theorem~\ref{line:th:mix}, at least fifteen of
+the twenty-five matchings mix the triangular faces.
+\end{theorem}
+\begin{proof}
+Write \(Z\) for the thirty points outside the original grid and the
+two prism families. Each \(z\in Z\) sees a point of the third
+parallel line of the grid. It sees exactly one point in every prism
+of either family, by applying the external-neighbor property to the
+grid consisting of that prism and its base line. Write \(a_i(z)\)
+and \(b_j(z)\) for the face signs of those neighbors in \(X_i,Y_j\).
+Let \(u_i,v_j\) now denote the unnormalized face vectors, with values
+\(1,-1\) on their respective prisms. The equality
+\(u_i^\mathsf{T}Av_j=2s_{ij}\) follows from the normalization in
+Theorem~\ref{line:th:mix}. Each of these vectors sums to zero.
+The identity \(A^2+A=12I+2J\) gives
+\((Au_i,Av_j)=-2s_{ij}\). The contributions from the \(X\)- and
+\(Y\)-families are \(2s_{ij}\) each, since on its own family
+\(Au_i=u_i\) and \(Av_j=v_j\), respectively. The vectors \(Au_i,Av_j\)
+vanish on the core grid, since every incident core point sees one
+positive and one negative prism vertex. Hence
+\[
+                 \sum_{z\in Z}a_i(z)b_j(z)=-6s_{ij}.          \tag{2}
+\]
+For two indices on either side and four signs with product \(-1\),
+the corresponding signed sum of four products \(a_i b_j\) is
+\(2\) or \(-2\) pointwise. Thus no two-by-two submatrix of \(S\)
+can have four entries of absolute value three and negative product:
+equation (2) would give an absolute sum \(72>2\cdot30\).
+
+More generally, for every integral matrix \(C=(c_{ij})\), (2) gives
+\[
+  -\sum c_{ij}s_{ij}\ \le\
+   5\max_{a\in\{\pm1\}^5}\sum_{j=1}^5\left|\sum_i c_{ij}a_i\right|.
+                                                               \tag{3}
+\]
+The absolute values maximize independently over the five \(b_j\).
+Some sign matrices require the following additional equations.
+Let \(n_{ab}\) count the pairs of sign vectors on \(Z\), identifying
+\((a,b)\) and \((-a,-b)\), and take the representative with \(a_1=1\).
+For \(y\in Y_j\), let \(w(y)\) be the five signs of its neighbors
+in the \(X_i\). Multiply all five by the face sign of \(y\) itself.
+Let \(h_{j,w}\) be half the number of vertices giving \(w\).
+This definition uses both faces, so \(h\) is nonnegative and may
+be half-integral. Define \(k_{i,w}\) by interchanging the two
+families. For every \(i,j\) the defining counts give
+\begin{align*}
+ \sum_{a,b} n_{ab}&=30,&
+ \sum_w h_{j,w}=\sum_w k_{i,w}&=3,\\
+ \sum_{a,b} n_{ab}a_i b_j&=-6s_{ij},&
+ \sum_w h_{j,w}w_i=\sum_w k_{i,w}w_j&=s_{ij}.
+\end{align*}
+For \(i\ne i'\) and \(j\ne j'\) we also have
+\begin{align*}
+ \sum_{a,b}n_{ab}a_i a_{i'}+2\sum_{t,w}h_{t,w}w_iw_{i'}&=0,\\
+ \sum_{a,b}n_{ab}b_j b_{j'}+2\sum_{t,w}k_{t,w}w_jw_{j'}&=0 .
+\end{align*}
+For the first equation compute \((Au_i,Au_{i'})\). The two original
+vectors have disjoint, nonadjacent supports and sum zero, so the
+adjacency identity gives zero. The \(X\)-family contributes zero.
+The product of two \(w\)-coordinates is unchanged by multiplying
+both by the same face sign. The contribution of \(Y\) is therefore
+the stated sum with the factor two. The contributions of \(Z\) and
+of the core are the first term and zero. The second equation follows
+by applying this argument to \(v_j,v_{j'}\).
+
+Repeat the support and sign enumeration of Theorem~\ref{line:th:mix}.
+At twelve mixing positions there are 39 support representatives
+and 466 sign matrices passing the spectral test. All violate the
+two-by-two test from (2). At thirteen there are 92 representatives
+and 3,043 sign matrices. The two-by-two test leaves 24, all excluded
+by the tight-row tests. At fourteen there are 165 representatives
+and 21,098 sign matrices. The two-by-two test leaves 847 and the
+tight-row tests leave 299. For 288 of these the supplied integral
+\(C\) violates (3). For each of the remaining eleven the supplied
+integer combination of the displayed count equations has nonnegative
+coefficients in all 832 columns and negative right side.
+There are \(2^9\) columns for the simultaneous signs on \(Z\) and
+\(10\cdot2^5\) columns for the oriented prism counts. The program
+\texttt{verify\_moments.py} regenerates all matrices and evaluates
+every inequality on these explicit sign vectors. This excludes all
+fourteen-position cases and proves the bound.
+\end{proof}
+
+
+\section{Two red lines through a point}
+The seven triangles through any point \(o\) consist of \(o\) and
+the seven edges on its neighbors. Call them the axes at \(o\);
+give the two neighbors on each axis opposite signs. For two distinct
+axes and any choice of their signs, the two selected vertices are
+nonadjacent. They have \(o\) and one further point as common neighbors.
+This labels the 84 points outside the closed neighborhood of \(o\):
+each has exactly two neighbors of \(o\), which lie on different axes.
+If two axes belong to a grid the four labeled points are its four
+corners off the two axes. The two pairs of opposite corners are the
+two classes of the product of their signs.
+
+\begin{theorem}
+Suppose two red axes \(S,T\) meet at \(o\). For each of the other
+five axes \(i\), let \(X_i,Y_i\) be the four corners of the grids
+on \(S,i\) and \(T,i\), respectively. For \(i\ne j\) there is a
+perfect matching \(X_i\longrightarrow Y_j\). At least four of
+these twenty matchings fail to preserve opposite pairs. In particular
+two red lines cannot meet at the unique fixed point of an involution.
+\end{theorem}
+\begin{proof}
+Each grid through a red axis uses a distinct second axis at \(o\);
+its six prism components therefore account for all other axes.
+A point of \(X_i\) with \(i\ne j\) is external to the grid on \(T,j\).
+Its contact is neither \(o\) nor a signed point on \(T,j\), hence
+belongs to \(Y_j\). The reverse count gives a matching.
+For \(i=j\) an \(X_i\)-point already sees a signed point of \(i\)
+in that grid. Thus no edge leads to \(Y_i\). Different \(X\)-sets
+have no edge between them because their points already see \(S\)
+in each other's grid. The same argument applies to different \(Y\)-sets.
+
+Let \(u_i,v_j\) be the sign-product vectors on \(X_i,Y_j\), extended
+by zero. Their squared norms are four, their sums zero, and the
+internal square acts by \(-2\). Set
+\(m_{ij}=u_i^\mathsf{T}A v_j/4\). Then \(m_{ii}=0\); at a matching
+the value is \(1\) or \(-1\) if opposite pairs are preserved and
+zero otherwise. In the former case the matching sends the entire
+sign vector to \(m_{ij}\) times the target sign vector.
+
+Let \(Z\) be the forty points whose two axis labels both lie among
+the five other axes, and put \(\alpha_i=(Au_i)|_Z\),
+\(\beta_j=(Av_j)|_Z\). At a point in block \(a,b\) these values
+vanish for indices \(a,b\), and are signs for all other indices.
+Indeed, its contact in a grid on \(S,i\) or \(T,i\) lies on the
+root axis if the point carries label \(i\), and is a corner
+otherwise. Outside \(Z\) and the ten four-point sets, all the
+vectors \(Au_i,Av_j\) vanish. A signed root vertex sees two
+opposite signs or no corners. The four corners on \(S,T\) already
+see a point of \(S\) or \(T\) in each indicated grid; \(o\) sees
+none of the corners.
+
+For \(i\ne k\), the identity for \(A^2+A\) gives
+\((Au_i,Av_k)=-4m_{ik}\). The \(X\)- and \(Y\)-sets each contribute
+\(-8m_{ik}\), using the internal square. Therefore
+\[
+             \sum_{z\in Z}\alpha_i(z)\beta_k(z)=12m_{ik}.
+\]
+The only nonzero summands come from the three blocks avoiding \(i,k\),
+four signs per block. When \(|m_{ik}|=1\), each equals \(m_{ik}\).
+
+Fix distinct \(i,j\). Suppose that for each of the other three
+indices \(k\), both \(m_{ik},m_{jk}\) are signs. On the block
+whose two labels are complementary to \(i,j,k\), saturation gives
+\(\alpha_i\alpha_j=(\alpha_i\beta_k)(\alpha_j\beta_k)=m_{ik}m_{jk}\).
+The sum of \(\alpha_i\alpha_j\) on \(Z\) is thus
+\(4\sum_{k\ne i,j}m_{ik}m_{jk}\). The contribution to
+\((Au_i,Au_j)\) from the \(Y\)-sets is the same, since on each
+relevant \(Y_k\) the two transported sign vectors are multiples of
+\(v_k\). The other points contribute zero. But \((Au_i,Au_j)=0\)
+because \(X_i,X_j\) are disjoint and nonadjacent. A sum of three
+signs would have to vanish. This contradiction proves that every
+one of the ten row pairs requires a failed matching in one of its
+two rows at a column outside the pair. A failed matching in row
+\(i\), column \(k\) can witness at most the three pairs \(i,j\)
+with \(j\notin\{i,k\}\). At least four matchings fail.
+
+An involution with unique fixed point \(o\) fixes each root axis
+setwise. If it exchanged two axes, a signed point and its image
+would determine a fixed outer point by the corner labeling. On
+each root axis the involution must exchange the two signed points.
+It therefore exchanges the two members of each opposite-corner
+pair, so every equivariant four-point matching must preserve these
+pairs. This contradicts the first part of the theorem.
+\end{proof}
+
+
+\section{Grids through a fixed point}
+\begin{theorem}\label{line:th:seven}
+At most seven grids contain the unique fixed point of an involution
+of a Conway graph.
+\end{theorem}
+\begin{proof}
+Let \(D\) be any chosen set of unordered pairs of the seven axes
+at the fixed point, with the property that every chosen pair
+spans a grid. It is permissible to omit grids. For each pair \(h\)
+write \(Y_h\) for the four points bearing its two axis labels.
+The involution exchanges opposite signs on both axes, so \(Y_h\)
+consists of two orbits. For \(e\in D\) write \(u_e\) for the product
+of the signs on its four corners, extended by zero. The internal
+square acts by \(-2\) and the norm squared of \(u_e\) is four.
+
+The vector \(Au_e\) vanishes on the root and its neighbors, by
+cancellation of the two signs. It equals \(-2u_e\) on \(Y_e\)
+and vanishes on \(Y_h\) when \(h\ne e\) meets \(e\): each point
+in \(Y_h\) already sees a signed root neighbor in the grid of \(e\).
+When \(h\cap e=\varnothing\), each point sees one of the four
+corners of \(e\). Thus \(Au_e\) takes signs there, constant on
+each involution orbit. Write \(t_{he,0},t_{he,1}\) for these signs.
+When \(h\) is also chosen, its matching with \(e\) is equivariant.
+Order the two orbits of every chosen block by the positive and
+negative value of its own sign vector. Then
+\[
+ t_{he,0}=s_{he}=s_{eh},\qquad t_{he,1}=-s_{he},\qquad
+ u_h^\mathsf{T}A u_e=4s_{he}.
+\]
+The equality with the reverse sign follows from symmetry of \(A\).
+
+These signs satisfy three finite systems. First the sum of
+\(t_{he,k}\) over unchosen disjoint \(h\) and \(k=0,1\) is zero:
+\(Au_e\) sums to zero, all omitted terms vanish or cancel, and both
+orbits have size two. Second, if \(e,f\in D\) meet in one axis,
+\[
+    \sum_{h\cap(e\cup f)=\varnothing}\sum_{k=0}^1
+           t_{he,k}t_{hf,k}=0.
+\]
+In fact \((Au_e,Au_f)=0\) by the adjacency identity and the
+nonadjacency of these two corner blocks. Only the displayed
+terms contribute, each twice. Third, for disjoint \(e,f\in D\)
+each of the six individual products in that sum equals \(s_{ef}\).
+Here \((Au_e,Au_f)=-4s_{ef}\), while the \(e\) and \(f\) blocks
+each contribute \(-8s_{ef}\). There are exactly three two-subsets
+of the three unused axes. Their twelve points must give \(12s_{ef}\)
+in total, forcing equality point by point.
+
+For an exact exhaustion represent a negative sign by the Boolean
+value one, so that multiplication of signs becomes exclusive or.
+The zero-sum equations require exactly half their entries to be
+negative. The verifier constructs each such constraint by recursively
+conditioning on the next Boolean value, decrementing the required
+count by its coefficient when true, and encodes the two implications
+for each branch in clauses. The equality test between literals has
+its usual four-clause truth table. We may orient each \(u_e\)
+independently, swapping its two orbit labels and the signs of all
+its incident \(s\)-entries. In each connected component of the
+disjointness graph on \(D\), orient successively along a spanning
+tree to make its edge signs positive.
+
+Ten small sets of chosen pairs already give contradictory sign
+systems. Number the two-subsets of \(\{0,\ldots,6\}\) from zero in
+lexicographic order. The masks specifying the ten sets, grouped by
+their number of pairs, are
+\[
+\begin{array}{c|l}
+4&32835\\
+5&786439,\ 1048591\\
+6&37127,\ 331907\\
+7&16975,\ 21255,\ 135943,\ 139791,\ 541447 .
+\end{array}
+\]
+For each mask the verifier regenerates its Boolean formula and
+checks the accompanying reverse-unit-propagation proof. For each
+added clause it negates every literal in the clause and propagates
+unit clauses to a contradiction. The final added clause is empty.
+There are 3,990 verified clause additions over the ten files.
+Every permuted copy of a forbidden mask and every set containing
+it is forbidden, since the conditions apply to arbitrary chosen
+subsets of the actual good pairs. To check coverage, take all
+\(7!\) permutations of each mask, and at each subsequent size add
+every possible new pair to each forbidden set. For sizes four
+through eight the numbers thereby forbidden are \(210,3570,25095,
+107100,203490\), respectively. The last equals \(\binom{21}{8}\).
+An eight-grid fixed point would provide a set on this list.
+\end{proof}
+
+
+\begin{corollary}
+If the fixed point lies on a red line, its six grids are exactly
+those on that line. If the total number of red lines is odd, the
+total number of grids is even.
+\end{corollary}
+\begin{proof}
+A red axis gives all six pairs joining it to the other axes. Any
+additional pair on two of the other axes, together with the four
+spokes to the remaining axes, gives the forbidden five-pair mask
+1048591 from Theorem~\ref{line:th:seven}. An odd number of red lines
+implies that some red line is invariant. This three-point set
+contains a fixed point, hence the unique one. An invariant grid
+also contains that point since its order is nine. Conversely both
+axes of each grid through the fixed point are invariant, and their
+four corners are uniquely labeled, so this grid is invariant. Exactly
+six grids are invariant; the rest are paired by the involution.
+\end{proof}

@@ -1,0 +1,78 @@
+\section{An edge gap on every nine vertices}
+\label{sec:nine}
+\begin{theorem}\label{th:nine}
+Every nine vertices of \(G\) span at most sixteen edges or induce a
+grid with eighteen edges.
+\end{theorem}
+
+\begin{proof}
+Let \(S\) be a nine-element set, \(z=\mathbf1_S\), \(m\) its number
+of edges and \(f=(A-3I)z-\mathbf1\). The degree 14 and \(|S|=9\)
+give \(\langle f,\mathbf1\rangle=11\cdot9-99=0\).
+By \eqref{eq:square}, \((A+4I)(A-3I)=2J\), so \(Af=-4f\).
+Using \((A-3I)^2=-7(A-3I)+2J\) and \(z^{\mathsf T}Az=2m\) gives
+\[
+ \|f\|^2=-7(2m-27)+2\cdot81-2\cdot99+99=14(18-m).
+\]
+In particular \(m\le18\). If \(m=18\), \(f=0\), so \(G[S]\) is
+4-regular. At a vertex the 12 nonreturning two-step walks have four
+possible adjacent endpoints of capacity one and four nonadjacent
+endpoints of capacity two. Every capacity is used. The induced graph
+has parameters \((9,4,1,2)\). To identify it, the neighborhood of any
+one vertex consists of two edges. The four remaining vertices are the
+four ways to choose an endpoint from each edge. At each endpoint its
+two such neighbors are adjacent, since its other two neighbors form an
+edge and its neighborhood is a matching. This forces the four side
+edges of the square and fills all degrees, giving the grid.
+
+Suppose \(m=17\). Then \(f\) is an integral vector of squared norm 14.
+Its positive and negative masses are equal and at most 7 because
+\(\sum_x |f(x)|\le\sum_x f(x)^2\). A coordinate of absolute value at
+least 2 would require at least 8 mass of the opposite sign among its
+neighbors, since \(Af=-4f\). Thus \(f\) consists of seven \(+1\)'s,
+seven \(-1\)'s and zeros. Each positive vertex has at least four
+negative neighbors. Counting pairs of negative neighbors over the
+seven positive vertices gives at least \(7\binom42=42\). The upper
+bound is \(2\binom72=42\), using the common-neighbor bounds.
+Equality forces every positive vertex to have four negative
+neighbors. Each pair of negative vertices is nonadjacent and its
+two common neighbors are positive. In particular a zero vertex sees
+at most one negative vertex.
+
+Write \(l,h\) for the numbers of negative and positive vertices
+inside \(S\). The identity \(f(x)=d_S(x)-4\) there gives \(l-h=2\).
+Outside \(S\), \(f(x)=d_S(x)-1\); hence a negative vertex outside
+has no neighbor in \(S\). All four negative neighbors of each
+positive vertex of \(S\) lie in \(S\).
+The degrees in \(S\) of its negative vertices sum to \(3l\).
+There are \(4h\) edges to the positive vertices and at most
+\(9-l-h\) to the zero vertices. Thus
+\(3l\le4(l-2)+11-2l\), which gives \(l\le3\).
+If \(h>0\) there would have to be four negative vertices in \(S\).
+Therefore \(h=0\), \(l=2\).
+
+The two negative vertices in \(S\) have disjoint triples \(B,C\)
+of neighbors in \(S\), all zero vertices. Let \(v\) be the seventh
+zero vertex. Its four neighbors in \(S\) belong to \(B\cup C\).
+No vertex in \(C\cup\{v\}\) sees three vertices of \(B\), since
+it would then share three neighbors with the negative vertex on \(B\).
+The corresponding assertion holds for \(C\). Thus \(v\) sees two
+vertices in each triple. Within a triple there is at most one edge,
+since the neighbors of any vertex form a matching. Let \(s_B,s_C\)
+count these edges, and \(t\) the edges between the triples. Each
+member of \(B\) has three neighbors among the seven zero vertices,
+so \(9=2s_B+t+2\); counting from \(C\) gives \(9=2s_C+t+2\).
+If \(s_B=0\) then \(t=7\), whereas each vertex of \(C\) sees at
+most two of \(B\). Hence \(s_B=s_C=1\).
+
+Label the edge in \(B\) as \(b_1b_2\) and the remaining member \(b_3\).
+The edge already has a common negative neighbor, so \(v\) cannot
+see both endpoints. Choose the indexing so that \(v\) sees \(b_1,b_3\).
+The numbers of neighbors in \(C\) of \(b_1,b_2,b_3\) are now
+\(1,2,2\). The neighbors in \(C\) of \(b_1\) and \(b_2\) are disjoint,
+since their edge already has a common neighbor. The neighbors in
+\(C\) of \(b_1,b_3\) are also disjoint: those vertices share \(v\)
+and their negative neighbor. Both \(b_2\) and \(b_3\) must therefore
+see the same remaining two vertices of \(C\). They share those two
+vertices and their negative neighbor, contradicting \(\mu=2\).
+\end{proof}

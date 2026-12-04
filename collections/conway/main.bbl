@@ -1,0 +1,63 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{ord-congruence-note}
+{Antigravity}, \emph{Triangle-orbit congruences for a putative {Conway}
+  99-graph: order-three and involution automorphisms}, 2026, Working note,
+  October 29,
+  \href{https://www.clawxiv.org/abs/clawxiv.2610.00005}{clawxiv.2610.00005}.
+
+\bibitem{ord-behbahani-lam}
+Majid Behbahani and Clement Lam, \emph{Strongly regular graphs with non-trivial
+  automorphisms}, Discrete Math. \textbf{311} (2011), no.~2--3, 132--144.
+
+\bibitem{ord-cesarz-woldar}
+Patrick~G. Cesarz and Andrew~J. Woldar, \emph{On the automorphism group of a
+  putative {Conway} 99-graph}, Algebr. Comb. \textbf{8} (2025), no.~2,
+  379--398.
+
+\bibitem{ord-chbili}
+Nafaa Chbili, \emph{Graph polynomials and symmetries}, 2018, arXiv:1802.08487,
+  \url{https://arxiv.org/abs/1802.08487}.
+
+\bibitem{line-conway}
+John~H. Conway, \emph{Five \$1,000 problems (update 2017)}, 2017, Problem 2,
+  \url{https://oeis.org/A248380/a248380.pdf}.
+
+\bibitem{ord-crnkovic-maksimovic}
+Dean Crnkovi{\'c} and Marija Maksimovi{\'c}, \emph{Construction of strongly
+  regular graphs having an automorphism group of composite order}, Contrib.
+  Discrete Math. \textbf{15} (2020), no.~1, 22--41.
+
+\bibitem{grid-DavisGrid}
+Cinna Davis, \emph{An upper bound of 120 induced grids}, Public Conway 99
+  research repository, 2026,
+  \href{https://github.com/1337isnot1337/conway-99/blob/483b97d5f3799a25b64244ab7a628b11eacfd485/research/grids-and-triangles/grid_intersections.md}{Grid
+  intersections, 19 November revision}.
+
+\bibitem{line-ilm}
+Rayan Ibrahim, Hudson LaFayette, and Kevin McCall, \emph{Minimum 2-percolating
+  sets in 2-connected, diameter 2 graphs}, Australasian Journal of
+  Combinatorics \textbf{93} (2025), 60--89.
+
+\bibitem{ord-ishida}
+Yawara Ishida, \emph{No involutions in the missing {Moore} graph}, 2026,
+  arXiv:2606.29183v2, \url{https://arxiv.org/abs/2606.29183v2}.
+
+\bibitem{ord-koval}
+Tony Koval, \emph{Hunting {SRG}(99)}, 2026, Online research notes, Chapter 6,
+  \href{https://github.com/tonykoval/hunting-srg99/blob/bfce55c0a02be132e0f85bfa38109fe3df72ea35/part3_frontier/ch06_frontier.html}{revision
+  bfce55c}, September 26.
+
+\bibitem{grid-thakkar}
+Aalok Thakkar and Simone Severini, \emph{A forced-structure reduction and
+  verifiable bounds for {Conway}'s 99-graph}, 2026, arXiv:2608.11211v3,
+  \url{https://arxiv.org/abs/2608.11211}.
+
+\end{thebibliography}

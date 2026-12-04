@@ -1,0 +1,45 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{BCLTV18}
+Pierre-Antoine Bernard, Ada Chan, {\'E}rika Loranger, Christino Tamon, and Luc
+  Vinet, \emph{A graph with fractional revival}, Phys. Lett. A \textbf{382}
+  (2018), no.~5, 259--264, arXiv:1710.02705.
+
+\bibitem{ET41}
+P.~Erd{\H{o}}s and P.~Tur{\'a}n, \emph{On a problem of {Sidon} in additive
+  number theory, and on some related problems}, J. London Math. Soc.
+  \textbf{16} (1941), no.~4, 212--215.
+
+\bibitem{HV11}
+Aicke Hinrichs and Jan Vyb{\'i}ral, \emph{On positive positive-definite
+  functions and {Bochner}'s theorem}, J. Complexity \textbf{27} (2011),
+  no.~3--4, 264--272.
+
+\bibitem{KV23}
+David Krieg and Jan Vyb{\'i}ral, \emph{New lower bounds for the integration of
+  periodic functions}, J. Fourier Anal. Appl. \textbf{29} (2023), 41,
+  arXiv:2302.02639.
+
+\bibitem{Novak99}
+Erich Novak, \emph{Intractability results for positive quadrature formulas and
+  extremal problems for trigonometric polynomials}, J. Complexity \textbf{15}
+  (1999), no.~3, 299--316.
+
+\bibitem{V20}
+Jan Vyb{\'i}ral, \emph{A variant of {Schur}'s product theorem and its
+  applications}, Adv. Math. \textbf{368} (2020), 107140.
+
+\bibitem{V26}
+\bysame, \emph{A counterexample to a conjecture on positive positive-definite
+  functions}, J. Complexity \textbf{98} (2027), 102097, Preprint
+  arXiv:2609.21733 (2026), under the title \emph{An explicit counterexample to
+  the Hinrichs--Vyb{\'i}ral conjecture}.
+
+\end{thebibliography}

@@ -1,0 +1,7 @@
+labeled coverage 6899 basic orbits 38 exact exclusions 12 integer frequency witnesses 26
+graph 36 base grouping sizes [1, 1] raw spin tables 96 orbit reps 13
+graph 36 base grouping sizes [2] raw spin tables 92 orbit reps 16
+a5: 19 completed profiles, 15 graph classes
+a2pair: 5 completed profiles, 4 graph classes
+d3: 6 completed profiles, 2 graph classes
+d4-matching: 29 completed profiles, 1 graph classes

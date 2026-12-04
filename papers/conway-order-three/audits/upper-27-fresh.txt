@@ -1,0 +1,116 @@
+labeled coverage 6899 basic orbits 38 exact exclusions 12 integer frequency witnesses 26
+graph 36 base grouping sizes [1, 1] raw spin tables 96 orbit reps 13
+graph 36 base grouping sizes [2] raw spin tables 92 orbit reps 16
+graph 63 base grouping sizes [1, 1, 1] raw spin tables 96 orbit reps 18
+graph 63 base grouping sizes [2, 1] raw spin tables 92 orbit reps 30
+graph 63 base grouping sizes [3] raw spin tables 64 orbit reps 11
+graph 31 base grouping sizes [1, 1, 1, 1, 1] raw spin tables 10752 orbit reps 162
+graph 31 base grouping sizes [2, 1, 1, 1] raw spin tables 8720 orbit reps 902
+graph 31 base grouping sizes [3, 1, 1] raw spin tables 5064 orbit reps 510
+graph 31 base grouping sizes [2, 2, 1] raw spin tables 7422 orbit reps 1043
+graph 31 base grouping sizes [2, 3] raw spin tables 4296 orbit reps 425
+graph 1 base grouping sizes [1, 1, 1, 1] raw spin tables 10752 orbit reps 302
+graph 1 base grouping sizes [2, 1, 1] raw spin tables 8720 orbit reps 1189
+graph 1 base grouping sizes [3, 1] raw spin tables 5064 orbit reps 452
+graph 1 base grouping sizes [2, 2] raw spin tables 7422 orbit reps 533
+twelve-exception words: 6753 disjoint classes, 4299876 labelings
+a5: 19 completed profiles, 15 graph classes
+a2pair: 5 completed profiles, 4 graph classes
+d3: 6 completed profiles, 2 graph classes
+d4-matching: 29 completed profiles, 1 graph classes
+d4-star: 18 completed profiles, 1 graph classes
+d5-star: 162 completed profiles, 1 graph classes
+d5-matching: 2110 completed profiles, 1 graph classes
+empty-six: 14 completed profiles, 1 graph classes
+empty-nine: 447 completed profiles, 1 graph classes
+empty-twelve: 6753 completed profiles, 1 graph classes
+upper support 27: 86 completed profiles, 21520 labeled tables
+Fresh exhaustive twelve-exception word census passed.
+Fresh independent column augmentation reproduced all 154087 classes and upper-endpoint inputs.
+fresh search upper-27 702700000: FINAL tested 1 hits 0 nodes 1 seconds 0.028246
+fresh search upper-27 702700001: FINAL tested 1 hits 0 nodes 21 seconds 0.215919
+fresh search upper-27 702700002: FINAL tested 1 hits 0 nodes 25 seconds 0.345473
+fresh search upper-27 702700003: FINAL tested 1 hits 0 nodes 34 seconds 0.205016
+fresh search upper-27 702700004: FINAL tested 1 hits 0 nodes 31 seconds 0.287831
+fresh search upper-27 702700005: FINAL tested 1 hits 0 nodes 45 seconds 0.296529
+fresh search upper-27 702700006: FINAL tested 1 hits 0 nodes 129 seconds 0.672591
+fresh search upper-27 702700007: FINAL tested 1 hits 0 nodes 26 seconds 0.201012
+fresh search upper-27 702700008: FINAL tested 1 hits 0 nodes 175 seconds 0.895424
+fresh search upper-27 702700009: FINAL tested 1 hits 0 nodes 1 seconds 0.021003
+fresh search upper-27 702700010: FINAL tested 1 hits 0 nodes 1 seconds 0.019522
+fresh search upper-27 702700011: FINAL tested 1 hits 0 nodes 1 seconds 0.020975
+fresh search upper-27 702700012: FINAL tested 1 hits 0 nodes 1 seconds 0.021121
+fresh search upper-27 702700013: FINAL tested 1 hits 0 nodes 1 seconds 0.046839
+fresh search upper-27 702700014: FINAL tested 1 hits 0 nodes 102 seconds 0.393547
+fresh search upper-27 702700015: FINAL tested 1 hits 0 nodes 2 seconds 0.119967
+fresh search upper-27 702700016: FINAL tested 1 hits 0 nodes 62 seconds 0.293629
+fresh search upper-27 702700017: FINAL tested 1 hits 0 nodes 9 seconds 0.121466
+fresh search upper-27 702700018: FINAL tested 1 hits 0 nodes 118 seconds 0.392474
+fresh search upper-27 702700019: FINAL tested 1 hits 0 nodes 60 seconds 0.216969
+fresh search upper-27 702700020: FINAL tested 1 hits 0 nodes 72 seconds 0.277935
+fresh search upper-27 702700021: FINAL tested 1 hits 0 nodes 9 seconds 0.083607
+fresh search upper-27 702700022: FINAL tested 1 hits 0 nodes 289 seconds 0.849886
+fresh search upper-27 702700023: FINAL tested 1 hits 0 nodes 61 seconds 0.229478
+fresh search upper-27 702700024: FINAL tested 1 hits 0 nodes 1 seconds 0.015987
+fresh search upper-27 702700025: FINAL tested 1 hits 0 nodes 3 seconds 0.029408
+fresh search upper-27 702700026: FINAL tested 1 hits 0 nodes 15 seconds 0.133565
+fresh search upper-27 702700027: FINAL tested 1 hits 0 nodes 17 seconds 0.124742
+fresh search upper-27 702700028: FINAL tested 1 hits 0 nodes 43 seconds 0.276233
+fresh search upper-27 702700029: FINAL tested 1 hits 0 nodes 53 seconds 0.210691
+fresh search upper-27 702700030: FINAL tested 1 hits 0 nodes 60 seconds 0.330638
+fresh search upper-27 702700031: FINAL tested 1 hits 0 nodes 3 seconds 0.044362
+fresh search upper-27 702700032: FINAL tested 1 hits 0 nodes 68 seconds 0.299447
+fresh search upper-27 702700033: FINAL tested 1 hits 0 nodes 117 seconds 0.372558
+fresh search upper-27 702700034: FINAL tested 1 hits 0 nodes 151 seconds 0.457541
+fresh search upper-27 702700035: FINAL tested 1 hits 0 nodes 94 seconds 0.39351
+fresh search upper-27 702700036: FINAL tested 1 hits 0 nodes 64 seconds 0.307915
+fresh search upper-27 702700037: FINAL tested 1 hits 0 nodes 21 seconds 0.139662
+fresh search upper-27 702700038: FINAL tested 1 hits 0 nodes 29 seconds 0.161564
+fresh search upper-27 702700039: FINAL tested 1 hits 0 nodes 49 seconds 0.32501
+fresh search upper-27 702700040: FINAL tested 1 hits 0 nodes 23 seconds 0.242008
+fresh search upper-27 702700041: FINAL tested 1 hits 0 nodes 45 seconds 0.230968
+fresh search upper-27 702700042: FINAL tested 1 hits 0 nodes 73 seconds 0.335664
+fresh search upper-27 702700043: FINAL tested 1 hits 0 nodes 74 seconds 0.481338
+fresh search upper-27 702700044: FINAL tested 1 hits 0 nodes 53 seconds 0.286045
+fresh search upper-27 702700045: FINAL tested 1 hits 0 nodes 39 seconds 0.32538
+fresh search upper-27 702700046: FINAL tested 1 hits 0 nodes 1 seconds 0.075153
+fresh search upper-27 702700047: FINAL tested 1 hits 0 nodes 151 seconds 0.408321
+fresh search upper-27 702700048: FINAL tested 1 hits 0 nodes 73 seconds 1.0617
+fresh search upper-27 702700049: FINAL tested 1 hits 0 nodes 87 seconds 0.433346
+fresh search upper-27 702700050: FINAL tested 1 hits 0 nodes 466 seconds 1.18931
+fresh search upper-27 702700051: FINAL tested 1 hits 0 nodes 93 seconds 0.652076
+fresh search upper-27 702700052: FINAL tested 1 hits 0 nodes 162 seconds 0.548566
+fresh search upper-27 702700053: FINAL tested 1 hits 0 nodes 468 seconds 1.24802
+fresh search upper-27 702700054: FINAL tested 1 hits 0 nodes 154 seconds 0.827435
+fresh search upper-27 702700055: FINAL tested 1 hits 0 nodes 147 seconds 0.442302
+fresh search upper-27 702700056: FINAL tested 1 hits 0 nodes 300 seconds 0.770479
+fresh search upper-27 702700057: FINAL tested 1 hits 0 nodes 505 seconds 1.39566
+fresh search upper-27 702700058: FINAL tested 1 hits 0 nodes 1 seconds 0.068333
+fresh search upper-27 702700059: FINAL tested 1 hits 0 nodes 9 seconds 0.151891
+fresh search upper-27 702700060: FINAL tested 1 hits 0 nodes 1 seconds 0.156661
+fresh search upper-27 702700061: FINAL tested 1 hits 0 nodes 1 seconds 0.031933
+fresh search upper-27 702700062: FINAL tested 1 hits 0 nodes 1 seconds 0.02735
+fresh search upper-27 702700063: FINAL tested 1 hits 0 nodes 2 seconds 0.136433
+fresh search upper-27 702700064: FINAL tested 1 hits 0 nodes 1 seconds 0.038372
+fresh search upper-27 702700065: FINAL tested 1 hits 0 nodes 2 seconds 0.165853
+fresh search upper-27 702700066: FINAL tested 1 hits 0 nodes 1 seconds 0.137929
+fresh search upper-27 702700067: FINAL tested 1 hits 0 nodes 118 seconds 0.596514
+fresh search upper-27 702700068: FINAL tested 1 hits 0 nodes 123 seconds 0.693894
+fresh search upper-27 702700069: FINAL tested 1 hits 0 nodes 125 seconds 0.558729
+fresh search upper-27 702700070: FINAL tested 1 hits 0 nodes 1 seconds 0.18168
+fresh search upper-27 702700071: FINAL tested 1 hits 0 nodes 37 seconds 0.266559
+fresh search upper-27 702700072: FINAL tested 1 hits 0 nodes 149 seconds 0.771356
+fresh search upper-27 702700073: FINAL tested 1 hits 0 nodes 25 seconds 0.242547
+fresh search upper-27 702700074: FINAL tested 1 hits 0 nodes 1 seconds 0.105794
+fresh search upper-27 702700075: FINAL tested 1 hits 0 nodes 16 seconds 0.183451
+fresh search upper-27 702700076: FINAL tested 1 hits 0 nodes 1 seconds 0.030334
+fresh search upper-27 702700077: FINAL tested 1 hits 0 nodes 58 seconds 0.394255
+fresh search upper-27 702700078: FINAL tested 1 hits 0 nodes 1 seconds 0.03358
+fresh search upper-27 702700079: FINAL tested 1 hits 0 nodes 1 seconds 0.086673
+fresh search upper-27 702700080: FINAL tested 1 hits 0 nodes 1 seconds 0.032147
+fresh search upper-27 702700081: FINAL tested 1 hits 0 nodes 43 seconds 0.427676
+fresh search upper-27 702700082: FINAL tested 1 hits 0 nodes 67 seconds 0.670051
+fresh search upper-27 702700083: FINAL tested 1 hits 0 nodes 1 seconds 0.0301
+fresh search upper-27 702700084: FINAL tested 1 hits 0 nodes 1 seconds 1.83137
+fresh search upper-27 702700085: FINAL tested 1 hits 0 nodes 55 seconds 0.451535
+All requested checks passed.

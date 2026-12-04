@@ -1,0 +1,51 @@
+\section{The reflection lift one dimension below}\label{sec:reflection}
+The 512-point outer layers have a separate optimality property that
+follows from the classification of large six-dimensional caps.
+Let \(U\subseteq\F^2\times\F^4\) be a cap invariant under the
+involution \((q,v)\mapsto(-q,v)\). Write \(u=|U|\), and let \(c\)
+be the size of its fixed fiber \(q=0\). Holden's reflection lift has
+size \(4(u+c)\) in dimension eight~\cite[Theorem~2]{holden}.
+
+\begin{proposition}\label{prop:eight}
+The largest eight-dimensional cap obtainable by this reflection
+lift, allowing all six-dimensional inputs and all affine conjugates
+of the involution, has size 512.
+\end{proposition}
+\begin{proof}
+The nonfixed points of \(U\) come in pairs. If \(4(u+c)>512\), the
+even integer \(u+c\) is at least 130. Since a four-dimensional cap
+has size at most 20~\cite[Theorem~4.10]{diagrams}, we have \(u\ge110\).
+Every 110-point cap in dimension six lies in a 112-point
+cap~\cite[Theorem~3.9]{thackeray}. The latter cap is affinely
+equivalent to the Hill cap~\cite{potechin}.
+
+Choose 110 points of \(U\) and a Hill cap \(H\) containing them.
+The standard \(H\) has one exterior point on 56 secants and its other
+616 exterior points on ten secants each. To count them, take the
+80 signed vectors supported on the
+triples
+\[
+123,\ 124,\ 135,\ 146,\ 156,\ 236,\ 245,\ 256,\ 345,\ 346
+\]
+and the 32 vectors of full support whose six entries have product one.
+For each pair \(a,b\) increment the entry at \(-a-b\). The verifier
+checks the histogram of all 6216 increments. Through each exterior
+point the old endpoint pairs are disjoint. Removing any two points
+of \(H\) therefore leaves at least eight secants through every
+exterior point. It follows that \(U\subseteq H\).
+
+The nine four-flats parallel to the fixed flat cut \(H\) in one of
+the multisets
+\[
+ \{18^4,9^4,4\},\quad \{15^6,10,6^2\},\quad \{16,12^8\}
+\]
+by \cite[Lemma~3.1(c)]{thackeray}. Superscripts give the multiplicities.
+Hence \(c\le18\). The six-dimensional bound \(u\le112\)
+of \cite{potechin} now forces \(u=112\) and \(c=18\), so \(U=H\).
+Removing its fixed flat from the first multiset leaves three other
+flats of size 18 and one of size 4. The involution exchanges the
+other eight flats in pairs of equal size, which rules out these odd
+multiplicities. This proves the upper bound. Holden's 512-point
+layer is the lift of a Hill cap and attains it. An affine conjugacy
+preserves the calculation.
+\end{proof}

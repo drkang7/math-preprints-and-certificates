@@ -1,0 +1,165 @@
+\section{Compatible summands}\label{sec:effective-all}
+Let $g_*(q,b)$ be the least sum of two distinct odd primes congruent to
+$b\pmod q$. We call $(q,b)$ admissible if $q$ is odd or $b$ is even.
+Put $\phi=\varphi(q)$ and
+\[
+ U=\{a\bmod q:(a(b-a),q)=1\},\qquad m=|U|,\qquad r=\frac{qm}{\phi^2}.
+\]
+Every admissible pair has $m>0$ by the Chinese remainder theorem.
+Dirichlet's theorem applied to two compatible classes gives the existence
+of $g_*$, including when the two classes coincide.
+
+\begin{lemma}\label{lem:eff-parameters}
+For every admissible $(q,b)$ and $q\ge3$,
+\[
+ \tfrac12\le r\le q/\phi,
+ \qquad 2^{\omega(q)} q/\phi<27q^{1/4}.
+\]
+\end{lemma}
+\begin{proof}
+At $p^e\Vert q$ the number of possible residues is
+$p^{e-1}(p-2+{\bf1}_{p\mid b})$. It follows that
+\[
+ r=\prod_{p\mid q}\frac{p(p-2+{\bf1}_{p\mid b})}{(p-1)^2}.
+\]
+Each factor is at most $p/(p-1)$. At $2$ it is $2$ when the factor is
+present. For odd $p$ it is at least $1-(p-1)^{-2}$, and the product
+of these factors is at least $\prod_{j\ge2}(1-j^{-2})=1/2$ by telescoping.
+For $p\ge23$ one has $2p/(p-1)\le23/11<23^{1/4}\le p^{1/4}$.
+For the primes $p\le19$ each factor $2p/((p-1)p^{1/4})$ exceeds one
+and their product is less than 27. Raising to the fourth power gives
+the rational comparison
+\[
+ \frac{2^{32}(2\cdot3\cdot5\cdot7\cdot11\cdot13\cdot17\cdot19)^3}
+ {(1\cdot2\cdot4\cdot6\cdot10\cdot12\cdot16\cdot18)^4}<27^4.
+\]
+Multiplication over $p\mid q$ proves the second bound.
+\end{proof}
+
+For a vector weight $w$, write $A_a$ temporarily for its sum over
+$\Lambda(n)$ in the unit class $a$, with argument $n/x$. Suppose that
+its scalar projection by $\ell$ satisfies a character-sum error bound
+$B$ for every character modulo $q$ after subtracting the principal
+main term $x\ell^{\mathsf T}v$. We shall use
+\[
+ \left|\sum_{a\in U}\ell^{\mathsf T}(A_a-xv/\phi)\right|
+                   \le2^{\omega(q)}B .
+\]
+Indeed let $q_0=\prod_{p\mid q,p\nmid b}p$. On unit classes the
+condition $a\in U$ is equivalent to $(a-b,q_0)=1$. Inclusion--exclusion
+replaces the left sum by a sum over $j\mid q_0$ of progression sums
+at $n\equiv b\pmod j$, with coefficients $\mu(j)$. Such a progression
+is detected by the characters modulo $j$, since $(b,j)=1$. Extend
+each character to the units modulo $q$ by reduction. The reduction
+map is onto by the Chinese remainder theorem; only the principal
+character acquires a principal contribution. After the average over
+those characters, the error of each divisor term is at most $B$.
+The main terms add with the factor
+$\sum_{j\mid q_0}\mu(j)/\varphi(j)=\prod_{p\mid q_0}(1-1/(p-1))=m/\phi$,
+by the prime-power residue count in the lemma.
+
+For the finite bridge, suppose first that $q$ is odd. Take the unique
+$n\in(4,4+4q]$ with $4\mid n$ and $n\equiv b\pmod q$. Its half is
+even and exceeds two. If $q$ is even put $q'=q/2$ and let $p$ be the
+least prime not dividing $q'$. The Chinese remainder theorem gives a
+$k\in(p,p+pq']$ divisible by $p$ and congruent to $b/2\pmod{q'}$.
+This $k$ is composite, $2k\equiv b\pmod q$ and $2k\le p(q+2)$.
+Any such constructed even number up to $4\cdot10^{18}$ is the sum of
+two primes by Oliveira e Silva, Herzog and Pardi \cite{OHPbounded}.
+The half is composite, which excludes equal summands. The sum is even
+and exceeds four, which excludes the prime two.
+
+\section{The character formulas}\label{sec:second-extremum}
+For a character $\chi\bmod q$ of conductor $f$, let $\chi^*$ be the
+inducing primitive character and $D_*=-L'/L(\cdot,\chi^*)$. We use
+zeta at conductor one. Let $a\in\{0,1\}$ denote the parity, and
+$\delta_\chi=1$ for the principal character and zero otherwise. For
+real $\sigma>1$, full-modulus character orthogonality gives
+\begin{equation}\label{eq:second-euler}
+ \mathbb E\Re (L'/L)(\sigma,\chi)
+   =-\sum_{n\equiv1\ (q)}\Lambda(n)n^{-\sigma}\le0.
+\end{equation}
+To relate this to the explicit formula, let $z=\chi^*(p)$ at each
+$p\mid q$, $p\nmid f$. At $D=p^\sigma>1$,
+$\Re(-z/(D-z))=(1-D\Re z)/(1-2D\Re z+D^2)$, a decreasing function
+of $\Re z$ on $[-1,1]$. Its maximum is $1/(D+1)<1/2$. Thus
+\begin{equation}\label{eq:second-absorb}
+ \tfrac12\log f+\Re (L'/L)(\sigma,\chi^*)
+ \le\tfrac12\log q+\Re (L'/L)(\sigma,\chi),
+\end{equation}
+because the omitted primes cost at most
+$\tfrac12\sum_{p\mid q,p\nmid f}\log p\le\tfrac12\log(q/f)$.
+
+Under GRH let $\rho=1/2+i\gamma$ run over the nontrivial zeros of the
+primitive character, with their multiplicities. Then
+\begin{equation}\label{eq:eff-zeroweight}
+ \sum_\rho \Re(\sigma-\rho)^{-1}
+ =\tfrac12\log(f/\pi)+\tfrac12\psi((\sigma+a)/2)
+  +\Re(L'/L)(\sigma,\chi^*)+\delta_\chi(\sigma^{-1}+(\sigma-1)^{-1}).
+\end{equation}
+For a nonprincipal character the Hadamard product of the completed
+entire function of order one gives this formula up to a real constant
+independent of the evaluation point. To determine this constant,
+evaluate at any nonroot point on the critical line. The functional
+equation with conjugation makes the completed logarithmic derivative
+purely imaginary there; each reciprocal of the displacement from a
+zero is purely imaginary there as well. The real parts of the series
+converge absolutely by the local zero count. For zeta use instead the
+entire completion including $s(s-1)$, which gives the two pole terms.
+
+For $a_0=1/32$ or $33/32$ consider the weight
+$t^{a_0}\log(1/t)$ on $(0,1]$ and zero beyond one. Write
+$W(s)=(s+a_0)^{-2}$. The primitive explicit formula is
+\begin{align*}
+ \sum_{n\le x}\Lambda(n)\chi^*(n)(n/x)^{a_0}\log(x/n)
+ & =\delta_\chi xW(1)-\sum_\rho x^\rho W(\rho)\\
+ &\quad -\sum_{t\in\mathcal T}x^tW(t)+x^{-a_0}(D_*'(-a_0)+D_*(-a_0)\log x).
+\end{align*}
+Here $\mathcal T=\{-a-2j:j\ge0\}$ for a nonprincipal primitive
+character and $\mathcal T=\{-2,-4,\ldots\}$ for zeta. The functional
+equation and nonvanishing of the reflected Euler values, including
+Dirichlet nonvanishing at one for an even nonprincipal character,
+show that these zeros are simple. The double pole of $W$ lies away
+from all zeros and the pole of zeta.
+For the contour argument put $D=D_*$. Mellin inversion at $\Re s=2$
+and the absolutely convergent Dirichlet series for $D$ give the integral
+of $D(s)x^s W(s)/(2\pi i)$ up this line. The weight is continuous at
+its cutoff, including when $x$ is an integer. For $M\ge4$ an integer,
+shift the contour to $\Re s=-M-1/4$.
+The order-one Hadamard product and the classical local zero count
+$\#\{\rho:|\Im\rho-j|\le1\}\ll\log(2f(|j|+2))$ may be used here
+\cite[Chaps.~10, 12]{MVbounded}. For each integer $j\ge2$, the union of
+intervals of radius $c/\log(2f(j+2))$ around the positive and negative
+ordinates that can meet $[j,j+1]$ has length less than one for an absolute
+$c>0$ sufficiently small. Choose $T_j\in[j,j+1]$ outside this union.
+Along the horizontal edges at $\pm T_j$, compare the completed logarithmic
+derivative at $s$ with that at $2\pm iT_j$ in the Hadamard product. Zeros
+with $|\Im\rho\mp T_j|\le1$ contribute $O_M(\log^2(2fT_j))$ by the
+chosen distance and the local zero count. Each remaining difference of
+reciprocals is $O_M((1+|\Im\rho\mp T_j|)^{-2})$. Summing over unit bands
+gives $O_M(\log(2fT_j))$. On the line of real part two the Euler
+logarithmic derivative is bounded, and the gamma derivatives are
+$O_M(\log(2T_j))$ by Stirling's formula. These bounds make the horizontal
+integrals tend to zero as $j\to\infty$ because $W(s)=O_M(T_j^{-2})$.
+The rational factors for completed zeta have the same vanishing effect.
+On the new vertical line the functional equation, reflection and Stirling
+formulas for the gamma derivative, and the Euler series to the right of
+one bound $D(s)$ by $O(\log(2f(M+|\Im s|)))$. In using gamma reflection
+the real part of each negative gamma argument has distance at least $1/8$
+from an integer. The remaining integral is therefore
+$O(x^{-M-1/4}\log(2fM)/M)$, since the two denominator factors in $W$
+have joint modulus $\gg M^2+(\Im s)^2$. Letting $M\to\infty$ gives the stated formula by the residue theorem. Both summations over zeros converge absolutely. When differentiating at negative $s$ we use the functional equation in the form
+\[
+ D_*(s)=\log(f/\pi)+\tfrac12\psi((s+a)/2)+\tfrac12\psi((1-s+a)/2)
+                  +(L'/L)(1-s,\overline{\chi^*}).
+\]
+This follows by logarithmic differentiation of the completed functional
+equation, a meromorphic identity also for zeta. Inducing to the
+full modulus removes the prime powers whose bases divide $q$ and do
+not divide $f$. For each fixed prime base $p$ the unsmoothed logarithmic
+weight up to $x$ does not exceed $\log x$.
+
+For the small moduli we shall use
+$\log q\ge2k/3+2(q-2^k)/(q+2^k)$, where $k=\lfloor\log_2q\rfloor$.
+This follows on retaining the first terms of the positive hyperbolic
+arctangent series for $\log2$ and $\log(q/2^k)$ separately.

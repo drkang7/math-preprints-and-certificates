@@ -1,0 +1,106 @@
+\section{Grids through a fixed point}
+\begin{theorem}\label{th:seven}
+At most seven grids contain the unique fixed point of an involution
+of a Conway graph.
+\end{theorem}
+\begin{proof}
+Let \(D\) be any chosen set of unordered pairs of the seven axes
+at the fixed point, with the property that every chosen pair
+spans a grid. It is permissible to omit grids. For each pair \(h\)
+write \(Y_h\) for the four points bearing its two axis labels.
+The involution exchanges opposite signs on both axes, so \(Y_h\)
+consists of two orbits. For \(e\in D\) write \(u_e\) for the product
+of the signs on its four corners, extended by zero. The internal
+square acts by \(-2\) and the norm squared of \(u_e\) is four.
+
+The vector \(Au_e\) vanishes on the root and its neighbors, by
+cancellation of the two signs. It equals \(-2u_e\) on \(Y_e\)
+and vanishes on \(Y_h\) when \(h\ne e\) meets \(e\): each point
+in \(Y_h\) already sees a signed root neighbor in the grid of \(e\).
+When \(h\cap e=\varnothing\), each point sees one of the four
+corners of \(e\). Thus \(Au_e\) takes signs there, constant on
+each involution orbit. Write \(t_{he,0},t_{he,1}\) for these signs.
+When \(h\) is also chosen, its matching with \(e\) is equivariant.
+Order the two orbits of every chosen block by the positive and
+negative value of its own sign vector. Then
+\[
+ t_{he,0}=s_{he}=s_{eh},\qquad t_{he,1}=-s_{he},\qquad
+ u_h^\mathsf{T}A u_e=4s_{he}.
+\]
+The equality with the reverse sign follows from symmetry of \(A\).
+
+These signs satisfy three finite systems. First the sum of
+\(t_{he,k}\) over unchosen disjoint \(h\) and \(k=0,1\) is zero:
+\(Au_e\) sums to zero, all omitted terms vanish or cancel, and both
+orbits have size two. Second, if \(e,f\in D\) meet in one axis,
+\[
+    \sum_{h\cap(e\cup f)=\varnothing}\sum_{k=0}^1
+           t_{he,k}t_{hf,k}=0.
+\]
+In fact \((Au_e,Au_f)=0\) by the adjacency identity and the
+nonadjacency of these two corner blocks. Only the displayed
+terms contribute, each twice. Third, for disjoint \(e,f\in D\)
+each of the six individual products in that sum equals \(s_{ef}\).
+Here \((Au_e,Au_f)=-4s_{ef}\), while the \(e\) and \(f\) blocks
+each contribute \(-8s_{ef}\). There are exactly three two-subsets
+of the three unused axes. Their twelve points must give \(12s_{ef}\)
+in total, forcing equality point by point.
+
+For an exact exhaustion represent a negative sign by the Boolean
+value one, so that multiplication of signs becomes exclusive or.
+The zero-sum equations require exactly half their entries to be
+negative. The verifier constructs each such constraint by recursively
+conditioning on the next Boolean value, decrementing the required
+count by its coefficient when true, and encodes the two implications
+for each branch in clauses. The equality test between literals has
+its usual four-clause truth table. We may orient each \(u_e\)
+independently, swapping its two orbit labels and the signs of all
+its incident \(s\)-entries. In each connected component of the
+disjointness graph on \(D\), orient successively along a spanning
+tree to make its edge signs positive.
+
+Ten small sets of chosen pairs already give contradictory sign
+systems. Number the two-subsets of \(\{0,\ldots,6\}\) from zero in
+lexicographic order. The masks specifying the ten sets, grouped by
+their number of pairs, are
+\[
+\begin{array}{c|l}
+4&32835\\
+5&786439,\ 1048591\\
+6&37127,\ 331907\\
+7&16975,\ 21255,\ 135943,\ 139791,\ 541447 .
+\end{array}
+\]
+For each mask the verifier regenerates its Boolean formula and
+checks the accompanying reverse-unit-propagation proof. For each
+added clause it negates every literal in the clause and propagates
+unit clauses to a contradiction. The final added clause is empty.
+There are 3,990 verified clause additions over the ten files.
+Every permuted copy of a forbidden mask and every set containing
+it is forbidden, since the conditions apply to arbitrary chosen
+subsets of the actual good pairs. To check coverage, take all
+\(7!\) permutations of each mask, and at each subsequent size add
+every possible new pair to each forbidden set. For sizes four
+through eight the numbers thereby forbidden are \(210,3570,25095,
+107100,203490\), respectively. The last equals \(\binom{21}{8}\).
+An eight-grid fixed point would provide a set on this list.
+\end{proof}
+
+
+\begin{corollary}
+If the fixed point lies on a red line, its six grids are exactly
+those on that line. If the total number of red lines is odd, the
+total number of grids is even.
+\end{corollary}
+\begin{proof}
+A red axis gives all six pairs joining it to the other axes. Any
+additional pair on two of the other axes, together with the four
+spokes to the remaining axes, gives the forbidden five-pair mask
+1048591 from Theorem~\ref{th:seven}. An odd number of red lines
+implies that some red line is invariant. This three-point set
+contains a fixed point, hence the unique one. An invariant grid
+also contains that point since its order is nine. Conversely both
+axes of each grid through the fixed point are invariant, and their
+four corners are uniquely labeled, so this grid is invariant. Exactly
+six grids are invariant; the rest are paired by the involution.
+\end{proof}

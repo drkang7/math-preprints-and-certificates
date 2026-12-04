@@ -1,0 +1,372 @@
+\section{A sharp bound uniform down to modulus three}\label{sec:effective-all}
+
+Let $g_*(q,b)$ be the least sum of two distinct odd primes congruent to
+$b\pmod q$. We call $(q,b)$ admissible if $q$ is odd or $b$ is even.
+Put $\phi=\varphi(q)$ and
+\[
+ U=\{a\bmod q:(a(b-a),q)=1\},\qquad m=|U|,\qquad r=\frac{qm}{\phi^2}.
+\]
+Every admissible pair has $m>0$ by the Chinese remainder theorem.
+Dirichlet's theorem applied to two compatible classes gives the existence
+of $g_*$, including when the two classes coincide.
+
+\begin{theorem}\label{thm:effective-all}
+Assume the generalized Riemann hypothesis for Dirichlet $L$-functions,
+including the Riemann zeta function. Then
+\[
+ \max_{\substack{q\ge3,\ b\bmod q\\(q,b)\ {\rm admissible}}}
+       \frac{r(q,b)g_*(q,b)}{q(\log q)^2}
+       =\frac{6}{(\log 3)^2}.
+\]
+Only the pair $(q,b)=(3,0)$ attains the maximum. For every $q\ge4$ the
+ratio is at most $9/2$.
+\end{theorem}
+
+The proof uses the unconditional verification of the even Goldbach
+conjecture through $4\cdot10^{18}$ by Oliveira e Silva, Herzog and
+Pardi \cite{OHPbounded}. The largest target at which we use their
+verification is below $41(10^{14}+2)$. The maximum in the theorem is attained at the smallest modulus.
+
+\subsection{A finite smoothed character bound}
+
+Take $q\ge10^{14}$, $L=\log q$, $\kappa=9/4$ and
+$x=\kappa qL^2/r$. For $0<t\le1$ let $w(t)=\sqrt t(1-t)$, and put
+$w(t)=0$ otherwise. Its Mellin integral is
+\[
+ W(s)=\int_0^1w(t)t^{s-1}\,dt
+   =\frac1{(s+1/2)(s+3/2)},\qquad W(1)=\frac4{15}.
+\]
+For a character $\chi\bmod q$ let $\delta_\chi$ equal 1 for the
+principal character and 0 otherwise.
+
+\begin{lemma}\label{lem:eff-parameters}
+For all admissible $q,b$ as above,
+\[
+ r\ge\tfrac12,\qquad \frac q\phi<5q^{1/20},\qquad
+ 2^{\omega(q)}\frac q\phi<27q^{1/4},\qquad
+ m>q^{9/10}/50,\qquad q^{9/10}\le x\le q^2 .
+\]
+\end{lemma}
+\begin{proof}
+At $p^e\Vert q$ the number of possible residues is
+$p^{e-1}(p-2+{\bf1}_{p\mid b})$. It follows that
+\[
+ r=\prod_{p\mid q}\frac{p(p-2+{\bf1}_{p\mid b})}{(p-1)^2}.
+\]
+Each factor is at most $p/(p-1)$. At $2$ it is $2$ when the factor is
+present. For odd $p$ it is at least $1-(p-1)^{-2}$, and the product
+of these factors is at least $\prod_{j\ge2}(1-j^{-2})=1/2$ by telescoping.
+For $p\ge11$ use
+\[
+ \log (p/(p-1))\le 1/(p-1)\le1/10< (\log p)/20.
+\]
+The product of $p/(p-1)$ over $p=2,3,5,7$ is $35/8$. This proves the
+bound on $q/\phi$ and then $m=r\phi^2/q>q^{9/10}/50$.
+For $p\ge23$ one has $2p/(p-1)\le23/11<23^{1/4}\le p^{1/4}$.
+For the primes $p\le19$ each factor $2p/((p-1)p^{1/4})$ exceeds one
+and their product is less than 27. Raising to the fourth power gives
+the rational comparison
+\[
+ \frac{2^{32}(2\cdot3\cdot5\cdot7\cdot11\cdot13\cdot17\cdot19)^3}
+ {(1\cdot2\cdot4\cdot6\cdot10\cdot12\cdot16\cdot18)^4}<27^4.
+\]
+Multiplication over $p\mid q$ gives the third assertion. From
+$r\le q/\phi<5q^{1/20}$ and $L>32$ we get $x\ge q^{9/10}$.
+From $r\ge1/2$ we have $x\le(9/2)qL^2$. The function $e^L/L^2$
+is increasing for $L>2$, and $e^{32}/32^2>9/2$.
+\end{proof}
+
+\begin{lemma}\label{lem:eff-character}
+For every character $\chi\bmod q$,
+\[
+ \left|\sum_{n\ge1}\Lambda(n)\chi(n)w(n/x)-\delta_\chi xW(1)\right|
+          \le \tfrac38 \sqrt{x}\,L .
+\]
+\end{lemma}
+\begin{proof}
+Write $\chi^*$ for the primitive character inducing $\chi$, of conductor
+$f\mid q$, and use $L(s,\chi^*)=\zeta(s)$ for $f=1$. Let $a\in\{0,1\}$
+be the parity. Write $D(s)=-L'(s,\chi^*)/L(s,\chi^*)$. The trivial zeros
+of a nonprincipal primitive character form the set
+$\mathcal T=\{-a-2j:j\ge0\}$, and those of $\zeta$ form
+$\mathcal T=\{-2,-4,\ldots\}$. Each is simple by the functional equation
+and nonvanishing at the reflected argument. For an even nonprincipal
+character the reflected argument at $s=0$ is $1$, where the usual
+Dirichlet nonvanishing theorem supplies this assertion. The full residue
+formula is
+\begin{align}
+ \sum_n\Lambda(n)\chi^*(n)w(n/x)
+ ={}&\delta_\chi xW(1)-\sum_\rho x^\rho W(\rho)
+              -\sum_{t\in\mathcal T}x^t W(t)\nonumber\\
+   &{}+x^{-1/2}D(-1/2)-x^{-3/2}D(-3/2).
+ \label{eq:eff-residue}
+\end{align}
+The zeros $\rho$ are the nontrivial zeros counted with multiplicity.
+Here are details of the contour operation. Mellin inversion at $\Re s=2$
+and the absolutely convergent Dirichlet series for $D$ give the integral
+of $D(s)x^s W(s)/(2\pi i)$ up this line. The weight is continuous at
+its cutoff, including when $x$ is an integer. For $M\ge4$ an integer,
+shift the contour to $\Re s=-M-1/4$.
+The order-one Hadamard product and the classical local zero count
+$\#\{\rho:|\Im\rho-j|\le1\}\ll\log(2f(|j|+2))$ may be used here
+\cite[Chaps.~10, 12]{mv}. For each integer $j\ge2$, the union of
+intervals of radius $c/\log(2f(j+2))$ around the positive and negative
+ordinates that can meet $[j,j+1]$ has length less than one for an absolute
+$c>0$ sufficiently small. Choose $T_j\in[j,j+1]$ outside this union.
+Along the horizontal edges at $\pm T_j$, compare the completed logarithmic
+derivative at $s$ with that at $2\pm iT_j$ in the Hadamard product. Zeros
+with $|\Im\rho\mp T_j|\le1$ contribute $O_M(\log^2(2fT_j))$ by the
+chosen distance and the local zero count. Each remaining difference of
+reciprocals is $O_M((1+|\Im\rho\mp T_j|)^{-2})$. Summing over unit bands
+gives $O_M(\log(2fT_j))$. On the line of real part two the Euler
+logarithmic derivative is bounded, and the gamma derivatives are
+$O_M(\log(2T_j))$ by Stirling's formula. These bounds make the horizontal
+integrals tend to zero as $j\to\infty$ because $W(s)=O_M(T_j^{-2})$.
+The rational factors for completed zeta have the same vanishing effect.
+On the new vertical line the functional equation, reflection and Stirling
+formulas for the gamma derivative, and the Euler series to the right of
+one bound $D(s)$ by $O(\log(2f(M+|\Im s|)))$. In using gamma reflection
+the real part of each negative gamma argument has distance at least $1/8$
+from an integer. The remaining integral is therefore
+$O(x^{-M-1/4}\log(2fM)/M)$, since the two denominator factors in $W$
+have joint modulus $\gg M^2+(\Im s)^2$. Letting $M\to\infty$ proves
+\eqref{eq:eff-residue}. The two rational poles have residues $+1$ and
+$-1$ in $W$ and are distinct from every trivial zero. Both sums of
+residues converge absolutely by geometric decay or the local zero count.
+
+To bound the nontrivial zeros set $d=\sqrt2$ and $\sigma=1/2+d$.
+Under GRH, for every $\rho=1/2+i\gamma$,
+\[
+ |W(\rho)|=\frac1{\sqrt{(1+\gamma^2)(4+\gamma^2)}}
+       \le \frac1{2+\gamma^2}
+       =\frac1d\Re\frac1{\sigma-\rho}.
+\]
+The inequality follows on expanding the two squared denominators, whose
+difference is $\gamma^2$. For $f>1$ the logarithmic derivative of the
+completed $L$-function gives
+\begin{equation}\label{eq:eff-zeroweight}
+ \sum_\rho\Re\frac1{\sigma-\rho}=
+ \tfrac12\log(f/\pi)+\tfrac12\psi((\sigma+a)/2)
+            +\Re\frac{L'}L(\sigma,\chi^*).
+\end{equation}
+Here $\psi$ is the logarithmic derivative of $\Gamma$. To determine the
+real additive constant in the Hadamard product choose a point on the
+critical line that is not a zero. The functional equation with complex
+conjugation shows that the completed logarithmic derivative is purely
+imaginary there. Each $(s-\rho)^{-1}$ on that line is purely imaginary,
+and the real parts in the canonical product converge absolutely by the
+local zero count. This proves the stated identity, also for nonreal
+characters. For $f=1$ use the entire completion $s(s-1)\pi^{-s/2}
+\Gamma(s/2)\zeta(s)$. The right side of \eqref{eq:eff-zeroweight} then
+acquires $1/\sigma+1/(\sigma-1)$.
+
+We give elementary numerical bounds. The Euler series implies
+$|L'/L(\sigma,\chi^*)|\le-\zeta'(\sigma)/\zeta(\sigma)$, a decreasing
+majorant for real $\sigma>1$. Since $\sigma>19/10$, evaluate at $19/10$.
+The function $(\log t)t^{-19/10}$ decreases for $t\ge2$, and
+$2^{-9/10}<3/5$, $\log2<7/10$. Thus
+\[
+ -\zeta'(19/10)\le\frac{\log2}{2^{19/10}}
+ +2^{-9/10}\left(\frac{10}{9}\log2+\frac{100}{81}\right)
+ <\frac{21}{100}+\frac35\left(\frac79+\frac{100}{81}\right).
+\]
+Division by $\zeta(19/10)>1+1/4$ gives a bound below $6/5$.
+By monotonicity and the gamma duplication formula,
+$\psi((\sigma+a)/2)\le\psi(3/2)=2-\gamma_0-2\log2<1/4$,
+where $\gamma_0$ is Euler's constant. The elementary estimates
+$\gamma_0\ge\sum_{k=1}^6 k^{-1}-\log7>1/2$ and $\log2>2/3$
+justify the last inequality. Since $\log\pi>1$, the right side of
+\eqref{eq:eff-zeroweight} is at most $L/2+33/40$. In the zeta case the
+gamma term is negative because $\sigma/2<1$, the Euler derivative is
+negative, and $1/\sigma+1/(\sigma-1)<2$. Consequently in all cases
+\[
+ \sum_\rho |W(\rho)|\le (L/2+33/40)/\sqrt2 .
+\]
+
+For $s=-1/2,-3/2$, taking the logarithmic derivative of the ordinary
+functional equation gives
+\[
+ D(s)=\log(f/\pi)+\tfrac12\psi((s+a)/2)
+       +\tfrac12\psi((1-s+a)/2)+\frac{L'}L(1-s,\overline{\chi^*}).
+\]
+The same identity holds for the meromorphic zeta completion at these
+two regular arguments. All positive gamma arguments here lie in
+$[1/4,2]$. On $[1,2]$ monotonicity gives $|\psi|\le1$ using
+$0<\gamma_0<1$. The recurrence $\psi(v)=\psi(v+1)-1/v$ bounds it by
+5 on $[1/4,1]$, and by 9 at $-1/4,-3/4$. For $1-s\ge3/2$ the Euler
+series is bounded by $\sum_{n\ge2}(\log n)n^{-3/2}<5$, by taking the
+term at two and majorizing the rest by $\int_1^\infty(\log t)t^{-3/2}dt=4$.
+It follows that $|D(s)|\le L+18$. At every nonpositive integer $k$ one
+has $|W(k)|\le4$, so the absolute contribution of the trivial zeros is
+at most $4/(1-1/x)\le8$.
+
+Replacing $\chi^*$ by $\chi$ removes prime powers whose prime base
+divides $q$. The weight is at most one. Each such base contributes at
+most $\log x$, and $\omega(q)\le L/\log2<2L$. Since $x\le q^2$, the
+extra absolute error is at most $4L^2$. The total error after the zeros,
+divided by $\sqrt x L$, satisfies
+\[
+ \frac{4L^2+8+2(L+18)/\sqrt x}{\sqrt x L}
+      \le \frac{5L}{\sqrt x}\le5Lq^{-9/20}<\frac1{10000}.
+\]
+For the last comparison use that $L e^{-9L/20}$ decreases for $L\ge32$,
+that $32<14\log 10<33$, and that $(10^{14})^{9/20}>1800000$. We obtain
+the assertion from
+\[
+ \frac{1}{\sqrt2}\left(\frac12+\frac{33}{40L}\right)+\frac1{10000}
+ \le\frac{71}{100}\left(\frac12+\frac{33}{1280}\right)+\frac1{10000}<\frac38 .
+\]
+\end{proof}
+\subsection{The empty classes and their total weight}
+
+\begin{proof}[Proof of Theorem~\ref{thm:effective-all} for $q\ge10^{14}$]
+For a reduced class $a$ put
+\[
+ S_a=\sum_{n\equiv a\ (q)}\Lambda(n)w(n/x),\qquad \mu=\frac{xW(1)}\phi.
+\]
+Parseval on the group of reduced residues and Lemma~\ref{lem:eff-character}
+give
+\begin{equation}\label{eq:eff-variance}
+ \sum_{a\bmod q}^*|S_a-\mu|^2
+ =\frac1\phi\sum_{\chi\bmod q}\left|\sum_n\Lambda(n)\chi(n)w(n/x)
+               -\delta_\chi xW(1)\right|^2
+ \le \frac9{64}xL^2 .
+\end{equation}
+Indeed, the Fourier transform of the constant $\mu$ is $\delta_\chi\phi\mu$.
+All the $S_a$ are real and nonnegative.
+
+We need the sum over the compatible classes as well. Define
+$q_0=\prod_{p\mid q,\ p\nmid b}p$. A unit $n\bmod q$ lies in $U$
+exactly when $(n-b,q_0)=1$. Let $\mu_{\mathrm M}$ denote the M\"obius
+function. Inclusion--exclusion gives
+\[
+ \sum_{a\in U}S_a=
+ \sum_{d\mid q_0}\mu_{\mathrm M}(d)
+   \sum_{n\equiv b\ (d),\ (n,q)=1}\Lambda(n)w(n/x).
+\]
+In this sum $(b,d)=1$. For a Dirichlet character $\eta\bmod d$ define
+its lift to $q$ by $\eta^{(q)}(n)=\eta(n)$ for $(n,q)=1$ and zero
+otherwise. Reduction of units from $q$ to $d$ is onto. For a fixed unit
+modulo $d$, prescribe its value modulo the prime powers dividing $d$
+and prescribe $1$ modulo the prime powers of $q$ coprime to $d$.
+The Chinese remainder theorem gives a lift, using any unit representative
+at higher powers of a prime dividing $d$. In particular the lift of a
+nonprincipal character is nonprincipal. Orthogonality modulo $d$ and
+Lemma~\ref{lem:eff-character} therefore give
+\[
+ \left|\sum_{n\equiv b\ (d),\ (n,q)=1}\Lambda(n)w(n/x)
+          -\frac{xW(1)}{\varphi(d)}\right|\le \tfrac38\sqrt{x}L.
+\]
+The identity $\sum_{d\mid q_0}\mu_{\mathrm M}(d)/\varphi(d)
+ =\prod_{p\mid q_0}(1-1/(p-1))=m/\phi$ follows from the residue count.
+There are at most $2^{\omega(q)}$ divisors under consideration. Dividing
+the accumulated error by $m\mu$, and using $x=\kappa qL^2/r$, gives
+\begin{align*}
+ \frac{|\sum_{a\in U}S_a-m\mu|}{m\mu}
+ &\le\frac{3/8}{(4/15)\sqrt\kappa}
+           \frac{2^{\omega(q)}q/\phi}{\sqrt{qr}} \\
+ &< \frac{3/8}{(4/15)(3/2)}\frac{27}{3000}\frac{10}{7}
+ <\frac1{80}.
+\end{align*}
+Here $q^{1/4}\ge(10^{14})^{1/4}>3000$ and $1/\sqrt r\le\sqrt2<10/7$.
+
+Suppose that no two distinct odd primes at most $x$ have sum congruent
+to $b$. The involution $a\mapsto b-a$ has at most two fixed points
+since $2a\equiv b\pmod q$ has at most $(2,q)$ solutions. Every other
+orbit contains a residue with no odd prime at most $x$, since primes in
+two different classes are distinct. At most one further residue contains
+2. Proper prime powers at most $x$ occur in at most
+\[
+ \sqrt{x}+\frac{\log x}{\log2}x^{1/3}\le2\sqrt{x}
+\]
+classes. Indeed $x\ge q^{9/10}>10^{12}$, and $(\log x)x^{-1/6}$ is
+decreasing there, while $\log(10^{12})/\log2<100=(10^{12})^{1/6}$.
+Thus the number of zero $S_a$ in $U$ is at least $m/2-2-2\sqrt{x}$.
+We have
+\[
+ \frac{2+2\sqrt x}{m} < 225 L q^{-2/5}+100q^{-9/10}<\frac1{50}.
+\]
+The first inequality uses $x\le(9/2)q L^2$ and
+$m>q^{9/10}/50$. The second follows because $Le^{-2L/5}$ decreases and
+$(10^{14})^{2/5}>375000$, $(10^{14})^{9/10}>10^{12}$, and $14\log10<33$.
+
+Put $e=m^{-1}\#\{a\in U:S_a=0\}$ and
+$t=(m\mu)^{-1}\sum_{a\in U}S_a$. The bounds just proved imply
+$e\ge12/25$ and $t\ge79/80$. In particular $e<1$.
+Cauchy's inequality on the $(1-e)m$ other residues yields
+\[
+ \frac1{m\mu^2}\sum_{a\in U}|S_a-\mu|^2
+ \ge1-2t+\frac{t^2}{1-e}.
+\]
+The right side is increasing in $e$ and increasing in $t$ when $t>1-e$,
+as follows by differentiation. It is therefore at least
+$1-2(79/80)+(79/80)^2/(13/25)=14981/16640>9/10$.
+Since $m\mu^2=\kappa W(1)^2 xL^2$, this lower bound exceeds
+$(9/10)(9/4)(4/15)^2xL^2> (9/64)xL^2$, contradicting
+\eqref{eq:eff-variance}. There are two distinct odd primes with sum at
+most $2x=(9/2)qL^2/r$.
+\end{proof}
+
+\subsection{All smaller moduli}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:effective-all}]
+For odd $q$, take the unique representative $n\in(4,4+4q]$ of the
+simultaneous congruences $n\equiv0\pmod4$ and $n\equiv b\pmod q$.
+Then $n/2$ is even and exceeds two. For even $q$ write $q'=q/2$ and
+choose the least prime $\ell$ not dividing $q'$. Given an even
+representative $b$, use the Chinese remainder theorem to choose
+$k\in(\ell,\ell+\ell q']$ with $k\equiv b/2\pmod{q'}$ and
+$k\equiv0\pmod\ell$. Then $k$ is composite and $n=2k$ is congruent
+to $b$ with $n\le\ell(q+2)$. Thus in either case $n$ is even,
+exceeds four and has composite half.
+
+For $q<10^4$, the primorial $2\cdot3\cdot5\cdot7\cdot11\cdot13=30030$
+exceeds $q$, so $q$ has at most five distinct prime divisors, and $q'$
+when needed misses a prime at most 13. The largest possible product
+$q/\phi$ with five distinct prime divisors is the one over primes at
+most 11, which is $77/16<5$. For $q<10^{14}$, the product of the first
+thirteen primes through 41 exceeds $10^{14}$, and the product of
+$p/(p-1)$ for the first twelve primes through 37 is below eight.
+Thus $q/\phi<8$ and one may take $\ell\le41$ in the even case.
+All the integers $n$ constructed for $q<10^{14}$ satisfy
+$n\le41(10^{14}+2)<4\cdot10^{18}$. By the verification in
+\cite{OHPbounded}, each is a sum of two primes. They are both odd since
+$n>4$ is even, and distinct since $n/2$ is composite.
+
+If $64\le q<10^4$, this construction has $n\le13(q+2)$ for either
+parity, $r<5$ and $\log q\ge\log64>4$. Consequently
+\[
+ \frac{nr}{q\log^2q}<\frac{65(33/32)}{16}<\frac92.
+\]
+For $10^4\le q<10^{14}$ we have $\log q>9$ and
+\[
+ \frac{nr}{q\log^2q}<\frac{328(1+2/10000)}{81}<\frac92.
+\]
+
+It remains to consider $q<64$. The following finite certificate uses
+only trial division, addition, multiplication and rational comparisons.
+Form the ordered list $\mathcal E$ of sums $p+p'\le132$ with $3\le p<p'$
+prime. For each admissible $b\bmod q$, $4\le q<64$, take the smallest
+member $n$ of $\mathcal E$ in the given class. With
+$k=\lfloor\log_2 q\rfloor$ the certificate gives
+\[
+ \max_{4\le q<64,\ b\ {\rm admissible}}
+   \frac{nr}{q(2k/3)^2}=\frac{27}{8}
+       \qquad (q,b,n)=(6,0,12).
+\]
+The attached \texttt{verify.py} tests each of the 1515 classes, including
+existence of its listed $n$, and computes the rational product for $r$
+from the prime divisors by trial division. Because $\log 2>2/3$,
+this proves the asserted $9/2$ bound on this range. The verification appendix gives the finite loop and its output.
+
+Finally, for $q=3$ the three least sums in residues $0,1,2$ are
+$12=5+7$, $10=3+7$ and $8=3+5$, respectively. A smaller positive
+multiple of three that is even is six, whose only decomposition into
+odd primes repeats three. The two smallest distinct odd primes give
+no sum below eight, and the only represented even integer smaller
+than ten is eight. The local factors are $3/2,3/4,3/4$, respectively.
+The residue zero therefore has normalized value $6/(\log3)^2$.
+The other two values are at most $5/(2(\log3)^2)$.
+The inequality $\log3<11/10$ gives $9/2<6/(\log 3)^2$, proving
+uniqueness of the maximizing pair.
+\end{proof}

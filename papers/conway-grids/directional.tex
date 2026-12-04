@@ -1,0 +1,123 @@
+\section{The direction of a crossing}
+For a grid $C$ with rows of multiplicities $r_i$ and columns of
+multiplicities $s_j$, let $p_{ij}$ denote its $(i,j)$-point.  Among
+the other grids meeting $C$ only at $p_{ij}$, let $H_{ij}$ count
+those whose crossing squares use the two opposite horizontal sides
+of the remote four-cycle of $C$.  Define $V_{ij}$ with vertical
+sides instead.  The two remote four-cycles have either two opposite
+sides in common under the matching, or all four sides.  The number
+of other grids meeting only at $p_{ij}$ is
+$L_{ij}=e_{p_{ij}}-r_i-s_j+1$.  Thus
+\[
+ 0\le H_{ij},V_{ij}\le L_{ij},\qquad
+ \beta_{ij}=H_{ij}+V_{ij}-L_{ij}\ge0.
+\]
+Here $\beta_{ij}$ counts those other grids that give crossings in
+both directions at this cell.  If $\{j,k,l\}=\{1,2,3\}$ and
+$\{i,a,b\}=\{1,2,3\}$, the crossing counts using the vertical edge
+in column $j$ opposite row $i$, and the horizontal edge in row $i$
+opposite column $j$, are respectively
+\[
+    V_{ik}+V_{il}\le12-2s_j,\qquad H_{aj}+H_{bj}\le12-2r_i. \tag{D1}
+\]
+Indeed those are exactly the two possible roots of a crossing with
+the specified edge in $C$. A fixed free square through that edge
+arises at most once with this $C$ and this pair of opposite sides.
+
+Let $U(C)$ be the sum of the differences between the right and left
+sides in (D1) over the edges of $C$ whose line has multiplicity one
+or two. Then
+\begin{equation}
+ \sum_p w(D_p)+\sum_C\left(U(C)+2\sum_{i,j}\beta_{ij}\right)
+       \le252m . \tag{D2}
+\end{equation}
+For the proof, let $M$ count unordered pairs of grids meeting at
+one point, and $B$ the number giving four crossings.  On a free
+square with a specified pair of opposite sides on triangles $T,U$,
+let $h$ be the number of witnessing grid pairs. Put $k_T=\min(2,r_T)$.
+The opposite-side counting lemma gives $h\le k_T,k_U$.  Summed over
+all such squares and side pairs, $h$ has total $2M+2B$. The total of
+$k_T+k_U$ is $3\sum_T k_T(12-2r_T)$.  The algebra of the crossing
+weight gives
+\[
+ 252m-\sum_p w(D_p)=4B+\sum_{\text{square, opposite pair}}
+                      \bigl((k_T-h)+(k_U-h)\bigr).
+\]
+The $\beta_{ij}$ have sum $2B$, one for either choice of base grid.
+For a side of multiplicity at most two, the term $k_T-h$ counts
+exactly the base grids on $T$ that did not use this free square with
+these opposite sides: fixing the base grid on $T$ makes the other
+witness unique. Summing those terms gives $\sum_C U(C)$. All the
+dropped terms are nonnegative, proving (D2).
+
+\begin{theorem}\label{th:grid112}
+A graph with parameters $(99,14,1,2)$ contains at most 112 grids.
+\end{theorem}
+\begin{proof}
+By the preceding bound it suffices to exclude $g=113$, so $m=8$.
+Inequality (C1) gives $R\ge24$. Proposition~\ref{prop:red-twelve}
+makes the red triangles disjoint, and hence $R\le33$. For
+$R=30,31,32,33$, the line-profile certificate with (L1) has negative
+products $-17496,-52887283326,-182580,-382992$, respectively.  We
+describe the six remaining directional certificates.
+
+For each local point graph retain its degree tuple and, for each
+unordered pair $k$ of degrees, the number $n_k$ of edges whose endpoints
+have those degrees.  Its point variable contributes $n_k$ to the
+number of cells of type $k$, and $e_p n_k$ to their total $e_p$-weight.
+The seven-vertex graphs can be generated without an external list.
+Fix their sorted degree sequence and process the vertices in decreasing
+degree order.  At each step choose all subsets of later vertices
+of positive residual degree, of size the current residual degree;
+subtract one at each chosen neighbour.  Discard a step if a residual
+degree exceeds the number of other unprocessed vertices. Every edge
+is set once, and every graph realizing the given sorted sequence
+occurs. Keep a graph only if it meets the preceding local restrictions
+and satisfies $w(D_p)-16(2-r_p)\le252m-16(198-3R)$. This inequality
+follows from (C1) at every other point.  Here $r_p$ counts the red
+lines through the point.
+
+Each grid type consists of two sorted triples drawn from
+$\{1,2,3,4,6\}$. Transpose to a fixed order, and omit types having
+a red line in each direction. Give its variable $Y$ the total number
+of grids of this type. For each pair $(r,s)$ of a row multiplicity
+and a column multiplicity use three nonnegative variables $H,V,E$.
+They are sums over these grids of the averages of $H_{ij},V_{ij}$
+and $e_{p_{ij}}$ over this class of cells in each grid. Each grid
+has exactly $n_{rs}$ such cells, the product of the two multiplicities
+of the values in its signature. Thus its type contributes $n_{rs}Y$
+and $n_{rs}E$ to the two point totals above.  Bound $E$ between
+$Y$ times the least and greatest possible $e_p$ among retained
+types with an edge of degrees $r,s$. Omit grids with a cell for which
+no such type exists. Impose the inequalities defining $H,V,\beta$
+and (D1) on these sums. These are linear because averaging commutes
+with adding the other two entries of a row or column. Add (D2) with
+each cell contribution repeated $n_{rs}$ times.  Retain the point,
+line, grid and nonnegative slack columns of the preceding section.
+
+The verifier \texttt{verify\_grid\_112.py} regenerates the entire
+integer system using the standard library. For each parameter value
+the supplied integer combination of equalities and upper bounds has
+nonnegative coefficients on the upper bounds.  Where a column of
+the combination has coefficient $-a<0$, it adds $a$ times the valid
+bound $x\le10^6$ for that column. The grid, line and point counts
+are at most 231, and each mean-incidence variable is at most
+$15\cdot121$.  The slack variables obey the same displayed uniform
+bound: the point, energy, weight, edge and pair slacks are each less
+than $10^5$; in (L1) one has $j\le11$, $R\le33$, $P_0\le3\cdot121$,
+$G_3\le121$, $H\le7\cdot99$, and $n\le99$, which give a slack
+below $2\cdot10^5$.  Thus the correction is itself an integer
+combination of valid inequalities. The six corrected right sides,
+in order $R=24,25,26,27,28,29$, are
+\[
+\begin{gathered}
+ -718465509369,\quad -153837826514,\quad -228720755964,\\
+ -379626095915,\quad -548522146377,\quad -725037844214.
+\end{gathered}
+\]
+Each corrected left side is a nonnegative combination of nonnegative
+variables. All six cases are impossible, as required.
+\end{proof}
+
+The number of percolating nonadjacent pairs is consequently at least
+$4158-18\cdot112=2142$.

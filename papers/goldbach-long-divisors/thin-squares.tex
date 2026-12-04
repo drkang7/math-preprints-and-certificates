@@ -1,0 +1,438 @@
+\section{Second moments and exceptional sets on polynomial values}
+\label{sec:thin-squares}
+
+Let \(P\in\mathbb Z[t]\) have degree \(k\ge2\) and positive leading
+coefficient. For positive even \(n\) put \(D_G(n)=G(n)-n\mathfrak S(n)\).
+For \(\sigma>0\) define
+\begin{align}
+ \mathcal H_k={}&\{(4,0)\}\ \cup\
+ \{(r(r+1),r(r-1)/2):2\le r\le k\}
+ \ \cup\ \{(8,1): k\ge3\}, \nonumber\\
+ B_\sigma(k)={}&\min_{(h,b)\in\mathcal H_k}
+                    \frac{2\sigma k+2b}{h} .\label{eq:thin-envelope}
+\end{align}
+The last set is empty when \(k=2\).
+
+\begin{theorem}\label{thm:thin-full-square}
+Under the hypotheses of Theorem~\ref{thm:fourth-transfer} with \(s=\sigma\),
+for every \(\varepsilon>0\) and all \(N\ge2\),
+\[
+ \sum_{\substack{1\le m\le N\\P(m)>0}}
+      |D_G(2P(m))|^2
+       \ll_{P,\sigma,\varepsilon}N^{\,2k+B_\sigma(k)+\varepsilon}.
+\]
+For the literal cutoff of the introduction one also has
+\[
+ \sum_{\substack{1\le m\le N\\2P(m)>50000}}
+      |T_D(2P(m))|^2
+       \ll_{P,\sigma,\varepsilon}N^{\,2k+B_\sigma(k)+\varepsilon}.
+\]
+In particular the result for \(\sigma=2/5\) measures the full error
+at the polynomial values, including errors smaller than any fixed
+proportion of the main term.
+\end{theorem}
+
+\begin{theorem}\label{thm:thin-positive-density}
+Assume Dirichlet GRH. For every fixed \(\lambda>0\) and every
+\(\varepsilon>0\),
+\[
+ \#\{1\le m\le N:P(m)>0,\ |D_G(2P(m))|>\lambda\,2P(m)\}
+       \ll_{P,\lambda,\varepsilon}N^{\,B_{1/3}(k)+\varepsilon}.
+\]
+The same bound holds for \(|T_D(2P(m))|>\lambda\,2P(m)\) with the
+literal divisor cutoff of the introduction and \(2P(m)>50000\).
+In particular it applies to violations of the proposed upper
+bound \(T_D(n)\le n/2\). In each assertion, for given \(P,\varepsilon\),
+the threshold \(\lambda n\) may be replaced by \(n^{1-\eta}\) for
+some \(\eta=\eta(P,\varepsilon)>0\).
+\end{theorem}
+
+Here are the first values after minimizing all the pairs in
+\eqref{eq:thin-envelope}.
+\[
+\begin{array}{c|rrrrrr}
+ k&2&3&4&5&6&7\\ \hline
+ B_{2/5}(k)&2/5&11/20&13/20&3/4&62/75\!&89/105\\[-1pt]
+ B_{1/3}(k)&1/3&1/2&7/12&2/3&3/4&37/45
+\end{array}
+\]
+For the entries involving \(r\), the quotient in
+\eqref{eq:thin-envelope} is \(1-2(r-\sigma k)/(r(r+1))\).
+Among \(2\le r\le k\) one may take \(r=\lceil2\sigma k\rceil\),
+clamped to this range: the sign of the difference between consecutive
+values of \((r-\sigma k)/(r(r+1))\) is the sign of \(2\sigma k-r\).
+Taking \(r=k\) alone gives \(1-2(1-\sigma)/(k+1)\).
+
+\begin{lemma}\label{lem:thin-polynomial-moment}
+For every \((h,b)\in\mathcal H_k\) and \(M\ge2\), and for all complex
+coefficients \(a_m,\ 1\le m\le M\), we have
+\begin{equation}\label{eq:thin-restriction}
+ \int_{\mathbb T}\left|\sum_{m\le M}a_m e(2P(m)\alpha)\right|^h\,d\alpha
+       \ll_{P,h,\varepsilon} M^{b+\varepsilon}
+                          \left(\sum_{m\le M}|a_m|^2\right)^{h/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We give the projection argument for every allowed rank. For
+\(2\le r\le k\), set
+\(\phi_j(t)=t^j\) for \(1\le j<r\) and \(\phi_r(t)=2P(t)\).
+The determinant with rows of derivatives of orders \(1,\ldots,r\) is
+\[
+       \left(\prod_{j=1}^{r-1}j!\right)2P^{(r)}(t).
+\]
+Indeed the bottom row is zero in its first \(r-1\) columns, and the
+remaining square submatrix is upper triangular. The determinant is a
+nonzero polynomial. Wooley's weighted theorem
+\cite[Thm.~1.1]{wooley-thin} thus gives
+\eqref{eq:thin-restriction}, with \(h=r(r+1)\) and \(b=0\), for the
+\(r\)-dimensional sum with phase \(\sum_j\alpha_j\phi_j(m)\) integrated
+on \(\mathbb T^r\).
+
+To project to one dimension, first take \(a_m={\bf1}_{m\in A}\)
+and write \(j_0=h/2\). For tuples \(\mathbf m,\mathbf m'\in A^{j_0}\)
+count pairs at which the differences of the \(r\) coordinate sums
+are \((d_1,\ldots,d_{r-1},0)\). This number is the corresponding
+Fourier coefficient of the nonnegative \(h\)-th power of the
+multivariate absolute exponential sum. Its absolute value is at
+most the zeroth coefficient, which by Wooley is
+\(O(M^\varepsilon |A|^{h/2})\). Each \(d_j\) has absolute value
+at most \(j_0 M^j\). Adding over these coordinates incurs
+\(O_h(M^{r(r-1)/2})\), while orthogonality in the last coordinate
+gives exactly the required one-dimensional moment.
+At \(r=k\) this is the projection in Alth\"ofer, Chen, Perelli and
+Pintz \cite[Cor.~E]{acpp}. For \(k\ge3\) the additional pair
+\((8,1)\) follows from Hughes and Wooley
+\cite[Thm.~4.1, (4.2)]{hughes-wooley-thin} for any fixed integral
+polynomial of degree at least three; see also \cite[Thm.~F]{acpp}.
+
+For the remaining fourth moment, let \(r_A(d)\) count pairs
+\(u,v\in A\) satisfying \(2P(u)-2P(v)=d\). At \(d=0\) there are at
+most \(k|A|\) pairs since each \(v\) yields a degree-\(k\) equation
+for \(u\). At \(d\ne0\), the integer \(u-v\) is a signed divisor of
+\(d\). For each nonzero choice \(j=u-v\), the polynomial
+\(2P(v+j)-2P(v)-d\) has degree \(k-1\) with nonzero leading
+coefficient. Consequently \(r_A(d)\le 2(k-1)\tau(|d|)\).
+The bound \(|d|\ll_P M^k\) and the divisor bound give
+\(\sum_d r_A(d)^2\ll_{P,\varepsilon}M^\varepsilon|A|^2\),
+using \(\sum_d r_A(d)=|A|^2\). Orthogonality identifies this sum
+with the fourth moment.
+
+We explain the passage from sets to weights so one can use one
+format for all the estimates. Normalize \(\sum|a_m|^2=1\), the
+zero sequence being immediate. Coefficients smaller than \(M^{-2}\)
+in absolute value have sum at most \(M^{-1}\). Split the others into
+\(O(\log(2M))\) sets \(A_j\) with \(2^{-j-1}<|a_m|\le2^{-j}\).
+For any even \(h\), expanding the moment by orthogonality and taking
+absolute values bounds its \(h\)-th root on \(A_j\) by
+\(2^{-j}\|\sum_{m\in A_j}e(2P(m)\alpha)\|_h\).
+Also
+\[
+ \sum_j2^{-j}|A_j|^{1/2}
+    \le 2\sum_j\Big(\sum_{m\in A_j}|a_m|^2\Big)^{1/2}
+    \ll\sqrt{\log(2M)} .
+\]
+Minkowski's inequality and the set estimates complete the proof
+after starting with a smaller \(\varepsilon\).
+\end{proof}
+
+\begin{lemma}\label{lem:thin-L1}
+For \(X\ge2\), let
+\[
+ H_X(\alpha)=\sum_{\substack{X<n\le2X\\2\mid n}}D_G(n)e(n\alpha).
+\]
+With no zero hypothesis, \(\|H_X\|_1\ll X\log^2(2X)\).
+\end{lemma}
+\begin{proof}
+Put \(S(\alpha)=\sum_{m\le2X}\Lambda(m)e(m\alpha)\).
+The coefficient of \(e(n\alpha)\) in \(S^2\) equals \(G(n)\) for
+\(n\le2X\). Parseval and Chebyshev give
+\(\|S^2\|_1=\sum_{m\le2X}\Lambda(m)^2\ll X\log(2X)\).
+Projecting onto even frequencies in \((X,2X]\) convolves on the
+torus with \(\sum_{X<2j\le2X}e(2j\alpha)\), whose \(L^1\) norm is
+\(O(\log(2X))\). The geometric sum has magnitude at most
+\(\min(2X,1/(2\|2\alpha\|))\), and multiplication by 2 preserves
+Haar measure.
+
+Let \(C_2=\prod_{p>2}(1-(p-1)^{-2})\). For even \(n\),
+\[
+ \mathfrak S(n)=2C_2\sum_{\substack{d\mid n\\2\nmid d}}
+    \mu(d)^2\prod_{p\mid d}\frac1{p-2}.
+\]
+For each resulting odd \(d\le2X\), the sum over frequencies is
+\(2d\sum_{X<2dj\le2X}j e(2dj\alpha)\). Partial summation and the
+same geometric-sum estimate bound its \(L^1\) norm by \(O(X\log(2X))\)
+uniformly in \(d\), also when only one term occurs. The sum of the
+nonnegative divisor weights through \(2X\) is
+\[
+ \le\prod_{2<p\le2X}\left(1+\frac1{p-2}\right)\ll\log(2X).
+\]
+To obtain the last bound, multiply each factor by \(1-1/p\).
+The resulting factors are \(1+1/(p(p-2))\) and have bounded product;
+apply Mertens' product estimate to the remaining factors. Subtracting
+the two trigonometric polynomials proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:thin-moving-progression}
+Assume Dirichlet GRH and the literal cutoff \(D(n)\). For a dyadic
+index interval \(M<m\le2M\), restrict to
+\(I=\{m:X<n_m=2P(m)\le2X\}\) with \(X\asymp_P M^k\).
+Then
+\[
+ \sum_{m\in I}|S_D(n_m)-n_mF_{n_m}(D(n_m))|^2
+                 \ll_{P,\varepsilon}X^{2+\varepsilon}.
+\]
+\end{lemma}
+\begin{proof}
+We may assume \(M\) sufficiently large in terms of \(P\).
+Write \(t=1/k\), \(H=\lceil X^{3/4}\rceil\),
+and choose \(Q\ll X^{3/8}\) with \(D(n)\le Q\) on \((X,2X]\).
+Partition that interval into \(O(X/H)\) consecutive bins of length
+at most \(H\). Since \(2P'(m)\gg_P M^{k-1}\) throughout
+\((M,2M]\), the indices in any such bin belong to one interval of
+length \(O_P(1+HX^{t-1})\).
+
+For every squarefree \(d\le Q\) and every residue \(v\bmod d\), the
+number of roots of \(2P(m)\equiv v\bmod d\) is
+\(O_{P,\nu}(d^\nu)\) modulo \(d\), for every \(\nu>0\).
+Indeed, except for the finite set of primes dividing every nonconstant
+coefficient of \(2P\), the defining polynomial is nonzero modulo that
+prime and has at most \(k\) roots. The product of all the exceptional
+primes is a constant depending only on \(P\). The Chinese remainder
+theorem now gives \(O_P(k^{\omega(d)})=O_{P,\nu}(d^\nu)\).
+In a physical bin each residue \(v\) is therefore attained at most
+\[
+                O_{P,\nu}\bigl(d^\nu(1+HX^{t-1}/d)\bigr)
+\]
+times by the indices under consideration.
+
+Let \(Y\) be the left endpoint of a bin. For \((v,d)=1\) write
+\(E_d(Y,v)=\vartheta(Y;d,v)-Y/\varphi(d)\). The character estimate
+in the proof of Lemma~\ref{lem:short-square} gives
+\(\sum_{v\bmod d}^{*}|E_d(Y,v)|^2\ll X\log^4(2XQ)\).
+Multiplying by the multiplicity in the preceding display and summing
+over the bins shows that the squared norm of
+\(E_d(Y,n_m\bmod d)\), on the indices with \((n_m,d)=1\), is
+\[
+        \ll_{P,\nu}X^\nu\left(X^2/H+X^{1+t}/d\right).
+\]
+Restricting further to \(d\le D(n_m)\) can only decrease this
+squared norm. The triangle inequality in \(\ell^2(I)\), followed
+by \(\sum_{d\le Q}d^{-1/2}\le2\sqrt Q\), bounds the squared
+norm of the frozen short error by
+\[
+        O_{P,\nu}\bigl(X^\nu(X^2Q^2/H+X^{1+t}Q)\bigr),
+\]
+where the factors \(\log d\) are absorbed by reducing the initial
+exponent. For each modulus, replacing \(n_m\) by the endpoint \(Y\)
+costs at most
+\((1+H/d)\log(2X)+H/\varphi(d)\). Deleting first primes dividing
+\(n_m\) costs at most \(\log(2X)\) per modulus. An endpoint prime at
+\(n_m-1\) enters none of the progressions with \(d\ge2\).
+After summing the absolute costs with their \(\log d\) weights,
+the pointwise error is \(O((Q+H)\log^3(2X))\), using
+\(\sum_{d\le Q}1/\varphi(d)\ll\log(2Q)\). Its squared sum is
+\(O_P(X^t(Q+H)^2\log^6(2X))\). As \(t\le1/2\),
+\[
+    X^2Q^2/H\ll X^2,\qquad X^{1+t}Q\ll X^{15/8},\qquad
+          X^t(Q+H)^2\ll X^2 .
+\]
+These bounds finish the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:thin-full-square}]
+For \(h\ge4\) in \(\mathcal H_k\) let \(h'=h/(h-1)\).
+Theorem~\ref{thm:fourth-transfer} and Parseval give
+\(\|H_X\|_2\ll_\varepsilon X^{1+\sigma/2+\varepsilon}\).
+Since \(1/h'=1-1/h\), interpolation with Lemma~\ref{lem:thin-L1} gives
+\[
+        \|H_X\|_{h'}\ll_\varepsilon X^{1+\sigma/h+\varepsilon}.
+\]
+On a dyadic index interval \(M<m\le2M\) for large \(M\), the outputs
+\(2P(m)\) belong to \(O_P(1)\) intervals \((X,2X]\) with
+\(X\asymp_P M^k\). For each interval denote the corresponding index
+set by \(I\). For every complex vector \((a_m)_{m\in I}\),
+Fourier orthogonality, H\"older, and \eqref{eq:thin-restriction} give
+\[
+ \left|\sum_{m\in I}D_G(2P(m))\,\overline{a_m}\right|
+ \le \|H_X\|_{h'}
+       \left\|\sum_{m\in I}a_me(2P(m)\alpha)\right\|_h
+ \ll M^{b/h+\varepsilon}X^{1+\sigma/h+\varepsilon}
+                  \left(\sum_{m\in I}|a_m|^2\right)^{1/2}.
+\]
+Duality and squaring give the power
+\(2k+(2b+2\sigma k)/h\) of \(M\), up to any \(\varepsilon\).
+Minimize in \((h,b)\), add the bounded number of output intervals
+and sum the geometric progression of dyadic index scales.
+The finitely many small positive values of \(P\) are absorbed in
+the constant.
+
+For the literal tail, Lemma~\ref{lem:uniform-euler} gives
+\[
+  \sum_{m\in I} |n_m(F_{n_m}(D(n_m))-\mathfrak S(n_m))|^2
+              \ll_{P,\nu} X^{13/8+1/k+\nu}.
+\]
+Here \(D(n_m)\asymp X^{3/8}\) and \(|I|\ll_P X^{1/k}\).
+The difference \(G(n_m)-R(n_m)\) is
+\(O(\sqrt X\log^3(2X))\) at each index due to proper prime powers
+and the deleted first primes. Apply Lemma~\ref{lem:thin-moving-progression}
+and the identity \(T_D=S_D-R\). The two extra squared exponents
+are at most \(2\) and \(13/8+1/k\). For \(k\ge3\) the latter is below
+2. For \(k=2\) it is \(17/8\), whereas \(2+B_\sigma(2)/2
+=2+\sigma/2\ge13/6\) in the range \(1/3\le\sigma\le1/2\)
+of Theorem~\ref{thm:fourth-transfer}. Both errors are within the
+announced bound for the full, uncentered \(T_D\).
+\end{proof}
+
+\begin{lemma}\label{lem:thin-energy-droll}
+Assume Dirichlet GRH. Let \(j\ge1\) be an integer, \(1/3<a\le5/12\), and set
+\[
+ s_0=\frac{3}{40}(a-1/3),\qquad \xi=s_0/10000,\qquad
+ \omega=\frac{\xi}{4(j+1)}.
+\]
+At scale \(X\), put \(Q=\lfloor X^{1/3}\rfloor\) and
+\[
+ g_Q(t)=\sum_{q\le Q}\frac{\mu(q)c_q(t)}{\varphi(q)},\qquad
+ f(t)=(\Lambda(t)-g_Q(t)){\bf1}_{1\le t\le2X},\qquad C_X=f*f.
+\]
+Let \(A\subseteq[X,2X]\cap\mathbb Z\) be nonempty and suppose that
+either \(C_X(n)\ge X^{1-\omega}\) for all \(n\in A\) or
+\(C_X(n)\le-X^{1-\omega}\) for all \(n\in A\). For all sufficiently
+large \(X\) in terms of \(a,j\), its \(j\)-fold additive energy
+satisfies
+\[
+ E_j(A)>|A|^{2j}X^{-a}.
+\]
+\end{lemma}
+\begin{proof}
+We track the slack in Droll's proof of the one-third energy bound
+\cite[Secs.~3--5]{droll}, specifically its detailed companion
+\cite[proof of Thm.~5.3]{droll-detail-thin}. This is needed because
+that theorem is stated for missing representations. Write \(m=|A|\),
+\(L=1+\log(2X)\), \(F(\alpha)=\sum_t f(t)e(t\alpha)\) and
+\(\widehat A=\sum_{n\in A}e(n\alpha)\). Suppose to the contrary
+that \(M_j=m^{2j}/E_j(A)\ge X^a\). Use
+\(\eta'=X^{-\xi/(j+1)}\). By the \(2j\)-th moment identity for
+\(\widehat A\),
+\[
+  |\{|\widehat A|\ge\eta'm\}|
+       \le (\eta')^{-2j}M_j^{-1}\le X^{2\xi-a}.
+\]
+Fourier orthogonality and the common sign give
+\[
+ X^{1-\omega}m\le
+ \left|\sum_{n\in A}C_X(n)\right|
+ \le\int_{\mathbb T}|F|^2|\widehat A|.
+\]
+This is the only place where the values of the coefficients on \(A\)
+enter. The other occurrence of the target set in the tuple estimates
+uses \(A\subseteq[X,2X]\), which is part of our hypothesis.
+
+Here are the bounds following that initial test. We retain the
+normalizations of the cited proof so that the power losses can be
+compared with \(\omega\). On the complement of
+\(\{|\widehat A|\ge\eta'm\}\) the integral divided by \(m\) is
+\(O(X^{1-\xi/(j+1)}L)\), by the second moment of \(F\).
+On the retained spectrum use \(|\widehat A|\le m\). Put
+\[
+ B_0=X^{a-s_0},\quad d_*=(1+a)/2-s_0,\quad V=X^{d_*},\quad
+ \delta_0=(1/2-a)/2+s_0,\quad r_0=a/2-s_0 .
+\]
+The centered-arc bound in \cite[Lem.~3.2 and Prop.~3.4]{droll}
+discards \(O(X^{1-s_0+4\xi})\) in squared mass below the Farey
+height \(B_0\). Discarding points where \(|F|<2V\) costs at most
+\(4V^2 X^{2\xi-a}=4X^{1-2s_0+2\xi}\). On the remaining shell
+all the step sums \(G_d\) of the cited proof satisfy
+\(|G_d|\ge V\) for \(1\le d\le X\). Each discarded bound is
+\(o(X^{1-\omega})\), so this shell carries \(\gg X^{1-\omega}\)
+of \(|F|^2\).
+
+The set-independent piece decomposition in the proof of
+\cite[Thm.~5.3]{droll-detail-thin} has at most \(X^\xi\) pieces;
+their selected side lengths \(H\) satisfy
+\(X^{r_0}\le H\le M_jX^{-s_0}\). Its squared residual on the
+shell is \(O(X^{1-2s_0+4\xi})\). Set \(v_0=X^{-20\xi}\) and
+\(D_\tau=X^\xi\). The tuple-row estimate in that proof bounds the
+squared mass of each piece on its bad rows by
+\(8X^{1+8\xi}v_0\), after summing its modes. Minkowski on all
+pieces gives \(O(X^{1-10\xi})\) outside their good-row union.
+Both this and the residual are \(o(X^{1-\omega})\). Since
+\(\|F\|_\infty^2\ll X^{3/2+2\xi}\), some piece has a good subset
+of measure \(\gg X^{-1/2-3\xi-\omega}\).
+
+The tuple difference lemma, with \(H\le v_0 M_j/4\) for large
+\(X\), retains at least \(v_0/(2D_\tau)\) of this measure on
+\(\|d\alpha\|\le 2X^{21\xi}/H\) for some integer
+\(1\le d\le jX/H\). Since \(j\) is fixed and \(H\ge X^{r_0}\),
+eventually \(d\le X\) and \(d/X\le 2X^{21\xi}/H\le1/2\).
+The retained measure is \(\gg X^{-1/2-24\xi-\omega}\).
+Droll's step-variance bound \cite[Prop.~2.5(2)]{droll} and
+\(|G_d|\ge V\) on this set therefore give
+\[
+ V^2 X^{-1/2-24\xi-\omega}
+       \ll XL^4\,X^{21\xi}/H.
+\]
+Now \(V^2=X^{3/2-2\delta_0}\). Taking \(L^4\le X^\xi\) gives
+\(H\ll X^{2\delta_0+46\xi+\omega}\), incompatible with
+\(H\ge X^{r_0}\), because \(r_0-2\delta_0=170000\xi\).
+All multiplicative constants are absorbed with \(a,j\) fixed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:thin-positive-density}]
+The comparison in Droll's Lemma~3.1(1) gives, uniformly for
+\(X\le n\le2X\),
+\[
+ C_X(n)=G(n)-n\!\sum_{q\le Q}\frac{\mu(q)^2c_q(n)}{\varphi(q)^2}
+                 +O(X^{5/6}\log^4(2X)).
+\]
+The truncated sum can be replaced by the full singular series.
+For \(0<u<1/2\) one has \(\varphi(q)^{-2}\ll_u q^{-2+u}\) and,
+at squarefree \(q\), \(|c_q(n)|\le(q,n)\le\sum_{d\mid(q,n)}d\).
+Writing \(q=dv\) bounds the tail by a constant times
+\(\sum_{d\mid n}d^{-1+u}\sum_{v>Q/d}v^{-2+u}
+\ll Q^{-1+u}\tau(n)\). The estimate holds also when \(d>Q\),
+since then \(d^{-1+u}\le Q^{-1+u}\). The full series is absolutely
+convergent for fixed \(n\); its local factors give \(\mathfrak S(n)\)
+for even \(n\). Thus
+\[
+         C_X(n)=D_G(n)+O_\nu(X^{5/6+\nu})
+                  \qquad (X\le n\le2X,\ 2\mid n)
+\]
+for every \(\nu>0\).
+
+For the literal cutoff the same comparison holds with
+\(-T_D(n)\) up to \(O_\nu(X^{7/8+\nu})\). In fact each reduced
+progression in the short sum has error \(O(\sqrt X\log^2(2X))\)
+under GRH, uniformly for its modulus up to \(O(X^{3/8})\).
+Deletion of the prime divisors of \(n\) costs \(O(\log n)\)
+per modulus, so \(S_D(n)-nF_n(D(n))\ll X^{7/8}\log^3(2X)\).
+Lemma~\ref{lem:uniform-euler} gives \(n(F_n(D(n))-\mathfrak S(n))
+\ll_\nu X^{13/16+\nu}\). Replacing the first prime-power weight by
+the coprime prime weight in the original convolution costs
+\(O(\sqrt X\log^3(2X))\). The identity \(T_D=S_D-R\) gives the
+announced sign and error.
+
+Choose a pair \((h,b)\) attaining \(B_{1/3}(k)\), put \(j=h/2\),
+and take \(a>1/3\), \(a\le5/12\), so close to \(1/3\) that
+\((2ak+2b)/h<B_{1/3}(k)+\varepsilon/2\).
+Choose \(0<\eta<\omega\) from Lemma~\ref{lem:thin-energy-droll},
+with \(\eta<1/8\). At large \(X\), either sign of an error beyond
+\(n^{1-\eta}\) forces its corresponding sign of \(C_X(n)\) beyond
+\(X^{1-\omega}\); this also applies to \(-T_D\). Choose \(\nu\)
+so small that \(7/8+\nu<1-\eta\).
+On \(M<m\le2M\), restrict as above to one target interval
+\((X,2X]\), \(X\asymp_P M^k\), and to one sign of the error.
+For all sufficiently large \(M\), \(P\) is strictly increasing
+on this interval. Let \(A\) be the resulting set of output integers
+and \(Z=|A|\), equal to the number of contributing indices.
+If \(Z>0\), the energy lemma and \eqref{eq:thin-restriction} at
+the characteristic function of these indices imply
+\[
+   Z^h X^{-a}<E_{h/2}(A)\ll_{P,h,\nu}M^{b+\nu} Z^{h/2}.
+\]
+It follows that \(Z\ll M^{(2ak+2b+2\nu)/h}\).
+Shrink \(\nu\) also to absorb the final exponent into
+\(B_{1/3}(k)+\varepsilon\). The empty set obeys the same bound.
+Add the two signs, sum the bounded number of output intervals and
+then the dyadic index intervals. Finally \(\lambda n\ge n^{1-\eta}\)
+for all sufficiently large \(n\) at any fixed \(\lambda>0\).
+\end{proof}

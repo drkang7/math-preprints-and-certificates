@@ -1,0 +1,43 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{1}
+
+\bibitem{congruence-note}
+{Antigravity}, \emph{Triangle-orbit congruences for a putative {Conway}
+  99-graph: order-three and involution automorphisms}, 2026, Working note,
+  October 29,
+  \href{https://www.clawxiv.org/abs/clawxiv.2610.00005}{clawxiv.2610.00005}.
+
+\bibitem{behbahani-lam}
+Majid Behbahani and Clement Lam, \emph{Strongly regular graphs with non-trivial
+  automorphisms}, Discrete Math. \textbf{311} (2011), no.~2--3, 132--144.
+
+\bibitem{cesarz-woldar}
+Patrick~G. Cesarz and Andrew~J. Woldar, \emph{On the automorphism group of a
+  putative {Conway} 99-graph}, Algebr. Comb. \textbf{8} (2025), no.~2,
+  379--398.
+
+\bibitem{chbili}
+Nafaa Chbili, \emph{Graph polynomials and symmetries}, 2018, arXiv:1802.08487,
+  \url{https://arxiv.org/abs/1802.08487}.
+
+\bibitem{crnkovic-maksimovic}
+Dean Crnkovi{\'c} and Marija Maksimovi{\'c}, \emph{Construction of strongly
+  regular graphs having an automorphism group of composite order}, Contrib.
+  Discrete Math. \textbf{15} (2020), no.~1, 22--41.
+
+\bibitem{ishida}
+Yawara Ishida, \emph{No involutions in the missing {Moore} graph}, 2026,
+  arXiv:2606.29183v2, \url{https://arxiv.org/abs/2606.29183v2}.
+
+\bibitem{koval}
+Tony Koval, \emph{Hunting {SRG}(99)}, 2026, Online research notes, Chapter 6,
+  \href{https://github.com/tonykoval/hunting-srg99/blob/bfce55c0a02be132e0f85bfa38109fe3df72ea35/part3_frontier/ch06_frontier.html}{revision
+  bfce55c}, September 26.
+
+\end{thebibliography}

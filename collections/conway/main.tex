@@ -1,0 +1,41 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tr}{\mathop{\rm tr}}
+\newcommand{\pairs}[1]{\binom{#1}{2}}
+\newcommand{\Gr}{\Gamma}
+\title[Symmetry and grids in the Conway graph problem]{Automorphisms and rook grids in a putative Conway 99-graph}
+\date{December 3, 2026}
+\subjclass[2020]{05E30, 05C25, 05C35, 05-04}
+\keywords{strongly regular graph, graph automorphism, orbit matrix, rook grid, bootstrap percolation}
+\begin{document}
+\begin{abstract}
+A strongly regular graph with parameters \((99,14,1,2)\) has no automorphism of order three. With the known restrictions on the group order, its automorphism group is therefore trivial or cyclic of order two. At most seven nine-point rook grids contain the unique fixed point of an involution. For the whole graph we obtain upper bounds of 107 grids in total and fourteen through any vertex. At least 2,232 nonadjacent pairs consequently percolate under two-neighbor bootstrap percolation. The order-three proof exhausts the orbit matrices of a free action, and the grid bounds come from signed corner equations and integer counting certificates.
+\end{abstract}
+\maketitle
+\raggedbottom
+Conway asked whether a graph with these parameters exists. The order-three exclusion is Theorem~\ref{ord:th:no-three}. Theorem~\ref{line:th:seven} treats the remaining possible nontrivial symmetry. The global grid count, Theorem~\ref{grid:th:main}, holds without an automorphism hypothesis. Both the asymmetric existence problem and the existence of a graph with an involution remain open.
+
+\input{order-three}
+\clearpage
+\input{contacts-and-involutions}
+\clearpage
+\input{grid-counts}
+\section*{Proof files and research provenance}
+The tagged source repository contains three verification directories.
+In \texttt{papers/conway-order-three}, the default \texttt{verify.py} rebuilds the incidence checks and validates the recorded searches. Its README gives the commands for rebuilding and repeating the native exhaustive searches using a C++17 compiler. The two final censuses of 146,872 tables use different row generators and share some mathematical pruning. The corresponding input hashes and search-tree sizes are supplied.
+
+In \texttt{papers/conway-red-lines}, \texttt{verify.py} checks the face and corner constraints and replays ten Boolean refutations for the fixed-point bound. In \texttt{papers/conway-grids}, the verifier regenerates the integer crossing and line-count certificates and checks the rooted cases. The global matrix calculation has a second implementation in JavaScript. These two default Python checks use the standard library.
+
+OpenAI Codex developed the proofs, wrote the manuscripts and verification code, and assembled this edition in a human-directed research project. The individual reports, replay instructions, upstream attributions and verification records are available in the \href{https://github.com/drkang7/math-preprints-and-certificates/tree/v2026.12.03}{versioned repository}.
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\end{document}

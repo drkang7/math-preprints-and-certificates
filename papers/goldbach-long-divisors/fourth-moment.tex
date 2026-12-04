@@ -1,0 +1,208 @@
+\section{From a fourth moment to the full binary error}
+\label{sec:fourth}
+For \(X\ge8\), put \(Q=\lfloor X^{1/3}\rfloor\),
+\(e(t)=\exp(2\pi i t)\), and
+\[
+ F_X(\alpha)=\sum_{j\ge1}\Lambda(j)e^{-j/X}e(j\alpha),\qquad
+ G(n)=\sum_{j=1}^{n-1}\Lambda(j)\Lambda(n-j).
+\]
+In \(\mathbb T=\mathbb R/\mathbb Z\), take the union \(\mathfrak M\)
+of the arcs \(\|\alpha-a/q\|\le Q/(qX)\) over \(q\le Q\) and
+reduced \(a\bmod q\), counting \(0\bmod1\). Their interiors are
+disjoint for large \(X\), since distinct centres differ by at least
+\(1/(qq')\) and \(Q(q+q')/X<1\). Put
+\(\mathfrak m=\mathbb T\setminus\mathfrak M\).
+
+We specify the external estimate used in this section. For
+\(1/3\le s\le1/2\), write \(\mathcal F(s)\) for the assertion
+\begin{equation}\label{eq:fourth-input}
+ \forall\epsilon>0,\quad
+ \int_{\mathfrak m}|F_X(\alpha)|^4\,d\alpha
+       \ll_\epsilon X^{2+s+\epsilon}.
+\end{equation}
+The dependence on \(s\) is allowed when it varies.
+Aquila \cite[Lemma 2.1]{aquila} gives \(\mathcal F(2/5)\) from
+the signed-square estimate in the two-fifths case of the
+Alpha Squared Labs development \cite{alpha-squared}. The prime
+sum in that lemma uses all von Mangoldt weights, the exponential
+damping above and these same arc radii. The cited conditional
+moment concerns two empty markings. In the pinned source,
+the bilinear estimate is supplied by
+\texttt{cubeRootBilinearEstimate}. The constant windows are
+smooth and the two hypotheses indexed by a marked mode are
+vacuous. The resulting bound is the integral in
+\texttt{CubeRootMomentBound}, with exponent
+\(5/2-(1/10-g)+\eta\) for arbitrarily small fixed \(g,\eta>0\).
+On the minor arcs the reference vanishes and the two compensating
+sums are empty. For the remaining comparison polynomial, write
+\(A=1/5-g/8,\ B=2/5+g/8\). A nonzero term has no subset of its
+nonnegative atom sizes with sum in \([A,B]\). An atom larger than
+\(B\) has zero partition factor, since the block containing it has
+size greater than the support endpoint \(1/3\). Consequently every
+atom is smaller than \(A\). If the total were at least \(A\),
+the first partial sum reaching \(A\) would be smaller than
+\(2A\le B\), a contradiction. The corresponding integers are
+at most \(X^{1/5}\); there are at most 100 atoms and the divisor
+bound gives \(O_\epsilon(X^\epsilon)\) for each coefficient.
+The comparison thus has supremum \(O_\epsilon(X^{1/5+\epsilon})\).
+The inequality \(|F|^4\le2|F^2-T^2|^2+2|T|^4\) for this comparison
+\(T\) gives the claimed specialization on taking \(g,\eta\)
+sufficiently small. This paragraph identifies the external analytic
+input separately from the transfer argument below.
+
+\begin{theorem}\label{thm:fourth-transfer}
+Assume Dirichlet GRH and \(\mathcal F(s)\). For every
+\(\epsilon>0\),
+\begin{align}
+ \sum_{\substack{X<n\le2X\\2\mid n}}
+     |G(n)-n\mathfrak S(n)|^2&\ll_\epsilon X^{2+s+\epsilon},
+                                    \label{eq:full-moment}\\
+ \sum_{\substack{X<n\le2X\\2\mid n}}
+ |T_D(n)-n(F_n(D(n))-\mathfrak S(n))|^2
+     &\ll_{\epsilon,a} X^{2+\max(a,s)+\epsilon}
+                                    \label{eq:full-tail-moment}
+\end{align}
+for \(D(n)\ll n^a,\ 0<a\le1/2\). The constant in the second
+estimate may also depend on the cutoff constant.
+In particular the upper exponent of the full Goldbach second moment
+is at most \(12/5\) when \(\mathcal F(2/5)\) is used.
+\end{theorem}
+\begin{proof}
+Write \(z=X^{-1}-2\pi i\eta\) on the arc centred at \(a/q\).
+There put \(M=\mu(q)/(\phi(q)z)\), \(U=F_X-M\); set \(M=0\)
+on the minor arcs. A character estimate needed below is
+\[
+ \left|\sum_{j\ge1}\Lambda(j)\chi(j)e^{-jz}
+                 -{\bf1}_{\chi=\chi_0}/z\right|
+ \ll \sqrt X\,(1+X|\eta|)^{1/2}\log^2(2qX)
+ \qquad(|\eta|\le Q/(qX)).
+\]
+Indeed Lemma 2 and the proof of Lemma 6 in \cite{lang-zacc}
+give the primitive zero term
+\(-\sum_\rho z^{-\rho}\Gamma(\rho)\) and an error
+\(O(\log^2(2qX))\) here. Removing powers of the primes
+dividing the modulus costs at most \(O(\log^2(2qX))\):
+each base contributes \(O(\log(2X)+\log p)\) by summing up to
+\(X\) and then over the geometrically increasing prime powers.
+On GRH each zero term in absolute value is at most a constant
+times
+\[
+ |z|^{-1/2}\exp\{-c|\Im\rho|/(1+X|\eta|)\}.
+\]
+This follows from Stirling's formula and
+\(\pi/2-|\arg z|\gg(1+X|\eta|)^{-1}\).
+Every unit band at height \(t\) contains \(O(\log(2q(|t|+2)))\)
+zeros. Summing the exponential bound and using
+\(|z|^{-1/2}\ll\sqrt{X/(1+X|\eta|)}\) proves the estimate.
+
+Set \(H=1+X|\eta|\) and \(L=\log(2X)\). Character orthogonality
+on the group of units expands \(e(aj/q)\) as a sum of
+\(\phi(q)\) characters with coefficients of modulus
+\(|\tau(\chi)|/\phi(q)\), where \(|\tau(\chi)|\le\sqrt q\).
+For the principal character the Gauss sum is \(\mu(q)\).
+The contribution from nonunits comes only from prime powers with
+base dividing \(q\), of total weight \(O(L^2)\) on every arc.
+The triangle inequality for each \(a\), and Parseval over
+reduced \(a\) for the second bound, give
+\begin{equation}\label{eq:fourth-char}
+ \max_a^*|U|^2\ll qXHL^4,\qquad
+ \sum_a^* |U|^2\ll qXHL^4.
+\end{equation}
+For the Parseval bound the character contribution is at most
+\(\phi(q)^{-1}\sum_\chi|\tau(\chi)|^2\,O(XHL^4)\).
+The nonunit contribution costs \(O(\phi(q)L^4)\), which is
+absorbed in the same estimate. These arguments include \(q=1\).
+
+Multiplying the two bounds in \eqref{eq:fourth-char} yields
+\[
+ \int_{\mathfrak M}|U|^4
+ \ll XL^8\sum_{q\le Q}
+       \{qQ+Q^2+Q^3/q\}\ll XQ^3 L^9.
+\]
+Here the three terms are obtained by integrating
+\(q^2X^2(1+X|\eta|)^2\) from zero to \(Q/(qX)\).
+Since \(|M|\ll X/(\phi(q)H)\), the squared mixed term satisfies
+\[
+ \int_{\mathfrak M}|M U|^2
+ \ll X^2L^4\sum_{q\le Q}\frac q{\phi(q)^2}
+                         \log(1+Q/q)\ll_\epsilon X^{2+\epsilon}.
+\]
+For the last bound use \(q/\phi(q)\ll_\delta q^\delta\)
+with arbitrarily small \(\delta>0\). On the major arcs,
+\(F_X^2-M^2=U^2+2MU\). On the minor arcs \(M=0\).
+It follows from \eqref{eq:fourth-input} that
+\[
+             \int_{\mathbb T}|F_X^2-M^2|^2
+                   \ll_\epsilon X^{2+s+\epsilon}.
+\]
+
+It remains to identify the Fourier coefficient of \(M^2\).
+Write \(c_q(n)=\sum_{a\bmod q}^*e(-an/q)\). For \(n>0\),
+Fourier inversion of \(t e^{-t/X}{\bf1}_{t>0}\) gives
+\(\int_{\mathbb R}z^{-2}e(-n\eta)\,d\eta=n e^{-n/X}\).
+Extending each arc integral to the real line costs
+\(O(qX/Q)\), by the integral of \(|\eta|^{-2}\) beyond
+\(Q/(qX)\). The error after summation is
+\[
+  O\!\left(\frac XQ\sum_{q\le Q}
+                 \frac{q\,|c_q(n)|}{\phi(q)^2}\right)
+        \ll_\epsilon X^{1+\epsilon}/Q\qquad(X<n\le2X).
+\]
+Indeed \(|c_q(n)|\le(q,n)\le\sum_{d\mid q,\,d\mid n}d\);
+putting \(q=dj\) and summing \(j^{-1+2\delta}\) bounds the
+sum by \(O_\delta(Q^{2\delta}\tau(n))\). For \(q>Q\) the same
+substitution into \(\sum (q,n)q^{-2+2\delta}\) gives
+\(O_\delta(Q^{-1+2\delta}\tau(n))\), \(0<\delta<1/2\).
+For \(d\le Q\), sum \(j^{-2+2\delta}\) from \(j>Q/d\);
+for \(d>Q\), use its full sum and \(d^{-1+2\delta}\le
+Q^{-1+2\delta}\). Thus completing the series over \(q\)
+costs \(O_\epsilon(X^{1+\epsilon}/Q)\) as well.
+Its Euler factor is \(1+c_p(n)/(p-1)^2\), with
+\(c_p(n)=p-1\) for \(p\mid n\) and \(-1\) otherwise.
+The product equals \(\mathfrak S(n)\) on even \(n\).
+We have proved, uniformly on the dyadic interval,
+\begin{equation}\label{eq:fourth-main-coefficient}
+           \widehat{M^2}(n)
+          =e^{-n/X}n\mathfrak S(n)+O_\epsilon(X^{1+\epsilon}/Q).
+\end{equation}
+The Fourier coefficient of \(F_X^2\) is \(e^{-n/X}G(n)\) by
+absolute convergence. Bessel's inequality bounds the sum of squares
+of the coefficient differences by the last whole-circle integral.
+Squaring the completion error and summing costs
+\(O_\epsilon(X^{7/3+\epsilon})\). Since \(s\ge1/3\) and
+\(e^{-n/X}\ge e^{-2}\), this proves \eqref{eq:full-moment}.
+Replacing \(G\) by \(R\) costs \(O(\sqrt X L^3)\) per target,
+as in the proof of Theorem~\ref{thm:variance}.
+Lemma~\ref{lem:short-square} bounds the other squared error by
+\(O_\epsilon(X^{2+a+\epsilon})\).
+The identity \(T_D=S_D-R\) gives \eqref{eq:full-tail-moment}.
+\end{proof}
+
+\begin{corollary}\label{cor:fourth-cond}
+Assume Dirichlet GRH and \(\mathcal F(2/5)\). In
+Theorem~\ref{thm:prime-cond} set
+\[
+ H_a=\min\{(1-a)/2,\, 3/5-a,\,1-2a\}.
+\]
+The assertion for every reduced class holds for
+\(q\le X^{H_a-\delta}\), for each \(0<\delta<H_a\).
+The assertion for almost all reduced classes in its original range
+holds for any \(0<\nu<\min\{\delta,3/5-a,1-2a\}\).
+For \(a=3/8\) the first modulus exponent becomes \(9/40\).
+\end{corollary}
+\begin{proof}
+Put \(v=\max(2/5,a)\) and use \eqref{eq:full-tail-moment}
+in place of \eqref{eq:residual}. The squared sum of \(Z_{q,c}\)
+in \eqref{eq:pc-residual} becomes \(O_\epsilon(X^{3+v+\epsilon}/q)\).
+Its uniform bound divided by \(M_q\) is consequently
+\(O_\epsilon(X^{(-1+v+a)/2+\epsilon}\sqrt q)\).
+The bound for the normalized model error remains
+\(O_\epsilon(X^{-(1-a)/2+\epsilon}q)\).
+Both tend to zero in the stated range for every class.
+By Chebyshev's inequality the proportion with \(Z_{q,c}>\alpha M_q\)
+is \(O_{\alpha,\epsilon}(X^{-1+v+a+\epsilon}\phi(q)/q)\).
+The other two exceptional proportions in the proof of
+Theorem~\ref{thm:prime-cond} are unchanged.
+Finally \(1-v-a=\min(3/5-a,1-2a)\). Substitution gives both
+claims and their value \(9/40\) at the literal cutoff.
+\end{proof}

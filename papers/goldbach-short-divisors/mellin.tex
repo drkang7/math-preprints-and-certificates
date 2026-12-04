@@ -1,0 +1,170 @@
+\section{The harmonic sum at the even base}\label{sec:mellin}
+
+Put \(a(d)={\bf1}_{2\nmid d}\mu(d)/\varphi(d)\),
+\(A(y)=\sum_{d\le y}a(d)\), and \(B(y)=-\sum_{d\le y}a(d)\log d\).
+Thus \(B=F_2\). For the two multiplicative functions in
+Lemma~\ref{lem:convolution}, at \(n=2\) define
+\[
+ G(s)=\sum_{r=1}^\infty g_2(r)r^{-s}
+ =\frac{1}{1-2^{-(1+s)}}\prod_{p>2}
+ \left(1-\frac{p^{-(1+s)}}{(p-1)(1-p^{-(1+s)})}\right).
+\]
+For every \(\sigma_0>-1\), the series of the absolute values of the
+nonconstant local terms converges uniformly when \(\Re s\ge\sigma_0\).
+Indeed the terms at all sufficiently large primes are bounded by
+\(4p^{-2-\sigma_0}\), and at each of the remaining primes they form a
+convergent geometric series. Consequently \(G\) is holomorphic for
+\(\Re s>-1\), and \(G(0)=S_0\). In this half-plane its odd local
+factor equals
+\((1-p^{-s}/(p-1))/(1-p^{-(1+s)})\).
+For \(\Re s\ge-1/2\) the numerator is nonzero, since
+\(\sqrt p<p-1\) for each \(p\ge3\). The uniform absolute convergence
+of the tail product gives \(G(s)\ne0\) throughout this closed
+half-plane.
+
+Let \(\Theta=\sup_\rho\Re\rho\), where \(\rho\) runs through the
+nontrivial zeros of \(\zeta\). The functional equation, the existence
+of nontrivial zeros, and the zero-free line \(\Re s=1\) imply
+\(1/2\le\Theta\le1\). We need both a classical upper estimate and a
+one-sided converse for \(A\).
+
+\begin{lemma}\label{lem:base-est}
+For every \(K>0\), \(A(y)\ll_K(\log(2y))^{-K}\) for \(y\ge1\), and
+\(B(y)\to S_0>0\). If \(0<b<1-\Theta\), then
+\(A(y)\ll_b y^{-b}\).
+\end{lemma}
+\begin{proof}
+Let \(M(x)=\sum_{m\le x}\mu(m)\). The classical unconditional
+estimate \(M(x)\ll x\exp(-c\sqrt{\log x})\), for an absolute
+\(c>0\), follows for example from \cite{lee-leong}. Partial
+summation gives convergence of \(\sum_m\mu(m)/m\), and its value
+is zero by taking the limit of \(1/\zeta(1+s)\) as \(s\downarrow0\).
+It follows that
+\[
+ m(y)=M(y)/y-\int_y^\infty M(t)t^{-2}\,dt
+       \ll_K(\log(2y))^{-K}.
+\]
+For instance the tail integral reduces to an exponential tail under
+\(u=\sqrt{\log t}\), so this estimate holds for every \(K\).
+From the convolution \(a=g_2*u\) of Lemma~\ref{lem:convolution},
+\[
+ A(y)=\sum_{r\le y}g_2(r)m(y/r).
+\]
+For \(r\le\sqrt y\) use the bound with \(\log(2y/r)\ge
+\tfrac12\log(2y)\). For \(r>\sqrt y\) use boundedness of \(m\) and
+\(\sum_{r>\sqrt y}|g_2(r)|\le y^{-1/4}J_0\). This proves the
+first assertion. For \(\Re s>0\), partial summation gives
+\begin{equation}\label{eq:mellin}
+ \int_1^\infty A(t)t^{-s-1}\,dt=\frac{G(s)}{s\zeta(1+s)} .
+\end{equation}
+The logarithmic decay just proved permits dominated convergence at
+\(s=0\) along the positive real axis. The value is \(G(0)=S_0\)
+because \(\zeta\) has residue one at one. A second partial summation
+yields \(B(y)=-A(y)\log y+\int_1^y A(t)\,dt/t\), proving its limit.
+
+For completeness, take \(\Theta<\sigma<1\). We derive
+\(M(x)\ll_\sigma x^\sigma\). Fix
+\(\Theta<a_0<a_1<a_2<\sigma\). For \(|t|\ge4\), the disk centered
+at \(2+it\) of radius \(2-a_0\) is free of zeros and poles of
+\(\zeta\). Continue \(\log\zeta\) there from its Euler-product
+value at the center. For \(\Re s\ge a_0\) on the disk,
+\(|\zeta(s)|\ll_{a_0}1+|t|\). This follows by applying partial
+summation to the integer counting function, which gives
+\(\zeta(s)=s/(s-1)-s\int_1^\infty\{v\}v^{-s-1}dv\).
+Thus \(\Re\log\zeta\ll_{a_0}\log(2+|t|)\). The
+Borel--Carath\'eodory inequality gives
+\(|\log\zeta|\ll_{a_0,a_1}\log(2+|t|)\) on the concentric disk
+of radius \(2-a_1\). On the disk of radius \(1/2\) the absolutely
+convergent Euler logarithm is bounded by an absolute constant.
+Hadamard's three-circles theorem at the intermediate radius
+\(2-a_2\) yields
+\(|\log\zeta|\ll_{a_0,a_1,a_2}(\log(2+|t|))^\lambda\) with
+\(0<\lambda<1\). Hence for every \(v>0\),
+\begin{equation}\label{eq:zeta-growth}
+  |1/\zeta(w+it)|\ll_{a_0,a_1,a_2,v}(2+|t|)^v
+  \qquad (a_2\le w\le2).
+\end{equation}
+For bounded \(t\) compactness supplies the same inequality, since
+the reciprocal vanishes at the pole.
+
+Take a half-integer \(x\ge3\), \(c_x=1+1/\log x\), and \(T=x^2\).
+Perron's integral on \(\Re s=c_x\), truncated at height \(T\),
+gives \(M(x)\) with error \(O(x\log x/T)\). To see this error,
+the integral kernel for \(z=x/m\ne1\) has truncation error
+\(O(z^{c_x}/(T|\log z|))\), by integration by parts in each tail
+of the Mellin inversion of the step function. For \(m\notin
+[x/2,2x]\), summing this bound gives
+\(O(x^{c_x}\zeta(c_x)/T)\). For \(m\in[x/2,2x]\), one has
+\(|\log(x/m)|\ge |x-m|/(2x)\), and the half-integer choice gives
+\(\sum_{m\in[x/2,2x]}1/|x-m|\ll\log x\). Shift the rectangle
+to \(\Re s=a_2\). Its integrand \(x^s/(s\zeta(s))\) has no pole
+in the rectangle. By \eqref{eq:zeta-growth} the vertical integral
+is \(O_v(x^{a_2}T^v)\) and the horizontal integrals are
+\(O_v(x^{c_x}T^{v-1})\), with dependence on the chosen strip
+understood. Take \(0<v<(\sigma-a_2)/2\). This gives the asserted
+bound for half-integers, and replacing any \(x\ge3\) by
+\(\lfloor x\rfloor+1/2\) extends it to real \(x\).
+For \(b<1-\Theta\) take \(\sigma=1-b\). The formula for \(m\)
+then gives \(m(y)=O_b(y^{-b})\), and the last convolution is
+bounded by \(O_b(y^{-b}\sum_r |g_2(r)|r^b)\).
+This sum converges because \(b<1\), as shown at the start of
+the section.
+\end{proof}
+
+\begin{lemma}\label{lem:one-sided}
+If \(0<b<1\) and \(A(y)\le C y^{-b}\) for all sufficiently large
+\(y\), the half-plane \(\Re \rho>1-b\) contains no nontrivial
+zeta zero of real part at least \(1/2\). Moreover
+\(\limsup_{y\to\infty}\sqrt y\,A(y)>0\).
+\end{lemma}
+\begin{proof}
+Increase \(C\) so that \(U(y)=Cy^{-b}-A(y)\) is nonnegative for
+all \(y\ge1\). Its Mellin transform on \(\Re s>0\) is
+\[
+ H(s)=C/(s+b)-G(s)/(s\zeta(1+s)).
+\]
+This function has analytic continuation at every real \(s>-b\).
+At \(s=0\) use the residue of \(\zeta\). For \(-b<s<0\)
+the alternating series for \((1-2^{1-z})\zeta(z)\) at
+\(z=1+s\in(0,1)\) is strictly positive, so \(\zeta(z)\ne0\).
+If the abscissa of convergence \(\sigma_c\) of the integral of
+\(U\) were greater than \(-b\), its transform would be analytic
+at \(\sigma_c\) by this continuation. Here is the obstruction to
+that possibility. Take a disk of radius \(r>0\) of analyticity
+centered at \(\sigma_c\), put \(s_1=\sigma_c+r/4\), and expand
+\(H(s_1-v)\) in \(v\). The expansion converges at \(v=r/2\).
+Its coefficient of \(v^j\) is the integral of
+\(U(y)y^{-s_1-1}(\log y)^j/j!\), since differentiation is
+justified strictly to the right of convergence. These coefficients
+are nonnegative. Monotone convergence at \(v=r/2\) would give
+convergence of the integral at \(\sigma_c-r/4\), a contradiction.
+If the abscissa is \(-\infty\) the conclusion holds directly.
+Thus the Mellin integral of \(U\), and hence that of \(A\),
+is holomorphic on \(\Re s>-b\). A zero \(\rho\) as in the first
+assertion gives a genuine pole at \(s=\rho-1\) in
+\eqref{eq:mellin}, since \(G\) does not vanish there.
+
+Suppose now that \(\limsup\sqrt y A(y)\le0\). For any
+\(\delta>0\), \(U_\delta(y)=\delta y^{-1/2}-A(y)\) is nonnegative
+for \(y\) beyond some \(Y_\delta\). Its Mellin integral there
+converges on \(\Re s>-1/2\) by the argument just given, since the
+omitted compact interval changes the transform by an entire function.
+The first assertion forces all nontrivial zeta zeros onto the
+critical line by the functional equation. Choose such a zero with
+imaginary part \(\gamma\ne0\), and write \(s_0=-1/2+i\gamma\).
+For real \(\sigma>-1/2\), positivity gives
+\[
+ \left|\int_{Y_\delta}^\infty U_\delta(y)y^{-\sigma-i\gamma-1}dy\right|
+ \le \int_{Y_\delta}^\infty U_\delta(y)y^{-\sigma-1}dy .
+\]
+After multiplying by \(\sigma+1/2\) and taking
+\(\sigma\downarrow-1/2\), the right side tends to \(\delta\).
+On the left the integral differs from
+\(\delta/(s+1/2)-G(s)/(s\zeta(1+s))\) by an entire function.
+At \(s_0\) it therefore has a pole of the multiplicity of the
+chosen zero. A pole of order \(>1\) makes the scaled left side
+unbounded. A simple pole gives the strictly positive limit
+\(|G(s_0)/(s_0\zeta'(1+s_0))|\), independent of \(\delta\).
+Both alternatives contradict the inequality for all \(\delta>0\).
+\end{proof}
+

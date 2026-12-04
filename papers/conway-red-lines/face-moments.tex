@@ -1,0 +1,85 @@
+\section{The other thirty points}
+\begin{theorem}\label{th:majority}
+In the two families of Theorem~\ref{th:mix}, at least fifteen of
+the twenty-five matchings mix the triangular faces.
+\end{theorem}
+\begin{proof}
+Write \(Z\) for the thirty points outside the original grid and the
+two prism families. Each \(z\in Z\) sees a point of the third
+parallel line of the grid. It sees exactly one point in every prism
+of either family, by applying the external-neighbor property to the
+grid consisting of that prism and its base line. Write \(a_i(z)\)
+and \(b_j(z)\) for the face signs of those neighbors in \(X_i,Y_j\).
+Let \(u_i,v_j\) now denote the unnormalized face vectors, with values
+\(1,-1\) on their respective prisms. The equality
+\(u_i^\mathsf{T}Av_j=2s_{ij}\) follows from the normalization in
+Theorem~\ref{th:mix}. Each of these vectors sums to zero.
+The identity \(A^2+A=12I+2J\) gives
+\((Au_i,Av_j)=-2s_{ij}\). The contributions from the \(X\)- and
+\(Y\)-families are \(2s_{ij}\) each, since on its own family
+\(Au_i=u_i\) and \(Av_j=v_j\), respectively. The vectors \(Au_i,Av_j\)
+vanish on the core grid, since every incident core point sees one
+positive and one negative prism vertex. Hence
+\[
+                 \sum_{z\in Z}a_i(z)b_j(z)=-6s_{ij}.          \tag{2}
+\]
+For two indices on either side and four signs with product \(-1\),
+the corresponding signed sum of four products \(a_i b_j\) is
+\(2\) or \(-2\) pointwise. Thus no two-by-two submatrix of \(S\)
+can have four entries of absolute value three and negative product:
+equation (2) would give an absolute sum \(72>2\cdot30\).
+
+More generally, for every integral matrix \(C=(c_{ij})\), (2) gives
+\[
+  -\sum c_{ij}s_{ij}\ \le\
+   5\max_{a\in\{\pm1\}^5}\sum_{j=1}^5\left|\sum_i c_{ij}a_i\right|.
+                                                               \tag{3}
+\]
+The absolute values maximize independently over the five \(b_j\).
+Some sign matrices require the following additional equations.
+Let \(n_{ab}\) count the pairs of sign vectors on \(Z\), identifying
+\((a,b)\) and \((-a,-b)\), and take the representative with \(a_1=1\).
+For \(y\in Y_j\), let \(w(y)\) be the five signs of its neighbors
+in the \(X_i\). Multiply all five by the face sign of \(y\) itself.
+Let \(h_{j,w}\) be half the number of vertices giving \(w\).
+This definition uses both faces, so \(h\) is nonnegative and may
+be half-integral. Define \(k_{i,w}\) by interchanging the two
+families. For every \(i,j\) the defining counts give
+\begin{align*}
+ \sum_{a,b} n_{ab}&=30,&
+ \sum_w h_{j,w}=\sum_w k_{i,w}&=3,\\
+ \sum_{a,b} n_{ab}a_i b_j&=-6s_{ij},&
+ \sum_w h_{j,w}w_i=\sum_w k_{i,w}w_j&=s_{ij}.
+\end{align*}
+For \(i\ne i'\) and \(j\ne j'\) we also have
+\begin{align*}
+ \sum_{a,b}n_{ab}a_i a_{i'}+2\sum_{t,w}h_{t,w}w_iw_{i'}&=0,\\
+ \sum_{a,b}n_{ab}b_j b_{j'}+2\sum_{t,w}k_{t,w}w_jw_{j'}&=0 .
+\end{align*}
+For the first equation compute \((Au_i,Au_{i'})\). The two original
+vectors have disjoint, nonadjacent supports and sum zero, so the
+adjacency identity gives zero. The \(X\)-family contributes zero.
+The product of two \(w\)-coordinates is unchanged by multiplying
+both by the same face sign. The contribution of \(Y\) is therefore
+the stated sum with the factor two. The contributions of \(Z\) and
+of the core are the first term and zero. The second equation follows
+by applying this argument to \(v_j,v_{j'}\).
+
+Repeat the support and sign enumeration of Theorem~\ref{th:mix}.
+At twelve mixing positions there are 39 support representatives
+and 466 sign matrices passing the spectral test. All violate the
+two-by-two test from (2). At thirteen there are 92 representatives
+and 3,043 sign matrices. The two-by-two test leaves 24, all excluded
+by the tight-row tests. At fourteen there are 165 representatives
+and 21,098 sign matrices. The two-by-two test leaves 847 and the
+tight-row tests leave 299. For 288 of these the supplied integral
+\(C\) violates (3). For each of the remaining eleven the supplied
+integer combination of the displayed count equations has nonnegative
+coefficients in all 832 columns and negative right side.
+There are \(2^9\) columns for the simultaneous signs on \(Z\) and
+\(10\cdot2^5\) columns for the oriented prism counts. The program
+\texttt{verify\_moments.py} regenerates all matrices and evaluates
+every inequality on these explicit sign vectors. This excludes all
+fourteen-position cases and proves the bound.
+\end{proof}
+

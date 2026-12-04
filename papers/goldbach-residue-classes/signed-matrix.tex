@@ -1,0 +1,151 @@
+\section{A finite signed perturbation of reflection}\label{sec:matrix-perturbation}
+\begin{theorem}\label{thm:subunit-certified}
+Assume Dirichlet GRH. For the least sum of two distinct odd primes,
+\[
+ \limsup_{q\to\infty}\ \max_{b\bmod q\ {\rm admissible}}
+       \frac{r(q,b)g(q,b)}{q(\log q)^2}<\MatrixCap .
+\]
+\end{theorem}
+\begin{proof}
+The initial space is \(\mathcal H=L^2(0,A)\), with \(A>1\) specified
+by the certificate below. Let \(R\) reflect \(f(x)\) to \(f(1-x)\)
+on \((0,1)\), and set \(Rf=0\) on \((1,A)\). For a symmetric pair
+kernel \(K(t,u)=w(t)^{\mathsf T}Mw(u)\) of finite rank, write
+\[
+ T_K=\sum_{i,j}M_{ij}\,(xw_i'(x))\otimes(xw_j'(x)).
+\]
+Here \(f\otimes g\) maps \(h\) to \(f\langle g,h\rangle\).
+The Gram matrix of the vectors \(xw_i'(x)\) is the matrix \(G\)
+of Proposition~\ref{prop:character-ellipsoid}. Consequently
+\(\|T_K\|=\|G^{1/2}MG^{1/2}\|_{\mathrm{op}}\), by the polar
+decomposition on their finite span. The same identity holds for
+linearly dependent vectors by removing the null space of \(G\).
+For these weights vanishing at \(A\) and satisfying \(tw_i(t)\to0\)
+at zero, \(\int_0^A tw_i'(t)\,dt=-\int_0^A w_i(t)\,dt\).
+The mean of the pair kernel is therefore
+\(\langle 1,T_K1\rangle\), with the constant function taken on
+\((0,A)\). Replacing
+\(w_j(t)\) by \(w_j(At)\) divides the mean vector by \(A\),
+the energy matrix by \(A\) and the support-line parameter by \(A\).
+These three factors cancel in the normalized bound.
+Thus the statement for support inside \((0,1)\) applies to
+compact support inside any fixed positive interval.
+
+Choose a partition \(0=t_0<\cdots<t_s=A\), with \(t_m=1\) and
+\(t_j+t_{m-j}=1\) on the interior partition. Put
+\(\Delta_j=t_{j+1}-t_j\), \(u_j=(t_j+t_{j+1})/2\) for
+\(0\le j<s\). The ramp \(h_j(t)\) equals one on \(0<t\le t_j\),
+decreases linearly to zero on \([t_j,t_{j+1}]\), and vanishes
+above \(t_{j+1}\). Its integral is \(u_j\), and
+\(xh'_j(x)=-x{\bf1}_{(t_j,t_{j+1})}(x)/\Delta_j\) almost everywhere.
+Our finite signed correction has the kernel
+\(P(t,u)=h(t)^{\mathsf T}M h(u)\).
+The rational symmetric matrix \(M\) is supplied as
+\texttt{certificates/reflected-matrix.json}. We verify
+\begin{align}
+ P(t,u)&\le0 &&(t,u>0,\ t+u\ge1), \label{eq:matrix-sign}\\
+ m_*&=1+u^{\mathsf T}M u>0,\qquad
+ &\max(1,\|R+T_P\|)&<\MatrixCap\,m_* .
+ \label{eq:matrix-norm}
+\end{align}
+
+We first derive the theorem from these finite assertions.
+For a positive integer \(k\), partition \((0,1)\) into \(k\)
+equal bins \(I_j=(j/k,(j+1)/k)\), \(0\le j<k\).
+The functions
+\[
+       v_j(t)=\int_{I_j\cap[t,1]}\frac{dx}{x}
+\]
+are nonnegative, have integral \(1/k\), and have derivative
+vector \(t v_j'(t)=-{\bf1}_{I_j}(t)\).
+The kernel \(k\sum_{j=0}^{k-1}v_j(t)v_{k-1-j}(u)\) is positive
+only for \(t+u<1+1/k\). Its operator is precisely
+\(P_k R P_k\), where \(P_k\) is averaging on the \(k\) bins and the
+identity on \((1,A)\). Its mean is one. Adding \(P(t,u)\)
+preserves the sign condition beyond \(1+1/k\) and gives
+mean \(m_*\). The resulting operator satisfies
+\[
+ \|P_k R P_k+T_P\|\le\|R+T_P\|+\|T_P-P_kT_P P_k\|
+                       =\|R+T_P\|+o(1).
+\]
+Indeed \(P_k f\to f\) in \(L^2\), first by uniform continuity for
+continuous functions and then by their density and \(\|P_k\|\le1\).
+Since \(T_P\) is a finite sum of rank-one operators, strong
+convergence on its finitely many factors implies norm convergence
+of the difference on the right.
+
+For fixed \(k\) the ramps have corners and \(v_0\) has a logarithm
+at zero. We justify the use of smooth weights while keeping the
+sign inequality. First multiply all weights by one nonnegative
+smooth cutoff which vanishes on \((0,\epsilon)\), is one on
+\((2\epsilon,A]\), and has derivative \(O(1/\epsilon)\).
+This multiplies the whole kernel by a nonnegative factor on each
+coordinate. On \((0,2\epsilon)\) the cost in squared energy
+\(\int t^2|w'(t)|^2dt\) for the difference is
+\(O_k(\epsilon(1+|\log\epsilon|)^2)\), by the logarithmic
+bound and \(tw'(t)=O_k(1)\); the means converge as well.
+Extend the modified weights by zero and convolve them all with
+a nonnegative smooth mollifier supported in \([-\eta,\eta]\),
+\(0<\eta<\epsilon/2\). Their pair kernel is the original modified
+kernel convolved in its two variables with the product mollifier.
+Hence it is nonpositive for \(t+u\ge1+1/k+2\eta\).
+For fixed \(\epsilon,k\), means and derivatives converge in
+\(L^2\) on a fixed compact interval as \(\eta\downarrow0\).
+The energy matrices and operator norms consequently converge.
+Apply Proposition~\ref{prop:character-ellipsoid} to these weights, then
+let \(\eta\downarrow0\), \(\epsilon\downarrow0\), and \(k\to\infty\)
+in that order. The limsup in the theorem is bounded by
+\(\|R+T_P\|/m_*\), which is strictly smaller than \(\MatrixCap\)
+by \eqref{eq:matrix-norm}.
+
+We give the exact arithmetic checks for \eqref{eq:matrix-sign}
+and \eqref{eq:matrix-norm}. There are \(\MatrixInner\) bins below one
+and \(\MatrixOuter\) above it; their rational endpoints and the
+matrix entries are encoded by integers in the certificate.
+On each pair of bins, \(P\) is bilinear. If a rectangle lies
+in \(t+u\ge1\), the values at its four vertices control the
+entire rectangle by bilinear interpolation. For a cut rectangle,
+its oblique side runs between two opposite vertices since the
+interior grids reflect one another. For fixed \(t\), interpolation
+in \(u\) reduces the check to the horizontal top and that oblique
+side. On the latter the restriction is quadratic. For a subsegment
+with endpoints \((x,y),(z,w)\), its three Bernstein coefficients are
+\[
+ P(x,y),\qquad
+ \tfrac12\{P(x,w)+P(z,y)\},\qquad P(z,w).
+\]
+This follows by substituting
+\(((1-t)x+tz,(1-t)y+tw)\) into the bilinear polynomial.
+Checking these three rational numbers are all nonpositive on
+every indicated subsegment proves \eqref{eq:matrix-sign}.
+If either coordinate exceeds \(A\), the kernel is zero.
+
+On each bin use the two unnormalized basis functions
+\({\bf1}_{I_j}\) and \((x-u_j){\bf1}_{I_j}\).
+Their Gram block is
+\(\operatorname{diag}(\Delta_j,\Delta_j^3/12)\).
+The inner-product column of \(xh_j'(x)\) in this basis is
+\((-u_j,-\Delta_j^2/12)^{\mathsf T}\) on its bin and zero elsewhere.
+Reflection takes the constant function on an inner bin to the
+constant function on the reflected bin, and takes its centered
+linear function to the negative reflected one. Write \(H\) for the
+block Gram matrix, \(J\) for this signed permutation with zero
+outer blocks, and \(B\) for the matrix of inner-product columns
+just described. The quadratic-form matrix of \(R+T_P\) is
+\(HJ+B M B^{\mathsf T}\). The subspace spanned by these basis
+functions reduces \(R\), and the range and domain factors of
+\(T_P\) lie in this subspace. The restriction to its orthogonal
+complement is therefore a contraction.
+The verifier puts \(\beta=\MatrixCap\,m_*\), checks \(\beta>1\),
+and proves that both rational matrices
+\[
+          \beta H\ \pm\ (HJ+BMB^{\mathsf T})
+\]
+are positive definite. It clears their denominators and uses
+fraction-free elimination to verify positivity of every leading
+principal minor. Sylvester's criterion therefore gives strict
+bounds on both spectral endpoints on the finite subspace.
+The complement is covered by \(\beta>1\). This proves
+\eqref{eq:matrix-norm} and completes the proof.
+\end{proof}
+

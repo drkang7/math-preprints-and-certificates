@@ -1,0 +1,86 @@
+\section{No single affine hyperplane improves the 1104-cap}
+\label{sec:cap-local}
+
+Put \(K=\mathbb F_3\), and write \(\operatorname{aff}(E)\) for the affine
+hull of a set \(E\subseteq K^9\).
+
+\begin{theorem}\label{thm:local1104}
+For every affine hyperplane \(J\subset K^9\) and every cap \(S'\) with
+\(S'\setminus J=S\setminus J\), one has \(|S'|\le1104\).
+Consequently, if \(|S'|>1104\), the affine hull of the symmetric
+difference \(S\mathbin\triangle S'\) is \(K^9\).
+\end{theorem}
+
+\begin{proof}
+Every affine hyperplane has a unique equation \(w\cdot x=b\) in which
+the first nonzero coordinate of \(w\) is one. There are
+\(3(3^9-1)/2=29523\) such equations. For \(x\notin S\), let
+\[
+D_x=\langle a-x:\ a\in S,\ -a-x\in S\rangle_K .
+\]
+An old secant through \(x\) has endpoints \(a\) and \(-a-x\). These are
+distinct since \(x\notin S\). For a hyperplane \(J\) containing \(x\),
+one endpoint belongs to \(J\) precisely when the other does. If both
+are outside \(J\), the two points are fixed, which forbids \(x\).
+Thus the set of eligible new points in \(J\) is
+\[
+ U_J=\{x\notin S:\ w\cdot x=b,\ w\in D_x^\perp\}.
+\]
+Every cap agreeing with \(S\) outside \(J\) meets \(J\) in a subset
+of \((S\cap J)\cup U_J\).
+
+The verifier enumerates the \(\binom{1104}{2}=608856\) unordered pairs
+of old points, collects their directions by the external point
+completing the pair, and computes \(D_x^\perp\) by elimination over
+\(K\). For ranks \(4,5,6,7,8,9\) of \(D_x\), the respective counts of
+external points are \(40,32,304,1916,3358,12929\). Every computed
+normal is normalized by its first nonzero coordinate in the full
+ambient space. This gives \(23228\) hyperplanes with \(U_J\) empty.
+The other \(6295\) hyperplanes fall under the following two certificates.
+
+For \(6287\) hyperplanes, the data give, for each \(x\in U_J\),
+one pair of old endpoints \(a_x,c_x\in S\cap J\) with
+\(a_x+c_x+x=0\). All \(2|U_J|\) endpoints are distinct within
+each hyperplane's certificate. An admissible \(S'\) retaining \(x\)
+must omit at least one of \(a_x,c_x\). Hence the number of new
+points cannot exceed the number of omitted old points.
+
+The remaining eight hyperplanes are \(z_i=\pm1\) for the four
+address coordinates of Holden's construction. Coordinate permutations
+and sign changes preserving \(S\) give two classes, with respective
+old intersection sizes 336 and 332. For representatives \(J\), the
+domains \((S\cap J)\cup U_J\) have 551 and 543 elements. In each
+case a finite group of 64 coordinate sign changes preserves the domain.
+Let its point orbits be \(O_1,\ldots,O_m\), and put
+\(p_i=|S'\cap O_i|/|O_i|\). If \(F\) is a subset of an affine flat of
+dimension \(0,1,2\), then every cap meets \(F\) in at most \(1,2,4\)
+points, respectively. For the last bound suppose a plane had a cap of
+five points. From any chosen point the other four would lie in four
+distinct projective directions. For each fixed direction this would
+pair the five chosen points, an impossibility. Six or more points
+would contain a five-point subset.
+
+Average over the sign changes. For each recorded \(F\) this yields
+\[
+ \sum_i |F\cap O_i|\,p_i\le b_F,\qquad b_F\in\{1,2,4\}.
+\]
+The two certificate files give nonnegative integers \(u_F,d_i\)
+with denominator \(D=10^9\). The checker verifies the affine
+dimension of every recorded set, and the integer inequalities
+\(\sum_F u_F|F\cap O_i|+d_i\ge D|O_i|\) for every \(i\).
+Since \(0\le p_i\le1\), these inequalities give
+\[
+ D|S'\cap J|\le\sum_F u_F b_F+\sum_i d_i.
+\]
+The two tables have 67 and 63 flat rows on 73 and 72 point orbits,
+respectively. The numerators are \(336000000369\) and \(332000000327\). Taking the
+integer part after dividing by \(D\) yields bounds 336 and 332.
+The checker also verifies the coordinate maps carrying each of these
+two domains to the other hyperplanes in its class. This settles the
+eight remaining cases.
+
+Adding the frozen contribution \(|S\setminus J|\) proves the stated
+bound. Equality is attained by \(S\). If the affine hull of
+\(S\mathbin\triangle S'\) were proper, it would lie in an affine
+hyperplane. The first assertion would then give \(|S'|\le1104\).
+\end{proof}

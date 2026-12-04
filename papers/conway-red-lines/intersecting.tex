@@ -1,0 +1,85 @@
+\section{Two red lines through a point}
+The seven triangles through any point \(o\) consist of \(o\) and
+the seven edges on its neighbors. Call them the axes at \(o\);
+give the two neighbors on each axis opposite signs. For two distinct
+axes and any choice of their signs, the two selected vertices are
+nonadjacent. They have \(o\) and one further point as common neighbors.
+This labels the 84 points outside the closed neighborhood of \(o\):
+each has exactly two neighbors of \(o\), which lie on different axes.
+If two axes belong to a grid the four labeled points are its four
+corners off the two axes. The two pairs of opposite corners are the
+two classes of the product of their signs.
+
+\begin{theorem}
+Suppose two red axes \(S,T\) meet at \(o\). For each of the other
+five axes \(i\), let \(X_i,Y_i\) be the four corners of the grids
+on \(S,i\) and \(T,i\), respectively. For \(i\ne j\) there is a
+perfect matching \(X_i\longrightarrow Y_j\). At least four of
+these twenty matchings fail to preserve opposite pairs. In particular
+two red lines cannot meet at the unique fixed point of an involution.
+\end{theorem}
+\begin{proof}
+Each grid through a red axis uses a distinct second axis at \(o\);
+its six prism components therefore account for all other axes.
+A point of \(X_i\) with \(i\ne j\) is external to the grid on \(T,j\).
+Its contact is neither \(o\) nor a signed point on \(T,j\), hence
+belongs to \(Y_j\). The reverse count gives a matching.
+For \(i=j\) an \(X_i\)-point already sees a signed point of \(i\)
+in that grid. Thus no edge leads to \(Y_i\). Different \(X\)-sets
+have no edge between them because their points already see \(S\)
+in each other's grid. The same argument applies to different \(Y\)-sets.
+
+Let \(u_i,v_j\) be the sign-product vectors on \(X_i,Y_j\), extended
+by zero. Their squared norms are four, their sums zero, and the
+internal square acts by \(-2\). Set
+\(m_{ij}=u_i^\mathsf{T}A v_j/4\). Then \(m_{ii}=0\); at a matching
+the value is \(1\) or \(-1\) if opposite pairs are preserved and
+zero otherwise. In the former case the matching sends the entire
+sign vector to \(m_{ij}\) times the target sign vector.
+
+Let \(Z\) be the forty points whose two axis labels both lie among
+the five other axes, and put \(\alpha_i=(Au_i)|_Z\),
+\(\beta_j=(Av_j)|_Z\). At a point in block \(a,b\) these values
+vanish for indices \(a,b\), and are signs for all other indices.
+Indeed, its contact in a grid on \(S,i\) or \(T,i\) lies on the
+root axis if the point carries label \(i\), and is a corner
+otherwise. Outside \(Z\) and the ten four-point sets, all the
+vectors \(Au_i,Av_j\) vanish. A signed root vertex sees two
+opposite signs or no corners. The four corners on \(S,T\) already
+see a point of \(S\) or \(T\) in each indicated grid; \(o\) sees
+none of the corners.
+
+For \(i\ne k\), the identity for \(A^2+A\) gives
+\((Au_i,Av_k)=-4m_{ik}\). The \(X\)- and \(Y\)-sets each contribute
+\(-8m_{ik}\), using the internal square. Therefore
+\[
+             \sum_{z\in Z}\alpha_i(z)\beta_k(z)=12m_{ik}.
+\]
+The only nonzero summands come from the three blocks avoiding \(i,k\),
+four signs per block. When \(|m_{ik}|=1\), each equals \(m_{ik}\).
+
+Fix distinct \(i,j\). Suppose that for each of the other three
+indices \(k\), both \(m_{ik},m_{jk}\) are signs. On the block
+whose two labels are complementary to \(i,j,k\), saturation gives
+\(\alpha_i\alpha_j=(\alpha_i\beta_k)(\alpha_j\beta_k)=m_{ik}m_{jk}\).
+The sum of \(\alpha_i\alpha_j\) on \(Z\) is thus
+\(4\sum_{k\ne i,j}m_{ik}m_{jk}\). The contribution to
+\((Au_i,Au_j)\) from the \(Y\)-sets is the same, since on each
+relevant \(Y_k\) the two transported sign vectors are multiples of
+\(v_k\). The other points contribute zero. But \((Au_i,Au_j)=0\)
+because \(X_i,X_j\) are disjoint and nonadjacent. A sum of three
+signs would have to vanish. This contradiction proves that every
+one of the ten row pairs requires a failed matching in one of its
+two rows at a column outside the pair. A failed matching in row
+\(i\), column \(k\) can witness at most the three pairs \(i,j\)
+with \(j\notin\{i,k\}\). At least four matchings fail.
+
+An involution with unique fixed point \(o\) fixes each root axis
+setwise. If it exchanged two axes, a signed point and its image
+would determine a fixed outer point by the corner labeling. On
+each root axis the involution must exchange the two signed points.
+It therefore exchanges the two members of each opposite-corner
+pair, so every equivariant four-point matching must preserve these
+pairs. This contradicts the first part of the theorem.
+\end{proof}
+

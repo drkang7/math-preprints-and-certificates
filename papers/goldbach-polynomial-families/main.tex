@@ -1,0 +1,204 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,hmargin=1.10in,vmargin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=2em
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title[Goldbach divisor tails on polynomial values]{Goldbach divisor tails on polynomial values}
+\subjclass[2020]{Primary 11P32; Secondary 11N37, 11M26, 11L15}
+\keywords{Goldbach convolution, polynomial values, Weyl sums, Riemann zeta function}
+\date{}
+\begin{document}
+\begin{abstract}
+Splitting the divisor expansion of the von Mangoldt weight in the
+binary Goldbach problem gives a signed tail at each even target.
+Let \(f\) be an even-valued integral polynomial of degree \(k\ge2\)
+with positive leading coefficient. Under Dirichlet GRH we determine
+the two signed limsup exponents of the tail summed over \(f(m)\le X\).
+For cutoffs of size \(n^a\) both exponents are \(1+1/k-a/2\) when
+\(0<a<2\max(2^{1-k},1/(k(k-1)))/k\).
+For quadratics the upper endpoint is \(1/2\). At the original cutoff \(a=3/8\), each sign has at least \(X^{3/8-\epsilon}\) large terms on an unbounded sequence of dyadic blocks. For every \(k\ge4\) we obtain matching signed second-moment exponents throughout the displayed range. Every critical-line
+zero of the zeta function contributes a pole to the Mellin
+transform for each individual polynomial. For a finite family
+of a common degree, Frobenius fixed-point counts and an integer
+matrix at the bad primes determine exactly which real linear
+combinations retain the leading oscillation. Two arithmetically
+equivalent septic fields give a pair with rank two that drops
+to rank one after a common dilation by \(643\).
+\end{abstract}
+\maketitle
+\section{The exponent on a polynomial sequence}
+All logarithms are natural. Suppose \(f\in\mathbb Z[t]\) has
+degree \(k\ge2\), leading coefficient \(A>0\), and even integer
+values. We use positive integer indices \(m\) throughout.
+For even \(n\ge4\) and a positive integer \(D=D(n)\), define
+\begin{align*}
+ T_D(n)&=\sum_{\substack{p\le n-2\\p\nmid n}}(\log p)
+             \sum_{\substack{d\mid n-p\\d>D}}\mu(d)\log d,\\
+ S_D(n)&=-\sum_{\substack{p\le n-2\\p\nmid n}}(\log p)
+             \sum_{\substack{d\mid n-p\\d\le D}}\mu(d)\log d,\\
+ R(n)&=\sum_{\substack{p\le n-2\\p\nmid n}}(\log p)\Lambda(n-p).
+\end{align*}
+The outside index \(p\) runs over primes. The identity
+\(-\sum_{d\mid v}\mu(d)\log d=\Lambda(v)\) gives \(T_D=S_D-R\).
+In fact the coefficient of the logarithm of a given prime divisor
+in this negative sum equals \(\sum_{J}(-1)^{|J|}\), over subsets
+of the other distinct prime divisors. It is one for a prime
+power and zero when another prime divisor is present.
+Write \(C_2=\prod_{p>2}(1-(p-1)^{-2})\) and
+\[
+ \mathfrak S(n)=2C_2\prod_{\substack{p\mid n\\p>2}}\frac{p-1}{p-2},
+ \qquad
+ F_n(z)=-\sum_{\substack{d\le z\\(d,n)=1}}\frac{\mu(d)\log d}{\phi(d)}.
+\]
+The public reduction \cite{registry} singles out \(T_D(n)\le n/2\)
+for \(n>50000\) and
+\[
+ D(n)=\left\lfloor\sqrt{\left\lfloor
+ n/\left\lfloor\sqrt{\lfloor\sqrt n\rfloor}\right\rfloor
+ \right\rfloor}\right\rfloor
+       =n^{3/8}(1+O(n^{-1/4}))+O(1).
+\]
+The estimate follows by changing each square-root floor by a
+quantity in \((-1,0]\). Work on polynomial Goldbach numbers has
+estimated the exceptional indices for prime-pair representations
+\cite{acpp}; the signed divisor sum retains information about
+both primes and composite complements. Perelli obtained mean-square estimates for the complete Goldbach error on polynomial sequences \cite{perelli-poly}. Bhowmik, Ramar{\'e} and Schlage-Puchta studied oscillation from nonreal boundary singularities for summatory additive convolutions \cite{brs-osc}.
+
+\begin{theorem}\label{thm:polynomial-cutoffs}
+Assume the generalized Riemann hypothesis for Dirichlet \(L\)-functions,
+including \(\zeta\). Set
+\(\vartheta_k=\max(2^{1-k},1/(k(k-1)))\).
+Fix \(0<a<2\vartheta_k/k,\ \eta>a/2\), and a positive integer cutoff
+\(D(n)=n^a(1+O(n^{-\eta}))+O(1)\) on the even integers.
+Put \(V_f(X)=\sum_{50000<f(m)\le X}T_D(f(m))\) and
+\(\nu=1+1/k-a/2\).
+Then \(V_f(X)\ll_{f,a,D,\epsilon}X^{\nu+\epsilon}\)
+for every \(\epsilon>0\). For every nonreal zeta zero of multiplicity
+\(j\) and both signs \(\xi\),
+\[
+             \limsup_{X\to\infty}
+             \frac{\xi V_f(X)}{X^\nu(\log X)^j}>0.
+\]
+The positive limsup constants may depend on the zero and all fixed
+parameters. Each sign occurs on infinitely many inputs with
+\(\xi T_D(f(m))\gg_{f,a,D,\rho} f(m)^{1-a/2}(\log f(m))^j\).
+\end{theorem}
+At the displayed integer cutoff, every fixed quadratic sequence
+has signed cumulative exponent \(21/16\) and pointwise
+oscillations at scale \(n^{13/16}\log n\).
+The threshold \(n/2\) in the public problem is larger.
+
+\section{Two character estimates}
+We use the classical explicit formula for primitive Dirichlet
+characters and its local zero-count bound \cite{davenport,lang-zacc}.
+Write \(e(u)=\exp(2\pi i u)\). For \(X\ge8\) put
+\(F_X(\alpha)=\sum_{j\ge1}\Lambda(j)e^{-j/X}e(j\alpha)\),
+\(G(n)=\sum_{j=1}^{n-1}\Lambda(j)\Lambda(n-j)\), and
+\(z=X^{-1}-2\pi i\beta\). At a reduced \(b/q\) put
+\(U=F_X(b/q+\beta)-\mu(q)/(\phi(q)z)\). Uniformly for
+\(q\le X,\ |\beta|\le X^{-1/2}\), under GRH,
+\begin{equation}\label{eq:fourth-char}
+       \sum_b^* |U|^2\ll qX(1+X|\beta|)\log^4(2X).
+\end{equation}
+Indeed the primitive character sum with the factor \(e^{-jz}\),
+after removing the principal term \(1/z\), equals its zero sum
+plus \(O(\log^2(2qX))\) by Lemma 2 of \cite{lang-zacc}.
+Stirling's formula and the count \(O(\log(2q(2+|t|)))\) of zeros
+in a unit interval at \(t\) bound the zero sum in absolute value by
+\[
+ |z|^{-1/2}\sum_{\rho}
+   O\!\left(\exp\{-c|\Im\rho|/(1+X|\beta|)\}\right)
+ \ll\sqrt{X(1+X|\beta|)}\log^2(2qX).
+\]
+The omitted prime powers at the primes of the modulus contribute
+\(O(\log^2(2qX))\), by separating powers below \(X\) from the
+exponentially damped tail. Expansion on the unit group expresses
+the contribution of each character with coefficient
+\(\tau(\chi)/\phi(q)\) times a character in \(b\).
+The principal Gauss sum equals \(\mu(q)\), and
+\(|\tau(\chi)|\le\sqrt q\), by induction from the primitive
+Gauss sum. Parseval across the reduced \(b\) bounds the squared
+sum of the character errors by
+\(\phi(q)^{-1}\sum_\chi |\tau(\chi)|^2 O(X(1+X|\beta|)\log^4(2qX))\).
+The nonunit prime powers cost \(O(\phi(q)\log^4(2qX))\) after
+squaring and summing. This proves \eqref{eq:fourth-char}.
+
+\begin{lemma}\label{lem:poly-max}
+Under Dirichlet GRH, uniformly for \(1\le d\le X\),
+\[
+ \left(\sum_{u\bmod d}^{*}
+ \sup_{X\le t\le 2X}
+ \left|\sum_{\substack{p\le t\\p\equiv u\ (d)}}\log p-
+                          t/\phi(d)\right|^2\right)^{1/2}
+                 \ll_\epsilon X^{1/2+\epsilon}.
+\]
+\end{lemma}
+\begin{proof}
+First use von Mangoldt weights. Set \(t_0=\lfloor t\rfloor+1/2\),
+\(T=X^4,\ b=1+1/\log X\). Truncated Perron inversion on \(\Re s=b\)
+costs \(O(X\log^2(2X)/T)\) uniformly per residue. To see this,
+in the usual truncation bound split at \(t_0/2\) and \(2t_0\).
+In the middle range use
+\(|\log(t_0/n)|\gg|t_0-n|/X\), \(\Lambda(n)\le\log(4X)\)
+and the half-integer separation; the other ranges are bounded by
+\(O(X/T)\sum_n\Lambda(n)n^{-b}=O(X\log(2X)/T)\).
+Use character orthogonality and move each integral to
+\(\sigma=1/2+\delta\) with \(0<\delta<1/4\).
+Only the principal pole contributes \(t_0/\phi(d)\).
+On the new line the local partial-fraction formula for \(L'/L\)
+and the local zero count give
+\(\left|L'/L(\sigma+iv,\chi)\right|\ll_\delta
+\log^2(2d(|v|+2))\): zeros within distance one in ordinate are
+at distance at least \(\delta\) from that line, and the remaining
+part of the local formula is \(O(\log(2d(|v|+2)))\).
+The zeta pole is a bounded distance away on that line.
+The same estimate holds on the horizontal edges at heights
+\(\pm T\). Missing Euler factors when inducing a character cost
+\(O_\delta(\log(2d))\). Thus the horizontal integrals cost
+\(O_\delta(X\log^2(2dT)/T)\) per class.
+
+In the vertical integral the factor \(t_0^{iv}\) has modulus one.
+Take its absolute value inside the integral before the supremum
+over \(t\). At each height Parseval gives
+\[
+ \left(\sum_u^*\left|\frac1{\phi(d)}
+              \sum_{\chi\bmod d}\overline{\chi(u)}
+                        \frac{L'}L(\sigma+iv,\chi)\right|^2\right)^{1/2}
+ \ll_\delta\log^2(2d(|v|+2)).
+\]
+The integral triangle inequality in Euclidean space and
+\(\int_{-T}^T|\sigma+iv|^{-1}dv\ll\log(2T)\) give
+\(O_\delta(X^{1/2+\delta}\log^3(2X))\). The per-class contour
+errors cost at most \(\sqrt d\) times their uniform bound.
+Replacing \(t_0\) by \(t\) in the main term costs \(O(1)\) in
+Euclidean norm. The vector of removed nonnegative prime powers
+has supremum in each coordinate bounded by the full weight there
+up to \(2X\); its Euclidean norm is bounded by its sum
+\(O(\sqrt X\log^2(2X))\). Choose \(\delta\) smaller than the
+prescribed \(\epsilon\), then absorb the logarithms.
+\end{proof}
+\input{polynomial-cutoffs}
+\input{polynomial-moments}
+\input{polynomial-profiles}
+\appendix
+\section{Finite checks}
+From the source directory, running \texttt{python verify.py}
+reproduces the finite checks with the Python standard library.
+The program verifies the degree-dependent exponent comparisons,
+root densities modulo squarefree integers, endpoint separation in
+the quadratic exponential sum, and the integer and finite-field
+certificates for the polynomial examples. Independent Newton sums check all 49 nonleading coefficients of the septic resultant. The script distinguishes
+the floating-point evaluations of trigonometric test sums from
+the exact identities used in the proof.
+\section*{Research provenance}
+OpenAI Codex developed the mathematical arguments, wrote the manuscript, and produced the verification software in a human-directed research project. The cited results and data retain their original attributions.
+
+\bibliographystyle{amsplain}
+\begingroup\raggedright\bibliography{refs}\endgroup
+\end{document}

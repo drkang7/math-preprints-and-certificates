@@ -1,0 +1,14 @@
+{
+ "meta": {
+  "n_candidates": 0,
+  "n_rename": 0,
+  "n_cohesion": 0,
+  "n_colon": 0,
+  "n_iso3": 0,
+  "truncated": false
+ },
+ "rename": [],
+ "cohesion": [],
+ "colon": [],
+ "iso3": []
+}

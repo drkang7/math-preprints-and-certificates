@@ -1,0 +1,172 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,hmargin=1.10in,vmargin=1.10in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\emergencystretch=3em
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title[Oscillations of a Goldbach divisor tail]{Oscillations and local bounds for a Goldbach divisor tail}
+\date{}
+\subjclass[2020]{Primary 11P32, 11N37; Secondary 11M26, 11N13}
+\keywords{Goldbach problem, divisor sums, Riesz means, oscillation}
+\begin{document}
+\begin{abstract}
+We examine the long-divisor term obtained by splitting the
+M\"obius expansion of the von Mangoldt function in the binary
+Goldbach convolution at a moving cutoff \(D(n)\sim n^a\).
+For each \(0<a<1\), with a power-saving cutoff error as specified
+below, ordinary RH gives a signed summatory exponent
+\(2-a/2\), with oscillations of both signs at this power times
+\(\log X\). Under Dirichlet GRH the mean-square sum has exponent
+\(3-a\) for \(0<a\le1/2\). For \(a=3/8\) these exponents are \(29/16\) and \(21/8\),
+respectively. A minor-arc fourth moment with exponent \(12/5\) gives the exact signed cubic-moment exponent \(55/16\) for the same tail. On every fixed even-valued quadratic \(f\) with positive
+leading coefficient, the signed cumulative tail through \(f(m)\le X\)
+has limsup exponent \(21/16\) in each direction under Dirichlet GRH.
+A double pole in the Mellin transform of the
+truncated divisor mean causes the oscillations. For each sign,
+infinitely many intervals \((X,2X]\) contain \(X^{1-o(1)}\)
+even integers with a tail of size at least \(cX^{13/16}\log X\).
+In every sufficiently large interval of length \(C\log^2 X\), a
+positive proportion of the even targets satisfy the proposed pointwise
+upper bound at \(a=3/8\). Under Dirichlet GRH, for fixed
+\(0<\epsilon<1\), a positive proportion of the even targets in
+each short progression covered by Corollary~\ref{cor:local-relative}
+have a logarithmically weighted prime-pair count exceeding
+\((1-\epsilon)n\mathfrak S(n)\).
+\end{abstract}
+\maketitle
+\section{The complementary divisor sum}
+Let \(\Lambda\) denote the von Mangoldt function and \(\mu\) the
+M\"obius function. For \(n\ge4\) even the prime \(p\) in the
+following sums is restricted by \(p\le n-2\) and \(p\nmid n\).
+With \(D=D(n)\) a positive integer, write
+\begin{align*}
+ S_D(n)&=-\sum_p(\log p)
+           \sum_{\substack{d\mid n-p\\d\le D}}\mu(d)\log d,\\
+ R(n)&=\sum_p(\log p)\Lambda(n-p),&
+ T_D(n)&=\sum_p(\log p)
+           \sum_{\substack{d\mid n-p\\d>D}}\mu(d)\log d.
+\end{align*}
+The identity \(-\sum_{d\mid m}\mu(d)\log d=\Lambda(m)\) gives
+\(T_D(n)=S_D(n)-R(n)\). If \(m>1\) has distinct prime divisors
+\(p_1,\ldots,p_j\), the coefficient of \(\log p_i\) in the
+negative divisor sum is
+\(\sum_{A\subseteq\{1,\ldots,j\}\setminus\{i\}}(-1)^{|A|}\).
+It is one for \(j=1\) and zero for \(j>1\). Both sides vanish at \(m=1\).
+
+The public strong Goldbach reduction \cite{registry} proposes
+\(T_D(n)\le n/2\) for every even \(n>50000\) at the cutoff
+\begin{equation}\label{eq:literal-d}
+ D(n)=\left\lfloor\sqrt{\left\lfloor n/
+   \left\lfloor\sqrt{\lfloor\sqrt n\rfloor}\right\rfloor
+                         \right\rfloor}\right\rfloor .
+\end{equation}
+Its hypothesis is written as a double sum indexed by \(k\) and \(p\).
+For \(d>D\) with \(d\mid n-p\), put \(k=(n-p)/d\).
+Then \(1\le k\le\lfloor(n-1)/(D+1)\rfloor\),
+\((k,n)=1\), and \(p+kD<n\). A prime divisor common to \(k\)
+and \(n\) would divide \(p\) and hence \(n\). In the converse
+direction, \(k\mid n-p\) and \(p+kD<n\) yield \(d=(n-p)/k>D\).
+The maps are inverse and preserve every logarithmic weight.
+
+We take RH for \(\zeta\), and Dirichlet GRH when used, as explicit
+hypotheses. The independent kernel checks of the zero-line
+theorems in the Alp\"oge archive are recorded in \cite{rh-replay}.
+Our arguments use the corresponding prime number theorems and
+the classical conditional Goldbach second moment.
+
+\begin{theorem}\label{thm:mean}
+Fix \(0<a<1,\ \eta>a/2\), and a positive integer cutoff
+\(D(n)=n^a(1+O(n^{-\eta}))+O(1)\) on the even integers.
+Assume RH and let \(A(X)=\sum_{4\le n\le X,\ 2\mid n}T_D(n)\).
+For every \(\varepsilon>0\), \(A(X)=O_\varepsilon(X^{2-a/2+\varepsilon})\).
+For each sign,
+\[
+ \limsup_{X\to\infty}\frac{\pm A(X)}{X^{2-a/2}\log X}>0.
+\]
+At the cutoff \eqref{eq:literal-d}, this limsup exceeds \(1/600\),
+and for each sign
+\[
+ \limsup_{\substack{n\to\infty\\2\mid n}}
+ \frac{\pm T_D(n)}{n^{13/16}\log n}>\frac1{170}.
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:variance}
+Assume Dirichlet GRH and use the cutoffs of Theorem~\ref{thm:mean}
+with \(0<a\le1/2\).
+For each sign \(\xi\),
+\[
+ \limsup_{X\to\infty}\frac{\log\bigl(1+
+  \sum_{X<n\le2X,\ 2\mid n}[\xi T_D(n)]_+^2\bigr)}
+                             {\log X}=3-a ,
+ \qquad [v]_+=\max(v,0).
+\]
+On an unbounded sequence of \(X\) for each sign, the squared sum
+in this display is \(\gg X^{3-a}\log^2 X\).
+For some \(c>0\) depending only on the fixed parameters and
+for every \(\varepsilon>0\), each interval on a suitable
+unbounded sequence contains \(\gg_\varepsilon X^{1-\varepsilon}\)
+even \(n\) with \(\xi T_D(n)>cX^{1-a/2}\log X\).
+The full squared sum is \(O_\varepsilon(X^{3-a+\varepsilon})\).
+Its root-mean-square exponent is \(13/16\) at \eqref{eq:literal-d}.
+\end{theorem}
+
+The constants may depend on \(a,\eta\) and the constants in
+the cutoff estimate. An exponent for a dyadic root mean square
+denotes the limit superior of its logarithm divided by \(\log X\),
+after division of the squared sum by the number of even inputs.
+The lower estimates occur below the proposed threshold \(n/2\).
+Whether an individual even input exceeds that threshold remains open.
+
+In the complete binary convolution the main term averages to
+\(X^2/2\) with an RH error at scale \(X^{3/2}\) up to logarithms.
+At the literal cutoff, the sharp sum on an interval
+\((N,N+\lfloor N^\beta\rfloor]\) has signed exponent
+\(\beta+13/16\) for \(3/16\le\beta\le1\) under RH.
+For each \(\epsilon>0\) and all large \(N\), Dirichlet GRH
+gives a second, uniform conclusion. In every reduced class
+modulo an odd \(q\), among the even integers in \([N-H,N+H]\)
+with \(C_\epsilon q\log^2(2N)\le H\le N/3\), a positive proportion
+have weighted prime-pair count greater than
+\((1-\epsilon)n\mathfrak S(n)\), with a proportion independent of
+\(q\). Corollary~\ref{cor:local-relative} includes nonreduced classes.
+Prachar \cite[pp.~178--180]{prachar1984} obtained the existence of a
+Goldbach number in a translated progression on this logarithmic scale,
+with a local improvement when the modulus and target have common
+factors. The corollary supplies both a count of eligible targets and
+a lower bound for the number of representations at each of them.
+
+Cutting the divisor expansion before averaging introduces a
+second term governed by a derivative of a reciprocal zeta
+factor. Its poles account for the exponent \(29/16\).
+\input{averages}
+\input{spectrum}
+\input{windows}
+\input{variance}
+\input{prime-conductors}
+\input{fourth-moment}
+\input{higher-moments}
+\input{thin-squares}
+\input{quadratic-tail}
+\input{quadratic-rank}
+\input{progressions}
+\input{log-windows}
+\input{ap-windows}
+\input{ap-strength}
+\input{observations}
+\input{verification}
+\section*{Research provenance}
+OpenAI Codex developed the mathematical arguments, wrote the manuscript, and produced the verification software in a human-directed research project. The cited results and data retain their original attributions.
+
+\bibliographystyle{amsplain}
+\begingroup\raggedright
+\bibliography{refs}
+\endgroup
+\end{document}
+

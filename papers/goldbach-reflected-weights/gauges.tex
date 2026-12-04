@@ -1,0 +1,105 @@
+\section{Subquadratic moments and the ordinary prime statistic}
+
+\begin{theorem}\label{thm:subquadratic-gauge}
+Let \(\Phi:[0,\infty)\to[0,\infty)\) be nondecreasing, with \(\Phi(0)=0\)
+and \(\Phi(t)/t^2\to0\). Given any \(\epsilon>0\), the weights and targets
+in Theorem~\ref{thm:global-reflection} may be chosen so that
+\(\sum_p\Phi(|b_p-\log p|)/p<\epsilon\).
+\end{theorem}
+\begin{proof}
+For fixed even \(W\) the mean square of \(\mathfrak S(Wk)\) over \(k\le y\)
+is bounded by a constant \(C_W\) independent of \(y\). To prove this, square
+the Euler product after taking out \(\mathfrak S(W)\). The factor at a prime
+\(p\nmid W\) dividing \(k\) becomes \(1+d_p\), with
+\(d_p=2/(p-2)+(p-2)^{-2}\); expanding and using
+\(\lfloor y/d\rfloor/y\le1/d\) bounds the mean by
+\(\mathfrak S(W)^2\prod_{p\nmid W}(1+d_p/p)<\infty\).
+The sieve bound and the ordinary short asymptotic give
+\(|T(n)|\le 10 n\mathfrak S(n)\) for all sufficiently large even \(n\).
+Hence for a threshold \(K\ge1\),
+\[
+ \sum_{\substack{W\mid n,\ n\le X\\\mathfrak S(n)>K}} |T(n)|
+       \le 10C_W X^2/(WK)+O_W(1).
+\]
+The same argument bounds the sum of \(n\) on this exceptional set by
+\(C_W X^2/(WK^2)\). Since all multiples together have
+\(\sum n\sim X^2/(2W)\) and \(\sum T(n)=o_W(X^2)\), choose
+\(K=K(W,j)>100j(C_W+1)\). There are then arbitrarily large multiples
+of \(W\) with \(\mathfrak S(n)\le K\) and \(T(n)\le n/j\).
+Otherwise the contribution of \(\mathfrak S(n)\le K\) to \(\sum T(n)\)
+would be at least \(X^2/(3Wj)+o_W(X^2)\), and the displayed bound
+would leave a positive multiple of \(X^2\).
+
+At stage \(j\) keep \(W\) as in Theorem~\ref{thm:global-reflection}.
+Having determined the finite \(K\), choose \(0<c_j<1/4\) so small that
+the ordinary ordered prime-pair weight on
+\(\min(p,n-p)\le c_j n\) is at most \(n/j\) for large \(n\) with
+\(\mathfrak S(n)\le K\). This is possible by
+\eqref{eq:local-binary-upper}, since
+\((\log n)^2/(\log(c_jn))^2\to1\) for fixed \(c_j\).
+Use the cutoff \(c_jn>\sqrt n\) in the present block. All previous
+cancellation and spectral estimates still apply, since their uniform
+proof only required the lower cutoff to exceed \(\sqrt n\).
+Partial summation now bounds the reciprocal sum in the block by
+\(O(K(1+|\log c_j|)/(\log n)^2)\) once
+\(\log(c_jn)\ge(\log n)/2\). The implicit constant is absolute.
+Each \(|\delta_p|\) is at most \(\log n\). The given hypothesis on
+\(\Phi\) therefore allows the target, chosen among the arbitrarily large
+multiples just obtained, to make the contribution less than
+\(2^{-j}\epsilon\). To retain a prescribed \(s\)-moment at the same time,
+apply this construction to \(\Phi(t)+t^s\), still \(o(t^2)\) for \(s<2\).
+The unchanged endpoint pairs cost at most \(n/j\), so the inequality
+\(T(b,b;N_j)>2N_j/3\) survives. This proves the theorem.
+\end{proof}
+
+For the original logarithm one can write a single exact quadratic
+statistic without changing the weights. This formulation identifies the
+precision needed of an estimate for ordinary primes. Define
+\[
+ P_\chi(n)=\sum_{p\in\mathcal P_n}(\log p)\chi(p),\qquad
+ E_-(n)=\frac1{\varphi(n)}
+          \sum_{\substack{\chi\bmod n\\\chi(-1)=-1}}|P_\chi(n)|^2.
+\]
+\begin{proposition}\label{prop:actual-fixed-parity}
+For every \(H>0\), uniformly for even \(n\to\infty\),
+\[
+ T(n)=2E_-(n)-n\{\log n-1-\mathfrak S(n)\}
+                     +O_H(n/(\log n)^H).
+\]
+Under Dirichlet GRH and for fixed \(0<\alpha<1\), removing the terms
+of conductor \(\le n^{1-\alpha}\) from \(E_-(n)\) changes it by
+\(O_{\alpha,\varepsilon}(n^{1-\alpha+\varepsilon})\) for each
+\(\varepsilon>0\).
+\end{proposition}
+\begin{proof}
+By character orthogonality on the units modulo \(n\),
+\[
+ \varphi(n)^{-1}\sum_\chi|P_\chi(n)|^2
+     =\sum_{p\in\mathcal P_n}\log^2p=:B(n),
+\]
+since two distinct primes below \(n\) cannot coincide as residues. With the extra factor
+\(\chi(-1)\) the same expansion gives the ordered prime-pair weight
+\(\sum_{p+r=n,\ p,r\in\mathcal P_n}(\log p)(\log r)\). Indeed its
+residue condition is \(p+r\equiv0\bmod n\), and \(0<p+r<2n\)
+forces equality to \(n\). Thus the prime-pair weight equals
+\(B(n)-2E_-(n)\). The remaining proper prime powers contribute
+\(O(\sqrt n\log^3 n)\). Partial summation of
+\(\theta(t)=t+O_J(t/\log^Jt)\) gives
+\(B(n)=n\log n-n+O_H(n/\log^Hn)\), since deleted prime divisors
+cost at most \((\log n)^2\). The short asymptotic supplies the assertion.
+Under GRH the explicit formula for primes in a nonprincipal primitive
+character has bound \(O(\sqrt n\,\log^2(2nf))\) through \(n\) for conductor
+\(f\). Removing powers costs \(O(\sqrt n\log^2n)\) and lifting to \(n\)
+costs \(O(\log n)\) for the omitted prime bases. Odd characters are
+nonprincipal. At most \(\sum_{d\mid n,\ d\le n^{1-\alpha}}\varphi(d)
+\le n^{1-\alpha}\tau(n)\) characters have the indicated conductors.
+Using \(\tau(n)\ll_\varepsilon n^\varepsilon\) and
+\(n/\varphi(n)\ll\log\log(3n)\), with a smaller intermediate exponent,
+gives the stated estimate.
+\end{proof}
+
+In particular the pointwise inequality for the ordinary weight would
+require an upper bound for \(E_-(n)\) at additive scale \(n\), centered
+at \(\tfrac12 n(\log n-1-\mathfrak S(n))\). The constructions above
+concern a different arithmetic function with the same prime support.
+They leave the original pointwise inequality open.

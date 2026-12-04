@@ -1,0 +1,74 @@
+\section{The adjacent intervals above one billion}
+\begin{theorem}
+For even \(10^9<n\le U\), where \(U=1400000000\), the ratio \(T(n)/n\)
+is bounded above by \(0.236815147\). On \(50000<n\le U\) the two extremal
+inputs and the complete order above \(2/5\) are those of
+Theorem~\ref{th:rank}.
+\end{theorem}
+\begin{proof}
+Partition the additional range into the consecutive intervals shown below.
+For each interval the two progression sieves of the preceding proof give
+\(S(n)/n\le F(n)+h/2^{32}\), where \(F(n)\) denotes the upward-rounded
+coprime main term in the residue-class certificate and \(h\) is the smaller
+of their two certified upper error numerators. The two programs independently
+use their original endpoint meshes. In every row \(15h<2^{32}\).
+The large-input logarithm uses the leading binary digit and the next
+twelve digits. Integer arguments in this extension are below \(2^{31}\);
+the exponent still lies in the table and the bounds follow from the same
+\(4096\) certified logarithm increments. The logarithm weights at scale
+\(2048\) remain below \(65536\), since \(2048\log(2^{31})+2<65536\).
+
+For \(r=0,2,4\bmod6\) let \(g(n)\) be the prime-pair lower bound given
+by the corresponding blocked convolution, with the diagonal removed as
+in the preceding proof. Every coefficient before modular reduction is
+nonnegative, so using the residue as a lower bound does not require
+an a priori bound below the NTT prime. For each residue class the program records
+the least value of \(g(n)/n-F(n)+13/30\). If that minimum is \(m_r\),
+then \(T(n)/n\le 1/2-m_r-(1/15-h/2^{32})\). This follows by subtracting
+the lower bound for \(R(n)\) from the upper bound for \(S(n)\).
+The table gives the maximum of these three rational upper bounds rounded
+upward to nine decimal places.
+\[
+\begin{array}{r r r r}
+\text{lower endpoint (open)}&\text{upper endpoint}&h&\text{upper bound}\\
+1000000000&1200000000&199144468&0.236815147\\
+1200000000&1400000000&192898409&0.217329032\\
+\end{array}
+\]
+In a class \(r\), the number checked is
+\(\lfloor(U_i-r)/6\rfloor-\lfloor(L_i-r)/6\rfloor\) for the row
+\((L_i,U_i]\). The program checks this identity in every class and
+records the integer numerator, denominator and attaining input of its
+minimum. A second sieve tests the two simultaneous prime conditions
+at each attaining input and reconstructs the three integer slacks with
+direct coprime divisor sums. The two calculations agree exactly.
+These disjoint intervals contain 200,000,000 even integers. As every displayed
+upper bound is smaller than \(2/5\), they add no entries to the ranked table.
+\end{proof}
+The source archive contains both ranges in one verification command.
+Run \texttt{python verify.py} for the full calculation or
+\texttt{python verify.py --quick} for the independent extreme-point
+and numerical-table checks. The quick mode uses the recorded interval
+certificates. The complete mode also exhausts the interior inputs.
+
+For the later intervals the individual residues can wrap at the odd prime
+\(M_1=3489660929\). In the classes two and four modulo six the convolution
+is a square. If \(d_0\) denotes its known central diagonal weight, the
+coarse integer coefficient \(C\) satisfies \(C\equiv d_0\bmod2\):
+every off-diagonal pair occurs twice. For the least residue \(v\) modulo
+\(M_1\), replace \(v\) by \(v+M_1\) if its parity differs from \(d_0\).
+The resulting integer is the least nonnegative representative modulo
+\(2M_1\), hence is at most \(C\). Subtracting the diagonal gives the
+required lower bound.
+In the class zero modulo six the two prime polynomials are different.
+Compute their convolution again modulo \(M_2=2013265921\) and lift the
+two residues by the Chinese remainder theorem. The two NTT generators
+are respectively \(3,31\); the verifiers test primality and the exact
+order of the required power-of-two roots. Each coefficient contains at
+most \(n+1\) summands of size at most \(31^2\), which is less in total
+than \(M_1M_2=7025615424200900609\) throughout the computation.
+The least nonnegative CRT representative is therefore the integer
+coefficient. Both residue streams use the same consecutive targets,
+and their lengths are checked. The mixed coefficient is doubled only
+after its reconstruction. The independent sieve reconstructs those same
+integers without a transform.

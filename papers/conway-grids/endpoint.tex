@@ -1,0 +1,120 @@
+% Requires the packing proposition, the red-prism description, and the
+% integer four-intermediate-triangle obstruction from the contact section.
+\section{Excluding 114 grids}
+Suppose $g=114$.  By (C1), $R\ge30$, and by the red-packing proposition
+the red triangles are pairwise disjoint, with $R\le33$.  Form the graph
+$P$ on the red triangles: two vertices are adjacent when their triangles
+are joined by a matching of size three. A pair of edges across two red
+triangles forces the third one by the red-prism description.  Thus a
+pair can also have precisely one such edge (a weak contact) or none.
+Two strong neighbours of a red triangle $T$ belong to different prism
+components at $T$ unless they are the two exterior parallel lines of
+one grid. They have no contact in the former case. Consequently a weak
+pair has no common strong neighbour, a strong pair has at most one, and
+three pairwise strongly adjacent lines form exactly a three-red grid.
+
+We use the obstruction to four disjoint triangle fibres matched to
+both of two noncontact triangle fibres. The intermediate triangles in
+that obstruction need not be red. In particular a noncontact red pair
+has at most three common strong neighbours. We now show that $P$ has
+no copy of $K_{3,3}$ missing an edge, even as a noninduced subgraph.
+Label its sides $T_0,T_1,T_2$ and $U_0,U_1,U_2$, with the possible
+missing edge at $T_2U_2$.  Two axes on the same side have at least two
+common strong neighbours, so their triangles have no contact.  The
+case with all nine edges is ruled out by the complete bipartite
+obstruction.  For every other pair $T_i,U_j$ let $K_{ij}$ be the third
+parallel triangle in their grid.
+
+For $i=0,1$, the red line $T_2$ avoids the grid on $T_i,U_2,K_{i2}$:
+it avoids both red axes, and every point of $K_{i2}$ sees $T_i$,
+which has no contact with $T_2$.  Its three attachment points therefore
+lie on $U_2$ or $K_{i2}$.  A weak contact with $U_2$ would put two of
+them on $K_{i2}$. Those two points are adjacent and see different
+points of the red $T_2$, so its prism property forces the entire
+$K_{i2}$ to be matched to $T_2$, a contradiction.  Thus $T_2,U_2$
+have no contact and $T_2$ is matched to $K_{02},K_{12}$.  Interchanging
+the two sides gives that $U_2$ is matched to $K_{20},K_{21}$.
+
+The four intermediate triangles $K_{02},K_{12},K_{20},K_{21}$ are
+pairwise disjoint. For the first pair use the different prisms of
+$U_2$ containing $T_0$ and $T_1$, which have no contact.  For the
+last pair use $T_2$.  To compare $K_{i2}$ and $K_{2j}$ with
+$i,j<2$, the lines $U_2,U_j$ lie in different prisms of the red
+$T_i$, so no point of $K_{i2}$ has a neighbour in $U_j$; every
+point of $K_{2j}$ has such a neighbour.  All four triangles are now
+matched to both $T_2$ and $U_2$, contrary to the four-fibre obstruction.
+
+Write $n_i$ for the number of unordered noncontact red pairs with
+exactly $i$ common strong neighbours.  A four-cycle of $P$ can be
+contained in at most one copy of $K_{2,3}$: a second copy on the
+same side would create four common neighbours, and a second on the
+opposite side would create $K_{3,3}$ minus an edge. The number of
+four-cycles is $(n_2+3n_3)/2$, counted by opposite pairs.  The $n_3$
+copies each use three four-cycles, so $n_2\ge3n_3$.  It follows that
+the average common-neighbour count over all noncontact red pairs is
+at most $9/4$.
+
+For completeness, the integer certificate uses the following
+consequence. Let $G_j$ count grids with $j$ red lines. These lines are
+parallel. Write $d_T$ for the degree in $P$, $P_0=\sum_j\binom j2G_j$
+for its edge count, and $z_T$ for the number of other red triangles
+with no contact with $T$.  As each three-red grid contributes six
+ordered two-step paths ending in an adjacent pair,
+\[
+ \sum_T d_T(d_T-1)-6G_3\le \tfrac94\sum_T z_T .
+\]
+If $n=99-3R$ and $H$ is the number of edges induced by the $n$
+uncovered points, the number of edges from them to the red triangles
+is $14n-2H$.  Counting the 36 edges leaving each red triangle gives
+$\sum_T z_T=R(R-37)+4P_0+14n-2H$.  For integers $j$ between zero
+and eleven, $d(d-1)\ge2jd-j(j+1)$.  Substitution gives
+\[
+ (16j-36)P_0-24G_3+18H
+ \le R\bigl(4j(j+1)+9(R-37)\bigr)+126n .  \tag{L1}
+\]
+
+If $L$ is a nonred line of grid multiplicity $r$, let $k$ count its
+red-covered points.  Every such point determines a unique grid from
+$L$ and that point's red triangle. Group these $k$ points by the
+resulting grid. Write $b_i$ for the number of groups of size $i$.
+Each group gives exactly the $i$ red triangles of its grid, since
+they are parallel and $L$ is transverse.  Write $h_i$ for the number
+of grids on $L$ with $i$ red triangles parallel to $L$, and $z$ for
+those with no red triangles.  The full range of nonnegative line
+profiles satisfies
+\[
+ b_1+2b_2+3b_3=k\le3,\qquad
+ b_1+b_2+b_3+h_1+h_2+z=r\le4.
+\]
+The sums of $b_i,h_i,z$ over nonred lines are respectively $3G_i$,
+$(3-i)G_i$ and $6G_0$.  For $i=1,2$ the points outside a grid's
+$i$ parallel red lines that belong to other red lines can be counted
+on its transverse lines or on the parallel nonred lines. Thus
+\[
+              \sum_L(k-i)b_i=\sum_L k h_i.
+\]
+For each multiplicity $r$, the count of its lines times three equals
+the sum of the number of local degree entries $r$ over all points;
+the same sum restricted to red-covered points equals the sum of $k$
+over lines of multiplicity $r$.  Finally $H=\sum_L\binom{3-k}2$ and
+$H\le\min\{\binom n2,7n,(3n+n^2/9)/2\}$.
+
+The verifier represents each permitted point, nonred line and grid by
+its column of contributions to these equations. A nonnegative slack
+column is added for each upper bound. Each geometric object has
+nonnegative multiplicity, so the target vector must be a nonnegative
+combination of these columns. The point sums used here are the deficit,
+square and weight bounds of Section~\ref{sec:gridcount}. In enumerating
+the nonincreasing point degrees \(d_i\) we require
+\(\sum_{i\le j}d_i\le j(j-1)+\sum_{i>j}\min(d_i,j)\). This is
+necessary by counting edges from the first \(j\) vertices. The red
+lines are disjoint, so there is at most one red degree per point.
+
+The standard-library verifier \texttt{verify\_grid\_113.py}
+regenerates 304 distinct columns. The four integer vectors in
+\texttt{average-codegree-114.json} have nonnegative scalar product
+with all 304. In increasing order of \(R\), their products with the targets
+are \(-223596\), \(-244512\), \(-400896\) and \(-7956\).
+These inequalities exclude all four targets. Thus \(g\le113\),
+and at least \(4158-18\cdot113=2124\) nonadjacent pairs percolate.
+

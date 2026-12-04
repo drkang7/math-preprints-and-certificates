@@ -1,0 +1,238 @@
+\section{Triangles contained in six grids}
+We prove two bounds on the total number \(R\) of red lines.
+The smaller one applies when two of these lines intersect.
+
+\begin{theorem}\label{th:red-total}
+There are at most fourteen red lines. If two red lines meet, there
+are at most six.
+\end{theorem}
+
+Call two lines \emph{silent} if they are disjoint and no edge joins
+them. In the six prisms around a red line \(W\), an edge between
+points with different attachments lies in a triangular face. Its
+unique triangle is that face. Thus any disjoint line with at least
+two contacts to \(W\) is perfectly matched to it and is its partner.
+
+\begin{lemma}\label{lem:silent-red}
+A line \(T\) silent to a red line \(W\) belongs to at most three grids.
+The graph of partner pairs on the red lines is a disjoint union of
+single vertices, edges and triangles.
+\end{lemma}
+\begin{proof}
+In any grid \(X\) on \(T\), each point off \(T\) has a neighbor on
+\(T\). Hence \(W\) misses \(X\). Its three points have distinct
+attachments in \(X\), since a common attachment would give an edge of
+\(W\) a second triangle tip. The attachments miss \(T\) and lie on
+its two parallel lines. One of those lines has at least two contacts
+with \(W\), making it a partner of both \(W\) and \(T\).
+Different grids on \(T\) meet only in \(T\). Four such grids would
+therefore supply four disjoint intermediate partners, contrary to
+Lemma~\ref{lem:four}. In particular two red lines cannot be silent.
+The red partners of a red line must now all lie in the same prism,
+since different prisms have no connecting edges. One prism has only
+two triangular faces and they are partners. A vertex of strong degree
+two thus lies in a triangle component. The remaining degrees are
+zero or one.
+\end{proof}
+
+At most two red lines pass through any point. Three universal
+vertices in its seven-vertex graph \(D_p\) would give at least fifteen
+edges, contradicting Theorem~\ref{th:fourteen}. In a grid \(X\) call
+the edge of \(D_p\) given by its two axes at \(p\) a \emph{cover}
+if it meets every edge. When each grid direction has a red line
+away from \(p\), this edge is a cover. Indeed a disjoint edge would
+give a grid meeting \(X\) just at \(p\). Its remote square gives
+two opposite free crossings in one of the two directions. A side
+of the red line in that direction must be used, whereas all twelve
+squares on a red edge lie in grids. Every cover contains every
+universal vertex, since a universal vertex outside its endpoints
+has neighbors outside them.
+
+Suppose \(X\) contains \(a\) red rows and \(b\) red columns, with
+\(a,b\ge1\). Every red line \(W\) disjoint from \(X\) is transported
+onto a line \(B\) of \(X\). To see this, take one of its three distinct
+attachment points \(x\) and its neighbor \(y\in W\). If the edge at
+\(x\) is a cover, let \(N\) be the triangle on \(xy\). In \(D_y\)
+the universal vertex \(W\) is joined to \(N\). The grid on these
+two lines gives at \(x\) an edge containing \(N\), so the cover
+forces it also to contain a line \(B\) of \(X\). The disjoint lines
+\(B,W\) in that grid are parallel. If none of the three points is a
+cover, then either one direction has a unique red line and all three
+points lie on it, or both directions have unique red lines and the
+three points lie on their union. In the latter case at least two lie
+on one of them. The two-contact property again gives \(B\).
+
+Choose a perpendicular red line \(K\) in \(X\). The point \(y\in W\)
+attached at \(x=B\cap K\) lies on a face \(U\) of a prism of \(K\).
+This face is parallel to \(K\) and disjoint from \(X\), since its
+grid with \(K\) differs from \(X\) and meets \(X\) only in \(K\).
+The lines \(W,U\) through \(y\) are different because their
+attachment lines are \(B,K\). The red vertex \(W\) in \(D_y\) gives
+a grid \(Y\) containing both. If \(z\in Y\cap X\), it lies off both
+\(W,U\), hence is nonadjacent to \(y\) in \(Y\) and has a distinct
+neighbor on each of \(W,U\). Their attachments put \(z\) in
+\(B\cap K\), so \(z=x\), contrary to \(x\sim y\). Thus \(X,Y\)
+are disjoint, and \(B,K\) are transported.
+
+Every red line of \(X\) transports to \(Y\). If two of its three
+inverse images under the \(X,Y\) matching are adjacent, their unique
+triangle in \(Y\) is a matched face of its prism. If there is no
+adjacent pair the images form an independent triple of \(Y\), meeting
+each row and column there. For a line of \(X\) parallel to \(B\) and
+distinct from it the images miss \(W\), and for one parallel to \(K\)
+and distinct from it they miss \(U\). Both exclude the independent
+triple. Theorem~\ref{th:transport} now requires \(a=b=1\) and
+\(B\) red: three transported lines including the perpendicular
+\(B,K\) are forbidden.
+
+If \(a+b\ge4\), a red line meeting \(X\) lies in \(X\). For
+\(a,b\ge2\) every cell is a cover; in type \((1,3)\) and its
+transpose, points off the unique red line are covers and points
+on it already have two reds. There is no red line disjoint from
+\(X\) by the preceding paragraph, giving \(R\le6\). In type
+\((1,2)\) or its transpose the sole cell on the single red line
+off the other two may contain one additional red line, giving
+\(R\le4\). Assume from now on that \(R>6\). Every intersecting pair
+\(L,M\) of red lines gives a grid by universality in \(D_p\).
+Its type must be \((1,1)\). Any other red line is related to exactly
+one of \(L,M\) by intersection or partnership and has a single edge
+to the other. For a red line outside the grid this follows from its
+three attachments. A red line meeting the grid must meet exactly one
+of its two red lines, since the common cell has two and the four
+cells off both are covers. Its two other vertices attach at the
+intersection and give no further contact to the other red line.
+
+Form an intersection graph \(I\) on red lines and enlarge it to \(J'\)
+by adding the partner pairs. At the ends of every edge of \(I\)
+the open \(J'\)-neighborhoods are complementary. Hence a nontrivial
+component of \(I\) is bipartite: an odd closed walk would exchange
+a set with its complement. Let its parts be \(A,B\).
+Lines in a part have equal \(J'\)-neighborhoods, so all cross pairs
+are in \(J'\). Two lines in \(A\) have a single edge between them:
+choose an intersection neighbor of the first in \(B\). The second
+is \(J'\)-adjacent to this neighbor and the preceding pair property
+proves the assertion. The argument also applies to \(B\).
+It follows that no two members of a part can have a common red
+partner. Two faces near a given red line are partners if in the same
+prism and silent if in different prisms. Consequently \(I\) on these
+parts is complete bipartite with a matching removed. Each vertex
+has at most three intersections, so each part has size at most four.
+Every external red line is a partner of the entire one part and
+cannot meet the component.
+
+If both parts have size at least two, there is no external red
+line. If one part has size four, two members of the other have
+at least two common intersection neighbors. The resulting four
+intersection points are distinct, since at most two reds meet at
+a point. They form a square; a diagonal edge would have two
+triangle tips. Every square on a red edge is in a grid. The four
+edge lines of this square would lie together in a grid, already
+excluded for \(R>6\). Both parts therefore have size at most three.
+If one part is a singleton and the other has \(k\ge2\) members,
+the component is a star, so \(k\le3\), and every external line
+is a partner of its center. By Lemma~\ref{lem:silent-red} there
+are at most two such partners. A component with one vertex
+in either part has at most four external lines, since they must
+be partners of an endpoint. All cases contradict \(R>6\).
+This proves the intersection assertion of Theorem~\ref{th:red-total}.
+
+For \(R>6\), all red lines are now pairwise disjoint and the number
+in one grid is \(j\in\{0,1,2,3\}\), all parallel. Let \(G_j\)
+be the numbers of such grids. A two-red grid accounts for an edge
+component and a three-red grid for a triangle component by
+Lemma~\ref{lem:silent-red}. Thus \(2G_2+3G_3\le R\), and in
+particular \(3G_2+6G_3\le2R\). Incidence counting gives
+\(6R=G_1+2G_2+3G_3\le g+G_2+2G_3\), whence \(g\ge16R/3\).
+Theorem~\ref{th:main} gives \(R\le20\). 
+
+To exclude \(R\ge15\), suppose \(15\le R\le20\) and write
+\(g=80+t\), where \(0\le t\le27\). We augment the finite system
+of Section~4. Set every point type with more than fourteen edges
+to zero and every grid type with reds in both directions to zero.
+Include \(3G_2+6G_3\le2R\) and \(2G_2+3G_3\le R\).
+
+If a red line \(T\) has a red partner \(U\), its ten partners from
+the other five grids are silent to \(U\), being in different prisms
+at \(T\). Lemma~\ref{lem:silent-red} gives multiplicity at most
+three for all ten. In each of these five grids the parallel class
+through \(T\) contains exactly one red axis and two axes of
+multiplicity at most three. There are \(2G_2+3G_3\) red lines
+with a partner. Their five additional classes are all distinct,
+since each has just one red. The number of classes of the stated
+type is at least \(5(2G_2+3G_3)\).
+
+For a nonred line \(K\), all its red partners belong to one grid
+on \(K\) if there are any. Two grids on \(K\) would put two red
+partners in distinct prism components of its exterior neighborhood,
+where they would be silent. Hence for each \(d=1,2,3,4\) the total
+number of appearances of nonred \(d\)-lines in parallel classes
+with a red axis is at most \(n_d\). There is also a pointed version.
+For each root with \(e\) incident grids and \(u\) incident red lines
+mark every nonred line of multiplicity \(d\) through that root
+whenever it is parallel to red in an incident grid. It is marked
+at most once. The number of marked occurrences within each
+\((e,u,d)\) is thus at most the number of such line incidences
+obtained from the point types. For a base type with a red row and
+no red columns, the left side uses exactly the cells in a row of
+degree \(d\); for a red column use the cells of a column of degree
+\(d\). An individual cell contributes \(N_{rs}Z_{e,u}\) in the
+notation of Section~4, where this quantity counts all equivalent
+cell positions of its class.
+
+Let \(j(C)\) be the number of red axes of a grid and \(h(C)\)
+the number of its points lying on any red line of the graph. Then
+\[
+ \sum_C j(C)h(C)=R(R+17)+4G_2+12G_3 .
+\]
+Indeed, fix a red line \(T\) of strong degree \(d_T\). Its six
+grids count the three points of \(T\) eighteen times in all.
+Their remaining points partition \(N(T)\). Of the other \(R-1\)
+red lines, each of the \(d_T\) partners has three points in
+\(N(T)\); all others have one, since there are no silent red
+pairs and two contacts force a partnership. Summing
+\(18+R-1+2d_T\) over red lines gives the identity because
+\(\sum d_T=2G_2+6G_3\). In the system \(j(C)\) is fixed by the
+base type. The contribution to \(h(C)\) comes from the variables
+\(N_{rs}Z_{e,u}\) with \(u>0\). Put
+\(F=\sum_C j(C)h(C)-4G_2-12G_3\). On the integer interval in
+question, the two inequalities
+\[
+             47R-225\ \le F\le\ 52R-300
+\]
+follow from \((R-15)^2\ge0\) and \((R-15)(R-20)\le0\).
+
+Split the system according as \(G_3\le4\) or \(G_3\ge5\).
+For a grid \(X\) whose three parallel lines are red, form a
+partition of the 99 points into 33 lines. Use its three red axes,
+together with the ten partner lines from the other five prisms at
+each red axis. A point outside \(X\) has a unique neighbor in
+\(X\), hence lies in exactly one of these thirty lines. Those lines
+have multiplicities one, two or three, by the first argument of
+this section using a second red axis of \(X\). The partitions from
+two different three-red grids share no line. A common nonred line
+would have red partners from different strong components, already
+excluded by the one-grid property for its red partners. The red
+axes themselves are in different components. Therefore if
+\(G_3\ge5\), every point belongs to at least
+\(5-\mathbf1_{\{u>0\}}\) lines with multiplicity one, two or three.
+All point types failing this bound are set to zero in this branch.
+
+
+The two integer certificates give the following results. The column
+count is 37,489 in each branch.
+\[
+\begin{array}{c|r r r}
+ &\text{rows}&\text{multipliers}&\text{correction}\\\hline
+ G_3\le4&38{,}866&13{,}713&18{,}544\\
+ G_3\ge5&38{,}988&14{,}504&11{,}925
+\end{array}
+\]
+In the first branch the combined right side is \(-1{,}641{,}568{,}925\);
+in the second it is \(-1{,}883{,}396{,}796\).
+The correction is the sum of absolute values of negative column
+coefficients. Adding the associated variable bounds of 3,000
+leaves nonnegative columns and right sides of \(-1{,}585{,}936{,}925\)
+and \(-1{,}847{,}621{,}796\) respectively. This excludes every
+\(R\ge15\) and proves Theorem~\ref{th:red-total}. The supplementary
+Python and JavaScript checkers reconstruct the augmented rows and
+verify both certificates with integers.

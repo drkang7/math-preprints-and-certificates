@@ -1,0 +1,358 @@
+\section{A numerical length for short Goldbach intervals}
+\label{sec:numerical-rh-windows}
+
+Let \(\vartheta(x)=\sum_{p\le x}\log p\), and write
+\[
+ J_\vartheta(X,h)=\int_1^X
+       |\vartheta(t+h)-\vartheta(t)-h|^2\,dt,\qquad
+ R_{pp}(n)=\sum_{p+p'=n}\log p\log p'.
+\]
+The sum counts ordered pairs. Put
+\[
+ g(z)=\frac{2\sin(z/2)}{z},\quad g(0)=1,\qquad
+ G(z)=\sup_{u\ge z}|g(u)|,\qquad
+ L^+=\frac1\pi\int_0^\infty G(z)^2\,dz .
+\]
+Since \(G(z)\le\min(1,2/z)\) for \(z>0\), the integral converges.
+The constant \(L^+\) is the one introduced by Carneiro, Chandee,
+Chirre and Milinovich in their study of a multiplicative Selberg
+integral \cite[\S3.1]{local-cccm}. Their variable is \(z/2\).
+We use its nonincreasing majorant for a fixed additive shift.
+
+\begin{theorem}\label{thm:numerical-rh-windows}
+Assume the Riemann hypothesis for \(\zeta(s)\). For each fixed \(c>0\)
+and each sequence of positive integers \(h\sim c(\log X)^2\),
+\begin{equation}\label{eq:numerical-additive-constant}
+  \limsup_{X\to\infty}
+  \frac{J_\vartheta(X,h)}{Xh(\log X)^2}
+       \le L^+ < 1.074790 .
+\end{equation}
+For every \(\lambda>0\) and \(A>4L^+/\lambda\), each sufficiently
+large interval \([x,x+A(\log x)^2]\) contains
+\(\gg_{\lambda,A}(\log x)^2\) even integers satisfying \(T_D(n)<\lambda n\)
+at the cutoff \eqref{eq:literal-d}. In particular \(A=8.6\) suffices
+for \(\lambda=1/2\). The same count holds for \(-T_D(n)<\lambda n\);
+the two sets may differ.
+
+For \(0<\epsilon\le1\), each sufficiently large interval
+\([x,x+(2.15/\epsilon)(\log x)^2]\) contains
+\(\gg_\epsilon(\log x)^2\) even integers satisfying
+\begin{equation}\label{eq:numerical-prime-pair}
+       R_{pp}(n)>(1-\epsilon)n\mathfrak S(n).
+\end{equation}
+\end{theorem}
+
+Chirre and Hagen \cite[Theorem~1]{local-chirre-hagen} obtain an
+interval of length \(123\log^2 x\) containing a Goldbach number for
+every \(x\ge2\) on RH. The constants in
+Theorem~\ref{thm:numerical-rh-windows} concern sufficiently large
+starting points.
+
+\begin{lemma}\label{lem:numerical-ordinate-bessel}
+Assume RH and write \(1/2+i\gamma\) for the nontrivial zeros of
+\(\zeta\), with multiplicities. Given \(D,\alpha>0\), there is a
+constant \(C_{\alpha,D}\) such that, for every interval \(I\) of
+length at most \(D\) and all finitely supported coefficients
+\((a_\gamma)\),
+\begin{equation}\label{eq:numerical-ordinate-bessel}
+ \int_I\left|\sum_\gamma a_\gamma e^{i\gamma v}\right|^2\,dv
+ \le (1+\alpha)\sum_\gamma |a_\gamma|^2\log(|\gamma|+2)
+          +C_{\alpha,D}\sum_\gamma |a_\gamma|^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Multiplying the coefficients by phases centers \(I\) at the origin.
+Choose \(\delta>0\) so small that the square of the reciprocal of
+\(\sin(\delta v/2)/(\delta v/2)\) is at most
+\((1+\alpha)^{1/2}\) throughout \(I\), using the value one at zero.
+The zero-counting formula and the conditional bound
+\(S(t)=O(\log t/\log\log t)\)
+\cite[Theorem~2]{local-ccm} give, for almost every real \(u\),
+\[
+ \#\{\gamma:|\gamma-u|<\delta/2\}
+ \le \frac{\delta}{2\pi}(1+\alpha)^{1/2}\log(|u|+2)
+                            +O_{\alpha,\delta}(1).
+\]
+Indeed for \(u\to+\infty\) the change in the main term
+\((u/2\pi)\log(u/(2\pi e))\) across this fixed range is
+\((\delta/(2\pi))\log u+O_\delta(1)\); the two values of
+\(S\) contribute \(o_\delta(\log u)\). The ordinates at negative
+heights are the reflections of those at positive heights.
+
+The Fourier transform with phase \(e^{iuv}\) of
+\(\delta^{-1}\sum_{|\gamma-u|<\delta/2}a_\gamma\) equals the
+exponential sum in \eqref{eq:numerical-ordinate-bessel} multiplied
+by the displayed sinc factor. Pointwise Cauchy--Schwarz bounds
+the squared norm of this step function, integrated in \(u\), by
+\[
+ \delta^{-2}\sum_\gamma |a_\gamma|^2
+ \int_{\gamma-\delta/2}^{\gamma+\delta/2}
+       \#\{\gamma':|\gamma'-u|<\delta/2\}\,du .
+\]
+Apply the preceding count, the bound
+\(\log(|u|+2)\le\log(|\gamma|+2)+O_\delta(1)\) in this integral,
+and Plancherel with factor \(2\pi\). This gives
+\eqref{eq:numerical-ordinate-bessel}.
+\end{proof}
+
+\begin{proof}[Proof of the Selberg integral estimate]
+Write \(\ell=\log X\), \(T=X/h\), and \(\rho=1/2+i\gamma\).
+We first work on \(X/r\le t\le X\), with \(r>1\) fixed. The
+ordinary explicit formula for \(\psi(t)=\sum_{n\le t}\Lambda(n)\)
+at its continuity points is
+\[
+ \psi(t)=t-\sum_\rho t^\rho/\rho-\log(2\pi)
+                         -\tfrac12\log(1-t^{-2}),\qquad t>1,
+\]
+with the zeros taken in symmetric height limits
+\cite[Ch.~12]{montgomery-vaughan}. The last two terms have
+bounded difference on the stated interval when \(X\) is large.
+Inequality \eqref{eq:numerical-ordinate-bessel} and
+\(\sum_\gamma \log(|\gamma|+2)/|\rho|^2<\infty\) give convergence
+of the spectral sum in the required local squared norm. The latter
+series converges by summation over dyadic heights and the classical
+zero count \(O(t\log(2t))\). We may first work with finite sums.
+
+Fix \(0<a<1<b\). On the range \(|\gamma|<aT\) use
+\[
+   \frac{(t+h)^\rho-t^\rho}{\rho}
+                   =\int_0^h(t+s)^{-1/2+i\gamma}\,ds .
+\]
+For fixed \(s\), substitution \(v=\log(t+s)\) turns the squared
+norm of the integrand into an integral of the exponential sum
+with unit coefficients over a log interval of length at most
+\(\log r\). The zero-counting formula on both halves of the
+line gives
+\(\sum_{|\gamma|<aT}\log(|\gamma|+2)\sim (a/\pi)T\ell^2\).
+Minkowski and \eqref{eq:numerical-ordinate-bessel} bound the
+norm over the low ordinates by
+\(O(\sqrt a\,\sqrt{Xh}\,\ell)\) in the upper limit as
+\(X\to\infty\). For the range \(|\gamma|>bT\), partial summation
+of the same zero count gives
+\(\sum_{|\gamma|>bT}\log(|\gamma|+2)/|\rho|^2
+\sim\ell^2/(\pi bT)\).
+For \(y=t\) and \(y=t+h\), substitute \(v=\log y\) in the squared
+norm of \(\sum y^\rho/\rho\). The extra weight \(y^2\) is at most
+\((X+h)^2\). Applying \eqref{eq:numerical-ordinate-bessel} at
+each endpoint bounds the high-ordinate difference by
+\(O(b^{-1/2}\sqrt{Xh}\,\ell)\). The constants in these two
+limiting estimates may be chosen independently of \(a,b\), since
+\(X\) goes to infinity first. For the unweighted parts of
+\eqref{eq:numerical-ordinate-bessel}, partial summation gives
+\(O(aT\ell)\) and \(O(\ell/(bT))\), respectively.
+
+For \(a\le|\gamma|/T\le b\) set
+\[
+ v=\log(t/X),\qquad z=\gamma/T,\qquad
+ d_\gamma=X^{i\gamma}/\rho .
+\]
+After change of variable, the \(L^2(dt)\) norm of the zero
+difference on \([X/r,X]\) is \(X\) times the \(L^2(dv)\)
+norm on \([-\log r,0]\) of
+\begin{align}
+  &\sum_\gamma d_\gamma e^{i\gamma v} f_T(v,\gamma/T),\notag\\
+ f_T(v,z)
+  &=e^v\left\{(1+e^{-v}/T)^{1/2}
+            e^{izT\log(1+e^{-v}/T)}-1\right\}.
+ \label{eq:numerical-symbol}
+\end{align}
+On a fixed compact rectangle in \(v,z\), \(f_T(v,z)\) converges
+uniformly to \(f(v,z)=e^v(e^{iz e^{-v}}-1)\), and all derivatives
+of any fixed order in \(v\) are uniformly bounded. This follows
+from the convergent series of
+\(T\log(1+e^{-v}/T)=e^{-v}+O(1/T)\) there, including its
+termwise derivatives.
+
+For \(0<\tau<\min(1,(b-a)/2)\), split \([a,b]\) into
+\(\lceil(b-a)/\tau\rceil\) equal intervals and reflect them to
+\([-b,-a]\). Denote these signed intervals by \(I_j\) and their
+midpoints by \(z_j\). Omit every ordinate within \(\sqrt T\) of
+the endpoints of any \(TI_j\). The unit-interval bound on
+the number of zeros shows that the omitted ordinates number
+\(O_{a,b,\tau}(\sqrt T\,\ell)\). Hence their weighted squared
+coefficient mass \(\sum |d_\gamma|^2\log(|\gamma|+2)\) is
+\(O_{a,b,\tau}(\ell^2/T^{3/2})\).
+Apply \eqref{eq:numerical-ordinate-bessel} at \(t+h\) and at
+\(t\) exactly as for the high ordinates. Their discarded norm
+is \(O_{a,b,r,\tau}(X\ell/T^{3/4})=o(\sqrt{Xh}\,\ell)\).
+
+Replace \(f_T(v,\gamma/T)\) on the interval \(I_j\) by
+\(f_T(v,z_j)\). In the difference, expand
+\(\exp(i(\gamma/T-z_j)T\log(1+e^{-v}/T))-1\) in its power
+series. On \([-\log r,0]\),
+\(0\le T\log(1+e^{-v}/T)\le r\).
+In degree \(k\ge1\), the remaining exponential sum has
+coefficients \(d_\gamma(\gamma/T-z_j)^k\), of modulus at most
+\(|d_\gamma|\tau^k\). By
+\eqref{eq:numerical-ordinate-bessel} and summation over \(k\),
+the \(L^2(dv)\) error on this frequency band is at most
+\[
+ C_r(e^{r\tau}-1)
+ \left(\sum_{\gamma\in TI_j}|d_\gamma|^2
+                     \log(|\gamma|+2)\right)^{1/2}.
+\]
+The sum of the weighted squared masses over all bands is
+\(O_{a,b}(\ell^2/T)\), by the zero count. Cauchy over
+\(O_{a,b}(1/\tau)\) bands gives a total \(L^2(dt)\) error
+\(O_{a,b,r}(\sqrt\tau\,\sqrt{Xh}\,\ell)\).
+
+Let \(P_j(v)\) be the sum of \(d_\gamma e^{i\gamma v}\) on the
+retained part of \(TI_j\). Take a smooth function \(0\le\chi\le1\)
+equal to one on \([-\log r,0]\) and supported in
+\([-\log r-\eta,\eta]\), for fixed \(\eta>0\).
+The squared norm after replacement is at most
+\(\int\chi\,|\sum_j f_T(v,z_j)P_j(v)|^2\,dv\).
+For \(j\ne k\) each difference of retained ordinates has
+absolute value at least \(\sqrt T\). Four integrations by parts give
+\[
+ \left|\int\chi(v)f_T(v,z_j)\overline{f_T(v,z_k)}
+                 e^{i(\gamma-\gamma')v}\,dv\right|
+       \ll_{a,b,r,\eta}(1+|\gamma-\gamma'|)^{-4}.
+\]
+The uniform derivative bounds in \eqref{eq:numerical-symbol}
+justify this estimate. Summing all off-diagonal terms yields
+\(O_{a,b,r,\eta}(T^{-2}\ell^2)=o(\ell^2/T)\), since
+\(\sum_{aT\le|\gamma|\le bT}|d_\gamma|=O_{a,b}(\ell)\).
+
+For each diagonal term take the supremum of \(|f_T(v,z_j)|^2\)
+on the support of \(\chi\), then apply
+\eqref{eq:numerical-ordinate-bessel}. On each signed band the
+full weighted coefficient mass divided by \(\ell^2/T\) tends to
+\((2\pi)^{-1}\int_{I_j}dz/z^2\). Indeed the zero-counting
+measure on a fixed compact range of \(|\gamma|/T>0\), divided
+by \(T\log T\), converges to \(dz/(2\pi)\) on either half-line,
+and \(\log(|\gamma|+2)/\ell\to1\) there. Including the omitted
+ordinates in the diagonal bound preserves the upper estimate.
+The mass without its logarithmic weight is \(O_{a,b}(\ell/T)\).
+
+Now take \(X\to\infty\), then \(\tau\downarrow0\),
+\(\eta\downarrow0\) and \(\alpha\downarrow0\). The frequency sums
+are upper Riemann sums for a continuous function: the supremum
+in \(v\) of \(|f(v,z)|\) on a compact interval is continuous in
+\(z\). Thus the squared norm of the middle part, divided by
+\(Xh\ell^2\), has upper limit at most
+\[
+ \frac1\pi\int_a^b \frac{F_r(z)^2}{z^2}\,dz,\qquad
+ F_r(z)=\sup_{1/r\le u\le1}u|e^{iz/u}-1|.
+\]
+The terms for the positive and negative bands have the same
+limiting integrand. The preceding discarded and replacement errors
+bound norms and vanish in the indicated order. For \(z>0\),
+\(F_r(z)/z\le G(z)\). Let \(a\downarrow0\), \(b\uparrow\infty\);
+the low and high norm bounds and Minkowski yield an upper
+bound of \(L^+\) for the normalized squared norm on \([X/r,X]\).
+
+The proper prime powers up to \(2X\) have total von Mangoldt
+weight \(O(\sqrt X)\): the exponent two contributes
+\(O(\sqrt X)\) by Chebyshev and all exponents at least three
+contribute \(O(X^{1/3}\log X)\). Their nonnegative weight in a
+sliding interval is bounded by this total, and its integral in
+\(t\) is at most \(h\) times the same total. Passing from
+\(\psi\) to \(\vartheta\) therefore costs \(O(\sqrt{Xh})\) in
+norm. On \(1\le t<X/r\) the classical conditional Selberg
+bound \cite[eq.~(4)]{goldston-short} gives
+\(J_\vartheta(X/r,h)\ll (X/r)h\log^2(2X/r)\) with absolute
+constant. After division by \(Xh\ell^2\), its upper limit is
+\(O(1/r)\). Finally let \(r\to\infty\).
+\end{proof}
+
+\begin{proof}[Proof of the numerical inequality]
+The verifier uses 49,152 equal panels of width \(1/512\) on
+\([0,96]\). At each midpoint \(z\), it evaluates the Taylor
+polynomial \(\sum_{k=0}^{112}(-1)^k(z/2)^{2k}/(2k+1)!\) using
+a common positive integer denominator. Taylor's theorem for
+\(\sin v\), divided by \(v=z/2\), bounds the remainder at all
+these points by \(48^{226}/227!<10^{-10}\).
+Since \(g(z)=\int_0^1\cos(zt/2)\,dt\), one has
+\(|g'(z)|\le1/4\). Differentiating the quotient also gives
+\(|g'(z)|\le 1/z+2/z^2\) for \(z>0\). On each panel increase the
+midpoint bound by its half-width times the smaller available
+derivative bound, evaluated at the left endpoint. Take the
+minimum with one and, for positive left endpoints \(u\), with
+\(2/u\). The verifier rounds upwards at each step. Moving
+backwards across the panels and taking successive maxima, starting
+at \(2/96\), bounds \(G\) on each entire panel. The tail of the
+integral of \(G^2\) is at most \(4/96\).
+Summation of the resulting upper rectangles and
+\(333/106<\pi\) give
+\[
+ L^+\le
+ \frac{1717944120942631326643943}{1598400000000000000000000}
+      <1.074790 .
+\]
+The integer computation is in \texttt{spectral\_window.py}.
+\end{proof}
+
+\begin{proof}[Proof of the Goldbach assertions]
+Put \(N\) integral, \(h=\lfloor c\log^2N\rfloor\), and
+\(w(j)=(1-|j|/h)_+\). Goldston's triangular identity and
+estimate \cite[Theorem, eq.~(6)]{goldston-short} give
+\[
+ \left|\sum_j w(j)R_{pp}(N+j)-Nh\right|
+         \le J_\vartheta(N,h)/h+O(N)+o(Nh).
+\]
+Odd targets have at most two representations, each including 2,
+and contribute \(O(h\log N)\). On each even target
+\(R(n)-R_{pp}(n)=O(\sqrt N\log^3 N)\). This follows by
+counting proper prime powers in the second variable and the
+possible diagonal deletion; primes dividing \(n\) have total
+logarithm at most \(\log n\).
+
+For even \(n\) put \(s(n)=\mathfrak S(n)\), and for odd \(n\)
+put \(s(n)=0\). For \(k=1,2\), the Euler factors give
+\[
+ s(n)^k=(2C_2)^k\sum_{2d\mid n}v_k(d),\quad
+ v_k(d)=\prod_{p\mid d}\left\{
+      \left(1+\frac1{p-2}\right)^k-1\right\}
+\]
+on odd squarefree \(d\), with \(v_k(d)=0\) otherwise. Here
+\(C_2=\prod_{p>2}(1-1/(p-1)^2)\).
+The finite Euler product and Mertens' bound imply
+\(\sum_{d\le2N}v_k(d)\ll\log^k(2N)\), since
+\(v_k(p)=k/p+O(p^{-2})\).
+The weighted count of multiples of \(2d\) under \(w(n-N)\)
+is \(h/(2d)+O(1)\), by partial summation and the total
+variation two. For \(k=1\),
+\(C_2\sum_d v_1(d)/d=1\) by multiplication of the local
+factors, and the tail after \(2N\) is \(O(\log(2N)/N)\)
+by partial summation. For \(k=2\) the Euler product for
+\(\sum_d v_2(d)/d\) converges since \(v_2(p)/p=O(p^{-2})\).
+The unweighted count on \([N-h,N+h]\) is \(O(1+h/d)\).
+It follows that
+\[
+ \sum_n w(n-N)n s(n)=Nh+o(Nh),\qquad
+ \sum_{|n-N|\le h}s(n)^2\ll h+\log^2(2N).
+\]
+Here replacing \(n\) by \(N\) in the first sum costs at most
+\(h\,O(h+\log(2N))\). The unweighted-in-\(s\) even-target
+mass \(\sum_{2\mid n}n w(n-N)\) is \(Nh/2+o(Nh)\).
+
+By \eqref{eq:local-bv}, uniformly on the even targets
+\(S_D(n)=n s(n)+o(n)\). The two-dimensional upper-bound
+sieve for even prime pairs gives \(R_{pp}(n)\ll n s(n)\)
+\cite[p.~287]{goldston-short}. Together these imply
+\(|T_D(n)|\ll n s(n)\), using \(s(n)\ge2C_2>0\) there.
+For each sign the weighted sum over even targets of
+\(\lambda n\pm T_D(n)\) is at least
+\[
+ Nh\left(\frac{\lambda}{2}-\frac{L^+}{c}+o(1)\right).
+\]
+For \(c>2L^+/\lambda\) this has a positive lower bound times \(Nh\).
+The sum of the squares of its summands before multiplication by
+\(w\) is \(O_{\lambda,c}(N^2h)\), by the bound for the local
+second moment. Cauchy--Schwarz therefore yields
+\(\gg_{\lambda,c}h\) distinct positive summands for the chosen
+sign. If \(A>4L^+/\lambda\), choose \(2L^+/\lambda<c<A/2\).
+Taking \(N\) to be an integer nearest the midpoint of
+\([x,x+A(\log x)^2]\) puts the full window in this interval for
+all sufficiently large \(x\). The rational bound on \(L^+\)
+allows \(A=8.6\) at \(\lambda=1/2\).
+
+For \eqref{eq:numerical-prime-pair} the weighted surplus is
+\(R_{pp}(n)-(1-\epsilon)n s(n)\). Its sum is at least
+\(Nh(\epsilon-L^+/c+o(1))\), and its squared sum is
+\(O_c(N^2h)\) by the same sieve and second moment. Take
+\(L^+/\epsilon<c<2.15/(2\epsilon)\), and apply
+Cauchy--Schwarz and the midpoint argument once more.
+\end{proof}

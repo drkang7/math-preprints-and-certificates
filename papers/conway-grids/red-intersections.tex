@@ -1,0 +1,59 @@
+\begin{proposition}\label{prop:red-twelve}
+If two red triangles intersect, there are at most twelve red triangles
+in the graph.
+\end{proposition}
+\begin{proof}
+We may assume $R>11$. The grid $X$ determined by an intersecting pair
+$L,M$ must have type $(1,1)$, by the red-isolation result and the
+$(1,2)$ case of Proposition~\ref{prop:red-packing}. Every other red
+triangle is either transported to one of $L,M$ or intersects one of
+them in a cell of $X$ outside their common point. It has precisely
+one edge to the other line. Indeed a transported triangle has three
+distinct attachments in $X$, forming the line to which it is
+transported. If it intersects $L$ at $y$, its other two vertices
+both have $y$ as their unique neighbour in $X$, and $y$ has one
+neighbour on $M$. The case with $L,M$ exchanged has the same count.
+
+Make a graph $J$ on all red triangles, joining two when they intersect
+or are transported. Let $I$ be its subgraph consisting only of
+intersections. For any edge $LM$ of $I$ the open $J$-neighbourhoods
+of $L,M$ are complementary. Thus every nontrivial connected component
+of $I$ is bipartite with parts $A,B$. All members of each part have
+the same $J$-neighbourhood, and are pairwise weakly joined in the
+original graph. To see the last assertion, given two in $A$, select
+an intersection neighbour in $B$ of the first. The second has a
+$J$-edge to this neighbour, so its relation to the first is weak.
+All cross pairs of $A,B$ are joined in $J$. A fixed member of $B$
+can have at most one strong neighbour in $A$, because strong
+neighbours of a common red triangle never have a weak contact.
+It can intersect at most three other red triangles, one per point.
+Thus $|A|\le4$. The same argument gives $|B|\le4$.
+
+Every red line outside this component is strongly joined to all of
+$A$ or to all of $B$, since it has a $J$-edge to exactly one endpoint
+of any intersection edge and has no intersection in the component.
+If $|A|,|B|\ge2$, no such exterior line can exist, because two
+weakly joined lines have no common strong neighbour. This would give
+$R\le8$.  If $A$ is a singleton and $|B|=k\ge2$, the component is
+a star with $k$ intersection edges; all exterior triangles must be
+strongly joined to its centre. The centre has only $6-k$ grids left
+after its $k$ mixed grids, each of which is of type $(1,1)$ and
+contains no additional red line. There are at most $2(6-k)$ exterior
+triangles, and $R\le1+k+2(6-k)\le11$. Consequently, under $R>11$,
+the graph of intersections is a matching.
+
+Return to $L,M$.  Let $u,v$ count the other red lines transported
+to $L,M$.  No additional red triangle intersects $X$, so $R=2+u+v$.
+Within each family the lines are disjoint: those in one prism are
+parallel, and distinct prisms have no edges between them. If $u\ge3$, every line
+of that family has at least one other family member in a different
+prism of $L$, hence with no contact.  A red line that intersects any
+red line has contact with every red line, by the first paragraph.
+Thus the entire $u$-family consists of lines disjoint from every red
+line; the same holds for the $v$-family if $v\ge3$. If either count
+is at least three, the two families are therefore mutually disjoint.
+Each of their lines uses a different exterior neighbour of the centre
+cell $L\cap M$ of $X$. There are ten such neighbours, giving
+$u+v\le10$. If both counts are smaller then $u+v\le4$. In either
+case $R\le12$.
+\end{proof}

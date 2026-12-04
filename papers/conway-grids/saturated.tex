@@ -1,0 +1,202 @@
+\section{A vertex cannot be contained in all twenty-one grids}
+\label{sec:grid}
+Let \(G\) be a finite simple graph with parameters
+\(\operatorname{srg}(99,14,1,2)\). Its adjacency matrix \(A\) satisfies
+\begin{equation}\label{eq:square}
+ A^2+A=12I+2J .
+\end{equation}
+Here \(J\) has every entry equal to one. We call a triangle a line and
+an induced copy of \(K_3\mathbin{\square}K_3\) a grid.
+
+\begin{theorem}\label{th:saturated}
+At every vertex of \(G\) there are two incident lines that do not belong
+to a common grid.
+\end{theorem}
+
+\begin{proof}
+Fix a vertex \(o\). Every neighbor has one neighbor inside \(N(o)\),
+so \(N(o)\) consists of seven disjoint edges. Index these edges by
+\([7]=\{0,\ldots,6\}\) and write their endpoints as \(i^+,i^-\).
+Every vertex at distance two from \(o\) has exactly two neighbors in
+\(N(o)\). They lie on different lines, since \(o\) already completes
+the unique triangle on \(i^+i^-\). Conversely, two neighbors of \(o\)
+on different lines have exactly one further common neighbor. This gives
+one block \(Y_e\) of four vertices for each two-element subset
+\(e=\{i,j\}\) of \([7]\). A vertex in this block is specified by its
+two signs at \(i\) and \(j\).
+
+Assume every two incident lines belong to a grid. The four corners of
+their grid are forced by the preceding common-neighbor rule. Thus \(Y_e\)
+induces the square on its sign pairs, with adjacency given by changing
+one sign. Any vertex outside one of the nine-vertex grids has at most one
+neighbor in it: inside the grid every pair already has the entire
+allowance of one or two common neighbors. There are \(9(14-4)=90\)
+edges out of the grid and exactly 90 outside vertices. Each outside
+vertex therefore has one neighbor in it.
+
+If \(e,f\) meet in one index, a vertex in \(Y_e\) already meets the grid
+of \(f\) in its neighbor with the specified sign at that index. Hence
+there are no edges between \(Y_e,Y_f\). If \(e,f\) are disjoint, the
+unique neighbor in that grid belongs to \(Y_f\). Applying the same fact
+from \(Y_f\) gives a perfect matching. The graph of block matchings is
+therefore the Kneser graph \(K=KG(7,2)\). It has 21 vertices, 105 edges
+and 105 triangles. Each edge belongs to three triangles, indexed by
+the two-element subsets of the three unused ground indices.
+
+\paragraph{The three permutations around an edge.}
+Use the four sign pairs as coordinates in \(\mathbb F_2^2\).
+Every permutation of these four points is affine: translations
+send the image of zero to zero, and each permutation fixing zero
+permutes its three nonzero points. Every such permutation preserves
+the sum of two distinct nonzero points, which is the third point.
+The quotient of the affine permutation group by its four translations
+is \(S_3\). It permutes the three nonzero directions and, equivalently,
+the three nonconstant characters. Indeed, each direction spans the
+kernel of one nonzero binary linear functional, and these kernels
+are carried to kernels by each invertible linear map.
+
+Denote the block from the rows of \(Y_e\) to the columns of \(Y_f\)
+by \(M_{ef}\). On an edge of \(K\) this is a permutation matrix
+and \(M_{fe}=M_{ef}^{-1}\). Write \(P_e\) for the permutation exchanging
+the opposite corners of \(Y_e\); its square-adjacency matrix is
+\(J_4-I_4-P_e\). For \(e,f\) disjoint there is no length-two path
+through \(N(o)\) from \(Y_e\) to \(Y_f\). Substituting the two square
+matrices in the \(e,f\) block of \eqref{eq:square} and multiplying on
+the right by \(M_{fe}\) gives
+\begin{equation}\label{eq:three}
+ \sum_{g\sim e,\,g\sim f} M_{eg}M_{gf}M_{fe}
+       = I_4+P_e+M_{ef}P_fM_{fe}.
+\end{equation}
+The last two summands are double transpositions \(P,Q\).
+If \(P=Q\), each summand on the left preserves the two pairs of \(P\).
+Each pair is exchanged by exactly two of the three summands. In the
+action on the three directions the two individual pair swaps induce
+the same transposition, whereas their product induces the identity.
+The total of four individual pair swaps forces an even number of
+transpositions among the three images.
+
+If \(P\ne Q\), their product \(R=PQ\) is the remaining nonidentity
+translation and \(I+P+Q=J_4-R\). The three permutations on the left
+complete \(R\) to four pairwise disjoint permutations. Compose all four
+with \(R^{-1}\). The three other permutations are now derangements.
+If they are all double transpositions their images in \(S_3\) are
+trivial. If one is a 4-cycle \(c\), relabel the four points cyclically.
+A permutation disjoint from \(I,c\) is a perfect matching in the
+union of \(c^2,c^3\). That union is a single eight-cycle as a bipartite
+graph, so its only perfect matchings are \(c^2,c^3\). The images of
+\(c,c^2,c^3\) are a transposition, the identity and the same
+transposition. Composing with \(R\) again does not change their images.
+We have proved that the three projected triangle permutations at every
+edge are either all identities or two equal transpositions and an
+identity. Traversing a triangle in reverse inverts its permutation;
+either of these possible permutations equals its inverse.
+
+\paragraph{Enumeration of projected matchings.}
+Give the three directions in each block labels in \(\mathbb F_3\).
+Each oriented edge map takes the form \(x\mapsto s_{ef}x+b_{ef}\)
+with \(s_{ef}\in\{1,-1\}\). The reverse has the same sign and
+intercept \(-s_{ef}b_{ef}\). A triangle is odd if the product of its
+three edge signs is negative. Identify a negative sign with \(1\)
+in \(\mathbb F_2\). Let \(D\) be the binary edge-by-triangle incidence
+matrix of \(K\). The odd-face vector \(w\) belongs to
+\(\operatorname{im}D^{\mathsf T}\), since it is the sum of the edge
+bits on each face. Equation~\eqref{eq:three} gives \(Dw=0\).
+
+Choose an arbitrary spanning tree. Relabel the fibers successively
+from its root so that the induced maps on its 20 edges are the identity.
+For a prescribed \(w\), solve \(D^{\mathsf T}s=w\) for the binary
+edge signs with those tree bits zero. For each resulting sign assignment,
+solve linear equations over \(\mathbb F_3\) for the intercepts.
+The intercept of the composition around each even triangle is zero.
+For the two odd triangles at an edge, base both compositions at the same
+endpoint and equate their intercepts. Each composition has linear part
+\(-1\), so this is precisely equality of the two transpositions. Set
+all tree intercepts to zero. If some sign is negative, translate all
+fiber labels by the same constant to make the intercept of the first
+negative edge zero. This change adds twice that constant at a negative
+edge and preserves the tree normalization.
+
+The table counts tree-normalized edge signs by the number of odd
+faces. Its third column is the dimension of the ternary space of
+intercepts. A second calculation works directly with the 85 off-tree
+bits without identifying sign patterns under permutations of \([7]\).
+\[
+\begin{array}{c|r|r|c}
+ \text{Odd faces}&\text{Sign patterns}
+ &\text{Dimension}&\text{Action on labels}\\ \hline
+ 0&1&1& \text{translations of }\mathbb F_3\\
+ 48&105&0& x\mapsto x\text{ or }-x\\
+ 56&150&0& x\mapsto x\text{ or }-x
+\end{array}
+\]
+In the first line the zero parameter gives identity maps. The two
+nonzero parameters give the last case below. The finite steps can
+be reproduced as follows. List all two-subsets and then all edges and
+triangles lexicographically. Row reduction of \(D\) gives a 20-vector
+basis of \(\ker D\). Restrict their binary dot product to this basis.
+The nullspace has dimension eight, giving all \(2^8\) possible \(w\).
+For each of these \(w\), the tree-normalized sign system has one solution.
+For a directed path of three edges in traversal order, its intercept is
+\(s_3s_2 b_1+s_3 b_2+b_3\), using the reverse-edge convention above.
+These coefficients give the ternary linear systems in the table.
+The accompanying verifier implements both field eliminations using
+integer arithmetic.
+
+\paragraph{The seven pairs of signed neighbors of \(o\).}
+For a ground index \(k\), record in each of the six fibers \(Y_{\{k,l\}}\)
+the nonconstant character that reads its sign at \(k\). The characters
+reading the two different ground indices of a fiber must be distinct.
+At a fiber \(Y_e\) with \(k\notin e\), exactly four neighboring fibers
+have index \(k\), those with \(l\notin e\cup\{k\}\). For every \(x\in Y_e\)
+two of its four matched vertices must have positive sign at \(k\) and
+two negative sign. Indeed, \(k^+\) and \(k^-\) are both nonadjacent
+to \(x\), with two common neighbors each, and all these common neighbors
+lie in the indicated four fibers. Pulling their four sign functions
+back to \(Y_e\) gives a sum of four signed characters that vanishes
+identically. The three nonconstant characters are linearly independent
+over \(\mathbb R\). Hence each pulled-back character occurs an even
+number of times.
+
+This leaves only \(3^6\) trials per ground index and set of projected maps.
+For the all-identity maps the six labels at \(k\) must be constant:
+two four-subsets of the six partners differing in one entry must give
+the same parity in every character. Distinct ground indices must then
+use distinct constant labels at their common fiber, impossible for
+seven indices. In each of the 255 nonzero sign assignments, at least
+two ground indices are forced to use label \(0\) in all six incident
+fibers. To check this last entry, for each of the \(3^6\) tuples and
+each two-subset \(e\) of the other six ground indices, transport
+the four indicated entries to \(e\) and reject the tuple if any
+label occurs oddly. In the three \(S_7\)-orbits of sizes \(105,30,120\)
+the sorted counts of surviving tuples at the seven indices are,
+respectively, \((1,1,1,1,1,1,3)\), \((1,1,1,1,1,1,1)\) and
+\((1,1,1,1,1,1,1)\). At every singleton the surviving tuple is zero.
+At the fiber shared by two such indices the two axes would coincide.
+
+\paragraph{The two remaining covers.}
+Take \(e=\{0,1\}\) and \(f=\{0,2\}\). They have six common neighbors
+in \(K\). In either nonzero translation solution from the first row of
+the table, the six two-step projected maps from \(e\) to \(f\) consist
+of each of the three cyclic permutations twice (including the identity).
+This is obtained by composing the six pairs of edge maps output by
+the ternary elimination. It holds for every intersecting pair in either
+cover. These three permutations have disjoint supports as \(3\)-by-\(3\)
+permutation matrices.
+
+The fibers \(Y_e,Y_f\) have no edges between them. The paths through
+the first layer contribute the matrix \(C\) with an entry 1 when the
+two signs at index 0 agree and an entry 0 when they disagree. By
+\eqref{eq:square} the other two-step paths must sum to \(2J_4-C\).
+On the nonconstant character spaces this target has just one nonzero
+matrix entry: in sign coordinates \(C=(J_4+\chi_e\chi_f^{\mathsf T})/2\),
+where \(\chi_e,\chi_f\) read the shared coordinate.
+
+Two affine maps having the same projected action differ by a translation.
+If its displacement is nonzero, one nontrivial character has that
+displacement in its kernel; if it is zero, all three do. On at least
+one character the two real signs therefore agree. Their sum has at least
+one nonzero entry on the support of their common projected permutation.
+Each of the three pairs of paths supplies such an entry, and the three
+supports are disjoint. At least three entries remain. This contradicts
+the single entry required by \(2J_4-C\), completing the proof.
+\end{proof}

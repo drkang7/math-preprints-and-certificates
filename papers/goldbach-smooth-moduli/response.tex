@@ -1,0 +1,239 @@
+\section{The contribution of a band of smooth divisors}
+\label{fr-section}
+For an even positive integer \(n\), let
+\[
+ \mathfrak S(n)=\prod_{p\mid n}\frac p{p-1}
+                 \prod_{p\nmid n}\left(1-\frac1{(p-1)^2}\right).
+\]
+Write \(P^+(d)\) for the largest prime factor of \(d\), with
+\(P^+(1)=1\). Fix \(\delta>0\), put \(y=n^\delta\), and for fixed
+\(1<U<V\) define
+\begin{equation}\label{fr-band}
+ W_n(U,V)=-\!\sum_{\substack{y^U<d\le y^V\\(d,n)=1,\ P^+(d)\le y}}
+               \frac{\mu(d)\log d}{\phi(d)}.
+\end{equation}
+Buchstab's function \(\omega\) is zero below 1, equals \(1/w\) on
+\([1,2]\), and is continuous on \([1,\infty)\). On \(w>2\) it
+satisfies \((w\omega(w))'=\omega(w-1)\). Define
+\[
+                 H(w)=\int_{w-1}^{w}\omega(t)\,dt .
+\]
+
+\begin{theorem}\label{fr-response}
+As \(n\) tends to infinity through the even integers,
+\begin{equation}\label{fr-asymptotic}
+ W_n(U,V)=\mathfrak S(n)\{H(V)-H(U)\}
+       +O_{\delta,U,V}\!\left(
+             \frac{(1+\log\log(3n))^2}{\log n}\right).
+\end{equation}
+The error is absolute and uniform in the prime factors of \(n\).
+The estimate is unconditional. The same bound works simultaneously
+for \(U,V\) in any fixed compact subinterval of \((1,\infty)\).
+\end{theorem}
+
+\begin{proof}
+Write \(L=\log y\), \(m(t)=\sum_{d\le t}\mu(d)/d\), and
+\(m_y(x)=\sum_{d\le x,\,P^+(d)\le y}\mu(d)/d\), with either
+sum zero below 1. The uniform formula for the M\"obius function
+following Theorem~2.1 in \cite[\S2.1]{fr-dbt} is
+\begin{equation}\label{fr-published}
+ m_y(x)=\frac{\omega(\log x/L)}{L}
+             \int_1^{x/y}m(t)\frac{dt}{t}+O(L^{-2})
+                    \qquad (x\ge y\ge2).
+\end{equation}
+This version includes the neighborhoods of all the integer values
+of \(\log x/L\). In particular its integral is zero when \(x=y\).
+The classical prime number theorem for \(\mu\), with its
+zero-free-region error, gives \(m(t)\ll_A(1+\log t)^{-A}\)
+for every fixed \(A>0\). For example, partial summation of
+\(\sum_{d\le t}\mu(d)\ll_A t(1+\log t)^{-A-2}\) yields this bound
+after using \(1/\zeta(1+s)\to0\) as \(s\downarrow0\).
+Absolute convergence and the identity
+\[
+ \int_1^\infty m(t)t^{-1-s}\,dt=\frac1{s\zeta(1+s)}
+                    \qquad(s>0)
+\]
+then give \(\int_1^\infty m(t)\,dt/t=1\). It follows from
+\eqref{fr-published} that uniformly on every compact interval
+\(J\subset(1,\infty)\),
+\begin{equation}\label{fr-base}
+          m_y(y^w)=\omega(w)/L+O_J(L^{-2})\qquad(w\in J).
+\end{equation}
+Indeed \(x/y\ge y^{\min J-1}\), so the omitted tail of the
+integral is \(O_J(L^{-1})\). We shall also use
+\(\sup_{x>0,\,y\ge2}|m_y(x)|\ll1\). For \(x\le y\) this
+follows from the bound on \(m\); for \(x>y\), use
+\eqref{fr-published}, \(\int_1^\infty |m(t)|\,dt/t<\infty\),
+and \(0\le\omega\le1\). The latter inequality follows successively
+on the unit intervals by integrating its defining equation.
+
+Let \(g_n\) be multiplicative, with \(g_n(1)=1\) and
+\[
+ g_n(p^j)=
+ \begin{cases}
+ p^{-j},&p\mid n,\\
+ -p^{-j}/(p-1),&p\nmid n
+ \end{cases}
+ \qquad(j\ge1).
+\]
+Its convolution with \(d\mapsto\mu(d)/d\) has local coefficient
+\(g_n(p)-1/p\) at \(p\), equal to zero for \(p\mid n\) and to
+\(-1/(p-1)\) otherwise. At \(p^j\) for \(j\ge2\) the coefficient
+is \(g_n(p^j)-g_n(p^{j-1})/p=0\). Multiplicativity gives
+\({\bf1}_{(d,n)=1}\mu(d)/\phi(d)\). The local masses of \(g_n\)
+are \(p/(p-1)\) at \(p\mid n\) and \(1-1/(p-1)^2\) elsewhere,
+so \(\sum_r g_n(r)=\mathfrak S(n)\).
+
+Put \(\ell=1+\log\log(3n)\). We record the uniform bounds
+\begin{equation}\label{fr-log-moments}
+     \sum_r |g_n(r)|(1+\log r)^j\ll_j \ell^{j+1}
+                         \qquad (j=0,1,2,3).
+\end{equation}
+The absolute Euler product away from \(n\) converges since its
+local increments are \(1/(p-1)^2\). At \(p\mid n\) its product
+is \(\prod_{p\mid n}(1-1/p)^{-1}\ll\ell\). To see this, split
+at \(Z=(\log(3n))^2\). Mertens' product bound treats \(p\le Z\),
+while \(\sum_{p\mid n,\,p>Z}1/p\le\log n/(Z\log Z)\) for large
+\(n\). For the logarithmic moments, normalize the absolute local
+weights to probability measures on the exponents \(j_p\ge0\).
+The resulting \(j_p\) are independent. For \(i=1,2,3\), the
+\(i\)-th moment of \(j_p\log p\) is
+\(O_i((\log p)^i/p)\) at \(p\mid n\) and
+\(O_i((\log p)^i/p^2)\) elsewhere, by the geometric series.
+The sum of the first bounds is \(O_i(\ell^i)\): up to \(Z\)
+use partial summation of \(\sum_{p\le t}\log p\ll t\), and beyond
+\(Z\) use \(\sum_{p\mid n}\log p\le\log n\) and
+\(\sup_{v>Z}(\log v)^{i-1}/v\ll_i(\log Z)^{i-1}/Z\).
+Expanding the first, second and third powers of
+\(\sum_p j_p\log p\), independence bounds each term with distinct
+primes by a product of these sums. The repeated-prime terms use
+the indicated second or third local moments. Multiplying by the
+total absolute mass proves \eqref{fr-log-moments}. The finite-prime
+calculations extend to the full product by monotone convergence.
+
+For \(z>0\) write
+\[
+ B_n(z,y)=\sum_{\substack{d\le z\\(d,n)=1,\ P^+(d)\le y}}
+                   \frac{\mu(d)}{\phi(d)}.
+\]
+Restriction to integers with largest prime factor at most \(y\)
+commutes with the convolution above. Consequently
+\(B_n(y^w,y)=\sum_{P^+(r)\le y}g_n(r)m_y(y^w/r)\).
+Take \(\alpha=\min(1/2,(U-1)/2)\) and \(R=y^\alpha\). Terms
+with \(r>R\) have combined absolute value
+\(O_U(\ell^4/L^3)\) by the global bound on \(m_y\) and
+\eqref{fr-log-moments} with \(j=3\). All \(r\le R\) satisfy
+\(P^+(r)\le y\). For these terms and \(U\le w\le V\), the number
+\(w'=w-(\log r)/L\) belongs to \([U-\alpha,V]\subset(1,\infty)\).
+The function \(\omega\) is Lipschitz on this interval, by its
+defining equation on each side of 2 and continuity there. Therefore
+\eqref{fr-base} gives
+\[
+ m_y(y^w/r)=\omega(w)/L+O_{U,V}((1+\log r)/L^2).
+\]
+Apply \eqref{fr-log-moments} with \(j=1\), and complete the mass
+of \(g_n\) using the same absolute tail estimate. Since
+\(\ell^2\ll_\delta L\), this proves
+\begin{equation}\label{fr-harmonic}
+ B_n(y^w,y)=\mathfrak S(n)\omega(w)/L+
+               O_{\delta,U,V}(\ell^2/L^2)
+                     \qquad (U\le w\le V).
+\end{equation}
+
+Partial summation with the lower endpoint excluded gives exactly
+\[
+ W_n(U,V)=L\left\{U B_n(y^U,y)-V B_n(y^V,y)
+                   +\int_U^V B_n(y^w,y)\,dw\right\}.
+\]
+No rounding of either endpoint is required. For every \(w>1\),
+\(w\omega(w)=1+\int_1^w\omega(t-1)\,dt\), including
+\(1<w\le2\). The two copies of the constant 1, the jump of
+\(w\omega(w)\) at 1 in its zero extension, cancel at \(U,V\).
+The coefficient of \(\mathfrak S(n)\) left by \eqref{fr-harmonic}
+is \(\int_U^V(\omega(w)-\omega(w-1))\,dw=H(V)-H(U)\).
+As \(L=\delta\log n\), the error in \eqref{fr-asymptotic} follows.
+\end{proof}
+
+For large \(U\) the response can be small. In fact for \(2\le U<V\),
+\begin{equation}\label{fr-factorial}
+       |H(V)-H(U)|\le\frac{V-U}{(\lfloor U\rfloor-1)!}.
+\end{equation}
+For \(w>2\) we have
+\(w\omega'(w)=-\int_{w-1}^{w}\omega'(z)\,dz\).
+Let \(A_j\) be the essential supremum of \(|\omega'|\) on
+\((j,j+1)\). Then \(A_1=1\) and
+\(A_j\le\max(A_{j-1},A_j)/j\) for \(j\ge2\), so
+\(A_j\le1/j!\). Thus on that interval
+\(|H'(w)|=|\int_{w-1}^{w}\omega'(z)\,dz|\le1/(j-1)!\).
+Integration yields \eqref{fr-factorial}. Each interval of length
+greater than one inside \((2,\infty)\) contains points of both
+signs of \(H'\). Indeed, if \(\omega'\) has one weak sign on such
+an interval, then the displayed delay equation forces \(\omega'=0\)
+on the open portion at distance greater than one from its left end.
+Constancy on an open subinterval propagates backwards by one unit
+using \(\omega(w-1)=\omega(w)+w\omega'(w)\). Choose that subinterval
+inside a single unit interval and iterate until it reaches \((1,2)\),
+where \(\omega(w)=1/w\) is strictly decreasing. Finally
+\(H'(w)=-w\omega'(w)\) gives the assertion.
+
+\begin{corollary}\label{fr-windows}
+Take \(\delta=31/1000\) and \(\varpi=23/10000\). Then
+\(600\varpi+180\delta=174/25<7\), the parameter inequality in
+\cite[Thm.~2.4(i)]{sm-polymath}. In every row of the table,
+\(1/2<\delta U<\delta V<1/2+2\varpi\). Writing
+\(R=H(V)-H(U)\), the indicated intervals contain \(10^sR\).
+\[
+\begin{array}{c@{\quad}c@{\quad}c@{\quad}l}
+ U&V&s&\text{interval}\hfill\\[2pt]
+ 517/32&259/16&26 &[3.04306022414514,\ 3.04306022414515]\\
+ 519/32&65/4&26 &[-2.90056445886156,\ {-}2.90056445886155]\\
+ 259/16&1037/64&27 &[1.91698703688137,\ 1.91698703688138]\\
+ 259/16&519/32&27 &[-3.53099502067475,\ {-}3.53099502067474]
+\end{array}
+\]
+There exists \(V_*\in(1037/64,519/32)\) with
+\(H(V_*)=H(259/16)\). For this sharp band the entire main term in
+\eqref{fr-asymptotic} vanishes. The first two bands have, respectively,
+positive and negative main terms. In a sum whose coefficient is
+\(+\mu(d)\log d\), the corresponding deterministic signs are reversed.
+\end{corollary}
+
+\begin{proof}
+We give the interval certificate used for the table. Put \(h=1/32\),
+\(Q=2^{300}\), and use cells \(w=(j+z)/32\) with \(0\le z\le1\).
+On each cell approximate \(Q\omega(w)\) by an integer polynomial
+\(P_j(z)=\sum_{i=0}^{64}a_{j,i}z^i\). On \(32\le j<64\), take
+\(a_{j,0}\) to be a nearest integer to \(32Q/j\), then take
+\(a_{j,i}\) to be a nearest integer to \(-a_{j,i-1}/j\).
+For \(j\ge64\) take \(a_{j,0}=P_{j-1}(1)\), then round
+\((a_{j-32,i-1}/i-a_{j,i-1})/j\) to a nearest integer at each
+\(1\le i\le64\). Let \(C_j\) be the sum of the ceilings of the
+absolute coefficients of the following polynomial:
+\[
+ (j+z)P_j(z)-
+ \begin{cases}
+ 32Q, &32\le j<64,\\
+ jP_{j-1}(1)+\displaystyle\int_0^z P_{j-32}(t)\,dt, &j\ge64.
+ \end{cases}
+\]
+The exact function satisfies the corresponding identity by integrating
+\((w\omega(w))'=\omega(w-1)\). As \(j+z\ge j\), an upper bound on
+the approximation error in units of \(Q^{-1}\) is
+\[
+ E_j=\lceil C_j/j\rceil\quad(j<64),\qquad
+ E_j=E_{j-1}+\lceil(C_j+E_{j-32})/j\rceil\quad(j\ge64).
+\]
+This induction uses \(0\le z\le1\) and bounds the full residual,
+including its degree-65 coefficient. Through the cell starting at
+22 the largest \(E_j\) is 15994, giving a uniform error below
+\(8\cdot10^{-87}\). Integrate the polynomials with rational arithmetic
+over \([U,V]\) and \([U-1,V-1]\), enlarging each cell integral by
+its intersection length times \(E_j/Q\) in either direction.
+Subtracting the two enclosed integrals gives the four intervals.
+The accompanying \texttt{verify.py} repeats the enclosures with
+16 subdivisions, degree 78 and 265 bits. Continuity of \(H\) and
+the last two rows give the asserted zero. The Euler product
+\(\mathfrak S(n)\) is positive and bounded below uniformly in even
+\(n\), so the strict response signs persist for all sufficiently
+large even targets in the corresponding deterministic sums.
+\end{proof}

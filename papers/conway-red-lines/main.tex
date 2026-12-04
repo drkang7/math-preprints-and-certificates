@@ -1,0 +1,101 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Gr}{\Gamma}
+\title[Triangles in six rook grids]{The contact graph of triangles in six rook grids}
+\date{December 2, 2026}
+\subjclass[2020]{05E30, 05C62, 05B25}
+\keywords{strongly regular graph, triangle incidence, Conway 99-graph, rook graph}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+In a strongly regular graph with parameters \((99,14,1,2)\), consider the triangles belonging to six nine-vertex rook grids. Join two when they are disjoint and perfectly matched. Each component of the resulting graph is a clique on at most three vertices. More generally, every such triangle meets or has an edge to every triangle on at least four grids. For a matched pair, at least fifteen of the twenty-five matchings between the two adjoining prism families mix their triangular faces. Two such triangles cannot meet at the unique fixed point of an involution, and at most seven grids pass through that point.
+\end{abstract}
+\maketitle
+
+\section{Triangles and grids}
+Let \(\Gr\) be a finite simple graph with parameters \((99,14,1,2)\).
+It is 14-regular, adjacent vertices have one common neighbor, and
+nonadjacent distinct vertices have two. Conway's question asks whether
+such a graph exists \cite{conway}. We use \emph{line} for a triangle
+and \emph{grid} for a copy of \(K_3\square K_3\). Rook grids in these
+parameters also occur in two-neighbor percolation \cite{ilm}.
+Call a line \emph{red} if it belongs to six distinct grids, and form
+a graph \(P\) on all red lines by joining disjoint lines when the
+edges between them form a perfect matching.
+
+A vertex off a line
+is adjacent to at most one of its vertices, since two would give an
+edge two triangle tips. A grid is induced since its nonadjacent
+pairs already have two common neighbors. A vertex outside a grid
+sees at most one of its points, as every pair has its full number
+of common neighbors within the grid. The grid has \(9(14-4)=90\)
+edges leaving it and there are 90 exterior points. Thus every
+exterior point sees exactly one grid point.
+
+Fix a line \(T\). Its 36 exterior neighbors split into three classes
+according to their neighbor in \(T\). A point \(p\) attached at \(t\)
+has one neighbor in its own class by the unique tip of \(pt\). For
+another \(u\in T\), the pair \(p,u\) is nonadjacent and has two
+common neighbors. One is \(t\), the other is in the class at \(u\).
+The graph on the 36 points is therefore cubic. Each grid on \(T\)
+contributes a connected triangular prism on six of them, already
+cubic and hence a component. Distinct grids give different prisms.
+For a red \(T\) there are six prisms, which exhaust all 36 points.
+Any disjoint triangle matched to \(T\) is one of the two triangle
+faces of one of these prisms. Two contacts between \(T\) and a
+disjoint line already give three. Indeed the two contacting points
+are adjacent and have distinct attachments. In a prism only edges in
+a triangle face can have distinct attachments. The unique triangle on
+their edge is that face.
+
+Let \(A\) be the adjacency matrix, \(J\) the all-ones matrix, and
+\(\mathbf1_T\) the indicator of \(T\). The common-neighbor parameters
+give \(A^2+A=12I+2J\). The graph is connected. On the space orthogonal
+to the constants the eigenvalues are \(3,-4\). Thus
+\(M=3I-A+J/9\) is positive semidefinite and kills the constants.
+\begin{lemma}\label{lem:four}
+Two disjoint lines with no connecting edges cannot have four
+pairwise disjoint lines perfectly matched to both.
+\end{lemma}
+\begin{proof}
+Take \(x\) equal to two on the two endpoint lines, one on four
+intermediate lines and zero elsewhere. The lines are disjoint since
+every intermediate line is perfectly matched to both endpoints.
+Then \(\sum x=24,\ \|x\|^2=36\) and
+\(x^\mathsf{T}Ax\ge2(24+12+48)=168\).
+For \(f=(A-3I)x-(8/3)\mathbf1\), the adjacency equation yields
+\[
+ \|f\|^2=7\bigl(3\|x\|^2-x^\mathsf{T}Ax+(\sum x)^2/9\bigr)\le28.
+\]
+This identity follows on expanding the square and substituting
+\((A-3I)^2=-7(A-3I)+2J\) and \((A-3I)\mathbf1=11\mathbf1\).
+The integer vector \(j=f+(2/3)\mathbf1\) has sum 66, giving
+\(\sum j(j-1)=\|f\|^2-22\le6\).
+The nine pairs across the endpoints need eighteen common neighbors
+counted with multiplicity. Each point outside the endpoints sees
+at most one on either line. Twelve intermediate points account for
+twelve occurrences, leaving at least six other points that see both
+endpoints. There \(x=0,\ Ax\ge4\) and \(j\ge2\). These six points
+alone give a sum of at least twelve. All the other integer summands
+are nonnegative, a contradiction.
+\end{proof}
+
+\input{contact}
+\input{mixing}
+\input{face-moments}
+\input{intersecting}
+\input{fixed-root}
+\section*{Verification and provenance}
+The clique theorem and the four-grid obstruction have direct proofs.
+The command \texttt{python verify.py} checks the finite sign and
+neighbor constraints used in the prism bound. It uses the Python
+standard library. OpenAI Codex produced the results, manuscript and
+software in a human-directed research project. Other AI agents
+examined the proofs. The article has not received human peer review.
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,207 @@
+{
+  "version": "v2026.12.03",
+  "publication_date": "2026-12-03",
+  "manuscripts": [
+    {
+      "name": "conway-order-three",
+      "pages": 13,
+      "sha256_pdf": "9054d051d83b662cea5bf3bf4162254aacb88d243b2c7f497490208caa0272d5",
+      "clean_source_matches_pdf_text": true
+    },
+    {
+      "name": "conway-hamming",
+      "pages": 8,
+      "sha256_pdf": "98f42ec4cad5aedfadf25e59308ddc6acd541b5094ee16d523c5652b73959ab6",
+      "clean_source_matches_pdf_text": true
+    },
+    {
+      "name": "conway-grids",
+      "pages": 25,
+      "sha256_pdf": "6a8d4614ea67bb97b183e10f9a5f8e0e6553c9e215efc1217697a5e5ef881571",
+      "clean_source_matches_pdf_text": true
+    },
+    {
+      "name": "conway-red-lines",
+      "pages": 10,
+      "sha256_pdf": "0d3216d8747f052ab97e49f3989981bc2d1258dc896a387949822aa4214bb160",
+      "clean_source_matches_pdf_text": true
+    },
+    {
+      "name": "cap-rigidity",
+      "pages": 19,
+      "sha256_pdf": "22798f6ce5dcebf4f3983e4e830094d48e5b972fbbcfd0c55f4cf0691fc72fac",
+      "clean_source_matches_pdf_text": true
+    },
+    {
+      "name": "hinrichs-vybiral",
+      "pages": 12,
+      "sha256_pdf": "90994eec2edefea10a29292314d5130090ba2111f98fa79ba1234f4328122b58",
+      "clean_source_matches_pdf_text": true
+    },
+    {
+      "name": "goldbach-short-divisors",
+      "pages": 20,
+      "sha256_pdf": "653c9a6c4143118af16a13bf2de41c6938eccb005a7f502827bd69dd2d38760d",
+      "clean_source_matches_pdf_text": true
+    },
+    {
+      "name": "goldbach-long-divisors",
+      "pages": 56,
+      "sha256_pdf": "ffe6e048ae991488572d99f59161e013d01f5b85fef5d37ba1def44d497aae8c",
+      "clean_source_matches_pdf_text": true
+    },
+    {
+      "name": "goldbach-polynomial-families",
+      "pages": 15,
+      "sha256_pdf": "b796c0b6637f5878472aa147433e1ad871ee6fc25b4404077751ce34e1613264",
+      "clean_source_matches_pdf_text": true
+    },
+    {
+      "name": "goldbach-smooth-moduli",
+      "pages": 12,
+      "sha256_pdf": "85b11414f5f78c3a2e8fe566e66b57631904eba83ed24bcca22dffc79d02611b",
+      "clean_source_matches_pdf_text": true
+    },
+    {
+      "name": "goldbach-residue-classes",
+      "pages": 27,
+      "sha256_pdf": "d64f4e2e712ad373acd4199bb992174ece29dbc330db8ce95392b38e7e21e471",
+      "clean_source_matches_pdf_text": true
+    },
+    {
+      "name": "goldbach-finite-tail",
+      "pages": 7,
+      "sha256_pdf": "ffd68af507cee7ec98f7f2bea3892591d6c8af7faf84243fca2aa9287636b214",
+      "clean_source_matches_pdf_text": true
+    },
+    {
+      "name": "goldbach-reflected-weights",
+      "pages": 7,
+      "sha256_pdf": "b4dc676270a944b0d6e1aefb0dc41435b59ce2506cff54cf24a656721ee22197",
+      "clean_source_matches_pdf_text": true
+    },
+    {
+      "name": "goldbach-large-values",
+      "pages": 15,
+      "sha256_pdf": "ef7dd083b095da497d1ae9b03cd5aee8a30701ae16929c28a84a091a5a3560b1",
+      "clean_source_matches_pdf_text": true
+    },
+    {
+      "name": "goldbach-short-intervals",
+      "pages": 7,
+      "sha256_pdf": "00fe7de02bf9db8c13749b0788b726b91f5c74a503b7462e9706a2ed08a3e01e",
+      "clean_source_matches_pdf_text": true
+    },
+    {
+      "name": "goldbach-five-leading-classes",
+      "pages": 9,
+      "sha256_pdf": "51bdc9bfda73937172ba6b3f8b0657eee3b9cf7a83aa62e1df6b1d94debaefee",
+      "clean_source_matches_pdf_text": true
+    },
+    {
+      "name": "conway-symmetry-and-grids",
+      "pages": 46,
+      "sha256_pdf": "b15c20a434b5d7c71267ffd738a7fec75d602ba8a7d4cf0a757274becf755c77",
+      "clean_source_matches_pdf_text": true
+    }
+  ],
+  "verification": [
+    {
+      "paper": "cap-rigidity",
+      "command": "python verify.py",
+      "exit_code": 0,
+      "seconds": 170.09
+    },
+    {
+      "paper": "conway-grids",
+      "command": "python verify.py",
+      "exit_code": 0,
+      "seconds": 23.6
+    },
+    {
+      "paper": "conway-hamming",
+      "command": "python verify.py",
+      "exit_code": 0,
+      "seconds": 0.64
+    },
+    {
+      "paper": "conway-order-three",
+      "command": "python verify.py",
+      "exit_code": 0,
+      "seconds": 47.6
+    },
+    {
+      "paper": "conway-red-lines",
+      "command": "python verify.py",
+      "exit_code": 0,
+      "seconds": 10.09
+    },
+    {
+      "paper": "goldbach-finite-tail",
+      "command": "python verify.py --quick",
+      "exit_code": 0,
+      "seconds": 15.13
+    },
+    {
+      "paper": "goldbach-five-leading-classes",
+      "command": "python verify.py",
+      "exit_code": 0,
+      "seconds": 3.25
+    },
+    {
+      "paper": "goldbach-large-values",
+      "command": "python verify.py",
+      "exit_code": 0,
+      "seconds": 0.66
+    },
+    {
+      "paper": "goldbach-long-divisors",
+      "command": "python verify.py",
+      "exit_code": 0,
+      "seconds": 4.44
+    },
+    {
+      "paper": "goldbach-polynomial-families",
+      "command": "python verify.py",
+      "exit_code": 0,
+      "seconds": 2.77
+    },
+    {
+      "paper": "goldbach-reflected-weights",
+      "command": "python verify.py",
+      "exit_code": 0,
+      "seconds": 1.01
+    },
+    {
+      "paper": "goldbach-residue-classes",
+      "command": "python verify.py",
+      "exit_code": 0,
+      "seconds": 22.64
+    },
+    {
+      "paper": "goldbach-short-divisors",
+      "command": "python verify.py",
+      "exit_code": 0,
+      "seconds": 213.42
+    },
+    {
+      "paper": "goldbach-short-intervals",
+      "command": "python spectral_window.py",
+      "exit_code": 0,
+      "seconds": 2.22
+    },
+    {
+      "paper": "goldbach-smooth-moduli",
+      "command": "python verify.py",
+      "exit_code": 0,
+      "seconds": 5.97
+    },
+    {
+      "paper": "hinrichs-vybiral",
+      "command": "python verify.py",
+      "exit_code": 0,
+      "seconds": 7.53
+    }
+  ],
+  "verification_scope": "Release checks were run from fresh copies. The Conway order-three default validates the saved full censuses. The 1.4-billion range used its quick mode. The full replay instructions and the original records accompany those papers."
+}

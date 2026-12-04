@@ -1,0 +1,18 @@
+n 58354 D 62 unordered central pairs 354 frozen earlier primes 0
+literal original T/n [0.445380214,0.445380216] literal deformed T/n [1.597746737,1.597746739] normalized unchanged short term [1.642915160,1.642915161]
+finite signed-character/additive prefix tests 20 maximum unscaled absolute sum < 402
+80 exact modulus-prefix scans, largest unscaled discrepancy < 402
+n 60060 D 63 unordered central pairs 1548 frozen earlier primes 0
+literal original T/n [-3.861005326,-3.861005324] literal deformed T/n [1.076059293,1.076059294] normalized unchanged short term [1.277348996,1.277348997]
+finite signed-character/additive prefix tests 20 maximum unscaled absolute sum < 1289
+80 exact modulus-prefix scans, largest unscaled discrepancy < 797
+n 56576 D 61 unordered central pairs 446 frozen earlier primes 2
+literal original T/n [-0.052234635,-0.052234633] literal deformed T/n [1.445641499,1.445641501] normalized unchanged short term [1.517590603,1.517590605]
+finite signed-character/additive prefix tests 20 maximum unscaled absolute sum < 333
+80 exact modulus-prefix scans, largest unscaled discrepancy < 292
+REJECT same-sign orientation at 37+113=150
+REJECT unguarded square base: 20 3 11
+3675 exact bilinear/quadratic cases via a divisor-sum Mobius matrix
+36 exact cyclic-Dirichlet odd-sector identities on ordinary prime supports
+PASS
+PASS directed logarithm enclosures, literal Mobius sums, quadratic identity, frozen history and mutations

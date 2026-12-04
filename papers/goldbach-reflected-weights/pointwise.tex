@@ -1,0 +1,378 @@
+\section{Reflection at a fixed even integer}
+\label{sec:pointwise-prime-generators}
+Write \(w_p=\log p\) on the ordinary primes. A positive prime weight
+\(b_p\) determines the completely additive function
+\(\ell_b(m)=\sum_{p^k\parallel m}k b_p\), with \(\ell_b(1)=0\).
+For an even integer \(n>50000\), put
+\[
+ D=\left\lfloor\sqrt{\left\lfloor n/\lfloor n^{1/4}\rfloor
+                     \right\rfloor}\right\rfloor,\qquad
+ \mathcal P_n=\{p\le n-2:p\text{ prime},\ p\nmid n\}.
+\]
+We distinguish the weights on the first prime and on the divisors by writing
+\[
+ T(a,b;n)=\sum_{p\in\mathcal P_n}a_p
+           \sum_{\substack{d\mid n-p\\d>D}}\mu(d)\ell_b(d),
+ \qquad
+ S(a,b;n)=-\sum_{p\in\mathcal P_n}a_p
+           \sum_{\substack{d\mid n-p\\d\le D}}\mu(d)\ell_b(d).
+\]
+In the original question both weights equal \(w\). We write \(T(n)\) and
+\(S(n)\) in that case. A proposed divisor-cutoff reduction of strong
+Goldbach asks whether \(T(n)\le n/2\) for every even \(n>50000\)
+\cite{reduction-pointwise}. Tao described random selection in reflected pairs
+and removal of genuine primes as obstructions to first-order tests in
+the binary problem \cite[\S\S2,4]{tao-reflection}. Here we keep every prime,
+use the same positive weight in both entries of the divisor identity, and
+ask how small its change can be on all integers.
+
+\begin{proposition}\label{prop:fixed-odd-variation}
+Let \(u\in[\sqrt n,n/2)\). Take any set of unordered distinct prime pairs
+\(\{p,r\}\) with \(p+r=n\) and \(\min(p,r)>u\).
+On each pair choose a number \(h\in[-1,1]\) and set
+\(b_p=(1+h)w_p,\ b_r=(1-h)w_r\) in one of the two orders. Give all other
+primes their original weight. Put \(h_p=(b_p-w_p)/w_p\). Then
+\begin{align}
+ T(b,w;n)&=T(w,b;n)=T(n),\qquad S(b,b;n)=S(n),\label{eq:fixed-linear}\\
+ T(b,b;n)-T(n)
+  &=\sum_{\substack{p+r=n\\\{p,r\}\ {\rm chosen}}}
+                 h_p^2w_pw_r
+   \le \sum_{p\le n}|b_p-w_p|^2 .\label{eq:fixed-quadratic}
+\end{align}
+The sum on the right of the equality is ordered. At every endpoint the
+first prime has its original weighted count in each progression
+\(p\equiv n\bmod d,\ 2\le d\le D\).
+\end{proposition}
+\begin{proof}
+For \(m>1\), collecting the coefficient of \(b_\ell\) gives
+\(-\sum_{d\mid m}\mu(d)\ell_b(d)=b_\ell\) when \(m\) is a power of a
+single prime \(\ell\), and zero when \(m\) has at least two distinct
+prime factors. Indeed the coefficient at \(\ell\mid m\) is
+\(\sum_{E\subseteq\{q\mid m:q\ne\ell,\ q\ {\rm prime}\}}(-1)^{|E|}\).
+Consequently \(T(a,b;n)\) is \(S(a,b;n)\) minus its convolution with
+this prime-power function. We have \(D<\sqrt n\), so \(\ell_b(d)=\log d\)
+for \(d\le D\). Every changed first prime has a prime complement exceeding
+\(D\), whose only contributing short divisor would be \(1\), of weight
+zero. This also gives the assertion about all nontrivial progressions.
+A proper prime-power complement has base at most \(\sqrt n\) and its
+first prime is unchanged. On an unordered chosen pair the original
+convolution is \(2w_pw_r\). Changing just one entry of the bilinear
+form leaves this sum \(2w_pw_r\); changing both gives \(2(1-h^2)w_pw_r\).
+For \(\delta_p=b_p-w_p\) the gain is
+\(-2\delta_p\delta_r\le\delta_p^2+\delta_r^2\). Summing over disjoint
+pairs proves both equalities and the inequality.
+\end{proof}
+
+In particular the missing term on this subspace of perturbations is exactly
+one quadratic statistic. With \(c_p=b_p/w_p\), its value is
+\(\tfrac14\sum_{p+r=n}w_pw_r(c_p-c_r)^2\) on the chosen pairs.
+The total number of changed coordinates and the linear response of the
+literal tail do not determine this statistic.
+
+Put \(L=\log n,\ U(n)=n\exp(-(\log\log n)^2)\), and write
+\[
+ \mathfrak S(n)=2\prod_{p>2}(1-(p-1)^{-2})
+                 \prod_{2<p\mid n}\frac{p-1}{p-2}
+\]
+for the singular series of even integers. It satisfies
+\(1\le\mathfrak S(n)\ll\log\log(3n)\). For the lower bound use
+\(\prod_{k=2}^{\infty}(1-k^{-2})=1/2\). For the upper bound, the ratio
+between \((p-1)/(p-2)\) and \(p/(p-1)\) has convergent product over
+odd primes; the remaining product over \(p\mid n\) is
+\(n/\varphi(n)\ll\log\log(3n)\).
+
+\begin{theorem}\label{thm:global-reflection}
+For each \(0<s<2\) and \(\epsilon>0\), there are fixed weights
+\[
+ \tfrac1{64}\log p\le b_p\le\tfrac{127}{64}\log p,\qquad
+ \sum_p |b_p-\log p|^s/p<\epsilon ,
+\]
+and increasing even integers \(N_j\) such that \(T(N_j)\le N_j/j\) and
+\[
+             T(b,b;N_j)>\tfrac23 N_j
+             \qquad(j\ \hbox{sufficiently large}).
+\]
+Both one-sided tails, the entire short sum, and all the nontrivial short
+target progressions at every endpoint agree exactly with their ordinary
+values at \(N_j\). The same \(b\) has the following two global estimates.
+Write \(\delta_p=b_p-\log p\) and \(e(t)=\exp(2\pi it)\).
+For every fixed \(A\ge1\), uniformly over characters \(\chi\bmod q\),
+\(q\le x^A,\ |v|\le x^A,\ \alpha\in\mathbb R\), one has
+\begin{equation}\label{eq:full-band-reflection}
+ \max_{y\le x}\left|\sum_{p\le y}\delta_p\chi(p)e(\alpha p)p^{iv}\right|
+       \ll_A \sqrt{x\log(2x)\log\log(3x)} .
+\end{equation}
+For every \(H>0\), writing \(Q=x/(\log x)^{2H+4}\), one has
+\begin{equation}\label{eq:eh-reflection}
+ \sum_{q\le Q}\max_{a\bmod q}\max_{y\le x}
+       \left|\sum_{\substack{p\le y\\p\equiv a\bmod q}}\delta_p\right|
+       \ll_H x(\log x)^{-H}.
+\end{equation}
+The estimates are relative to the genuine primes. No zero hypothesis or
+Elliott--Halberstam hypothesis enters the construction. The original
+pointwise assertion concerns \(\ell_w(m)=\log m\).
+\end{theorem}
+
+\begin{proof}
+We use the arithmetic large sieve, Bombieri--Vinogradov and the classical
+zero-free region in their usual forms \cite{ik-pointwise}. We record the
+arithmetic estimates used in choosing the successive targets. If \(n\) is
+large, \(\sqrt n\le y\le n\), then
+\begin{equation}\label{eq:local-binary-upper}
+ \#\{p\le y:p,\ n-p\ {\rm prime}\}
+      \ll y\mathfrak S(n)/(\log y)^2 .
+\end{equation}
+Sieve \(t\le y\) by the forbidden residues
+\(0,n\bmod \ell\) for primes \(\ell\le z=y^{1/20}\); their number
+\(\omega_\ell\) is one for \(\ell\mid n\) and two otherwise.
+The arithmetic large sieve with \(R=\lfloor\sqrt y\rfloor\) bounds the
+sifted count by \((y+R^2)/J\), where
+\[
+ J=\sum_{\substack{d\le R\\d\mid\prod_{\ell\le z}\ell}}
+                  \prod_{\ell\mid d}\frac{\omega_\ell}{\ell-\omega_\ell}.
+\]
+On each residue field use the mean-zero function
+taking \(-1\) on the forbidden residues and
+\(\omega_\ell/(\ell-\omega_\ell)\) elsewhere. The normalized squared
+Fourier norm is \(\omega_\ell/(\ell-\omega_\ell)\). Multiplying these
+functions at the primes of \(d\) and applying Cauchy's inequality to
+the primitive Fourier numerators gives the sifted count squared times
+the corresponding product as a lower bound for the sum of their
+squared exponential sums over the sifted set. The large-sieve inequality
+summed over \(d\le R\) gives the stated bound after cancelling the
+nonzero count; the empty case needs no cancellation. In the unrestricted
+product defining \(J\), the mean of \(\log d\) under the normalized
+positive terms equals \(\sum_{\ell\le z}(\omega_\ell/\ell)\log\ell
+\le 2\log z+O(1)\). At least half the mass therefore belongs to
+\(d\le R\) for large \(y\). Mertens' product bounds
+\(\prod_{\ell\le z}(1-\omega_\ell/\ell)\ll\mathfrak S(n)/\log^2 y\);
+the omitted local factors below one have a product bounded away from zero.
+At most \(2z\) possibilities have \(p\) or \(n-p\) among the sieving
+primes. This proves \eqref{eq:local-binary-upper}. For the full range we
+will also use the explicit weaker consequence of Lichtman's Theorem~1.2
+\cite{lichtman-pointwise},
+\[
+ \sum_{p+r=n}(\log p)(\log r) \le 8 n\mathfrak S(n)
+ \quad\hbox{for all sufficiently large even }n .
+\]
+The constant in the cited preprint is \(3.3907+o(1)\) with
+\(\Pi_n(n)=n\mathfrak S(n)/L^2\); the stated 8 permits either convention
+for ordering pairs.
+
+The ordinary short sum satisfies \(S(n)=n\mathfrak S(n)+O_H(nL^{-H})\)
+for every fixed \(H>0\), uniformly in even \(n\). We give the details
+also used below for finitely many changes of generators. Bombieri--Vinogradov
+in the form with the maximum over reduced residues replaces each
+prime progression by \(n/\varphi(d)\). The factor \(\log d\) costs at
+most \(L\) in the total error, and \(D\asymp n^{3/8}\) is eventually
+below \(\sqrt n/L^B\) for every fixed \(B\). Deleting primes dividing
+\(n\) costs \(O(DL^2)\). A prime at \(n-1\) belongs to no contributing
+progression \(p\equiv n\bmod d,\ d\ge2\). Thus the main coefficient is
+\(-\sum_{d\le D,(d,n)=1}\mu(d)\log d/\varphi(d)\).
+The coefficients \(a_m(d)={\bf1}_{(d,m)=1}\mu(d)/\varphi(d)\)
+factor by Dirichlet convolution as \((\mu(r)/r)*g_m\), where
+\(g_m(p^k)=p^{-k}\) at \(p\mid m\) and
+\(g_m(p^k)=-p^{-k}/(p-1)\) at \(p\nmid m\) for \(k\ge1\).
+For even \(m\le n^2\), taking \(\lambda=L^{-1/2}\) gives
+\(\sum_j|g_m(j)|j^\lambda\ll L^{C}\) with absolute \(C\).
+For \(p\nmid m\) the local excess is \(O(p^{-2+\lambda})\).
+For \(p\mid m,\ p\le\exp(\sqrt L)\) it is \(O(1/p)\), treating 2
+separately. There are at most \(2\sqrt L\) remaining prime divisors of
+\(m\), with local excess \(O(\exp(1-\sqrt L))\). These estimates and
+Mertens' product give the claim.
+
+For \(Z\asymp_c n^{3/8}\), the tail \(j>\sqrt Z\) consequently has
+absolute mass \(O(L^C Z^{-\lambda/2})\). The classical zero-free
+region for \(\zeta\) gives for every \(h\)
+\[
+ \sum_{r\le z}\mu(r)/r=O_h((\log z)^{-h}),\qquad
+ \sum_{r\le z}\mu(r)\log(z/r)/r=1+O_h((\log z)^{-h}).
+\]
+These follow by partial summation of the zero-free-region Mertens
+estimate, using the value and first derivative of \(1/\zeta\) at 1.
+For \(j\le\sqrt Z\) apply the displayed estimates at \(z=Z/j\).
+For \(j>\sqrt Z\) bound the two inner sums trivially by \(O(L^2)\).
+Since \(-\log(rj)=\log((Z/j)/r)-\log Z\), this proves
+\[
+ \sum_{d\le Z}a_m(d)\ll_{c,H}L^{-H},\qquad
+ -\sum_{d\le Z}a_m(d)\log d=\sum_{j\ge1}g_m(j)+O_{c,H}(L^{-H}).
+\]
+Completing the Euler product gives \(\sum_jg_n(j)=\mathfrak S(n)\).
+This proves the short-sum estimate.
+
+There are arbitrarily large even multiples \(n\) of any fixed even \(W\)
+with \(T(n)\le n/j\), for every given integer \(j\ge1\).
+Indeed the mean of \(\mathfrak S(Wk)\) over \(k\le X/W\) tends to
+\[
+ \mathfrak S(W)\prod_{p\nmid W}\left(1+\frac1{p(p-2)}\right)
+ =W/\varphi(W).
+\]
+Expand in squarefree divisors of \(k\) coprime to \(W\).
+Termwise convergence of the mean follows since the absolute majorant
+\(\sum_d\mu(d)^2{\bf1}_{(d,W)=1}d^{-1}\prod_{p\mid d}(p-2)^{-1}\)
+converges. The equality follows by cancellation of the local factors
+at \(p\nmid W\); at an odd \(p\mid W\) the remaining factor is
+\(p/(p-1)\). Partial summation gives
+\(\sum_{W\mid n,n\le X}S(n)\sim X^2/(2\varphi(W))\).
+By the prime number theorem for the finitely many reduced classes
+modulo \(W\), the sum of \((\log p)(\log r)\) over
+\(p+r\le X,\ W\mid p+r\) has the same asymptotic. To see the factor
+\(1/2\), fix the class of \(p\), sum \(\theta(X-p;W,-p)\log p\),
+and apply partial summation to \((X-p)/\varphi(W)\).
+Uniform errors \(o_W(X)\) for the endpoints give \(o_W(X^2)\) in
+total. Nonunits are primes dividing \(W\) and cost \(O_W(X)\).
+The deleted diagonal has weight \(O(X\log^2 X)\); proper prime powers
+in the second coordinate cost \(O(X^{3/2}\log^3 X)\). Thus
+\(\sum_{W\mid n,n\le X}T(n)=o_W(X^2)\), which rules out
+\(T(n)>n/j\) at every sufficiently large multiple.
+
+Choose \(N_j\) recursively from these multiples, taking \(W\) to be
+twice the product of all primes up to \(N_{j-1}\), and taking \(N_j\)
+so large that \(N_{j-1}^4<N_j\). Further lower cutoffs in this
+construction may always be imposed. On the reflected pairs above
+\(U(N_j)\) choose independent signs with \(|h|=\eta=63/64\).
+Increase the first target so that \(U(n)>\sqrt n\) in every block.
+Every past changed prime divides \(N_j\). Such a prime is excluded from
+\(\mathcal P_{N_j}\) and cannot divide \(N_j-p\) for \(p\in\mathcal P_{N_j}\).
+Future changes occur beyond \(N_j\). All the exact conclusions of
+Proposition~\ref{prop:fixed-odd-variation} therefore hold at these
+targets for the final weight. Unchanged pairs with a prime
+\(\le U(n)\) cost \(O(U(n)L^2)\) in total, and proper prime powers
+cost \(O(\sqrt n L^3)\). Both are \(O_H(nL^{-H})\) for every \(H\).
+The weighted convolution on the other pairs is at most
+\(8(1-\eta^2)n\mathfrak S(n)\). Consequently
+\[
+ T(b,b;N_j)\ge [1-8(1-\eta^2)]N_j\mathfrak S(N_j)+o(N_j)
+                 >\tfrac23N_j .
+\]
+
+The changes on a single block occupy very few primes in harmonic
+measure. Partial summation of \eqref{eq:local-binary-upper} between
+\(U(n)\) and \(n\), where \(\log t\asymp L\), gives
+\[
+ \sum_{\substack{p\ {\rm changed}\\\text{in this block}}}\frac1p
+ \ll \frac{\mathfrak S(n)}{L^2}
+                \bigl(1+(\log\log n)^2\bigr).
+\]
+After multiplication by \(L^s\) this tends to zero for every \(s<2\).
+Choose each block sufficiently far out that its contribution is less
+than \(2^{-j}\epsilon\).
+
+On a block \(n\) and at an integer endpoint \(U(n)\le y\le n\), the change in a sum
+against any function \(|f(p)|\le1\) is \(\eta\sum_i\sigma_i z_i\),
+where \(i\) runs over the affected unordered edges and
+\(z_i=w_pf(p){\bf1}_{p\le y}-w_rf(r){\bf1}_{r\le y}\).
+Since \(|z_i|^2\le2L^2({\bf1}_{p\le y}+{\bf1}_{r\le y})\),
+\eqref{eq:local-binary-upper} gives
+\(\sum_i|z_i|^2\ll y\mathfrak S(n)\).
+For class indicators \(f(p)={\bf1}_{p\equiv a\bmod q}\) one instead
+has \(\sum_i|z_i|^2\ll L^2(1+y/q)\), by counting all integers in
+that class. The exponential Markov inequality and
+\(\cosh t\le\exp(t^2/2)\), applied to real and imaginary parts,
+bound the probability of exceeding \(t\) by
+\(4\exp(-t^2/(4\sum_i|z_i|^2))\). A zero variance gives zero error.
+
+For each integer \(k\ge1\) consider \(q\le n^k,\ |v|\le n^k\) and
+\(f(p)=\chi(p)e(\alpha p)p^{iv}\). Sample \(\alpha\bmod1,v\) on
+meshes \(n^{-4}\), and use every integer endpoint. At most \(n^{2k}\)
+characters occur. Multiplying by \(n^4+1\) additive samples,
+\(2n^{k+4}+1\) Mellin samples and \(n\) endpoints bounds the number
+of tests by \(20n^{3k+10}\). Rounding either continuous parameter changes the sum by
+\(O(n^{-4}\sum_{p\le n}(\log p)(p+\log p))=O(1)\).
+With threshold \(C\sqrt{(k+1)y\mathfrak S(n)L}\) the total
+failure probability, summed also over \(k\ge1\), is less than \(1/4\)
+for an absolute sufficiently large \(C\) and large \(n\).
+For class indicators take \(q\le n^2\), all residues and all integer
+endpoints; there are \(O(n^5)\) tests. Threshold
+\(C L^{3/2}\sqrt{1+y/q}\) bounds their joint failure probability by
+another \(1/4\). A simultaneous choice exists in every block.
+
+To pass to any endpoint \(y\), there are no changed primes in a new
+block before \(U(n)\). At an active endpoint previous changed primes
+are at most \(N_{j-1}\le\sqrt y\), and their sum of absolute weights
+is \(O(\sqrt y)\) by Chebyshev. Relative to a modulus \(q\), their
+sum of absolute weights in one residue is
+\(O((1+\sqrt y/q)\log(2y))\). Up to \(y=n^2\) after a block,
+use its estimate at the terminal endpoint \(n\), increasing \(k\)
+as necessary. For a class indicator with \(q>n\), the completed block
+has at most one prime in the residue. For \(y\ge n^2\) before the next block, all old changed
+primes are at most \(\sqrt y\), so the previous trivial bounds apply.
+These arguments give, at each \(y\), a mixed bound
+\(O_A(\sqrt{y\log(2y)\log\log(3y)})\) for \(q,|v|\le y^A\).
+To obtain the maximum in \eqref{eq:full-band-reflection}, endpoints
+\(y<\sqrt x\) contribute \(O(\sqrt x)\) trivially, and \(y\ge\sqrt x\)
+permit \(q,|v|\le y^{2A}\). For the class version we get
+\[
+ \left|\sum_{p\le y,\ p\equiv a\bmod q}\delta_p\right|
+       \ll(\log(2y))^{3/2}\sqrt{1+y/q}
+\]
+at all \(q\le y^2\); for larger \(q\) there is at most one prime in
+the class. Monotonicity of the last majorant permits the maximum over
+\(y\le x\). Summing \(1+\sqrt{x/q}\) through \(Q\) gives
+\(O(Q+\sqrt{xQ})\), which proves \eqref{eq:eh-reflection}.
+\end{proof}
+
+\begin{corollary}\label{cor:critical-reflection}
+The exponent \(2\) is the threshold for an order-\(n\) quadratic
+change in disjoint reflected blocks with finite logarithmic prime
+moment. If \(\sum_p|\delta_p|^2/p<\infty\), then
+\(\sum_{p\le n}|\delta_p|^2=o(n)\). Conversely the construction in
+Theorem~\ref{thm:global-reflection} can have an arbitrarily small
+\(s\)-moment for each prescribed \(s<2\), while its \(2\)-moment
+diverges. At \(s=1\) it also satisfies
+\[
+            \sup_{Y\ge1}\frac1Y\sum_{m\le Y}|\ell_b(m)-\log m|
+                        \le 2\epsilon.
+\]
+\end{corollary}
+\begin{proof}
+Split at a fixed \(P\). The initial finite sum divided by \(n\)
+tends to zero. The remaining sum divided by \(n\) is at most
+\(\sum_{p>P}|\delta_p|^2/p\), arbitrarily small for large \(P\).
+For the constructed targets \eqref{eq:fixed-quadratic} implies
+\(\sum_{p\ {\rm in\ block}\ j}|\delta_p|^2/p
+\ge 2/3-1/j\), since all these primes are at most \(N_j\).
+These disjoint sums diverge. Finally
+\(\sum_{m\le Y}v_p(m)\le\sum_{k\ge1}Y/p^k=Y/(p-1)\),
+where \(v_p(m)\) is the exponent of \(p\) in \(m\).
+The triangle inequality gives the asserted mean estimate.
+\end{proof}
+
+\begin{corollary}\label{cor:any-even-subsequence}
+Let \(\mathcal N\) be any infinite subset of the even positive integers.
+There is a subsequence \(N_j\in\mathcal N\) and a single positive weight
+with the global bounds and arbitrarily small \(s\)-moment in
+Theorem~\ref{thm:global-reflection} for which \(T(b,b;N_j)>2N_j/3\).
+For this choice the short sums agree up to \(o(N_j)\).
+\end{corollary}
+\begin{proof}
+Prior to selecting \(n=N_j\), all changed primes lie below a fixed \(Y\).
+Their effect in the first entry of the short sum is
+\(O_{Y,\delta}(n^\delta\log n)\) for every fixed \(\delta>0\),
+by \(\tau(n-p)\ll_\delta n^\delta\) and
+\(0\le\ell_b(d)\le2\log d\). The present block's changed first primes
+give zero there. With ordinary weights now in the first entry,
+each old prime \(\ell\le Y\) contributes its fixed difference
+\(\delta_\ell\) times
+\[
+ -\sum_{\substack{d\le D,\ \ell\mid d\\(d,n)=1}}\!
+            \mu(d)\sum_{\substack{p\in\mathcal P_n\\p\equiv n\bmod d}}\log p .
+\]
+Bombieri--Vinogradov with the same cutoff replaces this expression
+by \(n\) times the negative sum of \(\mu(d)/\varphi(d)\) over those
+divisors, up to \(O_H(nL^{-H})\). This main coefficient is zero when
+\(\ell\mid n\), and otherwise equals
+\((\ell-1)^{-1}\sum_{k\le D/\ell}a_{n\ell}(k)\), because every
+squarefree contributing divisor has the unique form \(\ell k\) with
+\((k,n\ell)=1\). The estimate in the proof of
+Theorem~\ref{thm:global-reflection} bounds this by \(O_{\ell,H}(L^{-H})\).
+For fixed \(Y\) the whole difference is \(o_Y(n)\), uniformly in all
+previous choices because \(|\delta_\ell|\le\log\ell\). Choose
+\(n\in\mathcal N\) sufficiently large to make it at most \(n/j\)
+and satisfy the previous separation and moment bounds. All old primes
+are \(\le\sqrt n\). Pairs with a member \(\le U(n)\) and proper prime
+powers still have negligible total mass under \(0<b_p\le2\log p\).
+The full-range sieve estimate on the other pairs gives the stated
+strict inequality. The present corollary makes no assertion about
+the ordinary tail on an arbitrary prescribed sparse set.
+\end{proof}

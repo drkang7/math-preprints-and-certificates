@@ -1,0 +1,97 @@
+\appendix
+\section{A certified zero and the numerical constants}\label{sec:zero}
+Put \(T=14.1347251417\), \(s_*=1/2+iT\), and \(v=10^{-6}\).
+We certify a unique simple critical-line zero \(\rho\) in
+\(|s-s_*|<v\) and bound its derivative. All decimals below denote
+exact rationals.
+
+For \(|s-s_*|\le v\), write \(\sigma=\Re s\). Differentiating
+\(\zeta(s)=s/(s-1)-s\int_1^\infty\{x\}x^{-s-1}\,dx\) twice gives
+\[
+ |\zeta''(s)|\le\frac{2}{|s-1|^3}+\frac{2}{\sigma^2}
+                         +\frac{2|s|}{\sigma^3}<300.
+\]
+The integral and its first two derivatives converge absolutely
+and locally uniformly for \(\sigma>0\). On the specified disk,
+\(\sigma>0.49\), \(|s-1|>13\) and \(|s|<16\), which give the
+numerical bound. For \(h=10^{-6}\), integration of the derivative
+along the vertical segment proves
+\[
+ \left|\frac{\zeta(s_*+ih)-\zeta(s_*-ih)}{2ih}-\zeta'(s_*)\right|
+ \le 150h.
+\]
+
+For each of the three zeta values, take \(N=64\) and let
+\((s)_j=\prod_{i=0}^{j-1}(s+i)\). Euler--Maclaurin summation gives
+\begin{align*}
+ \zeta(s)={}&\sum_{1\le n<N}n^{-s}
+ +N^{-s}\left\{\frac N{s-1}+\frac12+
+ \sum_{j=1}^{6}\frac{B_{2j}(s)_{2j-1}}{(2j)!N^{2j-1}}\right\}
+ +R(s),\\
+ |R(s)|\le{}&\frac{4\,27^{12}\,8\cdot2}{6^{12}64^{12}\,23}.
+\end{align*}
+Indeed, the periodic Bernoulli factor in the integral remainder
+has absolute value at most \(2\zeta(12)/(2\pi)^{12}<4/6^{12}\)
+after division by \(12!\), by its Fourier series. Each of the
+twelve factors in \((s)_{12}\) is bounded by 27. The remaining
+integral is \(\int_{64}^\infty x^{-25/2}\,dx
+=8\cdot2/(64^{12}\cdot23)\). The coefficients are
+\[
+ (B_2,B_4,B_6,B_8,B_{10},B_{12})
+ =\left(\frac16,-\frac1{30},\frac1{42},-\frac1{30},
+         \frac5{66},-\frac{691}{2730}\right).
+\]
+
+The rational interval calculation in
+\texttt{certificates/zero\_certificate.py} gives
+\[
+ |\zeta(s_*)|<10^{-8},\qquad
+ \frac34<|\zeta'(s_*)|<\frac{799}{1000}.
+\]
+On \(|s-s_*|=v\), the difference between \(\zeta(s)\) and
+\(\zeta'(s_*)(s-s_*)\) is at most
+\(10^{-8}+150v^2<3v/4\). Rouch\'e's theorem gives one zero
+counted with multiplicity. Reflection \(s\mapsto1-\overline{s}\)
+preserves this disk and its zeta zeros by the functional equation.
+The unique zero \(\rho\) is therefore simple and has real part
+\(1/2\). The derivative bound gives
+\(|\zeta'(\rho)|<799/1000+300v<4/5\). Also
+\(|\rho-1|^2\le1/4+(T+v)^2<(283/20)^2\).
+
+For completeness we give the enclosure rules used for the special
+functions. The endpoints are multiples of
+\(2^{-100}\), rounded outwards after each arithmetic operation.
+For an integer \(n\), enclose \(\sqrt n\) with
+\(2^{-100}\lfloor\sqrt{2^{200}n}\rfloor\) and the next grid point.
+Write \(n=2^e u\), \(1\le u<2\), and
+\(z=(u-1)/(u+1)\). Compute \(\log u\) from
+\(2\sum_{j=0}^{36}z^{2j+1}/(2j+1)\). Its omitted tail has
+absolute value at most \((9/4)3^{-75}\), by the geometric
+series. The same formula at \(z=1/3\) encloses \(\log2\).
+Machin's identity and 28 terms of the alternating arctangent
+series at \(1/5\) and \(1/239\) enclose \(\pi\), using the first
+omitted term at each argument. After subtracting an integer
+multiple of \(2\pi\), each trigonometric argument lies in
+\([-4,4]\). Taylor polynomials of degrees 52 and 53 for cosine and
+sine have errors at most \(4^{53}/53!\) and \(4^{54}/54!\),
+respectively. The program uses these intervals in
+\(n^{-1/2-it}=n^{-1/2}(\cos(t\log n)-i\sin(t\log n))\).
+
+Since \(h=16/3\) and \(\Re\rho=1/2\),
+\[
+ |\rho-1+h|^2\le (29/6)^2+(T+v)^2<225 .
+\]
+Furthermore \(1+2^{-1/2}<12/7\) follows by squaring
+\(2^{-1/2}<5/7\). These bounds give both explicit constants
+in Theorem~\ref{thm:mean}. Running \texttt{python verify.py} from
+the source directory reproduces the interval certificate and
+tests the divisor identities, the cutoff and the midpoint
+formula using integer or rational arithmetic. The proof of the
+asymptotic estimates is given in the text. The same command checks
+the finite Ramanujan and Gauss identities, quadratic progression
+counts, joint-rank matrices and parameter comparisons used in
+Sections~\ref{sec:fourth}--\ref{sec:quadratic-rank}. It reports
+floating-point evaluations of the quadratic test kernel separately
+from its exact modular and rational checks.
+
+The higher-moment checks enumerate the vertices of the exponent inequalities in rational arithmetic and test the signed-power estimates, including the critical endpoints, on rational inputs.

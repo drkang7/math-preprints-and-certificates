@@ -1,0 +1,60 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pairs}[1]{\binom{#1}{2}}
+\title[Rook grids in a Conway graph]{Rook grids in a strongly regular graph with parameters \((99,14,1,2)\)}
+\date{December 2, 2026}
+\subjclass[2020]{05E30, 05C35, 05B25}
+\keywords{Conway 99-graph, strongly regular graph, rook graph, bootstrap percolation}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+A graph with the Conway parameters can contain at most 107 induced
+nine-vertex rook grids, with at most fourteen through a given vertex. At most fourteen triangles belong to six grids, or at most six if two such triangles meet.
+At least 2,232 nonadjacent pairs percolate under two-neighbor bootstrap
+percolation. For two disjoint grids, at most three lines in one can
+lie with a line of the other in a third grid, and three such lines
+must be parallel. For the global bound we count crossing squares by
+direction at a vertex, keep the number of grids through that vertex,
+and bound the multiplicities of lines parallel to a given line.
+For the pointwise bound we use eigenspaces
+of the adjacency matrix, signed four-point blocks and finite
+certificates over the integers and fields of two and three elements.
+\end{abstract}
+\maketitle
+\input{global-universal}
+\input{saturated}
+\input{edge-gap}
+\input{defects}
+\input{tetrahedron}
+\input{bipartite}
+\input{transport}
+\input{red-count}
+\section*{Verification and provenance}
+\enlargethispage{2\baselineskip}
+The command \texttt{python verify.py} checks the finite parts of this
+paper using Python's standard library. The global check regenerates
+38,579 rows from the local graphs, grid types and cell counts, then
+checks the integer certificate for Theorem~\ref{th:main}.
+An independent JavaScript verifier, \texttt{certificates/global/verify.mjs},
+visits all $2^{21}$ labelled graphs on seven vertices and recomputes the
+certificate with arbitrary-precision integers. The red-line certificate has a second independent JavaScript check in the same directory.
+The local checks exhaust the three-character lifts at a
+saturated vertex, the tetrahedral and bipartite Gram alternatives,
+and the five-grid frames in Theorem~\ref{th:transport}.
+A separate implementation uses a different spanning tree and keeps
+each sign pattern before passing to permutation orbits.
+OpenAI Codex produced the proofs, manuscript and software in a
+research project directed by a human user. Multiple AI agents checked
+the arguments and ran independently written finite verifiers.
+This manuscript has not received human mathematical peer review.
+{\raggedright
+\bibliographystyle{amsplain}
+\bibliography{refs}\par}
+\end{document}
+

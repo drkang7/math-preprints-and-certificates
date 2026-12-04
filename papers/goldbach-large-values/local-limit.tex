@@ -1,0 +1,195 @@
+\section{A local limit for the tilted prime factors}
+In this and the remaining sections constants may depend on the fixed
+tuple. A subscript records any additional variable on which a bound
+depends. Put \(U_i=s(Z_i-\EE_iZ_i)\), \(V_i=\EE_iU_i^2\), and denote
+the centered local summands by \(U_{i,p}\).
+
+\begin{lemma}\label{lem:moments}
+For \(i=0,1\) one has
+\begin{equation}\label{eq:variance}
+ V_i\asymp y,\qquad
+ \max_p\EE_iU_{i,p}^2\ll L^2,\qquad
+ \sum_p\EE_i|U_{i,p}|^3\ll yL .
+\end{equation}
+Moreover
+\begin{equation}\label{eq:mean-diff}
+ s|\EE_1Z_1-\EE_0Z_0|+|V_1-V_0|\ll L^3 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+A centered Bernoulli variable with jump \(v\) and success
+probability \(q\) has absolute \(j\)-th moment at most
+\(2|v|^j q(1-q)\) for \(j\ge2\). For nonexceptional \(p\le y/2\),
+\(t_p\ge2L\), \(u_p\ll t_p\), and both failure probabilities
+are at most \(p e^{-t_p}\). Since \(t^j e^{-t}\) decreases for
+\(t\ge2L\), their total contribution for \(j=2,3\) is
+\[
+ \ll L^j y^{-2}\sum_{p\le y/2}p\ll L^j .
+\]
+For \(p\ge2y\), both jumps are \(O(s/p)\) and both success
+probabilities are \(O(\sqrt y/p)\), since
+\(t_p+u_p\le s/p+O(s/p^2)\le L/2+o(1)\). Here the total is
+\(O(\sqrt y\,L^j)\) by summing \(p^{-j-1}\) over integers.
+The individual variances in this range are \(O(L^2)\).
+
+In \(y/2\le x\le2y\) the derivative of
+\(s\log(x/(x-1))-\log(x-1)\) lies between \(-C L/y\) and
+\(-c L/y\). The function itself is \(O(L/y)\) at \(x=y\).
+Since \(u_p\ll L/y\) throughout this interval, both tilted
+probabilities satisfy \(q(1-q)\ll\exp(-c|p-y|L/y)\).
+The classical prime number theorem
+\(\pi(x)=\operatorname{li}(x)+O_D(x/\log^D x)\) for every fixed
+\(D>0\) \cite[Ch.~6]{mv} gives \(O(y/L^2)\) primes in each
+subinterval of length \(y/L\) there. Summing these subintervals
+with the preceding exponential weight costs \(O(y/L^2)\).
+The jumps in the whole middle range are \(O(L)\), so the
+\(j\)-th absolute moments total \(O(yL^{j-2})\). In
+\([y,y+y/L]\) both probabilities stay between two fixed
+positive bounds strictly below one. This interval contains
+\(\gg y/L^2\) primes of jump \(\asymp L\), proving \(V_i\gg y\).
+The finite exceptional contributions have already been bounded.
+This proves \eqref{eq:variance}.
+
+At each nonexceptional prime the difference in the two scaled
+means is \(t_p(q'_p-q_p)-u_p(1-q'_p)\). For \(p\le y/2\) its
+modulus is \(O(t_p p e^{-t_p})\), so the sum is \(O(L)\)
+by the small-prime argument above with \(j=1\). The sums of the
+two variances there are \(O(L^2)\). For \(p\ge y/2\), the bound
+\(|H'|\le1/4\) gives \(|q'_p-q_p|\le u_p/4\). Thus the mean
+differences cost \(O(\sum(u_p+t_pu_p))=O(L+L^2)\). Since
+\(q(1-q)\) is 1-Lipschitz on \([0,1]\), the variance differences
+cost \(O(\sum(2t_pu_p+u_p^2+t_p^2u_p))=O(L^2+L^3)\).
+Here the sums are over \(p\ge y/2\) and use \(u_p\ll s/p^2\) and
+\(t_p\ll s/p\). This proves \eqref{eq:mean-diff}.
+\end{proof}
+
+\begin{lemma}\label{lem:transform}
+For either \(i\), write \(\varphi(t)=\EE_i e^{itU_i}\). For every
+fixed \(P>0\) and all sufficiently large \(s\),
+\begin{equation}\label{eq:cf}
+ |\varphi(t)|\le
+ \begin{cases}
+  \exp(-cyt^2),& |t|\le 1/(2L),\\
+  \exp(-c_P y/L^{4+3P}),& 1/(2L)\le |t|\le L^P.
+ \end{cases}
+\end{equation}
+For \(|t|\le y^{-2/5}\),
+\begin{equation}\label{eq:gauss}
+ |\varphi(t)-e^{-V_i t^2/2}|
+ \ll e^{-cyt^2}(yL|t|^3+yL^2t^4).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The squared modulus of the characteristic factor of jump \(j_p\)
+and probability \(q\) is \(1-2q(1-q)(1-\cos(tj_p))\). For
+\(p=y(1+v/L)\), \(0\le v\le1\), both jumps are \(L-v+O(1/L)\),
+and \(q(1-q)\gg1\). With \(|t|\le1/(2L)\) each of the
+\(\gg y/L^2\) primes in this range contributes
+\(1-\cos(tj_p)\gg t^2L^2\), proving the first bound.
+
+Put \(\delta=L^{-P}/20\), and take the two intervals of
+\(v\)-coordinates \([0,\delta/8]\) and
+\([\delta,9\delta/8]\). The prime number theorem with
+\(D>P+3\) gives \(\gg_P y\delta/L^2\) primes in each.
+For either jump in these intervals one has
+\[
+ j_p=L-v+O(\delta^2/L+L/y)=L-v+o_P(\delta)
+\]
+by expanding \(s/p\) and using the \(O(s/p^2)\) correction.
+When \(1/(2L)\le |t|\le L^P\), the two phases \(tL\) and
+\(t(L-\delta)\) are \(|t|\delta\le1/20\) apart on the circle
+of length \(2\pi\). At least one is at distance
+\(|t|\delta/2\) or greater from zero. Throughout the
+corresponding prime interval the distance is at least
+\(|t|\delta/4\) for \(s\) large. Multiplication of its
+characteristic factors gives
+\(\exp(-c_P(y\delta/L^2)|t|^2\delta^2)\), which implies
+the second line of \eqref{eq:cf}.
+
+For prime \(p\) write \(v_p=\EE_i U_{i,p}^2\) in the rest of
+this proof. Taylor's formula with integral remainder gives
+\[
+ |\EE_i e^{itU_{i,p}}-1|\le t^2v_p/2,\qquad
+ |\EE_i e^{itU_{i,p}}-1+t^2v_p/2|
+       \le |t|^3\EE_i|U_{i,p}|^3/6 .
+\]
+For \(|t|\le y^{-2/5}\) the first bounds are uniformly \(o(1)\).
+Since \(\sum_p v_p^2\le(\max v_p)V_i\ll yL^2\), summing the
+logarithms of the factors gives
+\(-V_i t^2/2+O(yL|t|^3+yL^2t^4)\). The error here is \(o(1)\)
+uniformly in the stated range. Exponentiating gives
+\eqref{eq:gauss}.
+\end{proof}
+
+\begin{lemma}\label{lem:inversion}
+Let \(h(x)=e^{-x}{\bf1}_{x>0}\). For fixed \(B,C>0\),
+uniformly in \(|r|\le C L^3\) and for \(i=0,1\),
+\begin{equation}\label{eq:local-limit}
+ \sqrt{2\pi V_i}\,\EE_i h(U_i-r)=1+O_{B,C}(L^{-B}).
+\end{equation}
+The assertion holds also if the value of \(h\) at zero is set to one.
+\end{lemma}
+\begin{proof}
+Put \(A=L^{B+2}\). Equations \eqref{eq:cf} with \(L^P\ge A^2\)
+give \(\int_{-A^2}^{A^2}|\varphi(t)|\,dt\ll_B 1/\sqrt y\).
+For any interval \(I\) of length \(0\le d\le1\),
+\begin{equation}\label{eq:concentration}
+ \sqrt{V_i}\,\PP_i(U_i\in I)\ll_B d+A^{-2}.
+\end{equation}
+After translating the midpoint of \(I\) to zero, a constant
+multiple of the function
+\[
+ x\longmapsto \left(\frac{\sin(x/(2d'))}{x/(2d')}\right)^2,
+ \qquad d'=\max(d,A^{-2}),
+\]
+majorizes its indicator.
+This function has Fourier support in \([-1/d',1/d']\) and its
+Fourier transform is \(O(d')\). Fourier inversion proves
+\eqref{eq:concentration}, including the case of a point.
+
+Choose a nonnegative Schwartz function \(K\) with integral one
+and Fourier transform supported on \([-1,1]\), by taking the
+normalized square modulus of the inverse Fourier transform of a
+nonzero smooth function supported on \([-1/2,1/2]\). Write
+\(K_A(x)=A K(Ax)\). For \(|w|\le1\),
+\[
+ |h(x)-h(x-w)|\ll {\bf1}_{|x|\le |w|}
+             +|w|e^{-x}{\bf1}_{x\ge-1}.
+\]
+Apply \eqref{eq:concentration} to the first interval, splitting
+it if it has length greater than one. Apply the same bound on
+successive unit intervals to the second term and sum the
+geometric weights. For \(|w|>1\), the weighted expectations
+of \(h\) and its translate are both \(O(1/\sqrt{V_i})\) by
+the unit-interval bound. Integrating against \(K_A(w)\) yields,
+uniformly in \(r\),
+\[
+ \sqrt{V_i}\,|\EE_i(h-h*K_A)(U_i-r)|\ll_B A^{-1}+A^{-2}.
+\]
+For the smoothed function the Fourier transform with convention
+\(\widehat f(t)=\int f(x)e^{-itx}dx\) is
+\((1+it)^{-1}\widehat K(t/A)\). It vanishes for \(|t|>A\)
+and is \(1+O(|t|)\) near zero, uniformly for \(A\ge1\).
+In Fourier inversion the additional phase is \(e^{-itr}\).
+On \(|t|\le y^{-2/5}\), integrating \eqref{eq:gauss} costs
+\(O(L/y)\). The multiplier and phase cost \(O_C((1+L^3)/y)\)
+there by the Gaussian bound. On
+\(y^{-2/5}\le |t|\le A\), both lines of \eqref{eq:cf} and the
+Gaussian bound have integrals smaller than any fixed negative
+power of \(y\). The Gaussian integral divided by \(2\pi\) equals
+\((2\pi V_i)^{-1/2}\). Multiplication by \(\sqrt{2\pi V_i}\)
+now gives \eqref{eq:local-limit}, since \(L^3/\sqrt y\ll_B L^{-B}\).
+The value at zero costs \(O_B(A^{-2})\) after normalization.
+\end{proof}
+
+Tilting back at the same \(s\) gives
+\[
+ \PP(Z_i>u)=M_i(s)e^{-su}\EE_i h(U_i-r_i),\qquad
+ r_i=s(u-\EE_i Z_i).
+\]
+We have \(r_0=0\), \(|r_1|\ll L^3\) by \eqref{eq:mean-diff}, and
+\((V_0/V_1)^{1/2}=1+O(L^3/y)\). Consequently for every fixed \(B\),
+\begin{equation}\label{eq:tail-moment}
+ \frac{\PP(Z_1>u)}{\PP(Z_0>u)}
+   =\frac{M_1(s)}{M_0(s)}\{1+O_B(L^{-B})\}.
+\end{equation}

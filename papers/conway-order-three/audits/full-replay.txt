@@ -1,0 +1,89 @@
+labeled coverage 6899 basic orbits 38 exact exclusions 12 integer frequency witnesses 26
+graph 36 base grouping sizes [1, 1] raw spin tables 96 orbit reps 13
+graph 36 base grouping sizes [2] raw spin tables 92 orbit reps 16
+graph 63 base grouping sizes [1, 1, 1] raw spin tables 96 orbit reps 18
+graph 63 base grouping sizes [2, 1] raw spin tables 92 orbit reps 30
+graph 63 base grouping sizes [3] raw spin tables 64 orbit reps 11
+a5: 19 completed profiles, 15 graph classes
+a2pair: 5 completed profiles, 4 graph classes
+d3: 6 completed profiles, 2 graph classes
+d4-matching: 29 completed profiles, 1 graph classes
+d4-star: 18 completed profiles, 1 graph classes
+fresh search a5 70: FINAL tested 1 hits 0 nodes 14610 seconds 32.3178
+fresh search a5 1060: FINAL tested 1 hits 0 nodes 12692 seconds 21.4557
+fresh search a5 1066: FINAL tested 1 hits 0 nodes 1082 seconds 2.2218
+fresh search a5 1100: FINAL tested 1 hits 0 nodes 22910 seconds 39.1772
+fresh search a5 1210: FINAL tested 1 hits 0 nodes 27765 seconds 35.0689
+fresh search a5 1216: FINAL tested 1 hits 0 nodes 1654 seconds 1.70846
+fresh search a5 1230: FINAL tested 1 hits 0 nodes 36919 seconds 26.5092
+fresh search a5 2460: FINAL tested 1 hits 0 nodes 38218 seconds 31.3012
+fresh search a5 6590: FINAL tested 1 hits 0 nodes 17461 seconds 14.9456
+fresh search a5 6596: FINAL tested 1 hits 0 nodes 1251 seconds 1.83334
+fresh search a5 6910: FINAL tested 1 hits 0 nodes 38494 seconds 31.4845
+fresh search a5 7000: FINAL tested 1 hits 0 nodes 35385 seconds 24.3393
+fresh search a5 7006: FINAL tested 1 hits 0 nodes 1556 seconds 1.95505
+fresh search a5 7010: FINAL tested 1 hits 0 nodes 56664 seconds 35.1228
+fresh search a5 9540: FINAL tested 1 hits 0 nodes 59204 seconds 31.98
+fresh search a5 9580: FINAL tested 1 hits 0 nodes 137292 seconds 74.5507
+fresh search a5 18840: FINAL tested 1 hits 0 nodes 73308 seconds 44.9029
+fresh search a5 19160: FINAL tested 1 hits 0 nodes 135993 seconds 85.1449
+fresh search a5 40600: FINAL tested 1 hits 0 nodes 603324 seconds 311.336
+fresh search a2pair 17490: FINAL tested 1 hits 0 nodes 119367 seconds 59.477
+fresh search a2pair 18800: FINAL tested 1 hits 0 nodes 62500 seconds 43.3929
+fresh search a2pair 18803: FINAL tested 1 hits 0 nodes 2313 seconds 2.41457
+fresh search a2pair 18830: FINAL tested 1 hits 0 nodes 232076 seconds 125.263
+fresh search a2pair 71000: FINAL tested 1 hits 0 nodes 722058 seconds 317.734
+fresh search d3 6560: FINAL tested 1 hits 0 nodes 1 seconds 1.35338
+fresh search d3 6561: FINAL tested 1 hits 0 nodes 7643 seconds 9.34368
+fresh search d3 6562: FINAL tested 1 hits 0 nodes 69576 seconds 37.8806
+fresh search d3 6710: FINAL tested 1 hits 0 nodes 1 seconds 0.629118
+fresh search d3 6711: FINAL tested 1 hits 0 nodes 106080 seconds 127.182
+fresh search d3 6712: FINAL tested 1 hits 0 nodes 1082667 seconds 684.456
+fresh search d4-matching 400360000: FINAL tested 1 hits 0 nodes 1654 seconds 3.71235
+fresh search d4-matching 400360001: FINAL tested 1 hits 0 nodes 1946 seconds 3.70368
+fresh search d4-matching 400360002: FINAL tested 1 hits 0 nodes 1427 seconds 3.79153
+fresh search d4-matching 400360003: FINAL tested 1 hits 0 nodes 1468 seconds 3.46659
+fresh search d4-matching 400360004: FINAL tested 1 hits 0 nodes 1094 seconds 3.27413
+fresh search d4-matching 400360005: FINAL tested 1 hits 0 nodes 1153 seconds 3.397
+fresh search d4-matching 400360006: FINAL tested 1 hits 0 nodes 1103 seconds 3.45115
+fresh search d4-matching 400360007: FINAL tested 1 hits 0 nodes 11944 seconds 10.7499
+fresh search d4-matching 400360008: FINAL tested 1 hits 0 nodes 11263 seconds 10.7254
+fresh search d4-matching 400360009: FINAL tested 1 hits 0 nodes 1278 seconds 3.49116
+fresh search d4-matching 400360010: FINAL tested 1 hits 0 nodes 12290 seconds 11.469
+fresh search d4-matching 400360011: FINAL tested 1 hits 0 nodes 1235 seconds 3.33166
+fresh search d4-matching 400360012: FINAL tested 1 hits 0 nodes 1386 seconds 4.14666
+fresh search d4-matching 400360013: FINAL tested 1 hits 0 nodes 1 seconds 0.94117
+fresh search d4-matching 400360014: FINAL tested 1 hits 0 nodes 1 seconds 1.39011
+fresh search d4-matching 400360015: FINAL tested 1 hits 0 nodes 7 seconds 1.89814
+fresh search d4-matching 400360016: FINAL tested 1 hits 0 nodes 5 seconds 1.29888
+fresh search d4-matching 400360017: FINAL tested 1 hits 0 nodes 13 seconds 1.89451
+fresh search d4-matching 400360018: FINAL tested 1 hits 0 nodes 1 seconds 1.30659
+fresh search d4-matching 400360019: FINAL tested 1 hits 0 nodes 6 seconds 1.50908
+fresh search d4-matching 400360020: FINAL tested 1 hits 0 nodes 1 seconds 1.59109
+fresh search d4-matching 400360021: FINAL tested 1 hits 0 nodes 15 seconds 2.53831
+fresh search d4-matching 400360022: FINAL tested 1 hits 0 nodes 1 seconds 1.20444
+fresh search d4-matching 400360023: FINAL tested 1 hits 0 nodes 10 seconds 1.94985
+fresh search d4-matching 400360024: FINAL tested 1 hits 0 nodes 1 seconds 1.42309
+fresh search d4-matching 400360025: FINAL tested 1 hits 0 nodes 5 seconds 1.25965
+fresh search d4-matching 400360026: FINAL tested 1 hits 0 nodes 1 seconds 1.43386
+fresh search d4-matching 400360027: FINAL tested 1 hits 0 nodes 1 seconds 1.77153
+fresh search d4-matching 400360028: FINAL tested 1 hits 0 nodes 1 seconds 1.97239
+fresh search d4-star 400630000: FINAL tested 1 hits 0 nodes 101319 seconds 53.8422
+fresh search d4-star 400630002: FINAL tested 1 hits 0 nodes 84410 seconds 52.7762
+fresh search d4-star 400630003: FINAL tested 1 hits 0 nodes 34670 seconds 25.9456
+fresh search d4-star 400630004: FINAL tested 1 hits 0 nodes 37063 seconds 27.3885
+fresh search d4-star 400630005: FINAL tested 1 hits 0 nodes 40166 seconds 28.25
+fresh search d4-star 400630006: FINAL tested 1 hits 0 nodes 53355 seconds 31.6692
+fresh search d4-star 400630007: FINAL tested 1 hits 0 nodes 66750 seconds 31.6533
+fresh search d4-star 400630010: FINAL tested 1 hits 0 nodes 39436 seconds 25.0976
+fresh search d4-star 400630012: FINAL tested 1 hits 0 nodes 59148 seconds 31.4196
+fresh search d4-star 400630013: FINAL tested 1 hits 0 nodes 53703 seconds 36.6321
+fresh search d4-star 400630015: FINAL tested 1 hits 0 nodes 60036 seconds 38.9726
+fresh search d4-star 400630017: FINAL tested 1 hits 0 nodes 84310 seconds 43.8125
+fresh search d4-star 400630001: FINAL tested 1 hits 0 nodes 174624 seconds 96.2889
+fresh search d4-star 400630008: FINAL tested 1 hits 0 nodes 865660 seconds 374.706
+fresh search d4-star 400630009: FINAL tested 1 hits 0 nodes 976015 seconds 450.659
+fresh search d4-star 400630011: FINAL tested 1 hits 0 nodes 427898 seconds 213.639
+fresh search d4-star 400630014: FINAL tested 1 hits 0 nodes 154108 seconds 135.586
+fresh search d4-star 400630016: FINAL tested 1 hits 0 nodes 524311 seconds 255.692
+All requested checks passed.

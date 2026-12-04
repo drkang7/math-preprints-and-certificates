@@ -1,0 +1,63 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,hmargin=1.03in,vmargin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=2em
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title[Five leading Goldbach classes]{The five largest normalized least sums of two distinct odd primes in a residue class}
+\subjclass[2020]{Primary 11P32; Secondary 11N13, 11M26}
+\keywords{Goldbach numbers, arithmetic progressions, explicit formula, Dirichlet characters}
+\date{}
+\begin{document}
+\begin{abstract}
+Let $g(q,b)$ be the least sum of two distinct odd primes in an
+admissible class modulo $q$. Assume the generalized Riemann hypothesis
+for Dirichlet $L$-functions. After normalization by the local density
+and $q(\log q)^2$, the five largest values for $q\ge3$ occur at
+$(3,0),(4,2),(4,0),(3,1),(6,0)$, in this order. They all exceed
+$37/20$, which bounds every remaining class. The large-modulus
+estimate uses a signed rank-two weight. Its character sum reduces
+to two Poisson kernels and the derivative of one of them. For
+$q\ge2^{56}$ the same estimate gives an integer in every admissible
+class with more than $q/140000$ distinct unordered representations
+whose two primes exceed $2^{-32}$ times the cutoff.
+\end{abstract}
+\maketitle
+Tur\'an's variance estimate \cite[p.~231, (18)]{turanbounded} and
+Prachar's theorem on translated progressions \cite[pp.~178--180]{pracharbounded}
+place the least represented integer on the logarithmic-square scale
+with unspecified constants. Prachar paired a prime residue with the
+residue of its possible complementary summand. In the related real
+short-interval problem, Vynohradov \cite{vynobounded} uses a reflected
+first moment to sharpen a variance estimate. Here the sum lies in a
+prescribed residue class modulo an arbitrary $q$, and the two primes
+must be distinct. We determine the five largest normalized values by
+combining an explicit large-conductor inequality with the published
+finite verification of even Goldbach representations.
+\input{prelim}
+\input{third}
+\appendix
+\section{Exact arithmetic certificate}
+Run \texttt{python -B verify.py} with a standard installation of Python
+3. In this certificate, powers, quotients, and comparisons use integers
+or the reduced rational arithmetic of \texttt{fractions.Fraction}.
+The sieve tests every sum up to 2056 and the least one in each of the
+392945 admissible classes for moduli 7 through 1023. Direct enumeration
+of the remaining small classes gives the ratios in the proof.
+For $y>1$ rational, let $t=(y-1)/(y+1)$. The first $N$ terms of
+$2\sum_{j\ge0}t^{2j+1}/(2j+1)$ give a lower bound for $\log y$,
+and the tail is at most $2t^{2N+1}/((2N+1)(1-t^2))$.
+The program uses this enclosure when it compares the individual
+logarithmic ratios. The same run verifies all four finite CRT ranges,
+the partial fractions in the spectral estimate and the final positive
+rational margin. Its output is supplied in \texttt{verification.json}.
+\section*{Research provenance}
+OpenAI Codex developed the mathematical arguments, wrote the manuscript, and produced the verification software in a human-directed research project. The cited results and data retain their original attributions.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\end{document}

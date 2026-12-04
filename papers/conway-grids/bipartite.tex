@@ -1,0 +1,180 @@
+\section{Fourteen grids at a vertex}\label{sec:fourteen}
+\begin{theorem}\label{th:fourteen}
+No vertex belongs to more than fourteen grids.
+\end{theorem}
+\begin{proof}
+By Corollary~\ref{cor:fifteen} and Proposition~\ref{prop:tetra} the
+only remaining case has defective graph \(K_{2,3}\). Label its two
+top indices \(a,b\), its three bottom indices \(1,2,3\), and the
+two unused indices \(u,v\). Write \(f_i=f_{ai}\) and
+\(F(x)=(f_1(x),f_2(x),f_3(x))\). The incidence equations at the
+bottom and top indices give \(f_{bi}=-f_i\) and \(\sum_i f_i=0\).
+Let \(\delta_i=\|f_i\|^2/7\). On a bad block \(Y_{ai}\), for
+\(\{i,j,k\}=\{1,2,3\}\), every row is of the form
+\[
+         (f_i,f_j,f_k)=(-h-l,h,l),\qquad h,l\in\{0,1\}.
+\]
+The column \(f_j=f_{aj}\) counts edges to \(Y_{aj}\) there and
+is nonnegative. Its negative \(f_{bj}\) is at least \(-1\) by
+\eqref{eq:deviation}, proving the two bounds for \(h\).
+The same argument applies to \(l\). On \(Y_{bi}\) negate this row.
+
+Put \(c_{ij}=\sum_{x\in Y_{ai}}f_j(x)\) for \(i\ne j\).
+Symmetry of \(T\) gives \(c_{ij}=c_{ji}\). Since the two bad
+columns at \(i\) are negatives of one another and the rows of \(T\)
+are their Gram products up to the factor \(-1/7\), the sums of
+\(-f_j\) on \(Y_{bi}\) are also \(c_{ij}\). Summing the two
+off-diagonal entries on \(Y_{ai}\) gives \(\delta_i\). Thus
+\[
+             c_{ij}=(\delta_i+\delta_j-\delta_k)/2.
+\]
+If a good block meets an index of a bad pair, its corners have no
+edges to the corners of that bad block. Indeed each corner of the
+bad block already sees a signed root neighbor of the good nine-point
+grid. Applying this to \(f_{ai}\) and \(f_{bi}\) shows that on a
+good block containing \(a\), \(b\), or \(i\), the column \(f_i\)
+vanishes. A good block on two bottom indices consequently has all
+entries zero. The remaining good blocks are \(Y_{iu},Y_{iv}\) and
+\(Y_{uv}\). On the first two the \(i\)-th coordinate is zero. On
+each of the seven every coordinate lies in \([-1,1]\), since the
+two opposite columns are at least \(-1\) by
+\eqref{eq:deviation}. Each block has vector sum zero by its zero
+row in \(T\).
+
+We first exclude \(\delta_i=8\). On the two bad blocks at \(i\)
+the entries of \(f_i\) are constantly \(-2\) and \(2\).
+Both off-diagonal sums on \(Y_{ai}\) are four. By the symmetry just
+proved, \(f_i\) is constantly \(1\) on \(Y_{aj},Y_{ak}\) and
+constantly \(-1\) on \(Y_{bj},Y_{bk}\).
+These six blocks contribute \(48\) to its square norm \(56\).
+Consequently the good blocks contain four positive entries and four
+negative entries. For a point \(x\) in a good block with \(f_i(x)=1\)
+or \(-1\), the contribution from the six bad blocks to
+\((Af_i)(x)\) is \(-6f_i(x)\). To check this, subtract the
+counts of neighbors in the two blocks at each bottom index \(j\).
+Their two disjointness indicators agree because the good block has
+neither top index. The difference is \(2f_j(x)\). The weights in
+the top-\(a\) blocks are \(-2\) for \(i\) and \(1\) for the other
+indices, and the top-\(b\) weights are their negatives.
+The total is \(-4f_i(x)+2\sum_{j\ne i}f_j(x)=-6f_i(x)\).
+
+As \(Af_i=-4f_i\), each positive good vertex has at least two
+positive good neighbors. The four positive vertices induce a square.
+Indeed a graph on four vertices of minimum degree two either is
+a square or, if it contains a triangle, its fourth vertex meets at
+least two points of that triangle and gives an edge a second triangle
+tip. Only the square is possible here. The five good blocks on which
+\(f_i\) could be nonzero are \(Y_{ju},Y_{jv},Y_{ku},Y_{kv},Y_{uv}\).
+Two good blocks with an index in common have no connecting edges.
+Disjoint good blocks have a perfect matching between them by
+\eqref{eq:deviation}. Thus \(Y_{uv}\) stands alone among these five,
+and the other four come in two disjoint matched pairs of squares.
+No one square can contain all four positive vertices since its sum
+is zero. Their four-cycle must therefore use two adjacent vertices
+in each of a matched pair. A vertex in one block has just one
+neighbor in the other, ruling out a split into one and three.
+In each of the two blocks the other two entries must be negative.
+The signs on that block then depend on one ground index alone.
+The two blocks have disjoint indices. At the positive signed root
+neighbor of the index on which the first block depends, its two
+incident corners contribute \(2\) or \(-2\). The other block makes
+no contribution. The bad blocks make total contribution zero there,
+since their entries are constant and the sum of their whole-block
+contributions at each index is zero. This last statement follows
+at \(a,b\) from \(-2+1+1=0\), and at a bottom index from the
+opposite signs in its two bad blocks. We have contradicted the
+equation \(Af_i=-4f_i\) at that signed root neighbor.
+
+It remains to consider the sorted triples with \(\delta_i\in\{4,6\}\).
+The following finite calculation keeps all four vertices in each
+of the thirteen potentially nonzero blocks. We give the domains,
+constraints and elimination counts to specify the calculation.
+
+In a bad block let \(h\) denote the number of rows whose two
+off-diagonal entries both have absolute value one. For \(\delta_i=4\)
+the internal graph has two edges by \(8-2m=\delta_i\). If they
+are disjoint there are no isolated points, and if they share an
+endpoint there is one. For \(\delta_i=6\) there is one edge with
+two isolated points. A row with both off-diagonal entries nonzero
+is precisely an isolated point, by \eqref{eq:deviation}. Hence \(h\)
+is respectively zero or one in the first case and two in the second.
+In order of off-diagonal absolute entries \(00,10,01,11\), their
+multiplicities are
+\[
+ 4-\delta_i+h,\qquad c_{ij}-h,\qquad c_{ik}-h,\qquad h .
+\]
+The two top sides can have different values of \(h\).
+A block at \(i,u\) or \(i,v\) has \(b\) copies of each of
+\(\pm(e_j-e_k)\) and \(4-2b\) zero rows, for \(b=0,1,2\).
+The central block has any multiset of four rows in
+\(\{0\}\cup\{e_i-e_j:i\ne j\}\) with sum zero. Test the three
+square norms \(7\delta_i\). Relabel the bottom indices, swap the
+two top indices (negating all rows), and interchange \(u,v\).
+Keep the least member of each orbit. This gives the first numeric
+column of the table.
+\[
+\begin{array}{c|r|r|r}
+ (\delta_1,\delta_2,\delta_3)&\text{multisets}&
+ \text{individual good squares}&\text{signed margins}\\\hline
+ (4,4,4)&312&14&5\\
+ (4,4,6)&192&31&1\\
+ (4,6,6)&98&13&2\\
+ (6,6,6)&6&2&2
+\end{array}
+\]
+
+For a good block \(B\), choose one of the three opposite pairings
+of its four points so that the other four edges form its square.
+Each vertex of any disjoint block \(C\) has exactly one neighbor
+in \(B\). Assign the four rows of \(C\) to the four points of \(B\)
+with loads fixed by \eqref{eq:deviation}. If \(C\) is good all
+loads are one. Sum the assigned vectors over the disjoint blocks
+and add the two neighbors within the square. At each \(x\in B\)
+the result must be \(-4F(x)\). All the other blocks have either no
+edges to \(B\) or zero rows. Enumerating the permutations of the
+four rows of each contributing block tests this equation. The two
+independent coordinates determine the third. The next column of
+the table requires a permissible opposite pairing in each good
+block. This step enlarges the domain by treating the seven squares
+independently.
+
+Assign the four signed labels \(00,01,10,11\) bijectively inside
+each block. In a good square the opposite labels must be diagonally
+opposite. In a bad block a degree-two point must see both signs of
+each coordinate, as in Section~\ref{sec:defects}. At any positive
+signed root neighbor the sum of its incident rows is zero, because
+\(F\) vanishes there. This gives the final column. For each of these
+ten cases choose the internal edges with the prescribed degrees and
+signs, and for every two distinct blocks choose a binary four-by-four
+matrix with row and column sums prescribed by \eqref{eq:deviation}.
+Use its transpose in the other direction. At every one of the 52
+points impose \(\sum_{y\sim x} F(y)=-4F(x)\). For each bad point
+and each index of its block exactly one of its outer neighbors
+uses the positive sign of that index. All such neighbors occur
+within the bad blocks since different overlapping blocks have
+no edges when either is good.
+Six cases already fail these conditions. For the remaining four,
+each pair \(x,y\) has at most \(2-\mathbf1_{xy}\) common neighbors.
+Count just the common signed root neighbors and the 52 points in
+the thirteen blocks. All four cases fail.
+
+For reproducibility the checker constructs the Boolean formulas
+from these data. Each admissible finite table has one selector per
+row, at least one selector must hold, and a selected row fixes its
+entries. For a weighted sum with bounds \([l,h]\), branch on one
+Boolean of weight \(w\), using bounds \([l,h]\) for zero and
+\([l-w,h-w]\) for one. The terminal gates test the resulting bounds
+on the empty sum. Sorting the actual labels of abstract points with
+the same row is a relabeling. One can also flip the signs at each
+ground index to place the smaller of two signed row-weight sums
+on its positive side in a fixed incident block. These choices are
+independent across ground indices. The supplied clause traces certify
+the 50 failed signed-margin cases and the ten failed joint cases.
+For each added clause, assume all its literals false and perform unit
+propagation on earlier clauses until a contradiction occurs. The
+terminal clause is empty. Each addition is therefore a logical
+consequence of the original finite tables. No satisfiability solver
+is required for replay. This exhausts the bipartite defect and proves
+the theorem.
+\end{proof}
+

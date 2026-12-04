@@ -1,0 +1,163 @@
+% The initial 121 bound and the crossing weight estimates are proved in
+% the grid-capacity section.  The saturated point and tetrahedron exclusions
+% give (P), and the disjoint-grid transport section gives (T).
+\section{At most 114 grids}
+Write $g$ for the number of induced $3\times3$ grids and $R$ for the
+number of triangles belonging to six grids.  Call these triangles red.
+We use two geometric conclusions proved earlier in the paper.
+\begin{enumerate}
+\item[(P)] For every point $p$, the graph $D_p$ on the seven triangles
+through $p$ has at most 15 edges, and at most two of its vertices have
+degree six.  For the second assertion, three universal vertices force
+the other four degrees to be at least three.  The bound of 15 edges
+forces equality, so the missing-edge graph is a tetrahedron, which is
+excluded.  The first assertion uses the saturated-point exclusion as
+well as the rank-one exclusion.
+\item[(T)] Two disjoint grids allow at most three transported line
+pairs.  A pair is transported if a third grid contains one line of
+each grid.
+\end{enumerate}
+An exterior point has exactly one neighbour in a given grid.  Between
+disjoint grids the edges therefore form a matching onto the other grid.
+Two different grids meet in at most a point or a line, and each edge
+of $D_p$ represents just one grid.  All line multiplicities belong to
+$\{0,1,2,3,4,6\}$, since five prism components at a triangle force the
+sixth.  These facts and $g\le121$ follow in the grid-capacity section.
+
+We need a property of a red triangle $M$.  The 36 exterior neighbours
+of $M$ induce the six disjoint triangular prisms of its six grids.
+Indeed each vertex near $M$ has a unique neighbour on $M$.  It has one
+neighbour in its own attachment fibre, as the edge to $M$ has a unique
+triangle tip.  It has one neighbour in each of the other two fibres:
+the attachment point is one of its two common neighbours with the
+other fibre's attachment point.  Each grid through $M$ supplies six
+vertices whose induced prism already realizes all three of these
+neighbours.  The six prisms are disjoint and exhaust the 36 vertices.
+Consequently, if two adjacent exterior vertices project to two
+different vertices of $M$, their unique triangle is one of the two
+triangles parallel to $M$ in a prism.  In particular a disjoint
+triangle perfectly matched to $M$ is transported to $M$ by a grid.
+
+For a grid $X$ let $(a,b)$ record the number of red rows and columns.
+An edge of $D_x$ is a cover if it meets every edge.  If each grid
+direction has a red line not passing through $x$, the row and column
+at $x$ form a cover, by the crossing-square argument.  Every cover
+contains every red vertex: a universal vertex outside the cover has
+neighbours other than its two endpoints.
+
+\begin{lemma}\label{lem:red-isolation}
+If $X$ contains at least four red lines, every red line of the graph
+is contained in $X$.
+\end{lemma}
+\begin{proof}
+Up to transposition its type is $(2,2),(2,3),(3,3)$ or $(1,3)$.
+In the first three cases every cell is a cover.  In type $(1,3)$
+the six points off the unique red row are covers.  The three points
+on that row already have both of their possible red lines in $X$.
+Thus any red line $T$ not contained in $X$ is disjoint from $X$.
+Its three neighbours in $X$ are distinct, for a common attachment
+of two vertices of $T$ would give a second triangle on their edge.
+
+Suppose a point $y$ of $T$ has attachment $x\in X$ at a cover.  Let
+$N$ be the triangle on $xy$.  The red vertex $T$ in $D_y$ is joined
+to $N$, so a grid $G$ contains both.  At $x$, the edge of $D_x$
+representing $G$ contains $N$, which is neither of the lines of $X$
+at $x$.  It therefore contains a line $B$ of $X$.  The disjoint
+lines $B,T$ in $G$ are parallel.  If no attachment is a cover,
+then $X$ has type $(1,3)$ and all three attachment points occupy its
+unique red row $B$. The red-prism property again puts $T,B$ together
+in a grid. In both cases the matching maps $T$ onto a line $B$ of $X$.
+
+Choose a red line $K$ of $X$ perpendicular to $B$.  For the point
+$y\in T$ attached to $x=B\cap K$, the prism of $K$ containing $y$
+has a triangle $U$ through $y$ parallel to $K$ and matched onto it.
+The prism grid is different from $X$, as it contains $y$; it meets
+$X$ precisely in $K$. Thus $U$ avoids $X$. The triangles $T$ and $U$
+are distinct since their images differ.  Since $T$ is red, a grid
+$D$ contains $T$ and $U$. They meet at $y$.
+
+Suppose $z\in D\cap X$.  The point $z$ lies off both $T,U$ and has in
+$D$ a neighbour from each. These are two different points, since $z$
+lies off both grid lines through $y$ and hence is nonadjacent to $y$.
+Both neighbours attach to $z$, so $z$ belongs to both $B$ and $K$.
+It follows that $z=x$.  But $y$ is adjacent to $x$, contradicting
+the nonadjacency just obtained.  Hence $D$ avoids $X$.
+
+Under the matching from $D$ to $X$, the lines $T,U$ map onto $B,K$.
+For any red line $M$ of $X$, its three inverse images in $D$ are either
+an independent triple or a line actually transported to $M$.  Indeed
+if two of them are adjacent, their unique triangle is a prism line
+of $M$, and is also their unique triangle in $D$.  An independent
+triple in a rook grid meets every row and every column.  If $M$ is
+parallel to $B$ and differs from it, its inverse image misses $T$;
+if parallel to $K$ and different from it, it misses $U$.  Neither
+case permits an independent triple.  The lines $B,K$ themselves are
+already transported.  Thus every red line of $X$ is transported to
+$D$, violating (T).  This excludes $T$.
+\end{proof}
+
+\begin{theorem}\label{th:grid114}
+A strongly regular graph with parameters $(99,14,1,2)$ has at most
+114 induced $3\times3$ rook grids.
+\end{theorem}
+\begin{proof}
+Put $m=121-g$.  In $D_p$ write $e$ for the edge count, $r$ for the
+number of red vertices and $d_i$ for the seven degrees. The
+crossing-square weight and its global bound are
+\begin{gather*}
+ w=4\left[\binom e2-\sum_i\binom{d_i}2-5e+35\right]
+       +\sum_i(2-d_i)_+(12-2d_i),\\
+ \sum_p w\le252m.
+\end{gather*}
+Write $c_j$ for the number of covering edges of $D_p$ with $j$ red
+endpoints. We use the two integer inequalities
+\begin{align}
+ w &\ge 16(2-r),                                                   \tag{C1}\\
+ 316+9w-460r+604[r=2]&\ge412c_0+96c_1 .                           \tag{C2}
+\end{align}
+Here is a finite evaluation requiring only seven-vertex graphs.  For
+the graphs without a covering edge enumerate the nondecreasing tuples
+$d_i\in\{0,1,2,3,4,6\}$ with even sum at most 30, at most two sixes,
+and the necessary top-$k$ degree inequalities.  Substitute in
+(C1)--(C2) with $c_0=c_1=0$.  For a graph with a cover, fix the two
+endpoints.  The other five vertices are independent; each may meet
+both endpoints, just the first, just the second or neither.  The 56
+weak compositions of five into four parts thus give every possibility
+up to permuting the other vertices.  On every edge $ij$ count a cover
+exactly when $d_i+d_j=e+1$.  Direct substitution gives nonnegative
+differences in (C1)--(C2).  The standalone integer checker accompanies
+the article.
+
+Since $\sum_p r=3R$, summing (C1) yields
+\[
+                 R\ge66-21m/4 .
+\]
+If $g\ge115$ then $0\le m\le6$ and $R\ge35$.  By
+Lemma~\ref{lem:red-isolation} every grid now has $a+b\le3$.
+For a grid let $D_j$ count its cells with exactly $j$ red axes and a
+remote red line in each direction.  For the one-direction types both
+$D_j$ and $ab$ vanish.  For $(1,1)$ the two counts $(D_0,D_1)$ are
+$(4,0)$; for $(1,2)$ they are $(2,4)$. Consequently
+\[
+                     412D_0+96D_1\ge604ab .
+\]
+The sum of the $ab$ is the number of points on two red lines. Indeed
+any two red triangles through the same point determine a unique grid.
+Each cell counted by $D_j$ uses a covering edge counted by $c_j$, and
+that edge determines its grid uniquely.  Summing (C2) over points and
+the last inequality over grids therefore cancels the two-red-point
+terms and gives
+\[
+                    1380R\le316\cdot99+2268m.
+\]
+At $m\le6$ the right side is at most 44,892, whereas $R\ge35$
+gives $1380R\ge48,300$.  This contradiction proves the bound.
+\end{proof}
+
+For comparison, Ibrahim, LaFayette and McCall proved the upper bound
+231 in their analysis of two-neighbour percolation, and Davis later
+gave a public crossing-square proof of the bound 120
+\cite{ILM,DavisGrid}. Each grid holds 18 nonadjacent pairs, and such
+a pair generates either its unique grid or the entire graph
+\cite[Lemma~4.9 and Theorem~4.19]{ILM}.  Hence at least
+$4158-18\cdot114=2106$ nonadjacent pairs generate the entire graph.

@@ -1,0 +1,43 @@
+% Optional strengthening of the red-line conclusion, after grid-114-short.tex.
+\begin{proposition}\label{prop:red-packing}
+There are at most 33 red triangles.  If there are more than 26, they
+are pairwise vertex-disjoint.
+\end{proposition}
+\begin{proof}
+Use the stronger transport statement that whenever three lines of a
+grid are transported to a second disjoint grid, the three are parallel.
+Suppose two red lines meet, and let $X$ be the grid through them.
+It has a red row and a red column.  If it has at least four red lines,
+Lemma~\ref{lem:red-isolation} gives $R\le6$.  The remaining possibilities
+up to transposition are $(1,2)$ and $(1,1)$.
+
+Consider any red triangle $T$ disjoint from $X$.  At a cover cell
+among its three attachment points, the proof of Lemma~\ref{lem:red-isolation}
+shows that $T$ is transported to a line $B$ of $X$. If none of the
+three cells is a cover, in type $(1,2)$ they belong to its unique red
+row. In type $(1,1)$ they belong to the union of its red row and red
+column; at least two of three different cells lie on the same red
+line. In both cases the red-prism property gives the same conclusion.
+Choose a perpendicular red line $K$ in $X$.  The construction in the
+lemma gives a disjoint grid $D$ to which $B,K$ and every red line of
+$X$ are transported.  In type $(1,2)$ this would give a transported
+triple in both directions, so there is no such $T$. The only point
+of $X$ that may support an additional red triangle is the cell on its
+unique red row outside the two red columns.  Every other cell is
+either a cover or has two red lines already. Hence $R\le4$.
+
+In type $(1,1)$ the line $B$ must be red, since adding a nonred $B$
+to the two transported, perpendicular red lines of $X$ would give the
+same forbidden triple. Thus every red triangle disjoint from $X$ is
+transported to one of its two red lines. A fixed red line in $X$ lies
+in five other grids, each of which contains at most two lines parallel
+to it. It accounts for at most ten exterior red triangles. Of the
+points in $X$, the four cells on neither red line are covers with
+no red endpoint, and the common cell already has two red lines.
+Only the four points on exactly one red line can support another
+red triangle, with at most one at each point.  Hence
+$R\le2+2\cdot10+4=26$.  These cases exclude all intersecting pairs
+when $R>26$.  A set of disjoint triangles in a 99-point graph has at
+most 33 members, proving both assertions.
+\end{proof}
+

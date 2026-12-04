@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "small_q_ge_7_checked_classes": 392945,
+  "worst_rational_upper": "289/324",
+  "worst_surrogate_witness": [
+    9,
+    6,
+    24
+  ],
+  "global_order": [
+    [
+      3,
+      0
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      6,
+      0
+    ]
+  ],
+  "spectral_upper": "274918528/361947663",
+  "kernel_main_mass": "2146435072/5010516225",
+  "combined_cost": "708070609/900000000",
+  "positive_rational_margin": "115622755732751/20042064900000000",
+  "large_modulus_threshold": 72057594037927936
+}

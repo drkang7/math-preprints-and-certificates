@@ -1,0 +1,6 @@
+Verified partition identities: 48369
+Sinc-envelope integrand range: 0 to 96 in 49152 rational panels; tail from 96 to infinity.
+Rational upper bound on the integral: 32414040017785496729131/9600000000000000000000
+Rational bound after division by pi: 1717944120942631326643943/1598400000000000000000000
+Outward alpha times 10^6: 1074790
+Outward length coefficient times 10^6: 8598319

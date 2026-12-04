@@ -1,0 +1,424 @@
+\section{Grids and squares}
+
+Conway's 99-graph problem \cite{conway} asks for a strongly regular graph with
+parameters $(99,14,1,2)$.  Such a graph would have 99 vertices, valency
+14, one common neighbour for each adjacent pair and two for each
+nonadjacent pair. Write $G$ for a graph with these parameters. A
+\emph{grid} is an induced $K_3\mathbin\square K_3$, and a \emph{line}
+is a triangle of $G$.  Every edge belongs to a unique line. Counting
+the edges at a point in pairs gives seven lines there and $99\cdot7/3=231$
+lines in total. Write $g$ for the number of grids and $r_T$ for the
+number containing a line $T$.
+
+Ibrahim, LaFayette and McCall bounded $g$ by 231 in their work on
+two-neighbour percolation \cite[Theorem~4.19]{ILM}. Davis obtained the
+public bound 120 by counting the squares arising at the intersections
+of grids \cite{DavisGrid}. We use the same crossing construction. We
+keep the directions of the two opposite sides used in each grid, and
+bound the grid multiplicities of lines that occur together in one
+parallel class.
+
+The local coordinate description obtained by fixing one vertex
+also occurs in work of Thakkar and Severini \cite{thakkar}. In
+Theorem~\ref{th:fourteen} we use the signed four-point blocks of this
+description to bound the number of grids at that fixed vertex.
+
+\begin{theorem}\label{th:main}
+One has $g\le107$.
+\end{theorem}
+
+For two-neighbour bootstrap percolation, start with a set of vertices
+and repeatedly add each vertex that has at least two neighbours in
+the set. A nonadjacent pair in $G$ generates its grid or all of $G$
+\cite[Lemma~4.9 and Theorem~4.19]{ILM}. A grid contains eighteen
+nonadjacent pairs. By the uniqueness below, the total number of
+percolating nonadjacent pairs is $4158-18g$. Theorem~\ref{th:main}
+therefore gives the lower bound $2232$.
+
+\begin{lemma}\label{lem:grid}
+Each point outside a grid has exactly one neighbour in it. A nonadjacent
+pair belongs to at most one grid. Different grids meet in the empty
+set, a single point, or a line.
+\end{lemma}
+\begin{proof}
+Two adjacent grid points have a common neighbour in the grid, and two
+nonadjacent grid points have both their common neighbours there. Thus
+an exterior point sees at most one grid point. There are $9(14-4)=90$
+edges leaving a grid and $99-9=90$ exterior points. Each sees one.
+
+In a grid write $x_{ij}$ for the point in row $i$ and column $j$.
+From $x_{11},x_{22}$ the two common neighbours give $x_{12},x_{21}$
+up to exchange. The unique triangle tips on the four sides of this
+square give $x_{13},x_{23},x_{31},x_{32}$. The points $x_{13}$ and
+$x_{31}$ have common neighbours $x_{11}$ and $x_{33}$, determining
+the last point. Every nonadjacent grid pair can be labelled
+$x_{11},x_{22}$.  If two grids share an adjacent pair, both contain
+the unique line on that edge. A further common point makes a
+nonadjacent pair with a member of the line, so the grids coincide.
+\end{proof}
+
+At $p$, let $D_p$ be the graph on the seven lines through $p$, with
+two vertices joined when the corresponding lines are in a common
+grid. A point of either line other than $p$ is nonadjacent to each
+point of the other line other than $p$, since an edge between them
+would yield a second triangle on a line edge at $p$. By
+Lemma~\ref{lem:grid} this nonadjacent pair determines the grid.
+The edges of $D_p$ correspond to
+the grids through $p$. Write $e_p=|E(D_p)|$. The vertex for $T$
+has degree $r_T$. Thus $r_T\le6$ and $\sum_p e_p=9g$.
+
+\begin{lemma}\label{lem:prism}
+For a line $T$, its exterior neighbours separate into three fibres of
+size twelve, one per point of $T$. In each fibre the edges form a
+perfect matching. The edges between each two fibres form a perfect
+matching. Every grid through $T$ uses one six-point triangular prism
+that is a full connected component of this near graph. One has
+$r_T\in\{0,1,2,3,4,6\}$.
+\end{lemma}
+\begin{proof}
+An exterior neighbour $u$ attaches to one point $t$ of $T$, since
+each edge of $T$ already has its unique triangle tip. The edge $ut$
+has one tip, in the fibre of $t$. For $t'\in T\setminus\{t\}$,
+the pair $u,t'$ has the common neighbour $t$ and exactly one further
+common neighbour, necessarily in the fibre of $t'$. This proves the
+matching assertions. The six points off $T$ in a grid containing it
+form two triangles with a matching between them. Each already has
+three neighbours in this prism, its full degree in the near graph.
+Different such grids have disjoint prisms by Lemma~\ref{lem:grid}.
+
+Five prisms would leave two points in each fibre. The three cross-fibre
+matchings on the six points form either two triangles or a six-cycle,
+according as their composition fixes or interchanges the two starting
+points. In the six-cycle case its opposite pairs
+are the two points in each fibre. The intra-fibre edges then complete
+$K_{3,3}$, whose two points in one part have three common neighbours.
+In the two-triangle case the intra-fibre edges match the triangles,
+and with $T$ the two triangles give another grid. This excludes five.
+\end{proof}
+
+The $99\cdot84/2=4158$ nonedges are the diagonals of $2079$ induced
+squares. The two common neighbours of a nonedge are nonadjacent,
+since an edge between them would have both endpoints of the nonedge
+as triangle tips. Each grid contains nine squares, one for
+each choice of two rows and two columns. Each belongs to just one
+grid by Lemma~\ref{lem:grid}. We call the remaining $2079-9g$
+squares \emph{free}.
+
+A given edge $xy$ lies in twelve induced squares. Choose one of the
+twelve neighbours $z$ of $x$ other than $y$ and the triangle tip of
+$xy$.  The pair $z,y$ is nonadjacent and its second common neighbour
+completes the square. Its diagonals are nonedges by the preceding
+argument. The neighbour of $x$ on the other side of a square recovers
+$z$. A grid on the line $T$ of $xy$ uses two of these squares. The
+number of free squares on $xy$ is therefore $12-2r_T$.
+
+\section{Crossings at a common point}
+
+Let grids $C,D$ meet only at $p$. In each, the four points nonadjacent
+to $p$ induce a square. A point of the square in $C$ already has its
+two common neighbours with $p$ inside $C$. Thus its unique neighbour
+in $D$ is on the square there. The same argument interchanging the
+grids gives a matching between the squares. Two four-cycles on the
+same four points are complements of perfect matchings in $K_4$. If
+the perfect matchings coincide, all four cycle sides correspond. If
+they differ, the common two sides are opposite. Each corresponding
+pair of sides forms an induced crossing square. Its two internal sides
+have triangle tips on different lines through $p$, hence the tips are
+nonadjacent. In a grid the tips of opposite square sides are adjacent.
+The crossing square is therefore free.
+
+Fix a free square and specify two of its opposite sides, on lines
+$T,U$. Let $h$ count the unordered grid pairs producing this crossing
+with these sides. A common tip on the two sides would give a third
+common neighbour for a diagonal of the square, so the tips are distinct.
+A witness point is a common neighbour of the tips, giving at most
+two choices. It and either endpoint of a side form a nonadjacent pair
+and determine the grid on that side. Alternatively, fixing the grid
+on $T$ determines the witness point because the other tip is outside
+that grid and has just one neighbour there. The same argument with
+$U$ in place of $T$ gives
+\begin{equation}
+ h\le k_T,\ k_U,\qquad k_T=\min(2,r_T).                    \label{eq:witness}
+\end{equation}
+
+For $p_{ij}$ in a grid with row multiplicities $r_i$ and column
+multiplicities $s_j$, the number of other grids meeting it at
+$p_{ij}$ alone is
+\[
+       L_{ij}=e_{p_{ij}}-r_i-s_j+1.
+\]
+This counts the edges of $D_{p_{ij}}$ disjoint from the edge of the
+chosen grid. For a fixed grid $C$, every such other grid uses at least
+two sides of a free crossing square in $C$, counted with their squares.
+For a prescribed side of $C$ and a prescribed free square containing
+it, the opposite side determines the witness and second grid as above.
+Consequently
+\[
+ 2\sum_{p\in C}e_p-6\sum_{T\subset C}r_T+18
+    \le 3\sum_{T\subset C}(12-2r_T)=216-6\sum_{T\subset C}r_T.
+\]
+We obtain $\sum_{p\in C}e_p\le99$. Summing over $C$ and applying
+Cauchy's inequality gives $(9g)^2\le99\sum_p e_p^2\le99^2g$,
+so $g\le121$. For $m=121-g$ and $d_p=11-e_p$ this gives
+$\sum_p d_p=9m$.
+
+Write $H_{ij}$ for the number of grids meeting $C$ only at $p_{ij}$
+and giving the two crossings on the horizontal sides of the remote
+square of $C$. Use $V_{ij}$ for the vertical sides. A grid giving
+four crossings is counted in both. Hence
+\begin{equation}
+ 0\le H_{ij},V_{ij}\le L_{ij},\qquad
+ \beta_{ij}=H_{ij}+V_{ij}-L_{ij}\ge0 .                      \label{eq:cell}
+\end{equation}
+For the vertical edge in column $j$ opposite row $i$, the two
+possible roots in $C$ are the other two points of row $i$. For
+the horizontal edge in row $i$ opposite column $j$, they are the
+other two points in column $j$. The free-square counts give
+\begin{equation}
+ \sum_{l\ne j} V_{il}\le12-2s_j,\qquad
+ \sum_{a\ne i} H_{aj}\le12-2r_i.                             \label{eq:direction}
+\end{equation}
+Let $U(C)$ be the sum of these unused capacities (right side minus
+left side) over sides whose line has multiplicity one or two.
+
+For a point graph with degrees $a_1,\ldots,a_7$ and $e$ edges define
+\begin{align*}
+ M_p&=\pairs e-\sum_i\pairs{a_i},\\
+ w_p&=4(M_p-5e+35)+\sum_i(2-a_i)_+(12-2a_i).
+\end{align*}
+Here $M_p$ counts pairs of disjoint edges of $D_p$. Write
+$M=\sum_p M_p$ for the number of unordered pairs of grids meeting
+at one point.
+
+\begin{lemma}\label{lem:budget}
+One has
+\[
+ \sum_p w_p+\sum_C\left[U(C)+2\sum_{i,j}\beta_{ij}\right]\le252m.
+\]
+\end{lemma}
+\begin{proof}
+Let $B$ count grid pairs giving four crossings. Summing $h$ over free
+squares and their two opposite-side choices gives $2M+2B$.  The sum
+of $k_T+k_U$ over the same objects equals $3\sum_T k_T(12-2r_T)$.
+The total number of free-square sides is both $4(2079-9g)$ and
+$3\sum_T(12-2r_T)$. Substituting $k_T=2-(2-r_T)_+$ and
+$\sum_p e_p=9g$ in the definition of $w_p$ therefore gives
+\[
+ 252m-\sum_p w_p=4B+\sum_{\text{square, opposite sides}}
+                         [(k_T-h)+(k_U-h)].
+\]
+The $\beta_{ij}$ sum to $2B$, once for either choice of base grid.
+For a fixed free square and side on a line of multiplicity at most
+two, the term $k_T-h$ equals the number of its $r_T$ base grids unused
+with this side and its opposite, since each base grid contributes at
+most one witness. Summing these terms gives $\sum_C U(C)$. All other terms
+are nonnegative by \eqref{eq:witness}.
+\end{proof}
+
+\section{Parallel lines through a grid}
+
+Call two lines \emph{partners} when they are parallel lines in some
+grid. A line $T$ has exactly $2r_T$ partners. Two different grids on
+$T$ have different partners by Lemma~\ref{lem:grid}.
+
+\begin{lemma}\label{lem:four}
+Suppose two disjoint triangles $T,V$ have no edge between them.
+There cannot be four further pairwise disjoint triangles, disjoint
+from $T,V$, each joined by a perfect matching to both $T$ and $V$.
+\end{lemma}
+\begin{proof}
+Let $A$ be the adjacency matrix. Counting two-step walks gives
+$A^2=12I-A+2J$, where $J=\one\one^{\mathsf T}$. On the orthogonal
+complement of $\one$, $A$ has eigenvalues in $\{3,-4\}$. For any
+real vector $x$, with $s=\one^{\mathsf T}x$, put
+$f=(A-3I)x-(s/9)\one$. Since $(A-3I)\one=11\one$ and $99=9\cdot11$,
+this is $(A-3I)(x-(s/99)\one)$. On $\one^\perp$ one has
+$(A-3I)^2=7(3I-A)$. Hence
+\[
+      \|f\|^2=7\bigl(3\|x\|^2-x^{\mathsf T}Ax+s^2/9\bigr).
+\]
+Give weight two to $T\cup V$, weight one to the twelve points of the
+four intermediate triangles, and zero elsewhere. Then $s=24$ and
+$\|x\|^2=36$. The six endpoint-triangle edges, twelve intermediate
+triangle edges, and twenty-four matching edges contribute
+$2(6\cdot4+12+24\cdot2)=168$ to $x^{\mathsf T}Ax$. All additional
+edges have nonnegative contribution, so $\|f\|^2\le28$.
+
+The vector $j=(A-3I)x-2\one$ is integral and has sum $11\cdot24-198=66$.
+As $f=j-(2/3)\one$, we get $\sum_y j_y(j_y-1)=\|f\|^2-22\le6$.
+The nine pairs across $T,V$ require eighteen common-neighbour
+incidences. No point of $T\cup V$ supplies one. The twelve
+intermediate points supply twelve. An exterior point sees at most one
+point on either triangle, so six further distinct points $y$ are
+needed. At each, $x_y=0$ and $(Ax)_y\ge4$, giving $j_y\ge2$.
+They alone contribute at least twelve to the sum, and every other
+integer term $j_y(j_y-1)$ is nonnegative. This contradicts the upper
+bound of six.
+\end{proof}
+
+\begin{lemma}\label{lem:load}
+For every line $T$,
+\[
+                 \sum_{U\text{ a partner of }T} r_U\le48-r_T.
+\]
+\end{lemma}
+\begin{proof}
+Of the 231 lines, $1+3\cdot6=19$ meet $T$. For $0\le j\le3$, let
+$n_j$ count the disjoint lines joined to $T$ by $j$ edges. These edges
+form a matching, as an exterior point sees at most one point of a
+line.  One has $\sum n_j=212$ and $\sum jn_j=36\cdot6=216$, since
+each exterior neighbour of $T$ lies on exactly one line meeting $T$.
+There are 36 edges between different attachment fibres, by
+Lemma~\ref{lem:prism}. Each belongs to a line disjoint from $T$ and
+counts a pair of its points adjacent to $T$. Such a pair in the same
+fibre cannot lie on a line disjoint from $T$, since its triangle tip is
+the point of attachment. Thus $\sum\pairs j n_j=36$. Subtracting the
+first moment from the zeroth and adding this last number gives
+$n_0+n_3=32$. All partners of $T$ are counted by $n_3$, so
+$n_0\le32-2r_T$.
+
+For a partner $U$ of $T$, the other $r_U-1$ grids on $U$ supply
+$2r_U-2$ partners of $U$ having no contact with $T$. Their prisms
+and the prism containing $T$ are different connected components at
+$U$. Fix such a zero-contact line $V$.  All common partners of $T,V$
+are disjoint from both and matched to both. They are pairwise
+disjoint, since the partner triangles of $T$ lie in its disjoint
+prisms. By Lemma~\ref{lem:four} there are at most three. Consequently
+\[
+             \sum_{U\text{ a partner of }T}(2r_U-2)
+                  \le3(32-2r_T).
+\]
+There are $2r_T$ terms, giving the asserted sum.
+\end{proof}
+
+Call a line red if $r_T=6$, and write $R$ for the number of red lines.
+In particular the sum of partner multiplicities over the twelve
+partners of a red line is at most 42.
+
+\section{The integer certificate}
+
+Suppose that $g=108+t$ with $t\ge0$.  We describe the finite system
+whose variables such a graph supplies. All variables are nonnegative.
+A point type consists of the sorted degrees of $D_p$ and the counts
+$n_{rs}$ of edges with unordered endpoint degrees $r,s$. Its variable
+is the number of points of that type. For each possible type use its
+$e=\tfrac12\sum_i a_i$, its number $u$ of degree-six vertices, and
+the weight $w$ just defined.  All simple graphs on seven vertices with
+degrees in $\{0,1,2,3,4,6\}$ are permitted.
+
+A grid type consists of the two sorted triples of row and column
+multiplicities. Transpose to place the lexicographically later triple
+first, and let $Y$ count grids of this type. For each degree value
+$r$ among its rows and $s$ among its columns, let $N_{rs}$ be the
+product of their frequencies. For each such cell class introduce
+$H,V,E$. On one grid, take the averages of the horizontal count,
+vertical count and $e_p$ over the $N_{rs}$ cells. Sum each average
+over the $Y$ grids to obtain its variable. If the two triples
+are equal, either transposition can be chosen for a particular grid.
+All equations below hold for either choice.
+
+The counts of each unordered cell type obtained from point and grid
+types agree, both unweighted and weighted by $e_p$. On the point side
+the contributions are $n_{rs}$ and $e n_{rs}$ times the point count.
+On the grid side they are $N_{rs}Y$ and $N_{rs}E$, with both orders
+pooled when $r\ne s$. The variable $E$ is between $Y$ times the
+least and greatest possible $e$ of a local graph with an edge of this
+type. If no local graph has the required edge, the grid type is omitted.
+
+Equations \eqref{eq:cell} and \eqref{eq:direction} hold after
+summing the cell averages, replacing $L_{ij}$ by $E-(r+s-1)Y$.
+For instance, when the columns have multiplicities $s'$ of frequencies
+$c_{s'}$, the contribution opposite a column of multiplicity $s$ is
+$\sum_{s'}(c_{s'}-[s'=s])V_{r,s'}$. This follows by summing over all
+cells of the class and dividing by its size. Use these contributions,
+repeated $N_{rs}$ times, in Lemma~\ref{lem:budget}. Include also
+$\sum_p w_p\le252m$, which follows there by nonnegativity.
+
+There are 99 points, $g$ grids, and $\sum_p(11-e_p)=9m$. The sum of
+the numbers $u$ at the points is $3R$. If a grid has $a$ red rows and
+$b$ red columns, the sums of $a+b$ and $ab$ over all grids are $6R$
+and $\sum_p\pairs u$, respectively. Indeed every pair of red vertices
+of $D_p$ forms an edge and so gives one grid.  Finally, for a grid
+with row triple $\rho$ and column triple $\sigma$ the total
+contribution to the partner sums of its red lines is
+\[
+     a\left(\sum_i\rho_i-6\right)
+       +b\left(\sum_j\sigma_j-6\right).
+\]
+Every red line and each of its partners appear together in a unique
+parallel class. The sum of these contributions over grids is at most
+$42R$ by Lemma~\ref{lem:load}.
+
+Apply two further inequalities separately for each positive line
+multiplicity $d$. Write $n_d$ for the number of lines of multiplicity
+$d$. Three times $n_d$ is the total frequency of $d$ in the point
+degree sequences. The partner sum over lines of multiplicity $d$ is
+at most $(48-d)n_d$. Its contribution from a parallel class with
+multiplicities $(d_1,d_2,d_3)$ is
+$\#\{i:d_i=d\}(d_1+d_2+d_3-d)$, since a line is paired there with
+the other two. For the second inequality, sum the left sides of
+\eqref{eq:direction} over all bases and all their sides whose line
+has multiplicity $d$. This counts witnesses on the three sides of
+each such line. Each side has $12-2d$ free squares and at most
+$\min(2,d)$ witnesses for each, by \eqref{eq:witness}. The sum is
+at most $3n_d\min(2,d)(12-2d)$. Impose also the inequalities
+$\sum_{p\in C}e_p\le99$ for each base type summed over its grids,
+and $\sum_pe_p^2\le99g$, both proved in Section~2.
+
+The final constraints keep the distribution of $e_p$ inside each
+cell class. For an actual cell in row $i$ and column $j$, put
+\[
+ h_0=12-2\max_{k\ne i}r_k,\qquad
+ v_0=12-2\max_{l\ne j}s_l,\qquad
+ l=e_p-r_i-s_j+1.
+\]
+Each horizontal crossing uses a side on both other rows, so
+$H_{ij}\le h_0$. Each vertical crossing uses a side on both other
+columns, giving $V_{ij}\le v_0$. Combining with \eqref{eq:cell}
+gives $0\le l\le h_0+v_0$ and
+\begin{align*}
+ \max(0,l-v_0)&\le H_{ij}\le\min(l,h_0),\\
+ \max(0,l-h_0)&\le V_{ij}\le\min(l,v_0).
+\end{align*}
+These inequalities are imposed before averaging. For a base type and
+cell class $(r,s)$ let $Z_{e,u}$ be the number of its cell occurrences
+with $e_p=e$ and $u$ red vertices in $D_p$, divided by $N_{rs}$.
+Take only point types actually having an edge of the given unordered
+degree pair. Omit impossible values of $l$ and any $u$ smaller than
+the number of red axes through the cell. Then
+$\sum Z_{e,u}=Y$ and $\sum e Z_{e,u}=E$. Summing the displayed bounds
+against $Z_{e,u}$ bounds the variables $H,V$ for that cell class.
+Finally, for fixed unordered pair, $e$ and $u$, the sum of
+$N_{rs}Z_{e,u}$ is the number of root-graph edges of precisely this
+description, as counted from the point types. This completes the system.
+
+The verifier in the supplementary files enumerates the local graphs
+as follows. For each sorted even-sum degree sequence process vertices
+in decreasing degree order. Choose every subset of later vertices
+of positive residual degree, of size the current residual degree,
+and subtract one from those degrees. Discard a branch if any remaining
+degree exceeds the number of other unprocessed vertices. The optional
+preliminary top-$k$ test compares the sum of the largest $k$ degrees
+with $k(k-1)+\sum_{i>k}\min(k,a_i)$, by counting incidences at those
+$k$ vertices. Every graph realizing a sorted sequence occurs in this
+recursion, since each edge is decided at its earlier endpoint. Equal
+records can be identified. There are 393 point types, 630 grid types,
+38,579 equality or upper-bound rows and 37,489 nonnegative variables,
+including $R$ and $t$.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Every variable of this system is at most 3,000.  The point and grid
+counts are at most 121, the number of lines is 231, and $0\le t\le13$.
+The three cell-class variables are at most $21g\le2541$ because
+$D_p$ has seven vertices. Each $Z_{e,u}$ is at most its base count
+$Y\le121$. The supplied integer combination uses
+15,535 rows, with nonnegative multipliers on upper bounds. For each
+negative resulting column coefficient $-c$, it adds $c$ times the
+valid bound on that variable. The corrections have sum $13712$. After
+correction the combined left side has nonnegative coefficients and
+the right side is $-972948477$. The verifier rebuilds all rows from
+the rules above and computes those products by integer arithmetic.
+This contradicts the existence of the nonnegative variables if
+$g\ge108$, proving the theorem.
+\end{proof}
+

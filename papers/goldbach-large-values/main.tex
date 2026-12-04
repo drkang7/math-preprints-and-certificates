@@ -1,0 +1,275 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,hmargin=1.1in,vmargin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\emergencystretch=2em
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\SSS}{\mathfrak S}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\Var}{Var}
+\title[Large values of dilated singular series]{Large values of dilated prime-tuple singular series\\
+and the binary Goldbach function}
+\date{}
+\subjclass[2020]{Primary 11N60, 11P32; Secondary 11N37, 60F10}
+\keywords{Hardy--Littlewood singular series, Goldbach representations,
+Euler's totient, exponential tilting, local limit theorem}
+\begin{document}
+\begin{abstract}
+Let \(B(t)\) be the natural density of the integers with
+\(n/\phi(n)>t\). For a fixed set \(\mathcal H\) of \(k\ge2\) distinct
+integers, the density of \(n\) for which the prime-tuple singular
+series of \(n\mathcal H\) exceeds \(t^{k-1}\) is asymptotic to
+\(\operatorname{rad}(g)e^{-k/2}B(t)\), where \(g\) is the greatest
+common divisor of the differences in \(\mathcal H\). We give the
+first two relative correction terms. At \(k=2\) the almost-all
+Goldbach theorem transfers the formula to the ordered logarithmically
+weighted count of prime pairs. In every interval \((X,X+H]\)
+with \(X^{8/33+\epsilon}\le H\le X\), the ratio of the count
+exceeding \(tn\) to the totient-ratio count tends to \(e^{-1}\)
+if \(t\to\infty\) and \(t\le e^\gamma\log\log\log X+O(1)\).
+With Dirichlet GRH one may take
+\(t\le e^\gamma(\log\log X-\log\log\log X)+O(1)\) in intervals
+of length at least \(X^{1/2+\epsilon}\). Conditional on an
+exceptionally large totient ratio, the scaled excess above the
+threshold is exponential, while the scaled logarithmic difference
+between the totient ratio and the normalized Goldbach count
+converges in probability to one. Its fluctuations about the
+tilted mean have Gaussian variance \(\pi^2/3\) after a second
+rescaling, independently of the excess.
+The centered counts of prime divisors in the corresponding
+transition range converge to a Brownian bridge in logistic time.
+\end{abstract}
+\maketitle
+
+\section{An upper-tail comparison}
+Fix distinct integers \(a_1,\ldots,a_k\), \(k\ge2\), and set
+\(\HH=\{a_1,\ldots,a_k\}\) and \(g=\gcd_{2\le j\le k}|a_j-a_1|\).
+Write \(\rad(1)=1\). For a finite set \(H\) of \(k\) integers, put
+\[
+ \SSS(H)=\prod_p\frac{1-\nu_p(H)/p}{(1-1/p)^k},
+ \qquad \nu_p(H)=|H\bmod p| .
+\]
+The product is zero when one of the local numerators vanishes.
+For \(n\ge1\) and \(t>1\) write
+\[
+ E(n)=n/\phi(n),\qquad B(t)=\operatorname{dens}\{n:E(n)>t\},
+ \qquad P_{\HH}(t)=\operatorname{dens}\{n:\SSS(n\HH)>t^{k-1}\},
+\]
+where \(\operatorname{dens}\) denotes natural density in the positive
+integers. Weingartner \cite[Theorem~1]{weingartner} obtained an
+asymptotic expansion for \(-\log B(t)\), whose main term is
+\(\exp(te^{-\gamma})\). Here \(\gamma\) is Euler's constant.
+Kowalski \cite[Theorems~1.1 and 1.2]{kowalski} studied the
+distribution of singular series as all coordinates of a tuple vary.
+We keep the tuple fixed and vary a single dilation.
+
+\begin{theorem}\label{thm:dilation}
+Both densities exist. Put \(\kappa=k/2\). As \(t\to\infty\),
+\begin{align}
+ \frac{P_{\HH}(t)}{B(t)}
+ =\rad(g)e^{-\kappa}\bigg\{1+\frac{\kappa e^\gamma}{t}
+   +\left(\frac{\kappa^2}{2}-2\kappa\right)\frac{e^{2\gamma}}{t^2}
+   +O_{\HH}(t^{-3})\bigg\}. \label{eq:expansion}
+\end{align}
+\end{theorem}
+
+Let \(R_{pp}(n)=\sum_{p+p'=n}\log p\log p'\), counting ordered pairs.
+The singular series in the binary Goldbach main term is
+\(\SSS(\{0,n\})\). Apart from a set of density zero on the even
+integers, \(R_{pp}(n)/n-\SSS(\{0,n\})\) tends to zero
+\cite[Theorem~1.3(iv)]{mrt}. At odd \(n\), \(R_{pp}(n)\le
+2\log2\log n\). Thus the natural density of \(R_{pp}(n)>tn\)
+over \emph{all} integers equals \(P_{\{0,1\}}(t)\), once
+continuity at \(t>0\) is known. In particular the limiting
+ratio to \(B(t)\) is \(1/e\). Normalizing the Goldbach count
+by the number of even integers instead gives \(2/e\).
+
+An interval version permits \(t\) to grow with the integers.
+Write \(I=(X,X+H]\), \(\log_2 X=\log\log X\), and
+\(\log_3 X=\log\log\log X\).
+
+\begin{theorem}\label{thm:dyadic}
+Fix \(M\in\mathbb R\), \(0<\theta\le1\), and suppose
+\(t=t(X)\to\infty\) and \(X^\theta\le H\le X\).
+If
+\begin{equation}\label{eq:wide}
+ t\le e^\gamma(\log_2X-\log_3X)+M ,
+\end{equation}
+then, unconditionally,
+\[
+ \frac{\#\{n\in I:\SSS(n\HH)>t^{k-1}\}}
+      {\#\{n\in I:E(n)>t\}}\ \longrightarrow\ \rad(g)e^{-k/2}.
+\]
+For the actual ordered Goldbach count one has
+\begin{equation}\label{eq:gold-count}
+ \frac{\#\{n\in I:2\mid n,\ R_{pp}(n)>tn\}}
+      {\#\{n\in I:E(n)>t\}}\ \longrightarrow\ e^{-1}
+\end{equation}
+unconditionally if \(\theta>8/33\) and
+\(t\le e^\gamma\log_3X+M\), and on Dirichlet GRH throughout
+\eqref{eq:wide} if \(\theta>1/2\). The limits are uniform in
+the allowed interval lengths as \(X,t\) tend to infinity.
+\end{theorem}
+
+These two marginal distributions arise from the same prime
+divisors. Put \(F_{\HH}(n)=\SSS(n\HH)^{1/(k-1)}\). Denote by
+\(M_0(s)\) the limiting mean of \(E(n)^s\), specified in the
+next section. For large \(t\) define \(s=s(t)\) by
+\((\log M_0)'(s)=\log t\).
+
+\begin{theorem}\label{thm:joint}
+Condition on \(E(n)>t\). For any fixed list
+\(\HH_1,\ldots,\HH_m\), put \(k_j=|\HH_j|\ge2\). As \(t\to\infty\),
+\begin{equation}\label{eq:joint}
+ \left(s\log\frac{E(n)}t,\
+       \left(s\log\frac{E(n)}{F_{\HH_j}(n)}\right)_{1\le j\le m}\right)
+ \ \Longrightarrow\
+ \left(W,(k_j/2)_{1\le j\le m}\right),
+\end{equation}
+where \(\PP(W>w)=e^{-w}\) for \(w\ge0\). A zero denominator
+gives the value \(+\infty\). The sampling is either by natural
+density (taking the integer limit first), or uniformly on \(I\)
+in the unconditional arithmetic range of Theorem~\ref{thm:dyadic}.
+For \(\HH_j=\{0,1\}\) one may replace \(F_{\HH_j}(n)\) by
+\(R_{pp}(n)/n\), with the corresponding interval ranges of
+that theorem.
+\end{theorem}
+
+\section{Prime divisors and the saddle point}
+Let \(I_p\) be independent Bernoulli variables with
+\(\PP(I_p=1)=1/p\), put \(A_p=p/(p-1)\), \(b_p=\log A_p\), and
+define \(Z_0=\sum_p b_p I_p\). Let \(Y_{\HH}\) be the random
+product with local value \(A_p\) when \(I_p=1\) and value
+\[
+ C_p=\left\{\frac{1-\nu_p(\HH)/p}{(1-1/p)^k}\right\}^{1/(k-1)}
+\]
+when \(I_p=0\). If \(C_p=0\) and \(I_p=0\) for any prime, set
+\(Y_{\HH}=0\). Write \(Z_1=\log Y_{\HH}\) on the positive
+support. This leaves \(Z_1=-\infty\) on the possible zero event.
+The two states realize the local factors of \(\SSS(n\HH)^{1/(k-1)}\).
+At \(p\mid g\) both states give \(A_p\). At any other prime
+the tuple occupies at least two residues, giving \(C_p<A_p\). All sufficiently large
+primes see \(k\) distinct residues, so
+\begin{equation}\label{eq:local-defect}
+ d_p=-\log C_p=\kappa/p^2+O_k(p^{-3}).
+\end{equation}
+This is obtained by expanding
+\(\{\log(1-k/p)-k\log(1-1/p)\}/(k-1)\) to second order.
+Thus on the positive support the ordinary nonexceptional local
+logarithm is \(b_p I_p-d_p(1-I_p)\). These logarithmic series
+converge absolutely almost surely since
+\(\sum_p b_p/p+\sum_{p\ {\rm large}} |d_p|<\infty\).
+
+Every finite set of divisibility indicators has the stated law
+in the natural limit by the Chinese remainder theorem. The
+mean absolute remainder beyond a cutoff \(z\), in the integer
+averages and in the random model, is bounded by
+\(\sum_{p>z}(b_p/p+|d_p|)\); in the integer average use
+\(\lfloor x/p\rfloor/x\le1/p\). Handle the finite zero factors
+before truncating. Markov's inequality gives convergence in
+distribution.
+
+The positive parts of both laws have no atoms. For all sufficiently
+large \(p\), realize \(I_p\) as the product of a Bernoulli
+variable of parameter \(2/p\) with an independent fair coin.
+Fix the former choices in a finite set of primes and all the
+coordinates outside that set. For the \(j\) active fair coins,
+any set of outcomes giving one specified value is an antichain,
+since every logarithmic coefficient \(b_p\) or \(b_p+d_p\)
+is strictly positive. A uniformly random maximal chain hits
+any specified subset of size \(i\) with probability \(\binom ji^{-1}\)
+and hits an antichain at most once. The antichain therefore has at most
+\(\binom j{\lfloor j/2\rfloor}\) members and probability at most
+\(2^{-j}\binom j{\lfloor j/2\rfloor}\). As \(\sum_p2/p=\infty\), the independent
+active choices are almost surely infinite. Letting the finite
+set increase and applying bounded convergence proves the claim.
+It follows that \(B(t)=\PP(e^{Z_0}>t)\) and
+\(P_{\HH}(t)=\PP(e^{Z_1}>t)\) for \(t>0\).
+
+For \(i=0,1\) put \(M_i(s)=\EE e^{sZ_i}\), \(s>0\), with a
+zero contribution on \(Z_1=-\infty\). Tilting by \(e^{sZ_i}/M_i(s)\)
+preserves the independence of the local coordinates, as follows
+by factoring each finite part from its independent tail. Write
+\(\EE_i\) for tilted expectation. All positive moments and
+their derivatives exist because the tails of the local logarithms of
+the moment products converge locally uniformly and any fixed
+power of a log is dominated on the positive support by a
+moment with a slightly larger real parameter. The positive
+support is bounded away from zero since the product of the
+eventually smallest factors \(C_p\) converges to a positive
+number.
+
+For the totient ratio this moment also equals the limiting
+integer mean at every fixed \(s>0\). Set \(h_p=A_p^s-1\ge0\)
+and \(h_d=\prod_{p\mid d}h_p\) on squarefree integers, with
+\(h_1=1\) and \(h_d=0\) otherwise. Expanding the product
+gives \(E(n)^s=\sum_{d\mid n}h_d\).
+The series \(\sum h_d/d=\prod_p(1+h_p/p)\) converges since
+\(h_p=O_s(1/p)\). Dominated convergence applied to
+\(\sum h_d\lfloor x/d\rfloor/x\) shows its limit is this
+product, which equals \(M_0(s)\).
+
+For \(u=\log t\) sufficiently large choose \(s>0\) uniquely by
+\((\log M_0)'(s)=u\). The derivative is strictly increasing by
+strict positivity of the tilted variance. Each fixed coordinate
+tends to the larger state under tilt, so divergence of
+\(\sum_p b_p\) forces the derivative to tend to infinity.
+Put \(s=yL\), \(L=\log y\).
+At nonexceptional primes set
+\[
+ t_p=sb_p,\quad u_p=sd_p,\quad
+ H(v)=e^v/(1+e^v),\quad
+ q_p=H(t_p-\log(p-1)),\quad q'_p=H(t_p+u_p-\log(p-1)).
+\]
+The last two quantities are the probabilities of the larger state
+in the two tilted models. The jumps in \(sZ_i\) are \(t_p\) and
+\(t_p+u_p\), respectively. At any exceptional prime with
+\(0<C_p<A_p\), departure from the maximal state has probability
+\(O_\HH(e^{-c_\HH s})\) in either model. At \(C_p=0\) the
+tilted state is fixed, and at \(C_p=A_p\) the local contribution
+is constant even before tilting. The difference between the two
+scaled local means and the two local variances in each of these
+finite cases is \(O_\HH((1+s)^3e^{-c_\HH s})\).
+
+\input{local-limit}
+\input{moment-ratio}
+\input{finite-interval}
+\input{joint-law}
+\input{conditional-fluctuations}
+\input{prime-profile}
+\appendix
+\section{Finite checks}
+The proofs above use analytic estimates. The accompanying
+\texttt{verify.py} checks the arithmetic identities with
+integer and rational arithmetic in Python's standard library.
+For nine tuples of sizes two through six, it compares the local
+divisibility formula with direct residue counts in 23,022
+dilations over complete primorial periods. The same computation
+checks 135 Euler moments and tilted ratios, including local
+factors equal to zero, equal to their maximum, and strictly
+between one and their maximum. Formal power series give 292
+independent checks of the logarithmic defect coefficients for
+\(2\le k\le74\).
+
+On four finite intervals the program counts the multiples
+of every product of a subset of \(\{7,11,13,17\}\) in each
+class modulo 30. It recovers 360 conditional product moments
+from 5,400 squarefree-divisor counts. A further 48 joint
+threshold cells check the strict comparison, including ties.
+Running \texttt{python verify.py} reproduces these totals.
+The separate floating-point covariance sums are diagnostics.
+
+\section*{Research provenance}
+OpenAI Codex developed the mathematical arguments, wrote the manuscript, and produced the verification software in a human-directed research project. The cited results and data retain their original attributions.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+\end{document}

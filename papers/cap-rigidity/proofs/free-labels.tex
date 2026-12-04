@@ -1,0 +1,72 @@
+\begin{theorem}\label{thm:free-labels}
+At each of the 32 regular addresses \(z\), choose any one of the
+four complete templates and an arbitrary translate \(T_{a(z)}+b_z\).
+At the eight signed units take arbitrary fibers. Every cap of this
+form has at most 1104 points. Equality again characterizes Holden's
+cap up to affine equivalence.
+\end{theorem}
+
+\begin{proof}
+Join two regular addresses when their third point is another regular
+address. Their labels must differ by (4). Consider the four rows
+of the sign matrix
+\[
+ \begin{pmatrix}
+  0&1&1&1\\ -1&0&1&-1\\-1&-1&0&1\\-1&1&-1&0
+ \end{pmatrix}.
+\]
+The integer inner product of any two rows is zero. In their two common
+nonzero positions they agree in one sign and disagree in the other,
+so their third point has exactly three nonzero coordinates. The four
+rows therefore form a clique. Multiply the columns by any sign vector
+whose sign product is one. These eight operations preserve adjacency
+and partition the 32 addresses into eight four-cliques. Indeed, at a
+row with zero in column \(i\), the three other signs of the multiplier
+are determined by the desired address, and its \(i\)-th sign by
+the product condition. All four labels occur once per clique.
+The regular contribution is \(8(25+25+24+24)=784\).
+
+Fix a signed unit address \(y\). Any pair of regular addresses
+with third address \(y\) confines \(U_y\) to a translate of
+\(\F^5\setminus(-T_a-T_b)\), where \(a,b\) are the two labels.
+For \(a=b\) the maximum is 40 by the hole test above. For
+\(a\ne b\), the mixed hole has \(m=48,59,49\) points according as
+the template sizes are \(25,25\), \(25,24\) or \(24,24\).
+In each case give nonnegative integer weights to its full affine
+lines so that the total weight at every point is 96.
+For a line let \(uvw\) denote the nondecreasing triple of its point
+degrees in the unweighted line hypergraph. The nonzero weights
+\(w_{uvw}\) are as follows.
+\[
+\begin{array}{c|l}
+ m& (u,v,w)\ \text{and weight}\\\hline
+48 &(4,4,4):24\\
+59 &(2,2,21):28,\ (2,7,7):68,\ (6,11,11):32,\\
+   &(7,7,21):10,\ (7,11,11):6,\ (11,11,13):8\\
+49 &(4,7,7):24,\ (7,7,9):11,\ (7,7,20):4,\ (9,9,20):8
+\end{array}
+\]
+For all six label pairs the verifier constructs the hole by coordinate
+addition, lists its 64, 165 or 116 lines by their least two points,
+and sums the stated weights at every point. A cap meets each line at
+most twice. Its weight counted at points is therefore at most two
+thirds of the total incidence weight, giving cap sizes at most
+\(32,39,32\), respectively. Every unit fiber thus has at most forty
+points and the total is at most \(784+8\cdot40=1104\).
+
+At equality all eight unit fibers have size forty. Consequently the
+labels agree on every pair of regular addresses whose third point
+is a signed unit. Within a support this includes every pair differing
+in two signs. Changing two signs at a time connects all four addresses
+of each prescribed sign product. The label is constant on each of
+those parity classes. Take two different supports, even with their
+sign products prescribed. One can choose rows in them with one
+agreement and one disagreement in their two common nonzero
+coordinates. Their respective third nonzero signs can then be chosen
+to give the prescribed products. Those two addresses are adjacent,
+so a label cannot occur on both supports. Since each of the four
+labels occurs eight times, its class is a whole support.
+Theorem~\ref{thm:unfixed} applies, including its classification of
+all equality-case translations.
+\end{proof}
+
